@@ -1,0 +1,1537 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Системные векторы и структуры данных — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Classic, рабочий диск</a> / 6. Системные векторы и структуры данных</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Classic, рабочий диск · 2000</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста iS-DOS</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a class="cur" href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок iS-DOS</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «isdos-classic»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке</a></li><li><a href="11-otlichiya-ot-classic45.html">11. Отличия от диска «IS-DOS v4_5 Base» (CLASSIC 4.5)</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#61-%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80-%D0%BA%D0%BE%D0%BD%D1%84%D0%B8%D0%B3%D1%83%D1%80%D0%B0%D1%86%D0%B8%D0%B8-g_cnfg-10">6.1. Вектор конфигурации (g_cnfg, #10)</a></li><li class="l2"><a href="#62-%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80-%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D1%8B-g_key-11">6.2. Вектор клавиатуры (g_key, #11)</a></li><li class="l2"><a href="#63-%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80-%D1%81%D0%B8%D0%BC%D0%B2%D0%BE%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4%D0%B0-g_typ-12">6.3. Вектор символьного вывода (g_typ, #12)</a></li><li class="l2"><a href="#64-%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80-%D0%B1%D0%BB%D0%BE%D1%87%D0%BD%D0%BE%D0%B3%D0%BE-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0-g_blk-13-%D0%B8-%D1%82%D0%B5%D0%BB%D0%BE-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%D0%B0">6.4. Вектор блочного устройства (g_blk, #13) и тело драйвера</a></li><li class="l2"><a href="#65-%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D1%8B">6.5. Каналы</a></li><li class="l2"><a href="#66-%D0%B4%D0%B5%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D1%80-%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B5%D0%B3%D0%BE-%D1%84%D0%B0%D0%B9%D0%BB%D0%B0-bkfcb-35">6.6. Дескриптор текущего файла (bkfcb, #35)</a></li><li class="l2"><a href="#67-%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80-%D0%BE%D0%BA%D0%BD%D0%B0">6.7. Вектор окна</a></li><li class="l2"><a href="#68-%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80-%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%82%D0%BE%D1%80%D0%B0-%D1%81%D1%82%D1%80%D0%BE%D0%BA%D0%B8-edstr-7f">6.8. Вектор редактора строки (edstr, #7F)</a></li><li class="l2"><a href="#69-%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80-%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0-windsys-gscr-72">6.9. Вектор экрана WIND.SYS (gscr, #72)</a></li><li class="l2"><a href="#610-%D0%BA%D0%BE%D0%B4%D1%8B-%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D1%88-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%D0%B0-ttyin">6.10. Коды клавиш драйвера ttyin</a></li><li class="l2"><a href="#611-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BD%D0%B0%D1%8F-%D0%B4%D0%B0%D1%82%D0%B0">6.11. Системная дата</a></li><li class="l2"><a href="#612-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BD%D1%8B%D0%B5-%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5-%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D1%87%D0%B8%D0%BA%D0%B0-bootsys-61a8">6.12. Системные переменные загрузчика (boot.sys, #61A8)</a></li><li class="l2"><a href="#613-%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D1%8B-comsys-gcom-45">6.13. Векторы COM.SYS (gcom, #45)</a></li><li class="l2"><a href="#614-%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80-%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B8-%D0%B8-%D0%B2%D0%B5%D0%BA%D1%82%D0%BE%D1%80-%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D0%B8">6.14. Вектор оболочки и вектор панели</a></li><li class="l2"><a href="#615-%D0%BA%D1%8D%D1%88-%D0%B1%D0%BB%D0%BE%D0%BA%D0%BE%D0%B2">6.15. Кэш блоков</a></li><li class="l2"><a href="#616-%D1%82%D0%B5%D0%BB%D0%B0-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%D0%BE%D0%B2-%D1%81%D0%B8%D0%BC%D0%B2%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2">6.16. Тела драйверов символьных устройств</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="6-системные-векторы-и-структуры-данных">6. Системные векторы и структуры данных</h1>
+<p>Форматы — по «Руководству программиста» <strong>[РП]</strong> (прил. 1–14) и приложениям 1–24 к описанию рестартов
+<strong>[РС]</strong> (2004; в нём больше полей и уточнены биты). Адреса и значения в колонке
+«Снимок» — из ядра <code>BOOT/is_dos.sys</code> этого диска <strong>[Д]</strong>; метки — как в <code>src/BOOT/is_dos.sys.asm</code>.
+В оригинальных описаниях кэш блоков называется «электронным» или «виртуальным диском» (ADCAT, SZCAT,
+VDSIZE) — это не RAM-диск.
+Блок системных векторов здесь лежит на #11 байт ниже, чем в ядре CLASSIC 4.5 (диск «IS-DOS v4_5 Base»),
+и на #63 байта ниже, чем в ядре ISDBASE1.
+Смещения отсчитываются от адреса, который функция возвращает в <code>HL'</code>; отрицательные смещения
+лежат перед этим адресом.</p>
+<h2 id="61-вектор-конфигурации-g_cnfg-10">6.1. Вектор конфигурации (g_cnfg, #10)</h2>
+<p>Адрес в этом ядре: <strong>#F7B7</strong> (<code>cnfg_vector</code>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Длина</th>
+<th>Поле</th>
+<th>Назначение</th>
+<th>Снимок</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-8</td>
+<td>2</td>
+<td>(BOOTWD)</td>
+<td>слово, которое <code>con.com</code> переносит в блок 0 загрузочного диска (+28), загрузчик сверяет со своим #61B1, а <code>boot.com</code> — со своей константой (раздел 1.3) <strong>[Д]</strong>; вероятно, серийный номер копии. В <strong>[РС]</strong>: «значение их неизвестно» (прил. 1б)</td>
+<td>#0000 (CLASSIC 4.5 — #0398, ISDBASE1 — #0384)</td>
+</tr>
+<tr>
+<td>-6</td>
+<td>1</td>
+<td>VDSIZE</td>
+<td>размер электронного диска (кэша) по умолчанию, блоков</td>
+<td>29</td>
+</tr>
+<tr>
+<td>-5</td>
+<td>2</td>
+<td>ADBODY</td>
+<td>адрес тела электронного диска</td>
+<td>#80F3</td>
+</tr>
+<tr>
+<td>-3</td>
+<td>1</td>
+<td>CRDEV</td>
+<td>номер текущего устройства T:</td>
+<td>0 (A)</td>
+</tr>
+<tr>
+<td>-2</td>
+<td>1</td>
+<td>QUDEV</td>
+<td>номер быстрого устройства Q:</td>
+<td>0</td>
+</tr>
+<tr>
+<td>-1</td>
+<td>1</td>
+<td>SYDEV</td>
+<td>номер системного устройства S:</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>CNFG</td>
+<td>текущее число компонентов ОС</td>
+<td>4</td>
+</tr>
+<tr>
+<td>+1</td>
+<td>2</td>
+<td>Stop</td>
+<td>верхний адрес ОС (= BTCHN)</td>
+<td>#A5C3</td>
+</tr>
+<tr>
+<td>+3</td>
+<td>2</td>
+<td>Utop</td>
+<td>верхний адрес области программ пользователя</td>
+<td>#683D</td>
+</tr>
+<tr>
+<td>+5</td>
+<td>2</td>
+<td>ADCAT</td>
+<td>начальный адрес электронного диска</td>
+<td>#807F</td>
+</tr>
+<tr>
+<td>+7</td>
+<td>1</td>
+<td>SZCAT</td>
+<td>размер электронного диска в блоках по 260 байт</td>
+<td>29</td>
+</tr>
+<tr>
+<td>+8</td>
+<td>16</td>
+<td>APWR</td>
+<td>адреса 8 компонентов ОС (таблицы функций уровней 0–7)</td>
+<td>#F72F, #ED29, #E47E, #D61D, #C4C9, 0, 0, <strong>#8150</strong> (см. раздел 5, «Уровни 5–7»)</td>
+</tr>
+<tr>
+<td>+24</td>
+<td>8</td>
+<td>QNMOD</td>
+<td>число модифицированных блоков на 8 блочных устройствах</td>
+<td>3, 0, 0, …</td>
+</tr>
+<tr>
+<td>+32</td>
+<td>2</td>
+<td>DGCHN</td>
+<td>начало области каналов</td>
+<td>#9DF3</td>
+</tr>
+<tr>
+<td>+34</td>
+<td>2</td>
+<td>BTCHN</td>
+<td>конец области каналов</td>
+<td>#A5C3</td>
+</tr>
+<tr>
+<td>+36</td>
+<td>2</td>
+<td>PTCHN</td>
+<td>текущий указатель заполнения области каналов</td>
+<td>#A061</td>
+</tr>
+<tr>
+<td>+38</td>
+<td>2</td>
+<td>ERDEV</td>
+<td>обработчик ошибок блочных устройств</td>
+<td>#D0E5</td>
+</tr>
+<tr>
+<td>+40</td>
+<td>2</td>
+<td>QVST</td>
+<td>процедура запроса блочных устройств</td>
+<td>#D190 (окно «INSERT DEVICE»)</td>
+</tr>
+<tr>
+<td>+42</td>
+<td>13</td>
+<td></td>
+<td>не описаны</td>
+<td></td>
+</tr>
+<tr>
+<td>+55</td>
+<td>7</td>
+<td>$ANLZ</td>
+<td><code>CALL ANLZ</code> — сюда попадает <code>RST #10</code></td>
+<td>#F7EE</td>
+</tr>
+<tr>
+<td>+62</td>
+<td>1</td>
+<td>EMPTY</td>
+<td><code>RET</code></td>
+<td>#F7F5</td>
+</tr>
+<tr>
+<td>+66</td>
+<td>2</td>
+<td>(EIDI)</td>
+<td><code>EI</code> или <code>DI</code> и <code>RET</code>: «разрешены ли прерывания», введено 30.04.1998 <strong>[РС]</strong>. Обработчик IM 2 (#FABC, вход — <code>JP</code> по #FFFC) пишет сюда <code>DI</code> при входе и <code>EI</code> при выходе, поэтому <code>CALL #F7F9</code> восстанавливает текущее состояние прерываний <strong>[Д]</strong></td>
+<td>#FB (<code>EI</code>), #C9</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ядра до 30.04.1998 байта +66 не имеют; наличие <code>cf_EIDI</code> (#F7F9) согласуется с датой версии ядра
+21.09.1999 (раздел 4.16).</p>
+<h2 id="62-вектор-клавиатуры-g_key-11">6.2. Вектор клавиатуры (g_key, #11)</h2>
+<p>Адрес в этом ядре: <strong>#F783</strong> (<code>key_vector</code>). В снимке: RIM2 = #F8FD, ACOUN = #F76F, TIMER = 0,
+CRKEY = #10, переходы на #B04D/#B018/#B039, REPD = 29, REPP = 1, IKEYB = #B08B (всё — в драйвере <code>tt</code>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Длина</th>
+<th>Поле</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-20</td>
+<td>4</td>
+<td>COUNT</td>
+<td>счётчик прерываний</td>
+</tr>
+<tr>
+<td>-16</td>
+<td>2</td>
+<td>RIM2</td>
+<td>адрес обработчика IM 2</td>
+</tr>
+<tr>
+<td>-14</td>
+<td>2</td>
+<td>ACOUN</td>
+<td>адрес счётчика COUNT</td>
+</tr>
+<tr>
+<td>-12</td>
+<td>2</td>
+<td>TIMER</td>
+<td>процедура, вызываемая при COUNT = 0 (если не 0)</td>
+</tr>
+<tr>
+<td>-10</td>
+<td>1</td>
+<td>CRKEY</td>
+<td>номер канала текущего устройства ввода</td>
+</tr>
+<tr>
+<td>-9</td>
+<td>3</td>
+<td>TTYIN</td>
+<td><code>JP</code> на процедуру ввода символа (функция #07)</td>
+</tr>
+<tr>
+<td>-6</td>
+<td>3</td>
+<td>KWAIT</td>
+<td><code>JP</code> на kwait (#08)</td>
+</tr>
+<tr>
+<td>-3</td>
+<td>3</td>
+<td>KTEST</td>
+<td><code>JP</code> на ktest (#09)</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>KCSR</td>
+<td>состояние: бит 0 строчные/ПРОПИСНЫЕ, бит 1 лат/рус, бит 2 текст/псевдографика, бит 3 запрет kwait</td>
+</tr>
+<tr>
+<td>+1</td>
+<td>1</td>
+<td>MCSR</td>
+<td>маска разрешённых изменений KCSR</td>
+</tr>
+<tr>
+<td>+2</td>
+<td>1</td>
+<td>KLAST</td>
+<td>код последней нажатой клавиши</td>
+</tr>
+<tr>
+<td>+3</td>
+<td>1</td>
+<td>REPD</td>
+<td>задержка первых двух автоповторов (29)</td>
+</tr>
+<tr>
+<td>+4</td>
+<td>1</td>
+<td>REPP</td>
+<td>период автоповтора (1)</td>
+</tr>
+<tr>
+<td>+5</td>
+<td>2</td>
+<td>IKEYB</td>
+<td>процедура опроса клавиатуры</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="63-вектор-символьного-вывода-g_typ-12">6.3. Вектор символьного вывода (g_typ, #12)</h2>
+<p>Адрес в этом ядре: <strong>#F795</strong> (<code>typ_vector</code>). В снимке: CRTYP = #08, переходы на #BC20/#BBF9/#BC06
+(драйвер <code>t42</code>), BYTTST = 6. Второй драйвер вывода, <code>mtyp64</code> (канал #F1, устройство #09), установлен, но не текущий.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Длина</th>
+<th>Поле</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-10</td>
+<td>1</td>
+<td>CRTYP</td>
+<td>канал текущего устройства вывода</td>
+</tr>
+<tr>
+<td>-9</td>
+<td>3</td>
+<td>PRCHR</td>
+<td><code>JP</code> на вывод символа (#0A)</td>
+</tr>
+<tr>
+<td>-6</td>
+<td>3</td>
+<td>PRCPL</td>
+<td><code>JP</code> на установку инверсии (#0B)</td>
+</tr>
+<tr>
+<td>-3</td>
+<td>3</td>
+<td>PRAD</td>
+<td><code>JP</code> на установку позиции (#0C)</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>BYTTST</td>
+<td>длина курсора текущего драйвера экрана</td>
+</tr>
+<tr>
+<td>+1</td>
+<td>2</td>
+<td>XYpos</td>
+<td>текущие логические координаты печати</td>
+</tr>
+<tr>
+<td>+3</td>
+<td>2</td>
+<td>Xypos</td>
+<td>текущие физические координаты печати</td>
+</tr>
+<tr>
+<td>+5</td>
+<td>1</td>
+<td>type</td>
+<td>тип устройства: 0 — экран, 1 — принтер</td>
+</tr>
+<tr>
+<td>+6</td>
+<td>2</td>
+<td>ertype</td>
+<td>обработчик ошибок вывода</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="64-вектор-блочного-устройства-g_blk-13-и-тело-драйвера">6.4. Вектор блочного устройства (g_blk, #13) и тело драйвера</h2>
+<p>Адрес в этом ядре: <strong>#F7A7</strong> (<code>blk_vector</code>). В снимке: CRBLK = #00, BREAD/BWRIT/BINIT = #BE0D/#BE11/#BD8D
+(драйвер <code>sys_driv</code>), SCCSR = #EC, DRCSR = #82.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Длина</th>
+<th>Поле</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-10</td>
+<td>1</td>
+<td>CRBLK</td>
+<td>канал текущего блочного устройства</td>
+</tr>
+<tr>
+<td>-9</td>
+<td>3</td>
+<td>BREAD</td>
+<td><code>JP</code> на чтение (#0D)</td>
+</tr>
+<tr>
+<td>-6</td>
+<td>3</td>
+<td>BWRIT</td>
+<td><code>JP</code> на запись (#0E)</td>
+</tr>
+<tr>
+<td>-3</td>
+<td>3</td>
+<td>BINIT</td>
+<td><code>JP</code> на инициализацию (#0F)</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>SCCSR</td>
+<td>биты 0–2 — номер устройства для кэша; бит 3 = 1 — у драйвера есть буфер; бит 4 = 1 — flush при каждой модификации блока; бит 5 = 1 — <strong>чтение разрешено</strong>, бит 6 = 1 — <strong>запись разрешена</strong> для <code>read</code>/<code>write</code> (#0D/#0E; иначе ошибки 66/67 — проверено по коду #FB1C, #FB28 <strong>[Д]</strong>); бит 7 = 1 — работа через кэш (0 — <code>mltrd</code> всегда мимо кэша)</td>
+</tr>
+<tr>
+<td>+1</td>
+<td>1</td>
+<td>DRCSR</td>
+<td>бит 0 = 1 — запрос по QVST при обращении к устройству; бит 1 — флаг «был автоматический flush» (ставит <code>flush</code> #02, сбрасывает пользователь); бит 2 — TR-DOS; биты 3–6 не используются; бит 7 = 1 — драйвер при ошибке вызывает <code>erdrv</code> #1F (окно «Retry/Abort»), 0 — сразу возвращает ошибку 6/7/20 программе</td>
+</tr>
+</tbody>
+</table></div>
+<p>В снимке SCCSR = #EC (биты 5, 6, 7 и 3: чтение и запись разрешены, через кэш, драйвер с буфером;
+биты 0–2 = 4 — назначение этого значения у дисковода не установлено), DRCSR = #82 (окно ошибок включено, был автоматический flush).</p>
+<p>Полярность бита 7 DRCSR <strong>[Д]</strong>: драйвер <code>sys_driv</code> вызывает систему так — <code>LD C,#1F : BIT 7,(IX-27) : CALL NZ,#0010</code> (#BF5E), то есть окно появляется при бите 7 = 1. Так же описано в <strong>[РС]</strong> (прил. 6
+«не/отрабатывать», пример из <code>format.com</code>: <code>RES 7,(HL)</code> — «не вызывать <code>$erdrv</code>», а <code>shel1</code> бит
+устанавливает); в тексте к рестарту <code>$erdrv</code> там же полярность указана наоборот — это ошибка описания.
+После окна драйвер проверяет ответ: <code>R</code> — повтор, <code>I</code> — игнорировать (для ошибки 7), иначе — ошибка.
+| +2 | 6 | | байты тела драйвера |</p>
+<p><strong>Тело блочного драйвера</strong> (например, <code>sys_driv.blk</code>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Длина</th>
+<th>Поле</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2</td>
+<td>INSTL</td>
+<td>процедура установки (0 — нет)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>BREAD</td>
+<td>чтение</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>BWRIT</td>
+<td>запись</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2</td>
+<td>BINIT</td>
+<td>инициализация</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1</td>
+<td>SCCSR</td>
+<td>регистр состояния</td>
+</tr>
+<tr>
+<td>9</td>
+<td>1</td>
+<td>DRCSR</td>
+<td>регистр состояния</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2</td>
+<td>OFIM2</td>
+<td>смещение кода IM 2 от начала драйвера (0 — нет)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>1</td>
+<td>TPSYS</td>
+<td>тип TR-DOS (0/1)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>1</td>
+<td>QRDWR</td>
+<td>число повторов чтения/записи</td>
+</tr>
+<tr>
+<td>14</td>
+<td>2</td>
+<td>TMBUF</td>
+<td>адрес буфера драйвера</td>
+</tr>
+<tr>
+<td>20</td>
+<td>2</td>
+<td></td>
+<td>текущий номер сектора в буфере</td>
+</tr>
+<tr>
+<td>30</td>
+<td>1</td>
+<td></td>
+<td>тип дисковода: бит 0 — 40/80 дорожек, бит 1 — 1/2 стороны</td>
+</tr>
+<tr>
+<td>31</td>
+<td>1</td>
+<td>TMWT</td>
+<td>задержка перед чтением сектора</td>
+</tr>
+<tr>
+<td>32</td>
+<td>1</td>
+<td>HTIME</td>
+<td>время перемещения головки</td>
+</tr>
+<tr>
+<td>33</td>
+<td>1</td>
+<td></td>
+<td>тип диска: бит 0 — 40/80 дорожек, бит 1 — 1/2 стороны</td>
+</tr>
+<tr>
+<td>34</td>
+<td>1</td>
+<td></td>
+<td>размер сектора: 1/2/4 = 256/512/1024</td>
+</tr>
+<tr>
+<td>35</td>
+<td>1</td>
+<td></td>
+<td>секторов на дорожке</td>
+</tr>
+<tr>
+<td>36</td>
+<td>16</td>
+<td></td>
+<td>таблица номеров секторов</td>
+</tr>
+</tbody>
+</table></div>
+<p>Байты 33–51 повторяют байты 22–25 и 64–79 дескриптора устройства (блок 0); <code>binit</code> заполняет их для диска iS-DOS.</p>
+<h2 id="65-каналы">6.5. Каналы</h2>
+<p>Канал: номер (1 байт), длина тела CHLEN (2 байта), тело. Каналы лежат подряд в области каналов
+DGCHN…PTCHN. Назначение номеров — в разделе 2.8.</p>
+<p><strong>Канал устройства</strong> (10 байт тела):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Длина</th>
+<th>Поле</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>TDISR</td>
+<td>номер канала драйвера</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>PARM</td>
+<td>параметр (номер устройства у драйвера)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>8</td>
+<td>SCCSR</td>
+<td>байты 0–7 вектора устройства</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Канал драйвера или резидента</strong> (18 байт тела):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Длина</th>
+<th>Поле</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>DEV</td>
+<td>устройство, с которого загружен</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>CAT</td>
+<td>каталог (блок)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>NFILE</td>
+<td>номер файла в каталоге</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>LSA</td>
+<td>адрес загрузки</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2</td>
+<td>LINK</td>
+<td>длина</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1</td>
+<td>DCSR</td>
+<td>состояние драйвера</td>
+</tr>
+<tr>
+<td>9</td>
+<td>1</td>
+<td>QDEV</td>
+<td>число обслуживаемых устройств</td>
+</tr>
+<tr>
+<td>10</td>
+<td>8</td>
+<td>NAME</td>
+<td>имя драйвера/резидента</td>
+</tr>
+</tbody>
+</table></div>
+<p>Пример из этого снимка (<code>chan_F8_sys_driv</code>, #9DF3): номер #F8, длина 18, DEV=0, CAT=#0287, NFILE=2,
+LSA=#BCA8, LINK=#0821, DCSR=#F8, QDEV=2, NAME=&quot;sys_driv&quot;.</p>
+<h2 id="66-дескриптор-текущего-файла-bkfcb-35">6.6. Дескриптор текущего файла (bkfcb, #35)</h2>
+<p>Адрес в этом ядре: <strong>#EE9A</strong> (<code>file_desc</code>; на #0D байт ниже, чем в CLASSIC 4.5). В снимке здесь лежит
+дескриптор самого <code>is_dos.sys</code> (блок 2830, 25 344 байта), текущий каталог — <code>BOOT</code> (#EEBA).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Длина</th>
+<th>Поле</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-8</td>
+<td>2</td>
+<td>DSIZE</td>
+<td>размер открытого устройства в блоках</td>
+</tr>
+<tr>
+<td>-6</td>
+<td>2</td>
+<td>BMSIZ</td>
+<td>размер битовой карты в байтах</td>
+</tr>
+<tr>
+<td>-4</td>
+<td>2</td>
+<td>FCBA</td>
+<td>адрес дескриптора файла пользователя</td>
+</tr>
+<tr>
+<td>-2</td>
+<td>1</td>
+<td></td>
+<td>временный номер файла</td>
+</tr>
+<tr>
+<td>-1</td>
+<td>1</td>
+<td>FNUMB</td>
+<td>номер файла (#FF — файл не открыт)</td>
+</tr>
+<tr>
+<td>0</td>
+<td>8</td>
+<td>FNAME</td>
+<td>имя</td>
+</tr>
+<tr>
+<td>8</td>
+<td>3</td>
+<td>FTYPE</td>
+<td>тип</td>
+</tr>
+<tr>
+<td>11</td>
+<td>1</td>
+<td>FSTAT</td>
+<td>атрибуты (раздел 1.5)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>2</td>
+<td>FLSA</td>
+<td>адрес загрузки</td>
+</tr>
+<tr>
+<td>14</td>
+<td>3</td>
+<td>FLENG</td>
+<td>длина</td>
+</tr>
+<tr>
+<td>17</td>
+<td>2</td>
+<td>FSDBN</td>
+<td>блок дескриптора сегментов / первый блок</td>
+</tr>
+<tr>
+<td>19</td>
+<td>1</td>
+<td>WRKST</td>
+<td>байт «Special» (у элемента каталога-подкаталога +19/+20 — первый блок данных)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>6</td>
+<td></td>
+<td>резерв</td>
+</tr>
+<tr>
+<td>26</td>
+<td>2</td>
+<td>FSUM</td>
+<td>контрольная сумма</td>
+</tr>
+<tr>
+<td>28</td>
+<td>2</td>
+<td>FTIME</td>
+<td>время</td>
+</tr>
+<tr>
+<td>30</td>
+<td>2</td>
+<td>FDATE</td>
+<td>дата</td>
+</tr>
+<tr>
+<td>32</td>
+<td>8</td>
+<td>CATLG</td>
+<td>имя текущего каталога (+3 пробела)</td>
+</tr>
+<tr>
+<td>43</td>
+<td>1</td>
+<td>CSR</td>
+<td>атрибуты каталога</td>
+</tr>
+<tr>
+<td>44</td>
+<td>2</td>
+<td>CDLSA</td>
+<td>блок дескриптора родительского каталога</td>
+</tr>
+<tr>
+<td>46</td>
+<td>3</td>
+<td>CSIZE</td>
+<td>размер каталога в байтах (+48 — старший байт)</td>
+</tr>
+<tr>
+<td>48</td>
+<td>1</td>
+<td>(LEVEL)</td>
+<td>в CLASSIC 4.5 — уровень вложенности; <strong>в этом ядре здесь 0</strong>, см. +55</td>
+</tr>
+<tr>
+<td>49</td>
+<td>2</td>
+<td>CSDBN</td>
+<td>блок дескриптора сегментов каталога</td>
+</tr>
+<tr>
+<td>51</td>
+<td>2</td>
+<td>CBBN</td>
+<td>первый блок каталога</td>
+</tr>
+<tr>
+<td>53</td>
+<td>1</td>
+<td>NFILE</td>
+<td>число элементов каталога</td>
+</tr>
+<tr>
+<td>54</td>
+<td>1</td>
+<td>NEFIL</td>
+<td>число файлов</td>
+</tr>
+<tr>
+<td>55</td>
+<td>1</td>
+<td>LEVEL</td>
+<td><strong>в этом ядре</strong> — уровень вложенности (байт +23 заголовка каталога; <code>cd_LEVEL</code> #EED1, читается по #EDC4) <strong>[Д]</strong>; «новый стандарт каталогов» от 24.12.96 (<code>SHELL/HELP/new_cats.hlp</code>) <strong>[Ф]</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="67-вектор-окна">6.7. Вектор окна</h2>
+<p>Описан в разделе 4.12 (8 байт: XCOOR, YCOOR, YSIZE, XSIZE, ATTR, SHADE, Xcoor, Xsize).</p>
+<h2 id="68-вектор-редактора-строки-edstr-7f">6.8. Вектор редактора строки (edstr, #7F)</h2>
+<p>Передаётся в IX; поля лежат по отрицательным смещениям:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Поле</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-23</td>
+<td>KDEV</td>
+<td>логический номер драйвера клавиатуры (0/1): на входе edstr переключается на него, на выходе возвращает текущий</td>
+</tr>
+<tr>
+<td>-22</td>
+<td>KCSR</td>
+<td>состояние клавиатуры</td>
+</tr>
+<tr>
+<td>-21</td>
+<td>MCSR</td>
+<td>маска состояния</td>
+</tr>
+<tr>
+<td>-20</td>
+<td>XS</td>
+<td>X окна редактирования</td>
+</tr>
+<tr>
+<td>-19</td>
+<td>YS</td>
+<td>Y</td>
+</tr>
+<tr>
+<td>-18</td>
+<td>LN</td>
+<td>длина строки</td>
+</tr>
+<tr>
+<td>-17</td>
+<td>HT</td>
+<td>высота</td>
+</tr>
+<tr>
+<td>-16</td>
+<td>SCSR</td>
+<td>бит 7 — строка изменена, бит 6 — smbgt/edstr, бит 1 — замена/вставка, бит 0 — текст/документ</td>
+</tr>
+<tr>
+<td>-15</td>
+<td>DBUF</td>
+<td>адрес буфера (2 байта)</td>
+</tr>
+<tr>
+<td>-13</td>
+<td>XC</td>
+<td>позиция курсора в буфере</td>
+</tr>
+<tr>
+<td>-12</td>
+<td>XMAX</td>
+<td>максимальная длина строки − 2</td>
+</tr>
+<tr>
+<td>-11</td>
+<td>LM</td>
+<td>левая логическая граница</td>
+</tr>
+<tr>
+<td>-10</td>
+<td>RM</td>
+<td>правая логическая граница</td>
+</tr>
+<tr>
+<td>-9</td>
+<td>XO</td>
+<td>число пропускаемых символов (сдвиг при прокрутке)</td>
+</tr>
+<tr>
+<td>-8</td>
+<td>SZ</td>
+<td>ширина поля, при выходе за которое требуется прокрутка</td>
+</tr>
+<tr>
+<td>-7</td>
+<td>CODE</td>
+<td>код, возвращаемый редактором</td>
+</tr>
+<tr>
+<td>-6</td>
+<td>LNST</td>
+<td>длина строки вместе с кодом 13</td>
+</tr>
+<tr>
+<td>-5</td>
+<td>COM</td>
+<td>команда, выполняемая при входе</td>
+</tr>
+<tr>
+<td>-4</td>
+<td>TYPE</td>
+<td>процедура отображения (2 байта, 0 — нет)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Коды возврата edstr (прил. 13 <strong>[РС]</strong>): 32 XMAX — курсор за правой физической границей, 33 XMIN — за левой,
+34 PDEL — удаление за левой физической границей, 35 RMRG / 36 LMRG — курсор за правой/левой логической
+границей, 37 LDEL — удаление за левой логической границей, 38 RSCR — требуется прокрутка вправо,
+39 LSCR — влево (в <strong>[РС]</strong> код 39 пропущен, а 40 SDEL назван «левым скроллингом» — вероятно, опечатка),
+40 SDEL, 41 PINS / 42 LINS — текст выдвигается за правую физическую/логическую границу, 43 ELNS — строка
+длиннее XMAX+2. <code>edstr</code> — внутренняя точка входа <code>smbgt</code> #6E; вектор edstr включён в вектор панели
+(раздел 6.14).</p>
+<h2 id="69-вектор-экрана-windsys-gscr-72">6.9. Вектор экрана WIND.SYS (gscr, #72)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Поле</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-2</td>
+<td></td>
+<td>таблица функций пользователя для <code>panel</code> (#6A)</td>
+</tr>
+<tr>
+<td>0</td>
+<td>PAPER</td>
+<td>атрибут экрана</td>
+</tr>
+<tr>
+<td>+1</td>
+<td>BORD</td>
+<td>цвет бордюра</td>
+</tr>
+<tr>
+<td>+2</td>
+<td></td>
+<td>9 резервных байт</td>
+</tr>
+<tr>
+<td>+11…+30</td>
+<td>SMDRV…SMTYP</td>
+<td>параметры smbgt — те же поля, что у вектора edstr (раздел 6.8) в порядке KDEV…TYPE; поля, кроме SMDRV, SMCSR, SMRM, SMSZ, SMCOD, SMLNS, SMCOM, SMTYP, smbgt заполняет сам</td>
+</tr>
+</tbody>
+</table></div>
+<p>Таблица функций пользователя для <code>panel</code> (−2) — 12 адресов процедур (прил. 15 <strong>[РС]</strong>): 0 <code>fprev</code>,
+1 <code>fnext</code> — предыдущая/следующая запись от номера DE (Z — есть, DE′ = номер; NZ — нет; CY — ошибка),
+2 <code>pread</code> — запись в буфер, 3 <code>g_rcst</code> / 4 <code>p_rcst</code> — состояние записи (A / из B), 5 <code>g_no</code> / 6 <code>p_no</code> —
+номер отметки, 7 <code>g_min</code> / 8 <code>g_max</code> — минимальный/максимальный номер записи в DE′, 9 <code>crcor</code> — установка
+курсора, 10 <code>tssel</code> — можно ли отмечать (Z), 11 <code>tsres</code> — подходит ли под маску (Z). Встроенные подфункции
+12–21: <code>inipnl</code> (инициализация вектора панели), <code>ctman</code> / <code>ctmin</code> (печать с начала/с конца страницы),
+<code>tymin</code> / <code>tymax</code> (прокрутка с печатью нижней/верхней строки), <code>fcmon</code> (движение по панели), <code>cname</code>
+(печать записи под курсором), <code>oncrs</code> / <code>ofcrs</code> (курсор), <code>crset</code> (курсор на запись). Подменив таблицу,
+программа (например, база данных) получает панель со своими записями.</p>
+<h2 id="610-коды-клавиш-драйвера-ttyin">6.10. Коды клавиш драйвера ttyin</h2>
+<p>Таблица составлена для драйвера <code>ttyin</code> (диск ISDBASE1). В этом снимке установлен драйвер <code>tt</code>
+(<code>SERVICE/KEY/TT/tt.key</code>); для него коды отдельно не проверялись. Исходные тексты таблиц раскладок
+этого драйвера лежат на диске (<code>SERVICE/KEY/TT/tt_tb.asm</code> и др.).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Код</th>
+<th>Клавиши</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#04</td>
+<td>CS+3</td>
+<td>вставка/замена</td>
+</tr>
+<tr>
+<td>#05</td>
+<td>CS+4</td>
+<td>Home</td>
+</tr>
+<tr>
+<td>#06</td>
+<td>CS+2</td>
+<td>прописные/строчные</td>
+</tr>
+<tr>
+<td>#07</td>
+<td>CS+1</td>
+<td>рус/лат</td>
+</tr>
+<tr>
+<td>#08</td>
+<td>CS+5</td>
+<td>влево</td>
+</tr>
+<tr>
+<td>#09</td>
+<td>CS+8</td>
+<td>вправо</td>
+</tr>
+<tr>
+<td>#0A</td>
+<td>CS+6</td>
+<td>вниз</td>
+</tr>
+<tr>
+<td>#0B</td>
+<td>CS+7</td>
+<td>вверх</td>
+</tr>
+<tr>
+<td>#0C</td>
+<td>CS+0</td>
+<td>Delete</td>
+</tr>
+<tr>
+<td>#0D</td>
+<td>ENTER</td>
+<td>ввод</td>
+</tr>
+<tr>
+<td>#0E</td>
+<td>CS+SS</td>
+<td>макрос / Extend</td>
+</tr>
+<tr>
+<td>#0F</td>
+<td>CS+9</td>
+<td>End</td>
+</tr>
+<tr>
+<td>#10</td>
+<td>SS+A</td>
+<td>PgDn</td>
+</tr>
+<tr>
+<td>#11</td>
+<td>SS+ENTER</td>
+<td>префикс</td>
+</tr>
+<tr>
+<td>#12</td>
+<td>SS+SPACE</td>
+<td>префикс</td>
+</tr>
+<tr>
+<td>#13</td>
+<td>SS+W</td>
+<td>стереть</td>
+</tr>
+<tr>
+<td>#14</td>
+<td>SS+E</td>
+<td>вставить</td>
+</tr>
+<tr>
+<td>#15</td>
+<td>SS+Q</td>
+<td>PgUp</td>
+</tr>
+<tr>
+<td>#16</td>
+<td>CS+SPACE</td>
+<td>BREAK</td>
+</tr>
+<tr>
+<td>#17</td>
+<td>CS+ENTER</td>
+<td>табуляция</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="611-системная-дата">6.11. Системная дата</h2>
+<p>Текущая дата системы — слово в формате MS-DOS (биты 15–9: год − 1980, 8–5: месяц, 4–0: день),
+лежащее за 3 байта до буфера командной строки (адрес из <code>gcom</code> #45 минус 3; в этом ядре — #E4E3,
+буфер — #E4E6) <strong>[Д]</strong>.
+При загрузке программа запуска ядра копирует в него дату из дескриптора загрузочного диска
+(блок 0, +30, через #61A8). Программа <code>UTIL/date.com</code> записывает новую дату и туда, и в блок 0 диска.
+Эту дату получают создаваемые файлы. В снимке этого диска записано #28D8 = 24.06.2000; та же дата —
+в блоке 0 (+30), у <code>is_dos.sys</code>, <code>device.sys</code>, <code>boot.sys</code> и у всех 38 каталогов диска. Поскольку без
+часов система после каждой загрузки начинает с даты из снимка, даты каталогов не говорят, <em>когда</em> они
+созданы, — только что их создавала система с этим снимком без установки даты (<strong>вывод</strong>).</p>
+<p><strong>Дата версии ядра</strong> — другое, постоянное слово: вектор оболочки (<code>gmpan</code> #87, BC′) − 9; в этом ядре #C5DA = #2735 = 21.09.1999. Код ядра его
+не меняет; по нему версию проверяют <code>check.com</code>, <code>new_cats.com</code>, <code>atomiz+4.com</code>, <code>rezimo+4.com</code> (раздел 4.16).</p>
+<h2 id="612-системные-переменные-загрузчика-bootsys-61a8">6.12. Системные переменные загрузчика (boot.sys, #61A8)</h2>
+<p><strong>[Д]</strong>, используются при загрузке:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#61A8</td>
+<td>сначала — смещение системного канала от CHANS (<code>(#5C4F) + (#61A8)</code>); затем загрузочный код блока 0 записывает сюда дату диска (+30), а программа запуска ядра переносит её в системную дату</td>
+</tr>
+<tr>
+<td>#61AA</td>
+<td>номер дисковода загрузки (из #5CF6) и флаги типа дисковода</td>
+</tr>
+<tr>
+<td>#61AB</td>
+<td>тип ПЗУ TR-DOS 0/1, определённый загрузчиком (копируется в тело драйвера +12, поле TPSYS)</td>
+</tr>
+<tr>
+<td>#61AC</td>
+<td>адрес таблицы векторов драйвера загрузчика (#62C8)</td>
+</tr>
+<tr>
+<td>#61AE</td>
+<td>адрес (#6990), по которому загрузчик читает блок 0 диска и передаёт ему управление</td>
+</tr>
+<tr>
+<td>#61B1</td>
+<td>контрольное значение #0000 (сверяется со словом +28 блока 0, здесь тоже #0000; в CLASSIC 4.5 — #0398, в ISDBASE1 — #0384; то же значение — слово <code>g_cnfg−8</code> ядра, раздел 1.3) → после загрузки: адрес системного канала (копируется в CURCHL #5C51)</td>
+</tr>
+<tr>
+<td>#61B3</td>
+<td>4 байта: типы дисководов A–D</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="613-векторы-comsys-gcom-45">6.13. Векторы COM.SYS (gcom, #45)</h2>
+<p><code>gcom</code> возвращает два адреса <strong>[РС]</strong>; значения — из снимка <strong>[Д]</strong> (метки <code>com_*</code>).</p>
+<p><strong>HL′ = буфер командной строки</strong> (#E4E6, <code>com_line</code>, 128 байт, конец — код 13), перед ним:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Адрес</th>
+<th>Длина</th>
+<th>Метка</th>
+<th>Назначение</th>
+<th>Снимок</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−11</td>
+<td>#E4DB</td>
+<td>1</td>
+<td><code>com_CHKSUM</code></td>
+<td>проверять контрольную сумму .com при запуске (ошибка 250)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>−10</td>
+<td>#E4DC</td>
+<td>1</td>
+<td></td>
+<td>не используется</td>
+<td>0</td>
+</tr>
+<tr>
+<td>−9</td>
+<td>#E4DD</td>
+<td>4</td>
+<td><code>com_LASTENV</code></td>
+<td>окружение последней программы, запущенной <code>exebat</code>/<code>run</code>: по нему программа открывает свой файл (<code>LD IX,HL−9 : XOR A : gstat</code>)</td>
+<td>устройство 0, каталог 8 (<code>BOOT</code>), файл 7</td>
+</tr>
+<tr>
+<td>−5</td>
+<td>#E4E1</td>
+<td>2</td>
+<td><code>com_PTR</code></td>
+<td>указатель в командной строке: двигают <code>oparm</code>/<code>opcat</code>, ставят <code>exebat</code>/<code>run</code></td>
+<td>#E4EB</td>
+</tr>
+<tr>
+<td>−3</td>
+<td>#E4E3</td>
+<td>2</td>
+<td><code>sys_DATE</code></td>
+<td>системная дата (раздел 6.11)</td>
+<td>#28D8</td>
+</tr>
+<tr>
+<td>−1</td>
+<td>#E4E5</td>
+<td>1</td>
+<td><code>com_BATCH</code></td>
+<td>канал текущего bat-файла в рекурсивной цепочке (<code>exebat.com</code>, <code>rcdel</code> #4D)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>#E4E6</td>
+<td>128</td>
+<td><code>com_line</code></td>
+<td>буфер</td>
+<td><code>Q:SHELL\exebat Q:autoexec.bat</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>DE′ = окружение для <code>fmrst</code></strong> (#E4B5, <code>com_FMENV</code>): 4 байта — устройство, блок каталога, номер файла;
+их сохраняют функции COM, меняющие окружение (<code>oparm</code>, <code>comstr</code>, <code>opcat</code>, <code>newcom</code>, <code>newcat</code>). В снимке —
+устройство 0, каталог 8, файл #FF. Перед ним, DE′−3 (#E4B2, <code>com_PATHCH</code>) — номер канала путей поиска
+(<code>path.com</code>; 0 — нет), в снимке #19 (раздел 2.8).</p>
+<p>Окружение (4 байта) везде одинаково: устройство, номер блока каталога (2), номер файла (#FF — не открыт);
+его сохраняют и восстанавливают <code>pstat</code>/<code>gstat</code> (#36/#37).</p>
+<h2 id="614-вектор-оболочки-и-вектор-панели">6.14. Вектор оболочки и вектор панели</h2>
+<p><strong>Вектор оболочки</strong> — <code>BC′</code> функции <code>gmpan</code> (#87); в этом ядре #C5E3 (<code>shell_vector</code>) <strong>[РС]</strong> прил. 17, <strong>[Д]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Метка</th>
+<th>Длина</th>
+<th>Назначение</th>
+<th>Снимок</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−9</td>
+<td><code>sh_SHLDAT</code></td>
+<td>2</td>
+<td>дата трансляции SHELL.SYS — <strong>дата версии ядра</strong> (раздел 4.16)</td>
+<td>#2735 = 21.09.1999</td>
+</tr>
+<tr>
+<td>−7</td>
+<td><code>sh_ERCSR</code></td>
+<td>1</td>
+<td>бит 0: сообщать ли ошибку 81 «нет файла» при <code>shexe</code> #93 (при загрузке без <code>autoexec.bat</code> — нет)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>−6</td>
+<td><code>sh_FNC</code></td>
+<td>1</td>
+<td>код ошибки или клавиши</td>
+<td>#6D</td>
+</tr>
+<tr>
+<td>−5</td>
+<td><code>sh_nLOG</code></td>
+<td>1</td>
+<td>подкраска строки подсказки (1 — да), <code>mmenu</code> #89</td>
+<td>1</td>
+</tr>
+<tr>
+<td>−4</td>
+<td><code>sh_pnCSR</code></td>
+<td>1</td>
+<td>состояние печати панелей: бит 0 — номер панели, 1 — смена панели, 2 — сохранить курсор, 3 — сбросить отметку, 4 — открыть устройство, 5 — ошибка; подаётся в B функции <code>shpanl</code> #90</td>
+<td>#0B</td>
+</tr>
+<tr>
+<td>−3</td>
+<td><code>sh_DFANL</code></td>
+<td>2</td>
+<td>адрес анализатора 12 функций панели (раздел 6.9)</td>
+<td>#C9D6</td>
+</tr>
+<tr>
+<td>−1</td>
+<td><code>sh_NPANL</code></td>
+<td>1</td>
+<td>номер текущей панели (<code>gcurs</code> #8A, B′)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td><code>shell_vector</code></td>
+<td>2</td>
+<td>каналы панелей 0 и 1</td>
+<td>#1C, #1A</td>
+</tr>
+<tr>
+<td>+2</td>
+<td><code>sh_PAPER</code></td>
+<td>1</td>
+<td>цвет верхней части экрана</td>
+<td>#44</td>
+</tr>
+<tr>
+<td>+3</td>
+<td><code>sh_GRAND</code></td>
+<td>1</td>
+<td>цвет бордюра</td>
+<td>0</td>
+</tr>
+<tr>
+<td>+4</td>
+<td><code>sh_MWCOL</code></td>
+<td>2</td>
+<td>цвета надписи «Please Wait» левой и правой панелей</td>
+<td>#60, #60</td>
+</tr>
+<tr>
+<td>+6</td>
+<td><code>sh_FCURS</code></td>
+<td>2</td>
+<td></td>
+<td>0, 1</td>
+</tr>
+<tr>
+<td>+8</td>
+<td><code>sh_Pshl</code></td>
+<td>8</td>
+<td>путь к каталогу оболочки</td>
+<td><code>Q:SHELL\</code> (в <strong>[РС]</strong> — <code>S:SHELL\</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Канал состояния панели (#1A/#1C в снимке) содержит <strong>вектор панели</strong>; <code>gmpan</code> возвращает его адрес − 48
+в <code>DE′</code>, <code>gcurs</code> — адрес вектора окна панели в <code>HL′</code> <strong>[РС]</strong> прил. 18:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Поле</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−48</td>
+<td>CURDRV</td>
+<td>устройство панели</td>
+</tr>
+<tr>
+<td>−47</td>
+<td>CRCAT</td>
+<td>блок каталога панели (2)</td>
+</tr>
+<tr>
+<td>−45</td>
+<td>WAYS</td>
+<td>канал с текстом пути панели</td>
+</tr>
+<tr>
+<td>−44</td>
+<td>PCSR</td>
+<td>биты: 0 печатать обе панели, 1 не печатать каталоги, 2 сохранять курсор, 3 направление движения, 4 сортировка, 5 не печатать неподходящие под маску каталоги, 6 отметка разрешена, 7 панель пуста</td>
+</tr>
+<tr>
+<td>−43 / −41</td>
+<td>RMIN / RMAX</td>
+<td>минимальный/максимальный подходящий номер записи</td>
+</tr>
+<tr>
+<td>−39 / −37</td>
+<td>CMIN / CMAX</td>
+<td>номера записей начала и конца страницы</td>
+</tr>
+<tr>
+<td>−35</td>
+<td>POS</td>
+<td>позиция курсора</td>
+</tr>
+<tr>
+<td>−34</td>
+<td>REC</td>
+<td>текущий номер записи (2)</td>
+</tr>
+<tr>
+<td>−32 / −30</td>
+<td>DFAL / DFSL</td>
+<td>число подходящих / отмеченных записей</td>
+</tr>
+<tr>
+<td>−28…−24</td>
+<td>MAT, ARAL, ACAL, ARSL, ACSL</td>
+<td>цвета: граница записей, запись, курсор, отмеченная запись, курсор на отмеченной</td>
+</tr>
+<tr>
+<td>−23</td>
+<td></td>
+<td>вектор <code>edstr</code> (21 байт, раздел 6.8)</td>
+</tr>
+<tr>
+<td>−4</td>
+<td>TYPE</td>
+<td>процедура, вызываемая при движении курсора (2)</td>
+</tr>
+<tr>
+<td>−2 / −1</td>
+<td>Delay / Scrol</td>
+<td>задержка и скорость прокрутки для <code>scrol</code> #70</td>
+</tr>
+<tr>
+<td>0</td>
+<td></td>
+<td>вектор окна (8 байт, раздел 4.12)</td>
+</tr>
+<tr>
+<td>+8</td>
+<td></td>
+<td>шаблон-маска панели (12)</td>
+</tr>
+<tr>
+<td>+20</td>
+<td>FLCUR</td>
+<td>имя, тип и атрибуты файла под курсором (12)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="615-кэш-блоков">6.15. Кэш блоков</h2>
+<p>Кэш лежит под областью каналов: ADCAT = DGCHN − 260 × SZCAT <strong>[РС]</strong>. В снимке: #9DF3 − 29 × 260 = #807F
+(<code>cf_ADCAT</code>) — сходится <strong>[Д]</strong>. С адреса ADCAT — каталог кэша по 4 байта на блок, за ним (ADBODY =
+ADCAT + 4 × SZCAT = #80F3, <code>cf_ADBODY</code>) — сами блоки по 256 байт.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Байт элемента</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>бит 7 — блок модифицирован, бит 6 — защищён, бит 5 — существует; биты 3–0 (в справочнике терминов — 2–0) — устройство</td>
+</tr>
+<tr>
+<td>1</td>
+<td>счётчик обращений</td>
+</tr>
+<tr>
+<td>2–3</td>
+<td>номер блока на устройстве</td>
+</tr>
+</tbody>
+</table></div>
+<p>При нехватке места вытесняется самый старый блок. Модифицированные блоки записываются автоматически,
+когда их число (QNMOD, по устройствам) достигает предела — по <strong>[РС]</strong> «обычно половина или размер кэша
+минус 3». Работать с кэшем меньше 6 блоков нельзя; рекомендуемый размер для Classic — 20–30 блоков.
+Функции DUD.SYS (кроме <code>rifle</code>/<code>wifle</code>, <code>read</code>/<code>write</code>) работают через кэш, поэтому программа, занявшая
+память кэша, должна пересоздать его (<code>creat</code> #00) и не забывать <code>flush</code> #02 перед выходом.</p>
+<h2 id="616-тела-драйверов-символьных-устройств">6.16. Тела драйверов символьных устройств</h2>
+<p><strong>[РС]</strong> прил. 4а–4в. Байты 8–15 тела хранятся также в канале устройства и в векторе устройства (через них
+<code>swtyp</code>/<code>swkey</code> переключают устройства).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Вывод на экран (<code>.typ</code>)</th>
+<th>Принтер (<code>.lpr</code>)</th>
+<th>Клавиатура (<code>.key</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>не используется</td>
+<td>инициализация портов</td>
+<td>не используется</td>
+</tr>
+<tr>
+<td>2</td>
+<td>TYPE — печать символа (#0A)</td>
+<td>печать символа A</td>
+<td>TTYIN (#07)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>TYCPL (#0B)</td>
+<td>—</td>
+<td>KWAIT (#08)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>TYPOS (#0C)</td>
+<td>—</td>
+<td>KTEST (#09)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>ширина матрицы символа в точках (6 — <code>t42</code>, 4 — <code>mtyp64</code>), используют <code>y_</code>/<code>n_</code></td>
+<td>—</td>
+<td>K_CSR</td>
+</tr>
+<tr>
+<td>9</td>
+<td>(координаты печати в канале/векторе)</td>
+<td>—</td>
+<td>M_CSR</td>
+</tr>
+<tr>
+<td>10</td>
+<td></td>
+<td></td>
+<td>KLAST</td>
+</tr>
+<tr>
+<td>11–12</td>
+<td></td>
+<td></td>
+<td>REPD (29), REPP (1)</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>0</strong> — признак <code>.typ</code></td>
+<td><strong>1</strong> — признак <code>.lpr</code></td>
+<td>IKEYB (2)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>размер знакогенератора GSZ (2)</td>
+<td></td>
+<td>размер таблицы кодов KS (2)</td>
+</tr>
+<tr>
+<td>18</td>
+<td>знакогенератор</td>
+<td></td>
+<td>таблица кодов; за ней число нажатых клавиш, смещение в буфере и буфер на 32 клавиши</td>
+</tr>
+</tbody>
+</table></div>
+<p>Признак в байте 13 использует, например, <code>tv.com</code>, перебирая драйверы вывода функцией <code>g_drv</code> #14.</p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

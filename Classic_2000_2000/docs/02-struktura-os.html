@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Структура операционной системы — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Classic, рабочий диск</a> / 2. Структура операционной системы</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Classic, рабочий диск · 2000</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a class="cur" href="02-struktura-os.html">2. Структура операционной системы</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста iS-DOS</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок iS-DOS</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «isdos-classic»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке</a></li><li><a href="11-otlichiya-ot-classic45.html">11. Отличия от диска «IS-DOS v4_5 Base» (CLASSIC 4.5)</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#21-%D1%82%D1%80%D0%B5%D0%B1%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F-%D0%BA-%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D1%83">2.1. Требования к компьютеру</a></li><li class="l2"><a href="#22-%D1%83%D1%80%D0%BE%D0%B2%D0%BD%D0%B8-%D0%BA%D0%BE%D0%BC%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%82%D1%8B-%D1%8F%D0%B4%D1%80%D0%B0">2.2. Уровни (компоненты) ядра</a></li><li class="l2"><a href="#23-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BD%D1%8B%D0%B5-%D1%84%D0%B0%D0%B9%D0%BB%D1%8B-%D0%BD%D0%B0-%D0%B4%D0%B8%D1%81%D0%BA%D0%B5">2.3. Системные файлы на диске</a></li><li class="l2"><a href="#24-%D1%8F%D0%B4%D1%80%D0%BE--%D0%BE%D0%B1%D1%80%D0%B0%D0%B7-%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8">2.4. Ядро — образ памяти</a></li><li class="l3"><a href="#%D0%BA%D0%B0%D1%80%D1%82%D0%B0-%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%B0-is_dossys">Карта образа is_dos.sys</a></li><li class="l2"><a href="#25-%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B">2.5. Загрузка системы</a></li><li class="l2"><a href="#26-%D0%BA%D0%B0%D0%BA-%D0%B2%D1%8B%D0%B7%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%D1%81%D1%8F-%D1%8F%D0%B4%D1%80%D0%BE-rst-10">2.6. Как вызывается ядро (RST #10)</a></li><li class="l2"><a href="#27-%D0%BA%D0%B0%D1%80%D1%82%D0%B0-%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D1%8E%D1%89%D0%B5%D0%B9-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B">2.7. Карта памяти работающей системы</a></li><li class="l2"><a href="#28-%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D1%8B">2.8. Каналы</a></li><li class="l2"><a href="#29-%D0%BA%D1%8D%D1%88-%D0%B1%D0%BB%D0%BE%D0%BA%D0%BE%D0%B2">2.9. Кэш блоков</a></li><li class="l2"><a href="#210-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%D1%8B-%D0%B8-%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D1%8B">2.10. Драйверы и резиденты</a></li><li class="l2"><a href="#211-classic-%D0%B8-chic-%D1%84%D0%B0%D0%B9%D0%BB-is_dosrom">2.11. Classic и Chic, файл is_dos.rom</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="2-структура-операционной-системы">2. Структура операционной системы</h1>
+<p>Адреса — по дизассемблированному ядру <code>src/BOOT/is_dos.sys.asm</code> <strong>[Д]</strong>; назначение уровней и функций —
+<strong>[РП]</strong>; сведения из справочных файлов диска — <strong>[Ф]</strong>. Общее устройство системы то же, что у iS-DOS
+CLASSIC 4.5 (документация диска «IS-DOS v4_5 Base», раздел 2); ниже — значения этого ядра.</p>
+<h2 id="21-требования-к-компьютеру">2.1. Требования к компьютеру</h2>
+<ul>
+<li>ZX Spectrum 48/128 или совместимый с интерфейсом Beta Disk и ПЗУ TR-DOS. Обмен с дисководом идёт
+через подпрограммы ПЗУ TR-DOS (<code>PUSH адрес : JP #3D2F</code>) — и в загрузчике (<code>trdos_call</code>, <code>trdos_rw</code>), и в
+драйвере <code>sys_driv</code> ядра (переход <code>JP #3D2F</code> по адресу #C083) <strong>[Д]</strong>. Если тип ПЗУ TR-DOS не распознан,
+загрузчик останавливается с ошибкой 226 (#E2) <strong>[Д]</strong>.</li>
+<li>Дополнительная память — для RAM-дисков (<code>SERVICE/BLK/*.blk</code>, справка <code>SERVICE/HELP/ed_blk.hlp</code>) <strong>[Ф]</strong>.</li>
+<li>Винчестер — через драйверы LBA из <code>BOOT/LBA</code> (KAY/Nemo-IDE, ATM), раздел 10.10 <strong>[Ф]</strong>.</li>
+</ul>
+<h2 id="22-уровни-компоненты-ядра">2.2. Уровни (компоненты) ядра</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Уровень</th>
+<th>Компонент</th>
+<th>Назначение</th>
+<th>Функции</th>
+<th>Адрес в образе</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>DOS.SYS</td>
+<td>драйверы, кэш блоков, каналы, клавиатура и экран</td>
+<td>#00–#1F</td>
+<td>#F72F–#FFFF</td>
+</tr>
+<tr>
+<td>1</td>
+<td>DUD.SYS</td>
+<td>файловая служба: каталоги, файлы, сегменты, распределение блоков</td>
+<td>#20–#3F</td>
+<td>#ED29–#F72E</td>
+</tr>
+<tr>
+<td>2</td>
+<td>COM.SYS</td>
+<td>командный интерпретатор: пути, запуск программ и .bat, резиденты</td>
+<td>#40–#54</td>
+<td>#E47E–#ED28</td>
+</tr>
+<tr>
+<td>3</td>
+<td>WIND.SYS</td>
+<td>оконная система: окна, рамки, строки, редактор строки, меню, числа</td>
+<td>#60–#7F</td>
+<td>#D61D–#E47D</td>
+</tr>
+<tr>
+<td>4</td>
+<td>SHELL.SYS</td>
+<td>двухпанельная файловая оболочка</td>
+<td>#80–#93</td>
+<td>#C4C9–#D61C</td>
+</tr>
+<tr>
+<td>5, 6</td>
+<td>—</td>
+<td>не установлены (в <code>APWR</code> нули)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>?</td>
+<td>в <code>APWR</code> записано <strong>#8150</strong> — ниже начала образа</td>
+<td>#E0–#FF</td>
+<td>вне файла</td>
+</tr>
+</tbody>
+</table></div>
+<p>Каждый компонент начинается с таблицы адресов своих функций. Число функций в уровнях — 32, 32, 21, 32, 20,
+как в CLASSIC 4.5 и ISDBASE1. Все 137 обработчиков названы в исходном тексте (<code>fnNN_имя</code>); список — в
+разделе <a href="05-sistemnye-vyzovy.html">5</a>.</p>
+<p><strong>Уровень 7.</strong> Руководство отводит уровень 7 под пользовательские оверлеи <strong>[РП]</strong>. В снимке этого диска
+указатель уровня 7 равен #8150. Это адрес внутри кэша блоков (#807F–#9DF2), то есть ниже #9D00, и в файл
+он не попал. Значит, в момент сохранения в памяти была установлена (или осталась от прежней установки)
+таблица уровня 7, но после загрузки с этого диска по адресу #8150 окажется содержимое кэша <strong>[Д]</strong>. Вызов
+функций #E0–#FF в такой системе, вероятно, приведёт к переходу по случайным адресам (<strong>вывод</strong>, не
+проверялось).</p>
+<p><strong>Сдвиги относительно CLASSIC 4.5</strong> (по выравниванию двух ядер <code>tools/kmap.py</code> и подсчёту ссылок) <strong>[Д]</strong>:
+SHELL.SYS +#18, WIND.SYS +#0D…+#16, COM.SYS ≈ +#16, DUD.SYS −#0D…−#0C, DOS.SYS −#11…−#0F. Код компонентов
+в основном тот же; найденное содержательное отличие — «новый стандарт каталогов» от 24.12.96: уровень
+вложенности в заголовке каталога перенесён из байта +16 в +23 (раздел 1.5, справка <code>SHELL/HELP/new_cats.hlp</code>).
+Полного построчного сравнения компонентов не делалось.</p>
+<h2 id="23-системные-файлы-на-диске">2.3. Системные файлы на диске</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Где</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>device.sys</code></td>
+<td>блоки 0–2</td>
+<td>дескриптор устройства, загрузочный код, битовая карта</td>
+</tr>
+<tr>
+<td><code>boot.sys</code></td>
+<td>блоки 16–19</td>
+<td>загрузчик системы</td>
+</tr>
+<tr>
+<td><code>BOOT/is_dos.sys</code></td>
+<td>блоки 2830–2928, 25 344 байта</td>
+<td>ядро — образ памяти установленной системы #9D00–#FFFF</td>
+</tr>
+<tr>
+<td><code>BOOT/is_dos.rom</code></td>
+<td>2 байта, адрес #0000</td>
+<td>заглушка: признак системы Classic для LBA-загрузчика (раздел 2.11)</td>
+</tr>
+<tr>
+<td><code>BOOT/sv.com</code></td>
+<td></td>
+<td>сохранение системы в <code>is_dos.sys</code></td>
+</tr>
+<tr>
+<td><code>BOOT/con.com</code></td>
+<td></td>
+<td>запись дескриптора ядра в блок 0 устройства («Подключает копию системы — is_dos.sys к указанному устройству», <code>BOOT/HELP/con.hlp</code>) <strong>[Ф]</strong></td>
+</tr>
+<tr>
+<td><code>BOOT/boot.com</code></td>
+<td></td>
+<td>запись загрузчика <code>boot.sys</code></td>
+</tr>
+<tr>
+<td><code>BOOT/LBA/…</code></td>
+<td></td>
+<td>загрузка с LBA-винчестера (раздел 10.10)</td>
+</tr>
+<tr>
+<td><code>autoexe.bat</code>, <code>extent.txt</code></td>
+<td>корень</td>
+<td>командный файл (см. ниже), действия по расширению файла</td>
+</tr>
+<tr>
+<td><code>SHELL/extkey.txt</code>, <code>extview.txt</code>, <code>extprint.txt</code></td>
+<td></td>
+<td>клавиши оболочки, просмотр и печать по расширению</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ядро называется <code>????_dos.sys</code> (<code>sv.com</code> ищет и удаляет <code>*_dos.sys</code>, строка <code>_dos</code> в программе) <strong>[Д]</strong>.</p>
+<p><strong>autoexec.bat отсутствует.</strong> В снимке ядра команда, выполняемая после загрузки, —
+<code>Q:SHELL\exebat Q:autoexec.bat</code> (буфер командной строки <code>com_line</code> #E4E6; та же строка — в <code>BOOT/sv.com</code>)
+<strong>[Д]</strong>. В корне диска лежит файл <code>autoexe.bat</code> (имя из 7 букв, дата 27.12.2011):</p>
+<pre><code>cls
+S:UTIL\УТИЛЬ\date
+S:UTIL\УТИЛЬ\path S:\UTIL\УТИЛЬ\path.txt
+</code></pre>
+<p>Поэтому при загрузке этот файл не выполнится. Переименован ли он намеренно (чтобы отключить запрос даты)
+или по ошибке, по диску не установить (<strong>вывод</strong>). Чтобы включить автозапуск, переименуйте его в
+<code>autoexec.bat</code> (клавиша <code>6</code>, <code>UTIL/rename.com</code>).</p>
+<h2 id="24-ядро--образ-памяти">2.4. Ядро — образ памяти</h2>
+<p>Файл <code>is_dos.sys</code> — <strong>снимок памяти установленной системы</strong> с #9D00 до #FFFF; в начало снимка подставлена
+программа запуска. Файл целиком читается по адресу #9D00, и все компоненты, драйверы и резиденты сразу
+оказываются на своих местах.</p>
+<p>Признаки снимка <strong>[Д]</strong>:</p>
+<ul>
+<li><code>BOOT/sv.com</code> содержит ту же программу запуска: с смещения 361 файла 217 байт совпадают с началом
+<code>is_dos.sys</code>;</li>
+<li>дескриптор текущего файла в снимке (#EE9A) — сам <code>is_dos.sys</code> (блок 2830, длина 25 344), текущий
+каталог (#EEBA) — <code>BOOT</code>. Значит, снимок записан в тот самый файл, что лежит на этом диске, на то же
+место;</li>
+<li>системная дата в снимке (#E4E3) — #28D8 = <strong>24.06.2000</strong>, как и дата файла <code>is_dos.sys</code>, его копии в
+блоке 0, <code>device.sys</code>, <code>boot.sys</code> и всех каталогов. Это дата, установленная в системе в момент
+сохранения, а <strong>не дата сборки кода</strong>;</li>
+<li>область каналов содержит «живое» состояние: панели оболочки открыты на <code>A:BOOT\</code> и <code>A:</code> (корень),
+в состоянии панелей записаны имена <code>BOOT</code> и <code>UTIL</code> (вероятно, элемент под курсором — <strong>вывод</strong>); в QNMOD отмечены 3 модифицированных, ещё не записанных блока
+устройства A;</li>
+<li>в памяти остались старые данные: хвост кэша (#9DD9–#9DF2), свободная часть области каналов
+(#A061–#A5C2), хвост области <code>sys_driv</code> (#C086–#C4C8).</li>
+</ul>
+<p><strong>Что говорят остатки памяти.</strong> В свободной части области каналов (#A061–#A5C2) сохранился более старый
+набор каналов <strong>[Д]</strong>: панели на <code>C:BOOT\CLASSIC\</code>, блочный драйвер <code>ide+5</code> (канал #F9, устройства 2–6,
+т. е. C–G) и драйвер <code>edkay1mb</code> (канал #FA), а также копии каналов <code>sys_driv</code>, <code>t42</code>, <code>mon</code>, <code>tt</code>, <code>calc</code>
+и элементы каталога <code>UTIL</code> (<code>eliminat.com</code>, <code>mark.com</code>, <code>dev.com</code>, …). В области <code>sys_driv</code> с #C086 — список
+каталогов этого диска в виде <code>ИМЯ*РОДИТЕЛЬ</code> (как в <code>treecat.txt</code>) и ещё раз элементы каталога <code>UTIL</code>.
+<strong>Вывод:</strong> систему настраивали на машине с IDE-винчестером (драйвер <code>ide+5</code>) и RAM-диском KAY 1 Мб
+(<code>edkay1mb</code>) — каталог <code>C:BOOT\CLASSIC\</code> совпадает с порядком установки LBA-загрузки из <code>LBAboot.hlp</code>
+(«создать каталог, сохранить в него систему <code>sv.com</code>»); затем эти драйверы удалили, и систему сохранили на
+дискету. Ни <code>ide+5.blk</code>, ни <code>edkay1mb.blk</code> на этом диске нет.</p>
+<h3 id="карта-образа-is_dossys">Карта образа is_dos.sys</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Содержимое</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#9D00–#9D10</td>
+<td>точка входа: копирует программу запуска (#C8 байт) на #6322 и переходит туда</td>
+</tr>
+<tr>
+<td>#9D11–#9DD8</td>
+<td>программа запуска (выполняется по адресу #6322)</td>
+</tr>
+<tr>
+<td>#9DD9–#9DF2</td>
+<td>не относится к ОС: остаток кэша блоков (кэш: #807F + 29 × 260 = #9DF3)</td>
+</tr>
+<tr>
+<td>#9DF3–#A060</td>
+<td><strong>область каналов</strong> (20 каналов)</td>
+</tr>
+<tr>
+<td>#A061–#A5C2</td>
+<td>свободная часть области каналов (остатки памяти)</td>
+</tr>
+<tr>
+<td>#A5C3</td>
+<td><strong>начало ОС</strong> (<code>Stop</code>): модуль 1 — резидент <code>gmen</code></td>
+</tr>
+<tr>
+<td>#A6D1</td>
+<td>модуль 2 — драйвер вывода <code>mtyp64</code></td>
+</tr>
+<tr>
+<td>#AB95</td>
+<td>модуль 3 — резидент <code>mkdir</code></td>
+</tr>
+<tr>
+<td>#ACFF</td>
+<td>модуль 4 — резидент <code>date+3</code></td>
+</tr>
+<tr>
+<td>#AE2A</td>
+<td>модуль 5 — резидент <code>indi</code></td>
+</tr>
+<tr>
+<td>#AEB0</td>
+<td>модуль 6 — резидент <code>calc</code></td>
+</tr>
+<tr>
+<td>#AEF8</td>
+<td>модуль 7 — драйвер клавиатуры <code>tt</code></td>
+</tr>
+<tr>
+<td>#B2A2</td>
+<td>модуль 8 — резидент <code>mon</code></td>
+</tr>
+<tr>
+<td>#B4E7</td>
+<td>модуль 9 — драйвер экрана <code>t42</code> (42 символа в строке, шрифт)</td>
+</tr>
+<tr>
+<td>#BCA8</td>
+<td>модуль 10 — дисковый драйвер <code>sys_driv</code> (код до #C085, затем остатки памяти)</td>
+</tr>
+<tr>
+<td>#C4C9</td>
+<td>SHELL.SYS</td>
+</tr>
+<tr>
+<td>#D61D</td>
+<td>WIND.SYS</td>
+</tr>
+<tr>
+<td>#E47E</td>
+<td>COM.SYS (системная дата #E4E3, буфер командной строки #E4E6)</td>
+</tr>
+<tr>
+<td>#ED29</td>
+<td>DUD.SYS (дескриптор текущего файла — #EE9A, каталога — #EEBA)</td>
+</tr>
+<tr>
+<td>#F72F</td>
+<td>DOS.SYS</td>
+</tr>
+<tr>
+<td>#F76F–#F7ED</td>
+<td>системные векторы: клавиатуры (#F783), вывода (#F795), блочного устройства (#F7A7), конфигурации (#F7B7)</td>
+</tr>
+<tr>
+<td>#F7EE</td>
+<td><code>$ANLZ</code> — точка входа <code>RST #10</code></td>
+</tr>
+<tr>
+<td>#F93F</td>
+<td>диспетчер системных функций</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Модули 1–10</strong> — перемещаемые программы, загруженные программой <code>set</code> и попавшие в снимок. Адрес и длина
+каждого известны точно из его канала (поля LSA и LINK) <strong>[Д]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Модуль</th>
+<th>Канал</th>
+<th>LSA</th>
+<th>LINK</th>
+<th>Файл на диске</th>
+<th style="text-align:right">Отличий от файла</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gmen</code></td>
+<td>#DD</td>
+<td>#A5C3</td>
+<td>#010E</td>
+<td><code>RES/RARE/gmen.res</code> (270)</td>
+<td style="text-align:right">94 байта</td>
+</tr>
+<tr>
+<td><code>mtyp64</code></td>
+<td>#F1</td>
+<td>#A6D1</td>
+<td>#04C4</td>
+<td><code>SERVICE/mtyp64.typ</code> (1220)</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td><code>mkdir</code></td>
+<td>#DC</td>
+<td>#AB95</td>
+<td>#016A</td>
+<td><code>RES/RARE/mkdir.res</code> (362)</td>
+<td style="text-align:right">66</td>
+</tr>
+<tr>
+<td><code>date+3</code></td>
+<td>#DB</td>
+<td>#ACFF</td>
+<td>#012B</td>
+<td><code>RES/date+3.res</code> (299)</td>
+<td style="text-align:right">66</td>
+</tr>
+<tr>
+<td><code>indi</code></td>
+<td>#DA</td>
+<td>#AE2A</td>
+<td>#0086</td>
+<td><code>RES/indi.res</code> (134)</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td><code>calc</code></td>
+<td>#D9</td>
+<td>#AEB0</td>
+<td>#0048</td>
+<td><code>RES/calc.res</code> (72)</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td><code>tt</code></td>
+<td>#E8</td>
+<td>#AEF8</td>
+<td>#03AA</td>
+<td><code>SERVICE/KEY/TT/tt.key</code> (938)</td>
+<td style="text-align:right">266</td>
+</tr>
+<tr>
+<td><code>mon</code></td>
+<td>#D8</td>
+<td>#B2A2</td>
+<td>#0245</td>
+<td><code>RES/mon.res</code> (581)</td>
+<td style="text-align:right">123</td>
+</tr>
+<tr>
+<td><code>t42</code></td>
+<td>#F0</td>
+<td>#B4E7</td>
+<td>#07C1</td>
+<td>нет; = <code>RES/TYP/t42.typ</code> диска «IS-DOS v4_5 Base» (1985)</td>
+<td style="text-align:right">16</td>
+</tr>
+<tr>
+<td><code>sys_driv</code></td>
+<td>#F8</td>
+<td>#BCA8</td>
+<td>#0821</td>
+<td>нет ни на одном из трёх исследованных дисков</td>
+<td style="text-align:right">—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Отличия — это байты абсолютных адресов, настроенных на адрес загрузки (у <code>calc</code> абсолютных адресов нет).
+У 8 модулей таблицы перемещения сохранились в снимке (#A6A1, #AB89, #ACE5, #AE0E, #AEA4, #B252, #B4C1,
+#BC9A). Код <code>sys_driv</code> совпадает с <code>sys_driv</code> ядра CLASSIC 4.5 со сдвигом #18 до конца кода (#C085).</p>
+<h2 id="25-загрузка-системы">2.5. Загрузка системы</h2>
+<p>Последовательность — по коду <strong>[Д]</strong>; она такая же, как у CLASSIC 4.5, отличаются адреса. Как ПЗУ TR-DOS
+передаёт управление в <code>boot.sys</code> — см. конец раздела («Автостарт»).</p>
+<ol>
+<li><strong>boot.sys</strong> (блоки 16–19 = физический сектор 9 дорожки 0) находится в памяти по адресу #5D25 (буфер
+сектора TR-DOS). Первые #1D байт: <code>DI</code>, возврат исходного слова #0207 на место адреса автостарта
+(#5E27, см. ниже), <code>SP := #61A7</code>, перенос 1024 байт с #5D42 на #61A8 и переход туда; номер дисковода из
+#5CF6 сохраняется в #61AA.</li>
+<li><strong>Тело загрузчика</strong> (#61A8): системные переменные Бейсика (RAMTOP, стек, ERR_SP), таблица каналов ПЗУ по
+CHANS (#5CB6, данные <code>rom_chans</code> #62B3), определение типа ПЗУ TR-DOS (ошибка #E2 при неудаче, останов
+<code>DI : HALT</code> через <code>boot_error</code> #62A4), собственный драйвер диска (<code>boot_devtab</code> #62C8, <code>trdos_rw</code> #652E,
+таблица адресов ПЗУ #6522). Затем загрузчик читает блок 0 по адресу <strong>#6990</strong> (<code>bt_BLK0BUF</code>) и передаёт
+ему управление.</li>
+<li><strong>Загрузочный код блока 0</strong> (+#60): адрес себя — <code>DEC SP : DEC SP : POP IX</code>; проверка слова +28 против
+#61B1 (здесь оба #0000) и контрольной суммы дескриптора ядра (ошибка #DE = 222); <code>I := #3B</code>; системный
+канал с процедурами <code>$ANLZ</code> (#F7EE) — его адрес записывается в #61B1; дата диска (+30) — в #61A8;
+#80 прибавляется к номеру дисковода; чтение ядра: <strong>99 блоков с блока 2830 по адресу #9D00</strong>, адрес
+возврата — #9D00.</li>
+<li><strong>Программа запуска ядра</strong> (#9D00 → копия на #6322): CURCHL (#5C51) := системный канал из #61B1; дисковод
+загрузки назначается устройствами <code>T:</code>, <code>Q:</code>, <code>S:</code> (<code>g_cnfg</code> #10); кэш из VDSIZE = 29 блоков (<code>creat</code>
+#00); дата из #61A8 — в системную дату (<code>gcom</code> #45); <code>IM 2</code>; при бите 7 #61AA — параметры дисковода
+(<code>g_drv</code> #14); подключение устройства (<code>g_blk</code> #13, <code>ldnew</code> #1D), <code>binit</code> #0F, <code>open</code> #20; выход в
+оболочку <code>shexe</code> #93 (при ошибке — <code>shout</code> #84).</li>
+<li><strong>Оболочка</strong> выполняет <code>Q:SHELL\exebat Q:autoexec.bat</code> — на этом диске такого файла нет (раздел 2.3).</li>
+</ol>
+<p><strong>Отличие загрузчика от CLASSIC 4.5</strong> <strong>[Д]</strong>: в <code>boot.sys</code> CLASSIC 4.5 вокруг вызова <code>trdos_rw</code> по адресу
+#64B4 стоят записи в порт #FF3D (<code>LD BC,#FF3D : LD A,#C0/#C1 : OUT (C),A</code>); здесь их нет, поэтому код после
+#64B4 на 18 байт короче, а несколько указателей поправлены на этот сдвиг. Остальное совпадает, кроме
+контрольного слова (#0000 вместо #0398). Порт #FF3D, вероятно, относится к расширенной периферии одной из
+машин (<strong>вывод</strong>; по дискам не установить).</p>
+<p><strong>Автостарт: как управление попадает в boot.sys.</strong> Механизм описан в документации 2004 г. («Рекомендации
+пользователю», раздел «Автостарт дискеты с iS-DOS», по журналу Black Crow #02) <strong>[РС]</strong> и подтверждается
+кодом <strong>[Д]</strong>:</p>
+<ol>
+<li>Перед любой операцией с диском TR-DOS читает сектор 9 дорожки 0 (служебный сектор TR-DOS) в свой
+буфер по адресу 23845 = <strong>#5D25</strong> длиной 257 байт; за буфером лежит область каналов. Сектор читается
+целиком, и 1024-байтный сектор iS-DOS затирает каналы.</li>
+<li>TR-DOS проверяет байт +231 (#E7) сектора: не #10 — значит, не диск TR-DOS, и выводит «Disc Error» через
+канал K. В секторе <code>boot.sys</code> байт +231 = #F6.</li>
+<li>Адрес процедуры вывода канала K подменён: в слове по смещению 258–259 сектора (#5E27) записано <strong>#5D25</strong>
+(в статье — «смещения 257 и 258»). Печать сообщения передаёт управление на начало <code>boot.sys</code>.</li>
+<li>Подмену делает <code>BOOT/boot.com</code> (#6086): записывает #5D25 в смещение 258, а прежнее слово (#0207 —
+операнд команды <code>LD BC,nn</code> тела загрузчика, #628C после переноса) — в операнд <code>LD HL,nn</code> в начале
+сектора. Первые команды <code>boot.sys</code> (<code>LD HL,#0207 : LD (#5E27),HL</code>) возвращают слово на место, затем тело
+переносится на #61A8.</li>
+</ol>
+<p>Значит, для загрузки достаточно любого обращения TR-DOS к диску (например, <code>RUN</code> или <code>CAT</code> в меню TR-DOS)
+(<strong>вывод</strong>).</p>
+<h2 id="26-как-вызывается-ядро-rst-10">2.6. Как вызывается ядро (RST #10)</h2>
+<p>Программа вызывает систему командой <code>RST #10</code>, номер функции — в регистре C. Подпрограмма печати ПЗУ
+выводит «символ» через CURCHL, где стоит системный канал iS-DOS, и вызов попадает на <code>$ANLZ</code> <strong>[Д]</strong>:</p>
+<pre><code>$ANLZ:  CALL dispatch     ; F7EE
+        INC SP x4         ; убрать адреса возврата подпрограммы печати ПЗУ
+        RET               ; F7F5 (этот же RET — функция-пустышка EMPTY)
+...
+dispatch:                 ; F93F
+        EXX : CALL #FB31 : PUSH BC : EXX : POP BC : EX AF,AF'
+        LD A,#1F : AND C  ; номер функции в уровне
+        XOR C : RLCA x3   ; номер уровня (биты 7..5 C)
+        HL := APWR[уровень]       ; таблица функций компонента (#F7BF)
+        DE := (HL + 2*функция)    ; адрес обработчика
+        PUSH DE : EX AF,AF' : EXX : RET
+</code></pre>
+<p>Многие функции возвращают результат в альтернативных регистрах (<code>HL'</code>, <code>DE'</code>, <code>BC'</code>).</p>
+<h2 id="27-карта-памяти-работающей-системы">2.7. Карта памяти работающей системы</h2>
+<p>Значения из снимка этого диска <strong>[Д]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Адреса</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#0000–#3FFF</td>
+<td>ПЗУ (Бейсик 48; при обращении к диску включается ПЗУ TR-DOS)</td>
+</tr>
+<tr>
+<td>#4000–#5AFF</td>
+<td>экран</td>
+</tr>
+<tr>
+<td>#5B00–#5D24</td>
+<td>системные переменные Бейсика и TR-DOS</td>
+</tr>
+<tr>
+<td>#5D25–…</td>
+<td>область программ: <code>.com</code> загружаются по адресу из своего дескриптора (обычно #5DC0 или #61A8)</td>
+</tr>
+<tr>
+<td>до #683D</td>
+<td><code>Utop</code> — верхняя граница области программ пользователя</td>
+</tr>
+<tr>
+<td>#807F–#9DF2</td>
+<td>кэш блоков: ADCAT = #807F, 29 блоков по 260 байт</td>
+</tr>
+<tr>
+<td>#9DF3–#A5C2</td>
+<td>область каналов: DGCHN = #9DF3, PTCHN = #A061, BTCHN = #A5C3</td>
+</tr>
+<tr>
+<td>#A5C3–#FFFF</td>
+<td>ОС: 10 модулей, пять компонентов ядра, системные векторы</td>
+</tr>
+</tbody>
+</table></div>
+<p>ОС здесь начинается на #A5C3 — на 1166 байт ниже, чем в CLASSIC 4.5 (#AA51): в снимке больше модулей
+(<code>mtyp64</code>, <code>indi</code>). Область каналов здесь длиннее (20 каналов против 18), поэтому её начало и кэш
+сдвинуты вниз ещё больше — на 2166 байт (DGCHN #9DF3 против #A669, ADCAT #807F против #88F5).</p>
+<h2 id="28-каналы">2.8. Каналы</h2>
+<p>Канал: номер (1 байт), длина тела (2 байта), тело <strong>[РП]</strong>. Назначение номеров: #00–#07 блочные
+устройства, #08–#0F вывод, #10–#17 ввод, #18–#D7 каналы пользователя, #D8–#E7 резиденты, #E8–#EF драйверы
+ввода, #F0–#F7 драйверы вывода, #F8–#FE блочные драйверы.</p>
+<p>Каналы в снимке (#9DF3–#A060) <strong>[Д]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Канал</th>
+<th>Тип</th>
+<th>Содержимое</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#9DF3</td>
+<td>#F8</td>
+<td>блочный драйвер</td>
+<td><code>sys_driv</code>: #BCA8, длина #0821, 2 устройства</td>
+</tr>
+<tr>
+<td>#9E08</td>
+<td>#00</td>
+<td>блочное устройство</td>
+<td>дисковод A через драйвер #F8</td>
+</tr>
+<tr>
+<td>#9E15</td>
+<td>#F0</td>
+<td>драйвер вывода</td>
+<td><code>t42</code>: #B4E7, длина #07C1</td>
+</tr>
+<tr>
+<td>#9E2A</td>
+<td>#08</td>
+<td>устройство вывода</td>
+<td>экран через драйвер #F0</td>
+</tr>
+<tr>
+<td>#9E37</td>
+<td>#D8</td>
+<td>резидент</td>
+<td><code>mon</code></td>
+</tr>
+<tr>
+<td>#9E4C</td>
+<td>#E8</td>
+<td>драйвер ввода</td>
+<td><code>tt</code>: #AEF8, длина #03AA</td>
+</tr>
+<tr>
+<td>#9E61</td>
+<td>#10</td>
+<td>устройство ввода</td>
+<td>клавиатура через драйвер #E8</td>
+</tr>
+<tr>
+<td>#9E6E</td>
+<td>#D9</td>
+<td>резидент</td>
+<td><code>calc</code></td>
+</tr>
+<tr>
+<td>#9E83</td>
+<td>#19</td>
+<td>пользователя</td>
+<td>пути поиска: <code>Q:</code>, <code>Q:SHELL</code>, <code>Q:UTIL</code>, <code>Q:AS</code>, <code>Q:RES</code></td>
+</tr>
+<tr>
+<td>#9EA6</td>
+<td>#18</td>
+<td>пользователя</td>
+<td>путь первой панели: <code>A:BOOT\</code></td>
+</tr>
+<tr>
+<td>#9EE1</td>
+<td>#1A</td>
+<td>пользователя</td>
+<td>состояние первой панели: маска <code>*.*</code>, в теле имя <code>BOOT</code></td>
+</tr>
+<tr>
+<td>#9F42</td>
+<td>#1B</td>
+<td>пользователя</td>
+<td>путь второй панели: <code>A:</code></td>
+</tr>
+<tr>
+<td>#9F7D</td>
+<td>#1C</td>
+<td>пользователя</td>
+<td>состояние второй панели: маска <code>*.*</code>, в теле имя <code>UTIL</code></td>
+</tr>
+<tr>
+<td>#9FDE</td>
+<td>#DA</td>
+<td>резидент</td>
+<td><code>indi</code></td>
+</tr>
+<tr>
+<td>#9FF3</td>
+<td>#DB</td>
+<td>резидент</td>
+<td><code>date+3</code></td>
+</tr>
+<tr>
+<td>#A008</td>
+<td>#01</td>
+<td>блочное устройство</td>
+<td>дисковод B через драйвер #F8</td>
+</tr>
+<tr>
+<td>#A015</td>
+<td>#DC</td>
+<td>резидент</td>
+<td><code>mkdir</code></td>
+</tr>
+<tr>
+<td>#A02A</td>
+<td>#F1</td>
+<td>драйвер вывода</td>
+<td><code>mtyp64</code>: #A6D1, длина #04C4</td>
+</tr>
+<tr>
+<td>#A03F</td>
+<td>#09</td>
+<td>устройство вывода</td>
+<td>через драйвер #F1</td>
+</tr>
+<tr>
+<td>#A04C</td>
+<td>#DD</td>
+<td>резидент</td>
+<td><code>gmen</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Путь поиска <code>Q:AS</code> указывает на каталог ассемблера, которого на диске нет. В каналах резидентов поля
+DEV/CAT/NFILE (откуда загружен модуль) указывают на устройства 0 и 1 и блоки #0017, #0168, #0041, #0287,
+#0A88 — это не каталоги этого диска, то есть модули загружались с другого диска (<strong>вывод</strong>).</p>
+<p>Форматы тел каналов — в разделе <a href="06-sistemnye-struktury.html#65-%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D1%8B">6.5</a>.</p>
+<h2 id="29-кэш-блоков">2.9. Кэш блоков</h2>
+<p>Кэш создаётся функцией <code>creat</code> (#00), по умолчанию из VDSIZE = 29 блоков по 260 байт (256 байт блока и
+4 байта элемента каталога кэша); модифицированные блоки записываются функцией <code>flush</code> (#02) <strong>[РП]</strong>.
+Устройство кэша и правила работы с ним — раздел <a href="06-sistemnye-struktury.html#615-%D0%BA%D1%8D%D1%88-%D0%B1%D0%BB%D0%BE%D0%BA%D0%BE%D0%B2">6.15</a>. Размер кэша меняет <code>SHELL/cache.com</code> (справка
+<code>SHELL/HELP/cache.hlp</code>), сброс — <code>SHELL/GARBAGE/flush.com</code> <strong>[Ф]</strong>. Командный файл <code>SHELL/CPod.bat</code>
+временно уменьшает кэш (<code>cache</code>) и восстанавливает его (<code>cache /29</code>).</p>
+<h2 id="210-драйверы-и-резиденты">2.10. Драйверы и резиденты</h2>
+<ul>
+<li><strong>Блочный драйвер</strong> (<code>.blk</code>): дисководы (<code>sys_driv</code>), RAM-диски (<code>SERVICE/BLK/ed128ram.blk</code>, <code>ed128-b.blk</code>,
+<code>atm2.blk</code>, <code>tur2_384.blk</code>), LBA-винчестеры (<code>BOOT/LBA/*/lba_*.blk</code>). Подключение устройств к драйверу —
+<code>UTIL/dev.com</code>.</li>
+<li><strong>Драйвер ввода</strong> (<code>.key</code>): <code>SERVICE/KEY</code> — <code>tt</code>, <code>ttyin</code>, <code>tt_ext</code>, <code>tt+</code>, <code>tt_x+</code> с таблицами раскладок
+<code>.tab</code> (ЙЦУКЕН, ЯВЕРТЫ, IBM) и их исходными текстами <code>.asm</code>; таблица присоединяется <code>junc</code>
+(<code>SERVICE/KEY/+/tt+junc.bat</code>: <code>junc /m tt+.tab tt+.key</code>). Командные файлы <code>tt.bat</code>, <code>ttyin.bat</code> удаляют
+прочие драйверы клавиатуры (<code>set … /e</code>) и ставят нужный (<code>/r</code>) <strong>[Ф]</strong>.</li>
+<li><strong>Драйвер вывода</strong> (<code>.typ</code>, <code>.lpr</code>): <code>SERVICE/mtyp64.typ</code>, <code>RES/RARE/window+.lpr</code>.</li>
+<li><strong>Резидент</strong> (<code>.res</code>): вызывается как <code>@имя</code> (<code>m @mon</code> в <code>SHELL/extkey.txt</code>) или работает в прерывании.
+Наборы резидентов ставят командные файлы <code>RES/calc.bat</code> (<code>scan</code>, <code>calc</code>, <code>mon</code>, <code>ch+</code>), <code>both.bat</code>
+(<code>indi</code>, <code>date+3</code>), <code>contig.bat</code>, <code>ren.bat</code> <strong>[Ф]</strong>; файла <code>RES/ch+.res</code>, на который ссылается
+<code>calc.bat</code>, на диске нет.</li>
+</ul>
+<p>Все драйверы и резиденты — перемещаемые модули (раздел 4.8). Их устанавливает <code>RES/set.com</code>
+(<code>extent.txt</code>: <code>typ:</code>, <code>blk:</code>, <code>res:</code>, <code>lpr:</code>, <code>sys:</code> → <code>Q:RES\set</code>), удаляет <code>UTIL/eliminat.com</code>.</p>
+<h2 id="211-classic-и-chic-файл-is_dosrom">2.11. Classic и Chic, файл is_dos.rom</h2>
+<p>Комплект LBA-загрузки (С. Баган, 2011) различает системы по стартовому адресу файла <code>is_dos.rom</code>: #FFFF —
+iS-DOS Chic (нужен «настоящий» ПЗУ-образ), любое другое значение — Classic; для Classic «можно скопировать
+или создать любой файл, лишь бы имя его было is_dos.rom и стартовый адрес не был равен #FFFF» <strong>[Ф]</strong>
+(<code>BOOT/LBA/NEMO/HELP/LBAboot.hlp</code>, <code>boot.hlp</code>). На этом диске <code>BOOT/is_dos.rom</code> — 2 байта (<code>0D 03</code>) с
+адресом #0000, то есть именно такая заглушка для Classic <strong>[Д]</strong>. Ядра Chic на диске нет.</p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

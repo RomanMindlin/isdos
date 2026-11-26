@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Структура операционной системы — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">OS TASiS 5.40</a> / 2. Структура операционной системы</span></header>
+<div class="wrap">
+<nav class="side"><h2>OS TASiS 5.40 · 2007</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a class="cur" href="02-struktura-os.html">2. Структура операционной системы</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «tasis540.fdi»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#21-tasis-chic-%D0%B4%D0%BB%D1%8F-%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE-%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0-atm-turbo-2">2.1. TASiS: Chic для текстового экрана ATM-Turbo 2+</a></li><li class="l2"><a href="#22-%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0-%D1%81-%D0%B4%D0%B8%D1%81%D0%BA%D0%B5%D1%82%D1%8B">2.2. Загрузка с дискеты</a></li><li class="l2"><a href="#23-%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0-%D1%81-%D0%B2%D0%B8%D0%BD%D1%87%D0%B5%D1%81%D1%82%D0%B5%D1%80%D0%B0">2.3. Загрузка с винчестера</a></li><li class="l2"><a href="#24-%D1%83%D1%80%D0%BE%D0%B2%D0%BD%D0%B8-%D0%BE%D1%81-%D0%B8-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D1%8B-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B9">2.4. Уровни ОС и таблицы функций</a></li><li class="l2"><a href="#25-%D0%BC%D0%B5%D1%85%D0%B0%D0%BD%D0%B8%D0%B7%D0%BC-%D0%B2%D1%8B%D0%B7%D0%BE%D0%B2%D0%B0-rst-10">2.5. Механизм вызова RST #10</a></li><li class="l2"><a href="#26-%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D0%B8-%D0%B2-%D1%81%D0%BD%D0%B8%D0%BC%D0%BA%D0%B5-%D1%8F%D0%B4%D1%80%D0%B0">2.6. Модули в снимке ядра</a></li><li class="l2"><a href="#27-%D0%BF%D1%80%D0%B5%D1%80%D1%8B%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F">2.7. Прерывания</a></li><li class="l2"><a href="#28-%D0%BA%D0%B0%D1%80%D1%82%D0%B0-%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8-%D1%81%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA-04112005">2.8. Карта памяти (снимок 04.11.2005)</a></li><li class="l2"><a href="#29-%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D1%8B-%D1%81%D0%BD%D0%B8%D0%BC%D0%BA%D0%B0">2.9. Каналы снимка</a></li><li class="l2"><a href="#210-%D1%81%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA-%D1%87%D1%82%D0%BE-%D0%B2-%D0%BD%D1%91%D0%BC-%D0%B6%D0%B8%D0%B2%D0%BE%D0%B5-%D0%B0-%D1%87%D1%82%D0%BE-%D0%BE%D1%81%D1%82%D0%B0%D1%82%D0%BA%D0%B8">2.10. Снимок: что в нём «живое», а что остатки</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="2-структура-операционной-системы">2. Структура операционной системы</h1>
+<h2 id="21-tasis-chic-для-текстового-экрана-atm-turbo-2">2.1. TASiS: Chic для текстового экрана ATM-Turbo 2+</h2>
+<p><strong>TASiS</strong> («Text Alternative Screen iS-DOS») — развитие <strong>iS-DOS Chic 5.0</strong> для компьютера ATM-Turbo 2+
+(Ю. Корсунин, 2004–2005; дистрибутив — М. Тимонин aka Максагор, NedoPC group) <strong>[Ф tasis540.inf,
+HELP/os_tasis.txt]</strong>. Как и Chic, ядро разделено на две части <strong>[Д]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Часть</th>
+<th>Файл</th>
+<th>Где работает</th>
+<th>Что содержит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«ПЗУ»</td>
+<td><code>BOOT/FLOPPY/is_dos.rom</code>, 16 Кб</td>
+<td>страница ОЗУ, подставленная на место ПЗУ (#0000–#3FFF)</td>
+<td><code>RST #10</code>, диспетчер #314B, код всех уровней, процедуры текстового экрана, таблица страниц, стандартная палитра, перекодировка CP866→знакогенератор</td>
+</tr>
+<tr>
+<td>ОЗУ</td>
+<td><code>BOOT/FLOPPY/is_dos.sys</code>, 9984 байта</td>
+<td>#D900–#FFFF</td>
+<td>снимок памяти: стартовый код, остаток кэша, каналы, 10 модулей, таблицы функций (<code>APWR</code>), вектор переменных TASiS, функции <code>pal</code>/<code>page</code>/<code>set_pg</code>, системные векторы, обработчик IM2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Чем TASiS отличается от Chic 5.01 (<code>../Chic_5.01_ATM_1999</code>), по коду и по <code>os_tasis.txt</code>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Chic 5.01</th>
+<th>TASiS 5.40</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Экран</td>
+<td>экран Спектрума, драйверы 42/64 символа</td>
+<td><strong>текстовый экран ATM 80×25</strong> (альтернативный экран: страницы 3 и 7, бит 3 порта #7FFD = 1, бит 4 = 0) <strong>[Ф]</strong></td>
+</tr>
+<tr>
+<td>Шрифты в ПЗУ-части</td>
+<td>64-символьный #0201–#0600, 42-символьный #3800–#3FFF</td>
+<td>нет: #0200–#08AF — нули, #3800–#3FFF — код и таблицы <strong>[Д]</strong></td>
+</tr>
+<tr>
+<td>Процедура переключения страниц #003B</td>
+<td>есть</td>
+<td>нет (#FF) <strong>[Д]</strong></td>
+</tr>
+<tr>
+<td>Регистр I</td>
+<td>6</td>
+<td><strong>0</strong>: вектор берётся из #00FF/#0100 = #FFFF <strong>[Д][Ф]</strong></td>
+</tr>
+<tr>
+<td>Функции</td>
+<td>137 записей, 13 в ОЗУ</td>
+<td>те же 137 записей; <strong>9 новых функций</strong> в свободных номерах, 29 записей указывают на другие адреса; в ОЗУ 7 обработчиков <strong>[Д]</strong></td>
+</tr>
+<tr>
+<td><code>rpart</code>/<code>wpart</code>/<code>rifle</code>/<code>wifle</code>, <code>swrun</code></td>
+<td>в ОЗУ-части</td>
+<td>перенесены в ПЗУ-часть <strong>[Д]</strong></td>
+</tr>
+<tr>
+<td><code>box</code> (#62)</td>
+<td>работает</td>
+<td>не реализована (RET) <strong>[Д][Ф]</strong></td>
+</tr>
+<tr>
+<td>Бордюр</td>
+<td>3 бита</td>
+<td>4 бита, 16 цветов (порт #F6 ATM при бите 3) <strong>[Д][Ф]</strong></td>
+</tr>
+<tr>
+<td>Палитра</td>
+<td>—</td>
+<td>системная палитра, восстанавливается при выходе в оболочку <strong>[Ф]</strong></td>
+</tr>
+<tr>
+<td>Вложенность каталогов</td>
+<td>6</td>
+<td>8 (<code>os_tasis.txt</code>, v5.10) <strong>[Ф]</strong>; в коде не проверялось</td>
+</tr>
+<tr>
+<td>Переменные Бейсика и TR-DOS</td>
+<td>используются</td>
+<td>не используются: память свободна от #4000 <strong>[Ф]</strong></td>
+</tr>
+<tr>
+<td>Дата версии iS-DOS (вектор оболочки −9)</td>
+<td>30.04.1998</td>
+<td><strong>та же</strong> 30.04.1998 <strong>[Д]</strong> — номера версии TASiS в коде ядра нет</td>
+</tr>
+</tbody>
+</table></div>
+<p>Стартовый код ОЗУ-части (#C8 байт, работает в #6322), загрузчик дискеты <code>boot_t.sys</code>, раскладка
+системных векторов, адреса таблиц функций и диспетчера совпадают с Chic 5.01 побайтно <strong>[Д]</strong>.</p>
+<h2 id="22-загрузка-с-дискеты">2.2. Загрузка с дискеты</h2>
+<p>Загрузчик <code>boot.sys</code> (блоки 16–19 = сектор 9 дорожки 0) отличается от <code>boot.sys</code> соседнего
+<code>chic_501.fdi</code> только словом +40 — номером первого блока <code>is_dos.rom</code> (здесь 313). Поэтому
+последовательность та же, что разобрана там (<code>../Chic_5.01_ATM_1999/docs/02-struktura-os.md</code>, 2.2) <strong>[Д]</strong>:</p>
+<ol>
+<li>TR-DOS при автостарте читает сектор 9 дорожки 0 по адресу #5D25 (механизм автостарта iS-DOS
+описан в документации 2004 г. <strong>[РС]</strong>; на ATM-Turbo 2+ конкретная прошивка не проверялась).</li>
+<li><code>boot.sys</code> (#5D25): переносит тело в <strong>#61A8</strong>, ставит переменные Бейсика, читает блок 0 собственным
+драйвером ВГ93, проверяет <code>DSK</code> (+13), берёт геометрию (+22…+25, +64) и дату (+30).</li>
+<li>Из дескриптора ядра в блоке 0 берёт адрес (#D900), первый блок (509) и регистр I (<strong>0</strong>).</li>
+<li>Слово +40 ≠ 0 (313) → 64 блока <code>is_dos.rom</code> читаются в #C000; порт ATM #3FF7 ← #62 подключает страницу
+ОЗУ в окно #0000, туда копируется образ; #7FFD ← #10, затем 0.</li>
+<li><code>is_dos.sys</code>: #27 блоков с блока 509 в #D900; <code>I</code> ← 0; <code>JP #D900</code>.</li>
+<li>Заглушка +0 копирует #C8 байт в #6322 и переходит туда: <code>g_cnfg</code>, устройства T:/Q:/S: ← дисковод
+загрузки, <code>creat</code> (размер <code>VDSIZE</code> = 41), дата блока 0 → системная дата, <code>IM 2</code>, <code>binit</code>, <code>open</code>, затем
+<code>RST #10</code> с C = #93 (<code>shexe</code>: выход в оболочку с выполнением командной строки снимка) <strong>[Д]</strong>.</li>
+<li>Командная строка снимка — <code>Q:SHELL\exebat Q:autoexec.bat</code> (#FAF3). <code>autoexec.bat</code>: <code>cls</code>, заставка
+<code>Q:MY_PROGS\zastavka</code>, <code>date</code>, меню <code>Q:SHELL\menu.com Q:start.mnu</code> <strong>[Ф]</strong>.</li>
+</ol>
+<p>Системная дата после загрузки = дата устройства (блок 0 +30), а не дата снимка <strong>[Д]</strong>.</p>
+<h2 id="23-загрузка-с-винчестера">2.3. Загрузка с винчестера</h2>
+<p><code>set_boot.com</code> пишет загрузочную запись в 3-й сектор (и во 2-й — для прошивки GLUK) винчестера, а
+<code>turbocon.com</code> подключает <code>is_dos.sys</code> к разделу <strong>[Ф set_boot.hlp, install.txt]</strong>. Загрузочная запись
+грузит в #6100 файл <code>BOOT/HDD/boot.sys</code> (= <code>bootlba.sys</code>, CHS и LBA) <strong>[Ф bootlba.hlp]</strong>. Его код <strong>[Д]</strong>
+(<code>src/BOOT/HDD/boot.sys.asm</code>):</p>
+<ol>
+<li>SP = #5C00, #7FFD ← #10. Блок 0 раздела лежит в #6000, процедура чтения блоков — #5E03 (её оставила
+загрузочная запись; назначение — <strong>вывод</strong> по вызовам: A:HL = блок, B = число).</li>
+<li>Второй дескриптор блока 0 (+64 = #6040) — <code>is_dos.rom</code>. Если его адрес = #FFFF (признак Chic/TASiS):
+64 блока в #C000, порт #3FF7 ← #62, <code>#FF77</code> ← #2B, копирование в #0000, #7FFD ← #10. Иначе (Classic)
+этот шаг пропускается.</li>
+<li>Первый дескриптор (+32) — <code>is_dos.sys</code>: читается по его адресу. <code>I</code> ← +54. Если I ≠ 0 (не TASiS),
+512 байт с #623A (сохранённые переменные Бейсика и TR-DOS) копируются в #5C00; в TASiS — нет.</li>
+<li><code>g_cnfg</code>, <code>creat</code>, дата блока 0 → системная дата, S: = раздел загрузки, <code>open</code>, <code>rcdel</code>.</li>
+<li>Если загружен резидент <code>bat</code>, в командную строку пишется <code>@bat Q:autoexec.bat</code>; затем <code>shexe</code> (#93),
+при ошибке — <code>shout</code> (#84).</li>
+</ol>
+<p>Запись в системный порт ATM #FD77 выполняется через ПЗУ TR-DOS: <code>PUSH #2A53 : JP #3D2F</code> (#3D2F в ПЗУ TR-DOS —
+<code>OUT (C),A</code>), тот же приём — в ОЗУ-части ядра (#F8D7) <strong>[Д]</strong>; порты #xx77 на ATM доступны только при
+включённом ПЗУ TR-DOS (<strong>вывод</strong> по коду).</p>
+<p><code>cr_boot.com</code> создаёт <code>bootsys&lt;буква&gt;.com</code> — 512-байтный загрузчик, запускающий систему с данного
+раздела; так <code>start.mnu</code> переключается между TASiS, Chic и Classic <strong>[Ф install.txt, cr_boot.hlp]</strong>.</p>
+<h2 id="24-уровни-ос-и-таблицы-функций">2.4. Уровни ОС и таблицы функций</h2>
+<p>Диспетчер, уровни и адреса таблиц — как в Chic 5.01: C = номер функции, уровень = C &gt;&gt; 5, таблица —
+<code>APWR[уровень]</code> (#FE74) <strong>[Д]</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Уровень</th>
+<th>Функции</th>
+<th>Таблица (ОЗУ)</th>
+<th>Код в ПЗУ-части</th>
+<th>Обработчики в ОЗУ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 DOS.SYS — устройства, кэш, каналы</td>
+<td>#00–#1F</td>
+<td>#FDE4</td>
+<td>#3172–#36A4</td>
+<td>#07–#09, #0B — переходы в векторах g_key/g_typ</td>
+</tr>
+<tr>
+<td>1 DUD.SYS — файловая служба</td>
+<td>#20–#3F</td>
+<td>#FC09</td>
+<td>#08FD–#309A</td>
+<td>нет (в Chic — #29–#2C)</td>
+</tr>
+<tr>
+<td>2 COM.SYS — командная строка</td>
+<td>#40–#54</td>
+<td>#FA8B</td>
+<td>#21E2–#2905, <code>swrun</code> #3D2A</td>
+<td>нет (в Chic — #54)</td>
+</tr>
+<tr>
+<td>3 WIND.SYS — окна</td>
+<td>#60–#7F</td>
+<td>#F78F</td>
+<td>#1387–#3B2E</td>
+<td>#79 <code>pal</code> #F844, #7A <code>page</code> #F8F8, #7B <code>set_pg</code> #F972</td>
+</tr>
+<tr>
+<td>4 SHELL.SYS — оболочка</td>
+<td>#80–#93</td>
+<td>#F368</td>
+<td>#094D–#1655</td>
+<td>нет</td>
+</tr>
+</tbody>
+</table></div>
+<p>Итого 130 записей указывают в ПЗУ-часть, 7 — в ОЗУ. Пустые номера (#15, #60, #62 <code>box</code>, #69, #8D) ведут на
+общий <code>RET</code> по #09DB <strong>[Д]</strong>.</p>
+<p>Новые функции TASiS (описание — <a href="05-sistemnye-vyzovy.html">раздел 5</a>, источник <code>HELP/os_tasis.txt</code> <strong>[Ф]</strong>,
+адреса <strong>[Д]</strong>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>C</th>
+<th>Имя</th>
+<th>Обработчик</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#22</td>
+<td><code>wiri</code></td>
+<td>#090E</td>
+<td>чтение/запись блоков открытого файла мимо кэша</td>
+</tr>
+<tr>
+<td>#3A</td>
+<td><code>wrp</code></td>
+<td>#08FD</td>
+<td>чтение/запись байтов открытого файла мимо кэша</td>
+</tr>
+<tr>
+<td>#6F</td>
+<td><code>line_at</code></td>
+<td>#3830</td>
+<td>строка атрибутов на экране</td>
+</tr>
+<tr>
+<td>#74</td>
+<td><code>get_ch</code></td>
+<td>#3B13</td>
+<td>символ с экрана / на экран</td>
+</tr>
+<tr>
+<td>#75</td>
+<td><code>get_at</code></td>
+<td>#3B04</td>
+<td>атрибут с экрана / на экран</td>
+</tr>
+<tr>
+<td>#78</td>
+<td><code>line_chr</code></td>
+<td>#3857</td>
+<td>строка из одного символа</td>
+</tr>
+<tr>
+<td>#79</td>
+<td><code>pal</code></td>
+<td>#F844 ОЗУ</td>
+<td>палитра; адрес вектора переменных TASiS</td>
+</tr>
+<tr>
+<td>#7A</td>
+<td><code>page</code></td>
+<td>#F8F8 ОЗУ</td>
+<td>таблица страниц ОЗУ, обмен со страницей</td>
+</tr>
+<tr>
+<td>#7B</td>
+<td><code>set_pg</code></td>
+<td>#F972 ОЗУ</td>
+<td>подключение страниц, вызов процедуры из страницы</td>
+</tr>
+</tbody>
+</table></div>
+<p>Новые функции уровня DUD (#22, #3A) и <code>set_pg</code> возвращают новую ошибку <strong>97</strong> «ошибка параметров» при
+неверном коде команды (#090A в ПЗУ-части, #F9D0/#FA0D в ОЗУ) <strong>[Д][Ф]</strong>.</p>
+<h2 id="25-механизм-вызова-rst-10">2.5. Механизм вызова RST #10</h2>
+<pre><code>RST #10 → ПЗУ-часть #0010:  EXX / PUSH HL / CALL #FEA3 / POP HL / EXX / RET
+          ОЗУ #FEA3 ($ANLZ): CALL #314B / INC SP ×4 / RET
+          ПЗУ-часть #314B (rst10_dispatch): уровень и номер из C, адрес из APWR → переход
+</code></pre>
+<p>Тот же путь, что в Chic; <code>$ANLZ</code> записан и в дескрипторе ядра (блок 0 +51 = #FEA3) <strong>[Д]</strong>.</p>
+<h2 id="26-модули-в-снимке-ядра">2.6. Модули в снимке ядра</h2>
+<p>Модули занимают #E22D (<code>Stop</code>) – #F367. Адреса и длины — из каналов (LSA, LINK); сравнение с файлами —
+<code>tools/modcmp.py</code> (после перемещения по таблице перемещений файла) <strong>[Д]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Длина</th>
+<th>Канал</th>
+<th>Модуль</th>
+<th>Файл на диске</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#E22D</td>
+<td>72</td>
+<td>#DE</td>
+<td>резидент <code>calc</code></td>
+<td><code>RES/calc.res</code> — совпадает</td>
+</tr>
+<tr>
+<td>#E275</td>
+<td>1017</td>
+<td>#F8</td>
+<td>блочный драйвер <code>TASi_FLP</code> (устройства A:, B:)</td>
+<td><code>RES/BLK/TASi_FLP.blk</code> с #8000; отличаются 24 байта таблиц параметров дисководов</td>
+</tr>
+<tr>
+<td>#E66E</td>
+<td>296</td>
+<td>#DD</td>
+<td>резидент <code>real_cl</code> (часы)</td>
+<td><code>RES/real_cl.res</code> с #8000; 11 байт рабочих переменных</td>
+</tr>
+<tr>
+<td>#E796</td>
+<td>1165</td>
+<td>#E8</td>
+<td>драйвер клавиатуры <code>EXT_mART</code></td>
+<td><code>RES/EXT_mART.key</code> с #8000; 38 байт (буфер и состояние)</td>
+</tr>
+<tr>
+<td>#EC23</td>
+<td>24</td>
+<td>#F0</td>
+<td>драйвер экрана <code>esc</code></td>
+<td><code>RES/esc.typ</code> с #F22A — совпадает; входы ведут в ПЗУ-часть</td>
+</tr>
+<tr>
+<td>#EC3B</td>
+<td>362</td>
+<td>#DC</td>
+<td>резидент <code>mkdir</code></td>
+<td><code>RES/mkdir.res</code> с #F0C0 — совпадает</td>
+</tr>
+<tr>
+<td>#EDA5</td>
+<td>270</td>
+<td>#DB</td>
+<td>резидент <code>gmen</code></td>
+<td><code>RES/gmen.res</code> с #F25A; 4 байта состояния</td>
+</tr>
+<tr>
+<td>#EEB3</td>
+<td>272</td>
+<td>#DA</td>
+<td>резидент <code>tag</code> (ярлыки)</td>
+<td><code>RES/tag.res</code> с #8000 — совпадает</td>
+</tr>
+<tr>
+<td>#EFC3</td>
+<td>352</td>
+<td>#D9</td>
+<td>резидент <code>bat</code></td>
+<td><code>RES/bat.res</code> с #C350 — совпадает</td>
+</tr>
+<tr>
+<td>#F123</td>
+<td>581</td>
+<td>#D8</td>
+<td>резидент <code>mon</code></td>
+<td>близок к <code>RES/mon.res</code> (#F015), но 253 байта отличаются — другая сборка</td>
+</tr>
+</tbody>
+</table></div>
+<p>Драйвер <code>esc.typ</code> (как и <code>TASiS.typ</code>) — 24 байта: заголовок и <code>XOR A : RET</code> в INST. Входы type/tycpl/typos
+указывают в ПЗУ-часть (#3F4B/#3F22/#3F06; у <code>TASiS.typ</code> type = #3F24). Байт +8 заголовка («ширина
+курсора») = #2E — в TASiS это байт типа экрана для системного порта ATM, а не ширина <strong>[Д][Ф]</strong>.</p>
+<h2 id="27-прерывания">2.7. Прерывания</h2>
+<p>TASiS загружает <strong>I = 0</strong> (блок 0 +54) <strong>[Д]</strong>. Байты ПЗУ-части #00FF и #0100 равны #FF, поэтому вектор IM2
+= #FFFF; в #FFFF лежит <code>JR</code>, его смещение — первый байт ПЗУ-части #F3 (<code>DI</code>), переход ведёт на обработчик
+#FFF4 в ОЗУ-части. Автор объясняет: область, которую Chic отводил под драйвер RAM-диска, освобождена, и
+таблица #0600 больше не нужна; «наличие байт #FF по адресам #00FF и #0100 обязательно» <strong>[Ф os_tasis.txt]</strong>.
+Обработчик и процедура <code>rim2_proc</code> (#FFB2: опрос клавиатуры, счётчик <code>COUNT</code>, пользовательская процедура)
+совпадают с Chic 5.01 <strong>[Д]</strong>.</p>
+<h2 id="28-карта-памяти-снимок-04112005">2.8. Карта памяти (снимок 04.11.2005)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Адреса</th>
+<th>Владелец</th>
+<th>Содержимое</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#0000–#3FFF</td>
+<td>ПЗУ-часть (страница ОЗУ #62 через порт #3FF7)</td>
+<td><code>RST</code>, #00FA–#00FE конфигурация, #08B0–#37FF код уровней, #3800 таблица страниц, #3820 стандартная палитра, #3830–#3F7F текстовый экран и драйвер, #3F80 таблица CP866→КОИ-8</td>
+</tr>
+<tr>
+<td>#4000–#683C</td>
+<td>программы пользователя</td>
+<td><code>Utop</code> = #683D; память от #4000 свободна (TASiS не использует переменные Бейсика) <strong>[Ф]</strong></td>
+</tr>
+<tr>
+<td>#B0B9–#DA5C</td>
+<td>кэш</td>
+<td><code>ADCAT</code> = #B0B9, 41 блок × 260 байт (<code>VDSIZE</code> = 41)</td>
+</tr>
+<tr>
+<td>#D900–#D9D8</td>
+<td>стартовый код</td>
+<td>работает в #6322 до создания кэша; в рабочей системе — часть кэша</td>
+</tr>
+<tr>
+<td>#DA5D–#DCBD</td>
+<td>каналы</td>
+<td><code>DGCHN</code>…<code>PTCHN</code> (раздел 2.9)</td>
+</tr>
+<tr>
+<td>#DCBE–#E22C</td>
+<td>свободная часть области каналов</td>
+<td>до <code>BTCHN</code> = <code>Stop</code></td>
+</tr>
+<tr>
+<td>#E22D–#F367</td>
+<td>модули</td>
+<td>раздел 2.6</td>
+</tr>
+<tr>
+<td>#F368–#F78E</td>
+<td>SHELL: таблица и рабочая область</td>
+<td>вектор оболочки #F39C (дата версии #F393)</td>
+</tr>
+<tr>
+<td>#F78F–#FA8A</td>
+<td>WIND: таблица, вектор, <strong>переменные TASiS #F7F4</strong>, <code>pal</code>/<code>page</code>/<code>set_pg</code> #F844–#FA8A</td>
+<td></td>
+</tr>
+<tr>
+<td>#FA8B–#FC08</td>
+<td>COM: таблица, системная дата #FAF0, командная строка #FAF3</td>
+<td></td>
+</tr>
+<tr>
+<td>#FC09–#FDE3</td>
+<td>DUD: таблица, <code>file_desc</code> #FC61, текущий каталог #FC81</td>
+<td></td>
+</tr>
+<tr>
+<td>#FDE4–#FEAF</td>
+<td>DOS: таблица, векторы g_key #FE38, g_typ #FE4A, g_blk #FE5C, g_cnfg #FE6C, <code>$ANLZ</code> #FEA3</td>
+<td></td>
+</tr>
+<tr>
+<td>#FEB0–#FFB1</td>
+<td>стек</td>
+<td>остаток адресов возврата</td>
+</tr>
+<tr>
+<td>#FFB2–#FFFF</td>
+<td><code>rim2_proc</code>, обработчик IM2 #FFF4, <code>JR</code> в #FFFF</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Страницы ОЗУ по таблице #3800 (бит на страницу, 1 = занята): 0, 2, 3, 5, 7 и #1B–#1F <strong>[Д]</strong>. В
+<code>os_tasis.txt</code> перечислены 0, 2, 3, 5, 7, #1F, #1D, #1C, #1B — в таблице занята ещё и #1E <strong>[Ф]</strong>.</p>
+<h2 id="29-каналы-снимка">2.9. Каналы снимка</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Канал</th>
+<th>Тип</th>
+<th>Содержимое</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#00, #01</td>
+<td>блочные устройства A:, B:</td>
+<td>драйвер <code>TASi_FLP</code> (канал #F8)</td>
+</tr>
+<tr>
+<td>#08</td>
+<td>устройство вывода</td>
+<td>драйвер <code>esc</code> (канал #F0)</td>
+</tr>
+<tr>
+<td>#10</td>
+<td>устройство ввода</td>
+<td>драйвер <code>EXT_mART</code> (канал #E8)</td>
+</tr>
+<tr>
+<td>#18–#1C</td>
+<td>пользовательские</td>
+<td>пути и состояние панелей оболочки (#18 путь левой, #1A левая панель, #1B путь правой, #1C правая, #19 PATH) <strong>[РС]</strong></td>
+</tr>
+<tr>
+<td>#D8–#DE</td>
+<td>резиденты</td>
+<td><code>mon</code>, <code>bat</code>, <code>tag</code>, <code>gmen</code>, <code>mkdir</code>, <code>real_cl</code>, <code>calc</code></td>
+</tr>
+<tr>
+<td>#E8, #F0, #F8</td>
+<td>драйверы</td>
+<td><code>EXT_mART</code>, <code>esc</code>, <code>TASi_FLP</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Разобранные заголовки всех каналов — комментарии в <code>src/BOOT/FLOPPY/is_dos.sys.asm</code>.</p>
+<h2 id="210-снимок-что-в-нём-живое-а-что-остатки">2.10. Снимок: что в нём «живое», а что остатки</h2>
+<p><code>is_dos.sys</code> — снимок памяти, сохранённый <code>sv.com</code> <strong>04.11.2005</strong> (системная дата #FAF0 = #3364, дата файла)
+из каталога <code>BOOT\FLOPPY</code> (дескриптор текущего файла #FC61 = <code>is_dos.sys</code>, текущий каталог <code>FLOPPY</code>)
+<strong>[Д]</strong>. Остатками, а не частью системы, являются:</p>
+<ul>
+<li>#D9D9–#DA5C — содержимое кэша на момент сохранения;</li>
+<li>#DCBE–#E22C — свободная часть области каналов;</li>
+<li>стек #FEB0–#FFB1;</li>
+<li>запись уровня 7 в <code>APWR</code> = #7E36 — адрес в памяти программ (уровни 5 и 6 = 0); что там было при
+сохранении, не установлено (<strong>вывод</strong>: таблица временно установленного уровня, например редактора).</li>
+</ul>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

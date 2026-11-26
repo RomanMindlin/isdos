@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Коды ошибок iS-DOS — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Classic 4.0</a> / 7. Коды ошибок iS-DOS</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Classic 4.0 · 1995</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система iS-DOS</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы iS-DOS</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя iS-DOS</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста iS-DOS</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a class="cur" href="07-kody-oshibok.html">7. Коды ошибок iS-DOS</a></li><li><a href="08-katalog-diska.html">8. Каталог диска ISDBASE1</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке iS-DOS</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#71-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BD%D1%8B%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8">7.1. Системные ошибки</a></li><li class="l3"><a href="#%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D1%87%D0%B8%D1%81%D0%B5%D0%BB">Преобразование чисел</a></li><li class="l3"><a href="#%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80-sys_drivblk">Дисковый драйвер (sys_driv.blk)</a></li><li class="l3"><a href="#%D1%83%D1%82%D0%B8%D0%BB%D0%B8%D1%82%D1%8B">Утилиты</a></li><li class="l3"><a href="#%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9-%D0%B2%D0%B8%D1%80%D1%82%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9-%D0%B4%D0%B8%D1%81%D0%BA">Электронный (виртуальный) диск</a></li><li class="l3"><a href="#%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F-%D1%81%D0%BB%D1%83%D0%B6%D0%B1%D0%B0">Файловая служба</a></li><li class="l3"><a href="#%D0%BF%D0%B5%D1%80%D0%B5%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2-swkey-1a-swtyp-1b-swblk-1c-ldnew-1d">Переключение устройств (swkey #1A, swtyp #1B, swblk #1C, ldnew #1D)</a></li><li class="l3"><a href="#%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D1%8B">Каналы</a></li><li class="l3"><a href="#%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D1%83%D1%80%D0%BE%D0%B2%D0%BD%D0%B5%D0%B9-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%D0%BE%D0%B2-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2-setcom">Установка уровней, драйверов, устройств (set.com)</a></li><li class="l3"><a href="#%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D1%8C-%D1%81%D1%82%D1%80%D0%BE%D0%BA-prstr--tystr--xystr">Печать строк (prstr / tystr / xystr)</a></li><li class="l3"><a href="#%D0%B1%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D0%B4%D1%83%D1%80%D1%8B">Блочные процедуры</a></li><li class="l2"><a href="#72-%D0%BA%D0%BE%D0%B4%D1%8B-%D0%B7%D0%B0%D0%B2%D0%B5%D1%80%D1%88%D0%B5%D0%BD%D0%B8%D1%8F-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC">7.2. Коды завершения программ</a></li><li class="l2"><a href="#73-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8-%D0%B0%D1%81%D1%81%D0%B5%D0%BC%D0%B1%D0%BB%D0%B5%D1%80%D0%B0-is-assembler">7.3. Ошибки ассемблера IS-ASSEMBLER</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="7-коды-ошибок-is-dos">7. Коды ошибок iS-DOS</h1>
+<p>Системная функция сообщает об ошибке флагом <strong>CY</strong> и кодом в регистре <strong>A</strong>. Программа, завершившаяся
+с CY = 1, передаёт код оболочке, и та показывает окно <code>Error No: NN</code>. Таблица — по приложению 19
+«Руководства программиста» <strong>[РП]</strong>; в скобках указаны функции и программы, которые выдают ошибку.</p>
+<h2 id="71-системные-ошибки">7.1. Системные ошибки</h2>
+<h3 id="преобразование-чисел">Преобразование чисел</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Код</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>нецифровой символ (<code>a_d</code> #7D)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>переполнение числа (<code>a_d</code>) или буфера (<code>d_a</code> #7C)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="дисковый-драйвер-sys_drivblk">Дисковый драйвер (sys_driv.blk)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Код</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>нет диска</td>
+</tr>
+<tr>
+<td>7</td>
+<td>ошибка диска (сектор не прочитан/не записан)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>диск не iS-DOS (<code>binit</code> #0F)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>несоответствие диска и дисковода (<code>binit</code>)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>BREAK (нажаты CS+SPACE)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="утилиты">Утилиты</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Код</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>22</td>
+<td>неверная таблица (<code>junc</code>)</td>
+</tr>
+<tr>
+<td>23</td>
+<td>неверный ключ</td>
+</tr>
+<tr>
+<td>28</td>
+<td>драйвер принтера не установлен (<code>lp_init</code>)</td>
+</tr>
+<tr>
+<td>31</td>
+<td>запрещённое имя файла (<code>fncor</code> #50)</td>
+</tr>
+<tr>
+<td>33</td>
+<td>неверное имя устройства (<code>mkdir</code>)</td>
+</tr>
+<tr>
+<td>34</td>
+<td>неверный размер устройства (<code>device</code>)</td>
+</tr>
+<tr>
+<td>36</td>
+<td>синтаксическая ошибка (<code>set</code>)</td>
+</tr>
+<tr>
+<td>37</td>
+<td>нет резидентной задачи (<code>exebat</code> #44, <code>run</code> #48, <code>fndev</code> #51, <code>opres</code> #52, <code>exeres</code> #53)</td>
+</tr>
+<tr>
+<td>39</td>
+<td>при удалении фоновой задачи её нет в цепочке (<code>l_im2</code> #1E)</td>
+</tr>
+<tr>
+<td>50</td>
+<td>неверное имя текстового файла для <code>cnfg</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="электронный-виртуальный-диск">Электронный (виртуальный) диск</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Код</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>61</td>
+<td>блок не найден</td>
+</tr>
+<tr>
+<td>62</td>
+<td>реальное число модифицированных блоков не совпадает с QNMOD (<code>flush</code> #02, <code>modo</code> #2E)</td>
+</tr>
+<tr>
+<td>63</td>
+<td>сектор защищён</td>
+</tr>
+<tr>
+<td>64</td>
+<td>диск защищён</td>
+</tr>
+<tr>
+<td>65</td>
+<td>на диске нет места</td>
+</tr>
+<tr>
+<td>66</td>
+<td>чтение запрещено</td>
+</tr>
+<tr>
+<td>67</td>
+<td>запись запрещена</td>
+</tr>
+<tr>
+<td>70</td>
+<td>попытка записи в режиме просмотра</td>
+</tr>
+<tr>
+<td>71</td>
+<td>неверное значение указателя</td>
+</tr>
+<tr>
+<td>72</td>
+<td>строка длиннее 255</td>
+</tr>
+<tr>
+<td>79</td>
+<td>неверное имя устройства в командах L_S, L_Q, L_T</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="файловая-служба">Файловая служба</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Код</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80</td>
+<td>слишком большой номер файла (<code>opnum</code>, <code>putf</code>, <code>gname</code>)</td>
+</tr>
+<tr>
+<td>81</td>
+<td>файл не найден (<code>find</code> #34, <code>fopen</code> #25)</td>
+</tr>
+<tr>
+<td>82</td>
+<td>файл уже существует (<code>crfil</code> #23)</td>
+</tr>
+<tr>
+<td>83</td>
+<td>удаляемый каталог не пуст (<code>erfil</code>, <code>erf_</code>)</td>
+</tr>
+<tr>
+<td>84</td>
+<td>каталог заполнен — 127 файлов (<code>erfil</code>, <code>crf_</code> #3B)</td>
+</tr>
+<tr>
+<td>85</td>
+<td>неверный блок дескриптора сегментов</td>
+</tr>
+<tr>
+<td>86</td>
+<td>нет каталога (<code>fopen</code>, <code>openl</code> #21)</td>
+</tr>
+<tr>
+<td>87</td>
+<td>нет устройства (<code>open</code> #20)</td>
+</tr>
+<tr>
+<td>88</td>
+<td>файл уже удалён (<code>erfil</code> #24)</td>
+</tr>
+<tr>
+<td>89</td>
+<td>файл защищён от удаления</td>
+</tr>
+<tr>
+<td>92</td>
+<td>на диске нет непрерывного свободного места (<code>distr</code> #38, <code>crfil</code>, <code>fadd</code>, <code>eadd</code>)</td>
+</tr>
+<tr>
+<td>93</td>
+<td>попытка освободить блоки за концом диска (<code>free</code> #3F)</td>
+</tr>
+<tr>
+<td>94</td>
+<td>переполнение дескриптора сегментов — 85 сегментов (<code>fadd</code>, <code>fcut</code>, <code>eadd</code>)</td>
+</tr>
+<tr>
+<td>98</td>
+<td>нет такой функции <code>panel</code> (#6A)</td>
+</tr>
+<tr>
+<td>99</td>
+<td>несовпадение номера блока в заголовке блока при модификации (виртуальный диск)</td>
+</tr>
+<tr>
+<td>100</td>
+<td>конец файла по длине в байтах (<code>rpart</code>, <code>wpart</code>)</td>
+</tr>
+<tr>
+<td>101</td>
+<td>конец файла в блоках (<code>qrvbl</code>, <code>rifle</code>, <code>wifle</code>, <code>rvblk</code>, <code>wvblk</code>)</td>
+</tr>
+<tr>
+<td>102</td>
+<td>файл непрерывный (<code>fadd</code>, <code>fcut</code>, <code>eadd</code>)</td>
+</tr>
+<tr>
+<td>103</td>
+<td>добавление или удаление нулевой длины (<code>fadd</code>, <code>fcut</code>, <code>eadd</code>, <code>ecut</code>)</td>
+</tr>
+<tr>
+<td>104</td>
+<td>удаляемый фрагмент длиннее файла (<code>fcut</code>, <code>ecut</code>)</td>
+</tr>
+<tr>
+<td>105</td>
+<td>непрерывный каталог не может расти (<code>crfil</code>, <code>crf_</code>)</td>
+</tr>
+<tr>
+<td>106</td>
+<td>файл не открыт (<code>qrvbl</code>, <code>rpart</code>, <code>wpart</code>, <code>rifle</code>)</td>
+</tr>
+<tr>
+<td>107</td>
+<td>битовая карта нулевого размера (ошибка открытия устройства)</td>
+</tr>
+<tr>
+<td>108</td>
+<td>файл в начале устройства (номер блока меньше 3)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="переключение-устройств-swkey-1a-swtyp-1b-swblk-1c-ldnew-1d">Переключение устройств (swkey #1A, swtyp #1B, swblk #1C, ldnew #1D)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Код</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>121</td>
+<td>нет устройства</td>
+</tr>
+<tr>
+<td>122</td>
+<td>нет драйвера для этого устройства</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="каналы">Каналы</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Код</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>124</td>
+<td>нарушена структура области каналов</td>
+</tr>
+<tr>
+<td>125</td>
+<td>нет канала (<code>stchn</code> #16, <code>delchn</code> #17)</td>
+</tr>
+<tr>
+<td>126</td>
+<td>канал уже существует (<code>crchn</code> #18)</td>
+</tr>
+<tr>
+<td>127</td>
+<td>неверная длина (<code>crchn</code>)</td>
+</tr>
+<tr>
+<td>128</td>
+<td>нет места для канала (<code>crchn</code>, <code>newchn</code> #19)</td>
+</tr>
+<tr>
+<td>129</td>
+<td>нет свободного номера (<code>newchn</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="установка-уровней-драйверов-устройств-setcom">Установка уровней, драйверов, устройств (set.com)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Код</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>130</td>
+<td>недостаточно памяти (<code>set</code>, <code>exebat</code>, <code>run</code>, <code>creat</code>)</td>
+</tr>
+<tr>
+<td>131</td>
+<td>нет драйвера</td>
+</tr>
+<tr>
+<td>132</td>
+<td>попытка установить 9-й драйвер</td>
+</tr>
+<tr>
+<td>133</td>
+<td>попытка установить 9-е устройство этого типа</td>
+</tr>
+<tr>
+<td>135</td>
+<td>неверная установка уровня</td>
+</tr>
+<tr>
+<td>138</td>
+<td>ошибка в рекурсивной цепочке — неверный номер канала (<code>rcdel</code> #4D)</td>
+</tr>
+<tr>
+<td>139</td>
+<td>командная строка слишком длинная (<code>pcom</code> #49)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="печать-строк-prstr--tystr--xystr">Печать строк (prstr / tystr / xystr)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Код</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>140</td>
+<td>нет имени в массиве</td>
+</tr>
+<tr>
+<td>141</td>
+<td>нет строки в тексте</td>
+</tr>
+<tr>
+<td>142</td>
+<td>нарушена структура рабочей области</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="блочные-процедуры">Блочные процедуры</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Код</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>160</td>
+<td>попытка удалить 0 блоков</td>
+</tr>
+<tr>
+<td>161</td>
+<td>попытка добавить 0 блоков</td>
+</tr>
+<tr>
+<td>162</td>
+<td>попытка выделить 0 блоков (<code>distr</code>)</td>
+</tr>
+<tr>
+<td>163</td>
+<td>попытка освободить 0 блоков (<code>free</code>)</td>
+</tr>
+<tr>
+<td>164</td>
+<td>попытка освободить блок с номером меньше 6 (<code>free</code>, <code>erfil</code>)</td>
+</tr>
+<tr>
+<td>170</td>
+<td>чтение/запись 0 байт (<code>rpart</code>, <code>wpart</code>)</td>
+</tr>
+<tr>
+<td>171</td>
+<td>чтение файла запрещено (<code>qrvbl</code>, <code>rpart</code>, <code>wpart</code>)</td>
+</tr>
+<tr>
+<td>172</td>
+<td>запись в файл запрещена (<code>wpart</code>)</td>
+</tr>
+<tr>
+<td>222</td>
+<td>несистемный диск (загрузочный код блока 0)</td>
+</tr>
+<tr>
+<td>226</td>
+<td>неизвестная версия TR-DOS</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ошибки принтера: 150, 151 (функция <code>type</code> #0A при выводе на принтер).</p>
+<h2 id="72-коды-завершения-программ">7.2. Коды завершения программ</h2>
+<p>Коды команд оболочки #F0–#FB (возврат с CY=0, Z=1) описаны в разделе <a href="04-rukovodstvo-programmista.html#45-%D0%B7%D0%B0%D0%B2%D0%B5%D1%80%D1%88%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B">4.5</a>.</p>
+<h2 id="73-ошибки-ассемблера-is-assembler">7.3. Ошибки ассемблера IS-ASSEMBLER</h2>
+<p><strong>Ошибки запуска</strong> (ассемблер прекращает работу и возвращает код в iS-DOS):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Код</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>23</td>
+<td>неизвестный ключ в командной строке</td>
+</tr>
+<tr>
+<td>31</td>
+<td>нет или неверное имя входного файла (или задана маска)</td>
+</tr>
+<tr>
+<td>51</td>
+<td>файл as.com повреждён</td>
+</tr>
+<tr>
+<td>130</td>
+<td>недостаточно памяти</td>
+</tr>
+<tr>
+<td>131</td>
+<td>драйвер принтера не установлен (листинг на принтер)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ошибки ассемблирования</strong> (в листинге <code>Error*n</code>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Код</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>неизвестная мнемоника</td>
+</tr>
+<tr>
+<td>4</td>
+<td>метка или константа определена повторно</td>
+</tr>
+<tr>
+<td>5</td>
+<td>недопустимый символ ASCII в выражении</td>
+</tr>
+<tr>
+<td>7</td>
+<td>недопустимый символ в поле метки или операции</td>
+</tr>
+<tr>
+<td>9</td>
+<td>недопустимое использование регистров Z80</td>
+</tr>
+<tr>
+<td>10</td>
+<td>значение вне допустимого диапазона (заменяется на 0)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>EQU ссылается на неопределённое имя</td>
+</tr>
+<tr>
+<td>14</td>
+<td>деление на ноль (результат +1/-1)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>переполнение при умножении</td>
+</tr>
+<tr>
+<td>20</td>
+<td>метка начинается с цифры</td>
+</tr>
+<tr>
+<td>21</td>
+<td>неверное использование <code>:</code></td>
+</tr>
+<tr>
+<td>22</td>
+<td>русские буквы запрещены (ключ /-rus или .NRUS)</td>
+</tr>
+<tr>
+<td>23</td>
+<td>неизвестная директива листинга</td>
+</tr>
+<tr>
+<td>24</td>
+<td>мнемоника зарезервирована для регистра или команды листинга</td>
+</tr>
+<tr>
+<td>25</td>
+<td>нецифровой символ в числе</td>
+</tr>
+<tr>
+<td>26</td>
+<td>неверная конструкция <code>*</code> или <code>**</code></td>
+</tr>
+<tr>
+<td>27</td>
+<td>недопустимая операция степени</td>
+</tr>
+<tr>
+<td>28</td>
+<td>лишняя запятая</td>
+</tr>
+<tr>
+<td>29</td>
+<td>нет операнда</td>
+</tr>
+<tr>
+<td>30</td>
+<td>операнд там, где он не допускается</td>
+</tr>
+<tr>
+<td>31</td>
+<td>операнды не подходят к мнемонике</td>
+</tr>
+<tr>
+<td>32</td>
+<td>больше 52 аргументов директивы</td>
+</tr>
+<tr>
+<td>33</td>
+<td>неверное выражение</td>
+</tr>
+<tr>
+<td>40</td>
+<td>переполнение буфера калькулятора (больше 64 операций)</td>
+</tr>
+<tr>
+<td>41</td>
+<td>переполнение буфера ссылок EQU (больше 55)</td>
+</tr>
+<tr>
+<td>42</td>
+<td>неабсолютное значение там, где нужно абсолютное (ORG, DEFS, .CODE, .EMPTY)</td>
+</tr>
+<tr>
+<td>43</td>
+<td>недопустимый аргумент <code>2~</code></td>
+</tr>
+<tr>
+<td>44</td>
+<td>переполнение буфера чисел</td>
+</tr>
+<tr>
+<td>45</td>
+<td>запрещённая ссылка EQU на себя</td>
+</tr>
+<tr>
+<td>50</td>
+<td>значение усечено или не определено, заменено 0 (предупреждение)</td>
+</tr>
+<tr>
+<td>51</td>
+<td>переполнение двухбайтного числа (предупреждение)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ошибки 10, 14, 15, 50, 51 несущественные: они не останавливают создание объектного модуля.</p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

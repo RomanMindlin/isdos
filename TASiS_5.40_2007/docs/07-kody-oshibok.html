@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Коды ошибок — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">OS TASiS 5.40</a> / 7. Коды ошибок</span></header>
+<div class="wrap">
+<nav class="side"><h2>OS TASiS 5.40 · 2007</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a class="cur" href="07-kody-oshibok.html">7. Коды ошибок</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «tasis540.fdi»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#71-%D1%81%D0%BF%D0%B8%D1%81%D0%BE%D0%BA-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2">7.1. Список кодов</a></li><li class="l2"><a href="#72-%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D1%8F">7.2. Сообщения</a></li><li class="l2"><a href="#73-%D0%BA%D0%BE%D0%B4%D1%8B-%D0%B2%D1%8B%D1%85%D0%BE%D0%B4%D0%B0-%D0%B2-%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D1%83">7.3. Коды выхода в оболочку</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="7-коды-ошибок">7. Коды ошибок</h1>
+<p>Функция <code>RST #10</code> сообщает об ошибке флагом CY с кодом в A; программа, вернувшая CY в оболочку, вызывает
+окно «Error No: A». Список ниже — <code>HELP/error.txt</code> этого диска (копия приложения 19 к описанию рестартов) <strong>[Ф]</strong>, плюс
+новый код TASiS <strong>97</strong> <strong>[Ф os_tasis.txt][Д]</strong>.</p>
+<h2 id="71-список-кодов">7.1. Список кодов</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Код</th>
+<th>Значение</th>
+<th>Где возникает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>нецифровой символ</td>
+<td><code>a_d</code> #7D</td>
+</tr>
+<tr>
+<td>1</td>
+<td>переполнение числа или буфера</td>
+<td><code>a_d</code>, <code>d_a</code> #7C</td>
+</tr>
+<tr>
+<td>6</td>
+<td>нет диска</td>
+<td>драйвер</td>
+</tr>
+<tr>
+<td>7</td>
+<td>ошибка на диске (сектор не читается/не пишется)</td>
+<td>драйвер</td>
+</tr>
+<tr>
+<td>9</td>
+<td>не iS-DOS-диск</td>
+<td><code>binit</code> #0F</td>
+</tr>
+<tr>
+<td>10</td>
+<td>несоответствие диска и дисковода</td>
+<td><code>binit</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>не TR-DOS-диск</td>
+<td><code>tr-dos.blk</code></td>
+</tr>
+<tr>
+<td>20</td>
+<td>BREAK — операция прервана</td>
+<td>драйвер</td>
+</tr>
+<tr>
+<td>22, 23</td>
+<td>неверная таблица / ключ</td>
+<td><code>junc.com</code></td>
+</tr>
+<tr>
+<td>28</td>
+<td>драйвер принтера не установлен</td>
+<td><code>inilp+.com</code></td>
+</tr>
+<tr>
+<td>31</td>
+<td>запрещённое имя файла</td>
+<td><code>fncor</code> #50</td>
+</tr>
+<tr>
+<td>36</td>
+<td>синтаксическая ошибка</td>
+<td><code>set.com</code></td>
+</tr>
+<tr>
+<td>37</td>
+<td>нет резидентной задачи</td>
+<td><code>exebat</code>, <code>run</code>, <code>fndev</code>, <code>opres</code>, <code>exeres</code></td>
+</tr>
+<tr>
+<td>39</td>
+<td>фоновой задачи нет (при удалении)</td>
+<td><code>l_im2</code> #1E</td>
+</tr>
+<tr>
+<td>50</td>
+<td>неверное имя текстового файла</td>
+<td><code>cnfg.com</code></td>
+</tr>
+<tr>
+<td>61</td>
+<td>блок не найден</td>
+<td>кэш</td>
+</tr>
+<tr>
+<td>62</td>
+<td>число модифицированных блоков ≠ <code>QNMOD</code></td>
+<td><code>flush</code>, <code>modo</code></td>
+</tr>
+<tr>
+<td>63, 64</td>
+<td>сектор / кэш защищён</td>
+<td>кэш</td>
+</tr>
+<tr>
+<td>65</td>
+<td>нет места в кэше</td>
+<td>кэш</td>
+</tr>
+<tr>
+<td>66, 67</td>
+<td>чтение / запись запрещены</td>
+<td>кэш, <code>read</code>/<code>write</code></td>
+</tr>
+<tr>
+<td>72</td>
+<td>строка длиннее 253</td>
+<td><code>edit.com</code></td>
+</tr>
+<tr>
+<td>79</td>
+<td>неверное имя устройства в L_S, L_Q, L_T</td>
+<td>COM</td>
+</tr>
+<tr>
+<td>80</td>
+<td>номер файла слишком велик</td>
+<td><code>opnum</code>, <code>putf</code>, <code>gname</code></td>
+</tr>
+<tr>
+<td>81</td>
+<td>файл не найден</td>
+<td><code>find</code>, <code>fopen</code></td>
+</tr>
+<tr>
+<td>82</td>
+<td>файл уже существует</td>
+<td><code>crfil</code></td>
+</tr>
+<tr>
+<td>83</td>
+<td>это каталог</td>
+<td><code>erfil</code></td>
+</tr>
+<tr>
+<td>84</td>
+<td>каталог полон</td>
+<td><code>crfil</code>, <code>crf_</code></td>
+</tr>
+<tr>
+<td>85</td>
+<td>плохой блок описателя сегментов</td>
+<td></td>
+</tr>
+<tr>
+<td>86</td>
+<td>нет каталога</td>
+<td><code>fopen</code>, <code>openl</code></td>
+</tr>
+<tr>
+<td>87</td>
+<td>нет устройства</td>
+<td><code>open</code></td>
+</tr>
+<tr>
+<td>88</td>
+<td>файл уже удалён</td>
+<td><code>erfil</code></td>
+</tr>
+<tr>
+<td>89</td>
+<td>файл защищён от удаления</td>
+<td><code>erfil</code>, <code>erf_</code></td>
+</tr>
+<tr>
+<td>92</td>
+<td>нет непрерывного места</td>
+<td><code>distr</code>, <code>crfil</code>, <code>fadd</code>, <code>eadd</code></td>
+</tr>
+<tr>
+<td>93</td>
+<td>освобождение блоков за концом диска</td>
+<td><code>free</code>, <code>erfil</code></td>
+</tr>
+<tr>
+<td>94</td>
+<td>больше 85 сегментов</td>
+<td><code>fadd</code>, <code>fcut</code>, <code>eadd</code></td>
+</tr>
+<tr>
+<td><strong>97</strong></td>
+<td><strong>TASiS: ошибка параметров функции</strong> (неверный код команды)</td>
+<td><code>wiri</code> #22, <code>wrp</code> #3A (#090A в ПЗУ-части), <code>set_pg</code> #7B (#F9D0, #FA0D в ОЗУ-части)</td>
+</tr>
+<tr>
+<td>98</td>
+<td>нет такой функции panel</td>
+<td><code>panel</code> #6A</td>
+</tr>
+<tr>
+<td>99</td>
+<td>номер блока в заголовке не совпадает</td>
+<td>кэш</td>
+</tr>
+<tr>
+<td>100</td>
+<td>конец файла по длине в байтах</td>
+<td><code>rpart</code>, <code>wpart</code></td>
+</tr>
+<tr>
+<td>101</td>
+<td>конец файла в блоках</td>
+<td><code>qrvbl</code>, <code>rifle</code>, <code>wifle</code>, <code>rvblk</code>, <code>wvblk</code></td>
+</tr>
+<tr>
+<td>102</td>
+<td>файл непрерывен</td>
+<td><code>fadd</code>, <code>fcut</code>, <code>eadd</code></td>
+</tr>
+<tr>
+<td>103</td>
+<td>нулевая длина</td>
+<td><code>fadd</code>, <code>fcut</code>, <code>eadd</code>, <code>ecut</code></td>
+</tr>
+<tr>
+<td>104</td>
+<td>удаляемый фрагмент длиннее файла</td>
+<td><code>fcut</code>, <code>ecut</code></td>
+</tr>
+<tr>
+<td>105</td>
+<td>непрерывный каталог не растёт</td>
+<td><code>crfil</code>, <code>crf_</code></td>
+</tr>
+<tr>
+<td>106</td>
+<td>файл не открыт</td>
+<td><code>qrvbl</code>, <code>rpart</code>, <code>wpart</code>, <code>rifle</code> …</td>
+</tr>
+<tr>
+<td>107</td>
+<td>битовая карта размера 0</td>
+<td><code>open</code></td>
+</tr>
+<tr>
+<td>108</td>
+<td>файл в начале устройства (блок &lt; 3)</td>
+<td><code>qrvbl</code>, <code>wpart</code>, <code>rifle</code> …</td>
+</tr>
+<tr>
+<td>121, 122</td>
+<td>нет устройства / драйвера</td>
+<td><code>swkey</code>, <code>swtyp</code>, <code>swblk</code>, <code>ldnew</code></td>
+</tr>
+<tr>
+<td>124</td>
+<td>неверная структура области каналов</td>
+<td>каналы</td>
+</tr>
+<tr>
+<td>125</td>
+<td>нет канала</td>
+<td><code>stchn</code>, <code>delchn</code></td>
+</tr>
+<tr>
+<td>126</td>
+<td>канал уже есть</td>
+<td><code>crchn</code></td>
+</tr>
+<tr>
+<td>127</td>
+<td>ошибочная длина</td>
+<td><code>crchn</code></td>
+</tr>
+<tr>
+<td>128</td>
+<td>нет места для канала</td>
+<td><code>crchn</code>, <code>newchn</code></td>
+</tr>
+<tr>
+<td>129</td>
+<td>нет свободного номера</td>
+<td><code>newchn</code></td>
+</tr>
+<tr>
+<td>130</td>
+<td>не хватает памяти</td>
+<td><code>set.com</code>, <code>exebat</code>, <code>run</code></td>
+</tr>
+<tr>
+<td>131–133, 135</td>
+<td>нет драйвера / 9-й драйвер / 9-е устройство / неправильная установка уровня</td>
+<td><code>set.com</code></td>
+</tr>
+<tr>
+<td>138</td>
+<td>ошибка в рекурсивной цепочке</td>
+<td><code>rcdel</code></td>
+</tr>
+<tr>
+<td>139</td>
+<td>слишком длинная командная строка</td>
+<td><code>pcom</code></td>
+</tr>
+<tr>
+<td>140–142</td>
+<td>нет имени / строки / ошибка рабочей области</td>
+<td><code>prstr</code>, <code>tystr</code>, <code>xystr</code></td>
+</tr>
+<tr>
+<td>150, 151</td>
+<td>печать прервана / принтер не готов</td>
+<td><code>*.lpr</code></td>
+</tr>
+<tr>
+<td>160–164</td>
+<td>0 блоков при удалении/добавлении/занятии/освобождении; освобождение блока &lt; 6</td>
+<td>блоки</td>
+</tr>
+<tr>
+<td>170</td>
+<td>чтение/запись 0 байт</td>
+<td><code>rpart</code>, <code>wpart</code></td>
+</tr>
+<tr>
+<td>171, 172</td>
+<td>чтение / запись в файл запрещены</td>
+<td><code>qrvbl</code>, <code>rpart</code>, <code>wpart</code></td>
+</tr>
+<tr>
+<td>222</td>
+<td>незагрузочный диск</td>
+<td></td>
+</tr>
+<tr>
+<td>223</td>
+<td>неверный уровень вложенности каталога при печати панели</td>
+<td><code>panel</code></td>
+</tr>
+<tr>
+<td>226</td>
+<td>неизвестная версия TR-DOS</td>
+<td></td>
+</tr>
+<tr>
+<td>250</td>
+<td>неверная контрольная сумма <code>.com</code></td>
+<td><code>run</code>, <code>exebat</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Код 97 в <code>error.txt</code> не внесён — он описан только в <code>os_tasis.txt</code> (v5.40) <strong>[Ф]</strong>; в коде он есть <strong>[Д]</strong>.
+Автор советует использовать его для проверки наличия функций TASiS (раздел 4.8).</p>
+<h2 id="72-сообщения">7.2. Сообщения</h2>
+<p>Тексты окна ошибки устройства находятся в ОЗУ-части (#F6E5…: «INSERT DEVICE», «Error No:», «No Disk !
+Retry &lt;R&gt; Abort &lt;A&gt; Track: … Sector:», «Retry Abort Ignore ?», «Insert Disk Please..») и в ПЗУ-части
+(#10BF: «No Disk !», «Read Only!», «..BREAK..») <strong>[Д]</strong>. Обработчик ошибок устройств <code>ERDEV</code> — #08B0 в
+ПЗУ-части; на время окна он ставит системный экран (<code>sysscr</code>) <strong>[Д][Ф]</strong>.</p>
+<h2 id="73-коды-выхода-в-оболочку">7.3. Коды выхода в оболочку</h2>
+<p>Без изменений по сравнению с iS-DOS: CY = 0, Z = 1, A = #F0…#FB — команды оболочке (#F4 — перерисовать
+всё, #F6/#F7 — пересоздать кэш и т. д.), прочие A — коды клавиш, обрабатываемые по <code>SHELL\extkey.txt</code>
+<strong>[РС]</strong>. Полная таблица — <code>../CLAUDE.md</code>, «Program exit».</p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

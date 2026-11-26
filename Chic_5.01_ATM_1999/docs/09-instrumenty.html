@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. Инструменты: извлечение, дизассемблирование, сборка — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Chic 5.01 для ATM</a> / 9. Инструменты: извлечение, дизассемблирование, сборка</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Chic 5.01 для ATM · 1999</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «chic_501.fdi»</a></li><li><a class="cur" href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#91-%D0%BA%D0%BE%D0%BD%D0%B2%D0%B5%D0%B9%D0%B5%D1%80">9.1. Конвейер</a></li><li class="l2"><a href="#92-%D1%84%D0%B0%D0%B9%D0%BB%D1%8B">9.2. Файлы</a></li><li class="l2"><a href="#93-%D0%BF%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B8-hintspy">9.3. Подсказки (hints.py)</a></li><li class="l2"><a href="#94-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D1%8B">9.4. Результаты</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="9-инструменты-извлечение-дизассемблирование-сборка">9. Инструменты: извлечение, дизассемблирование, сборка</h1>
+<p>Инструменты взяты из проекта <code>../Classic_3.2_1993/tools</code> (он, в свою очередь, развивает инструменты
+<code>../Classic_2000_2000</code> и <code>../Classic_4.0_1995</code>) и доработаны для Chic. Все скрипты запускаются как
+<code>python3 -I</code> и не исполняют код с диска.</p>
+<h2 id="91-конвейер">9.1. Конвейер</h2>
+<pre><code>make extract    # chic_501.fdi -&gt; CHIC/files/ (дерево каталогов), CHIC/catalog.txt, CHIC/manifest.json
+                # + проверки файловой системы (fs_check.py)
+make sources    # extract + генерация src/**/*.asm и src/coverage.txt (ПЕРЕЗАПИСЫВАЕТ src/)
+make verify     # сборка всех src/**/*.asm sjasmplus'ом в build/ и побайтное сравнение: 190/190
+make selftest   # декодер Z80 против sjasmplus (все коды команд)
+make version    # дата версии ядра, Classic/Chic, машина (tools/kernel_version.py CHIC/files)
+make strings    # strings.txt: строки из двоичных файлов, байты кода и шрифты пропущены
+make docs       # разделы 05 и 08 документации
+make check      # ссылки файлов настройки на отсутствующие программы; ссылки в документации
+</code></pre>
+<p>Требуются Python 3 и sjasmplus.</p>
+<h2 id="92-файлы">9.2. Файлы</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools/fdi.py</code></td>
+<td>чтение контейнера FDI: дорожки, заголовки секторов, флаги</td>
+</tr>
+<tr>
+<td><code>tools/td0.py</code></td>
+<td>чтение Teledisk (для соседних образов; здесь не нужен)</td>
+</tr>
+<tr>
+<td><code>tools/isdos_extract.py</code></td>
+<td>линейный образ (секторы по возрастанию номера), разбор блока 0, битовой карты, каталогов, сегментов; извлечение</td>
+</tr>
+<tr>
+<td><code>tools/fs_check.py</code></td>
+<td>сверка битовой карты с файлами, пересечения, выход за диск</td>
+</tr>
+<tr>
+<td><code>tools/z80dis.py</code></td>
+<td>декодер Z80, включая недокументированные команды</td>
+</tr>
+<tr>
+<td><code>tools/selftest_z80dis.py</code></td>
+<td>самопроверка декодера через sjasmplus</td>
+</tr>
+<tr>
+<td><code>tools/isdis.py</code></td>
+<td>анализатор: трассировка от точек входа, вызовы <code>RST #10</code> с данными, таблицы переходов, списки перемещения, осторожный поиск кода в промежутках, фазы <code>DISP</code>, вывод <code>EQU</code> для адресов в других частях системы</td>
+</tr>
+<tr>
+<td><code>tools/gen_sources.py</code></td>
+<td>генератор исходных текстов; разворачивает таблицы функций ядра (<code>dispatch</code>) и каналы (<code>channels</code>)</td>
+</tr>
+<tr>
+<td><code>tools/hints.py</code></td>
+<td>всё знание о конкретных файлах (см. 9.3)</td>
+</tr>
+<tr>
+<td><code>tools/isdos_calls.py</code>, <code>isdos_calls_ru.py</code></td>
+<td>таблицы функций <code>RST #10</code> (англ./рус.)</td>
+</tr>
+<tr>
+<td><code>tools/modcmp.py</code></td>
+<td>сравнение модулей снимка ядра с файлами драйверов/резидентов после перемещения</td>
+</tr>
+<tr>
+<td><code>tools/pagemap.py</code></td>
+<td>карта покрытия кодом одного файла (по 128 байт на символ)</td>
+</tr>
+<tr>
+<td><code>tools/kmap.py</code></td>
+<td>сопоставление адресов двух ядер (difflib)</td>
+</tr>
+<tr>
+<td><code>tools/extract_strings.py</code></td>
+<td>строки (ASCII + CP866) из двоичных файлов</td>
+</tr>
+<tr>
+<td><code>tools/gen_docs.py</code></td>
+<td>разделы 05 и 08</td>
+</tr>
+<tr>
+<td><code>tools/check_refs.py</code>, <code>check_links.py</code></td>
+<td>проверки ссылок</td>
+</tr>
+<tr>
+<td><code>tools/build_verify.sh</code></td>
+<td>сборка и сравнение</td>
+</tr>
+<tr>
+<td><code>tools/kernel_version.py</code></td>
+<td>дата версии ядра (слово «вектор оболочки − 9»), Classic/Chic, машина Chic по описанию в <code>is_dos.rom</code> (раздел 4.9); <code>make version</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="93-подсказки-hintspy">9.3. Подсказки (hints.py)</h2>
+<p>Сгенерированные <code>.asm</code> руками не правятся: все уточнения записываются в <code>tools/hints.py</code>, затем
+<code>make sources &amp;&amp; make verify</code>. Ключи: <code>org</code>, <code>entries</code>, <code>data</code>, <code>words</code>, <code>names</code>, <code>comments</code>, <code>phases</code>
+(код, исполняемый по другому адресу → <code>DISP</code>), <code>doc</code>, <code>skip</code>, а также добавленные в этом проекте:</p>
+<ul>
+<li><code>equs</code> — имена адресов вне файла (<code>name EQU #addr</code> в начале текста, выводятся только используемые).
+ПЗУ-часть ядра получает так имена всех переменных ОЗУ-части, ОЗУ-часть — имена обработчиков функций
+в ПЗУ-части (<code>fn34_find EQU #2E77</code> и т. п.);</li>
+<li><code>raw</code> — диапазоны, выводимые только как <code>DB</code> (шрифты), без поиска строк и таблиц слов;</li>
+<li><code>nostrings</code> — диапазоны, пропускаемые <code>extract_strings.py</code>.</li>
+</ul>
+<p>Таблица функций Chic лежит в <code>is_dos.sys</code>, а обработчики — в <code>is_dos.rom</code>; <code>hints.py</code> при импорте читает
+таблицы из <code>CHIC/files/BOOT/FLOPPY/is_dos.sys</code> и строит из них точки входа и имена для <code>is_dos.rom</code>.
+Ошибка в <code>hints.py</code> останавливает генерацию (раньше она молча отключала все подсказки).</p>
+<h2 id="94-результаты">9.4. Результаты</h2>
+<ul>
+<li>190 исходных текстов, все собираются побайтно идентично (<code>make verify</code>).</li>
+<li>Покрытие кодом (<code>src/coverage.txt</code>): ПЗУ-часть ядра 69 % (из 16 Кб около 4 Кб — шрифты и заполнение
+#FF), ОЗУ-часть 38 % (большая часть — данные: каналы, буфер сектора, таблицы, рабочие области, стек).</li>
+<li>Низкое покрытие у <code>SHELL/exenew.com</code> (23 %): программа переносит части себя по другим адресам, фазы
+не размечены; на сборку это не влияет.</li>
+<li><code>strings.txt</code>: 1654 строки из 160 файлов.</li>
+</ul>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

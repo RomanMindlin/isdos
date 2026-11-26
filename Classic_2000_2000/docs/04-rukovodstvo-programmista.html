@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Руководство программиста iS-DOS — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Classic, рабочий диск</a> / 4. Руководство программиста iS-DOS</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Classic, рабочий диск · 2000</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a class="cur" href="04-rukovodstvo-programmista.html">4. Руководство программиста iS-DOS</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок iS-DOS</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «isdos-classic»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке</a></li><li><a href="11-otlichiya-ot-classic45.html">11. Отличия от диска «IS-DOS v4_5 Base» (CLASSIC 4.5)</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#41-%D1%81%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B2%D0%B0-%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B8">4.1. Средства разработки</a></li><li class="l2"><a href="#42-%D1%82%D0%B8%D0%BF%D1%8B-%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D0%BD%D1%8F%D0%B5%D0%BC%D1%8B%D1%85-%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2">4.2. Типы исполняемых файлов</a></li><li class="l2"><a href="#43-%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B-com">4.3. Формат программы .COM</a></li><li class="l2"><a href="#44-%D0%B2%D1%8B%D0%B7%D0%BE%D0%B2-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BD%D1%8B%D1%85-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B9">4.4. Вызов системных функций</a></li><li class="l2"><a href="#45-%D0%B7%D0%B0%D0%B2%D0%B5%D1%80%D1%88%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B">4.5. Завершение программы</a></li><li class="l2"><a href="#46-%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D0%BE%D0%B9-%D1%81%D1%82%D1%80%D0%BE%D0%BA%D0%B8">4.6. Разбор командной строки</a></li><li class="l2"><a href="#47-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0-%D1%81-%D1%84%D0%B0%D0%B9%D0%BB%D0%B0%D0%BC%D0%B8">4.7. Работа с файлами</a></li><li class="l2"><a href="#48-%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D1%89%D0%B0%D0%B5%D0%BC%D1%8B%D0%B5-%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D0%B8">4.8. Перемещаемые модули</a></li><li class="l2"><a href="#49-%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B-res">4.9. Резидентные программы (.res)</a></li><li class="l2"><a href="#410-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%D1%8B">4.10. Драйверы</a></li><li class="l2"><a href="#411-%D0%BE%D0%B2%D0%B5%D1%80%D0%BB%D0%B5%D0%B8">4.11. Оверлеи</a></li><li class="l2"><a href="#412-%D0%BE%D0%BA%D0%BD%D0%B0-%D0%B8-%D0%BC%D0%B5%D0%BD%D1%8E">4.12. Окна и меню</a></li><li class="l2"><a href="#413-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B">4.13. Пример программы</a></li><li class="l2"><a href="#414-%D0%B0%D1%81%D1%81%D0%B5%D0%BC%D0%B1%D0%BB%D0%B5%D1%80-is-assembler-%D0%B8-%D0%BA%D0%BE%D0%BC%D0%BF%D0%BE%D0%BD%D0%BE%D0%B2%D1%89%D0%B8%D0%BA-link">4.14. Ассемблер IS-ASSEMBLER и компоновщик LINK</a></li><li class="l2"><a href="#415-%D0%BE%D1%82%D0%BB%D0%B0%D0%B4%D0%BA%D0%B0-%D0%B8-%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC">4.15. Отладка и исследование программ</a></li><li class="l2"><a href="#416-%D0%BE%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B">4.16. Определение версии системы</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="4-руководство-программиста-is-dos">4. Руководство программиста iS-DOS</h1>
+<p>Справочник функций — в разделе <a href="05-sistemnye-vyzovy.html">5</a>, форматы структур — в разделе
+<a href="06-sistemnye-struktury.html">6</a>, коды ошибок — в разделе <a href="07-kody-oshibok.html">7</a>.</p>
+<h2 id="41-средства-разработки">4.1. Средства разработки</h2>
+<p>Штатные средства фирмы Искра Софт (на этом диске ассемблера и компоновщика нет, но на них ссылаются его
+файлы: строки <code>asm:Q:AS\as /auto</code> и <code>obj:Q:AS\link /old /sym Q:AS\rst</code> в <code>extent.txt</code>) <strong>[Ф]</strong>:</p>
+<ul>
+<li><strong>IS-ASSEMBLER</strong> (<code>S:ASEMBLER\as.com</code>) — ассемблер Z80, совместимый с GENS4; создаёт объектный модуль <code>.obj</code>;</li>
+<li><strong>LINK</strong> (<code>S:ASEMBLER\link.com</code>) — компоновщик: собирает <code>.obj</code> в <code>.com</code>, <code>.res</code> или драйвер, назначает адрес;</li>
+<li><strong>UniColor</strong> (<code>S:UTILITY\unicolor.com</code>; на этом диске — <code>UTIL/УТИЛЬ/unicolor.com</code>) — настройка цветов готовой программы через блок <code>UnCo</code>.</li>
+</ul>
+<p>Исходные тексты на этом диске — только таблицы раскладок драйверов клавиатуры
+(<code>SERVICE/KEY/*/*.asm</code>, например <code>SERVICE/KEY/TT/tt_tb.asm</code>: таблица <code>TKMN</code> в синтаксисе IS-ASSEMBLER,
+строки в <code>|…|</code>). Пример командного файла сборки программы есть на диске ISDBASE1
+(<code>UPGRADE/ZX-NEXT/pcx+view.a+s</code>):</p>
+<pre><code>S:ASEMBLER\as.com pcx+view.as /obj Q:TEMP /sym Q:TEMP
+S:ASEMBLER\link.com Q:TEMP\pcx+view.obj /sym Q:TEMP /old
+S:UTILITY\unicolor.com pcx+view.ink pcx+view.com
+</code></pre>
+<p>Современная альтернатива — кросс-ассемблер <strong>sjasmplus</strong>. Все программы диска дизассемблированы
+в его синтаксисе (<code>src/</code>) и собираются побайтно идентично (раздел <a href="09-instrumenty.html">9</a>).</p>
+<h2 id="42-типы-исполняемых-файлов">4.2. Типы исполняемых файлов</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Тип</th>
+<th>Что это</th>
+<th>Как запускается</th>
+<th>Адрес</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.com</code></td>
+<td>программа</td>
+<td>ENTER в оболочке, командная строка, <code>run</code> (#48)</td>
+<td>из дескриптора файла (FLSA)</td>
+</tr>
+<tr>
+<td><code>.res</code></td>
+<td>резидентная программа (перемещаемый модуль)</td>
+<td>устанавливается <code>set</code>, вызывается <code>@имя</code> (<code>exeres</code> #53)</td>
+<td>назначает <code>set</code></td>
+</tr>
+<tr>
+<td><code>.blk</code></td>
+<td>блочный драйвер</td>
+<td>устанавливается <code>set</code></td>
+<td>назначает <code>set</code></td>
+</tr>
+<tr>
+<td><code>.key</code></td>
+<td>драйвер клавиатуры (ввода)</td>
+<td>устанавливается <code>set</code></td>
+<td>назначает <code>set</code></td>
+</tr>
+<tr>
+<td><code>.typ</code></td>
+<td>драйвер экрана (вывода)</td>
+<td>устанавливается <code>set</code></td>
+<td>назначает <code>set</code></td>
+</tr>
+<tr>
+<td><code>.lpr</code></td>
+<td>драйвер принтера (вывода)</td>
+<td>устанавливается <code>set</code></td>
+<td>назначает <code>set</code></td>
+</tr>
+<tr>
+<td><code>.ovr</code></td>
+<td>оверлей программы</td>
+<td>загружается своей программой</td>
+<td>фиксированный</td>
+</tr>
+<tr>
+<td><code>.bat</code></td>
+<td>командный файл</td>
+<td><code>exebat</code> (#44)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="43-формат-программы-com">4.3. Формат программы .COM</h2>
+<p>Файл <code>.com</code> — это образ памяти без служебного заголовка. Программа загружается по адресу
+<strong>FLSA</strong> из своего дескриптора в каталоге (поле +12), и управление передаётся на первый байт <strong>[Д]</strong>.
+Адрес назначается при компоновке (<code>link … /a адрес</code>).</p>
+<p>Адреса загрузки 127 программ <code>.com</code> на этом диске <strong>[Д]</strong>: #5DC0 — 69 программ, #61A8 — 14,
+#6000 — 5, #5E24 и #5EC4 — по 4, #5DC4, #5DC8, #5DFC — по 3, остальные — от #5B00 до #7ACC. Верхняя граница области пользователя — <code>Utop</code> (вектор конфигурации +3).</p>
+<p>Многие программы начинаются с перехода через блок данных (<code>JR</code> — 17 программ, <code>JP</code> — 15).
+В этом блоке часто лежит <strong>блок цветов UniColor</strong>:</p>
+<pre><code>        ORG 24000
+        JR  MAINPRO
+        DEFM &quot;UnCo&quot;          ; сигнатура блока UniColor
+        DEFB QUNICLR         ; число цветов
+UNICLR  DEFS QUNICLR         ; цвета, которые записывает unicolor.com
+MAINPRO ...
+</code></pre>
+<p>Программа читает свои цвета из <code>UNICLR</code>. Утилита <code>unicolor.com</code> меняет их в готовом файле,
+не пересобирая программу (у 23 программ этого диска есть такой блок в первых 16 байтах). Цвета настраиваются по файлу <code>.ink</code>.</p>
+<h2 id="44-вызов-системных-функций">4.4. Вызов системных функций</h2>
+<pre><code>        LD   C,#6C           ; номер функции str
+        LD   HL,TEXT         ; параметры
+        RST  #10             ; вызов системы
+        JR   C,ERROR         ; CY — ошибка, код в A
+</code></pre>
+<p>Правила:</p>
+<ul>
+<li>номер функции — в регистре C; старшие 3 бита — уровень, младшие 5 — функция;</li>
+<li>при ошибке функция устанавливает флаг <strong>CY</strong> и возвращает <strong>код ошибки в A</strong>;</li>
+<li>многие функции возвращают результаты в <strong>альтернативных регистрах</strong> (<code>HL'</code>, <code>DE'</code>, <code>BC'</code>);
+после вызова выполните <code>EXX</code>;</li>
+<li>функции сохраняют HL, DE, BC и IX и при успехе, и при ошибке; функции COM — все пары, кроме AF, кроме
+<code>exebat</code>/<code>run</code>/<code>exeres</code>/<code>swrun</code>, которые возвращаются прямо из запущенной программы <strong>[РС]</strong>;</li>
+<li>диспетчер не проверяет, установлен ли уровень: вызов функции уровня 5 или 6 (нулевая запись в
+<code>cf_APWR</code>) приводит к переходу по случайному адресу <strong>[Д]</strong> (справочник терминов <strong>[РС]</strong> обещает ошибку
+255, но в коде этого ядра такой проверки нет);</li>
+<li><code>RST #10</code> проходит через подпрограмму печати ПЗУ Spectrum и системный канал, поэтому работает
+только при включённой системе (CURCHL указывает на канал iS-DOS);</li>
+<li>систему можно вызвать и переходом <code>JP #0010</code> с подготовленными регистрами, например из
+процедуры, адрес возврата которой уже лежит в стеке. Пример из <code>UPGRADE/RAM/ram_load.as</code> (исходный текст с диска ISDBASE1):</li>
+</ul>
+<pre><code>SLSR    LD   IX,23900        ; буфер состояния
+        XOR  A               ; A=0 — сохранять в буфер IX
+        JP   16              ; C задан вызывающим: #36 pstat или #37 gstat
+</code></pre>
+<p>Частые вызовы:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Задача</th>
+<th>Функции</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>вывод текста</td>
+<td><code>typos</code> #0C (позиция), <code>type</code> #0A (символ), <code>str</code> #6C (строка до кода 13), <code>lnstr</code> #6D</td>
+</tr>
+<tr>
+<td>ввод с клавиатуры</td>
+<td><code>key</code> #07, <code>kwait</code> #08, <code>ktest</code> #09, <code>smbgt</code> #6E (редактор строки)</td>
+</tr>
+<tr>
+<td>окна и меню</td>
+<td><code>wt</code> #61, <code>lenwt</code> #67, <code>menu</code> #91, <code>cls</code> #73</td>
+</tr>
+<tr>
+<td>файлы</td>
+<td><code>find</code> #34, <code>fopen</code> #25, <code>rpart</code> #29, <code>wpart</code> #2A, <code>crfil</code> #23, <code>putf</code> #28, <code>erfil</code> #24</td>
+</tr>
+<tr>
+<td>командная строка</td>
+<td><code>opcat</code> #43, <code>comstr</code> #42, <code>gcom</code> #45, <code>a_d</code> #7D</td>
+</tr>
+<tr>
+<td>система</td>
+<td><code>g_cnfg</code> #10, <code>pstat</code> #36 / <code>gstat</code> #37, <code>run</code> #48</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="45-завершение-программы">4.5. Завершение программы</h2>
+<p>Программа возвращает управление оболочке командой <code>RET</code>. Значения флагов и регистра A
+задают, что делать дальше <strong>[РП]</strong>:</p>
+<ul>
+<li><strong>CY = 1</strong> — ошибка; оболочка выводит окно <code>Error No: A</code>;</li>
+<li><strong>CY = 0, Z = 1</strong> — A содержит код команды оболочки:</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>Имя</th>
+<th>Действие оболочки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#F0</td>
+<td>cvwpnl</td>
+<td>перерисовать текущую панель, курсор сохраняется</td>
+</tr>
+<tr>
+<td>#F1</td>
+<td>nvwpnl</td>
+<td>перерисовать панель, курсор в начало</td>
+</tr>
+<tr>
+<td>#F2</td>
+<td>cshel2</td>
+<td>как <code>shel2</code> (#82): перерисовать подсказку и обе панели, курсоры сохраняются</td>
+</tr>
+<tr>
+<td>#F3</td>
+<td>nshel2</td>
+<td>полный <code>shel2</code></td>
+</tr>
+<tr>
+<td>#F4</td>
+<td>cshell</td>
+<td>как <code>shell</code> (#81): очистить экран и перерисовать, курсоры сохраняются</td>
+</tr>
+<tr>
+<td>#F5</td>
+<td>nshell</td>
+<td>полный <code>shell</code></td>
+</tr>
+<tr>
+<td>#F6</td>
+<td>cshel0</td>
+<td>как <code>shel0</code> (#80): с пересозданием электронного диска (кэша), курсоры сохраняются</td>
+</tr>
+<tr>
+<td>#F7</td>
+<td>nshel0</td>
+<td>полный <code>shel0</code></td>
+</tr>
+<tr>
+<td>#F8</td>
+<td>panel</td>
+<td>перерисовать панель, отметки файлов сохраняются</td>
+</tr>
+<tr>
+<td>#FB</td>
+<td>new</td>
+<td>перерисовать панель с повторным открытием устройства</td>
+</tr>
+</tbody>
+</table></div>
+<p>Другое значение A при Z=1 обрабатывается как нажатие клавиши (<strong>[РС]</strong> прил. 16): встроенные команды —
+#00 <code>fcmon</code> (ничего), #06 / #07 выбор устройства правой/левой панели (CS+2 / CS+1), #08 / #09 и <code>o</code> / <code>p</code>
+курсор на левую/правую панель без открытия устройства, <code>O</code> / <code>P</code> — с открытием, #0D Enter (запуск файла,
+вход в каталог), #0E копирование панели на соседнюю (CS+SS), <code>6</code> просмотр по <code>extview.txt</code>, <code>7</code> mkdir,
+<code>8</code> главное меню, <code>h</code> печать по <code>extprint.txt</code>; остальные коды оболочка ищет в <code>S:SHELL\extkey.txt</code>.</p>
+<p>Каждой команде #F0–#FB соответствует значение pnCSR (раздел 6.14): «c…» сохраняют позиции курсора
+(%01110), «n…» сбрасывают (%01010), #F8 — %00110, #FB — %11010. Эти коды работают, только если программа
+вернулась прямо в оболочку; <code>exebat.com</code> (bat-файл) передаёт дальше лишь код ошибки при CY = 1. Выполнить
+команду и остаться в программе — <code>shsubr</code> (#8E); подготовить код перерисовки — <code>pnview</code> (#83: #F2, если
+обе панели показывают один каталог, иначе #F0).</p>
+<p>Стандартное окончание программы (так завершаются 37 программ диска):</p>
+<pre><code>        XOR  A               ; Z=1, CY=0
+        LD   A,#F2           ; LD не меняет флаги
+        RET                  ; в оболочку, перерисовать панели
+</code></pre>
+<p>Окончание с проверкой ошибки (<code>ram_load.as</code>, диск ISDBASE1):</p>
+<pre><code>START   CALL HEAD            ; основная работа, CY — ошибка
+        EI
+        RET  C               ; ошибка: код в A
+        LD   A,#F2
+        RET                  ; Z от последней операции HEAD
+</code></pre>
+<p>То же можно сделать функцией <code>shout</code> (#84) с кодом команды в A.</p>
+<h2 id="46-разбор-командной-строки">4.6. Разбор командной строки</h2>
+<p>Командная строка хранится во внутреннем буфере COM.SYS (128 байт). Получить её адрес —
+<code>gcom</code> (#45, результат в <code>HL'</code>). Разобрать путь и ключи — <code>opcat</code> (#43):</p>
+<ul>
+<li>открывает устройство и каталог из пути;</li>
+<li>при <strong>NC, Z, A=0</strong> возвращает в <code>HL'</code> 11-байтный шаблон имени (#FF — если имени нет);</li>
+<li>при <strong>A&gt;0</strong> возвращает в <code>HL'</code> позицию ключа <code>/</code>, A — символ после ключа;</li>
+<li>при <strong>CY</strong> — ошибка ввода-вывода.</li>
+</ul>
+<p>Перевести имя <code>name.ext</code> в 11-байтный дескриптор — <code>trans</code> (#46), обратно — <code>convr</code> (#4F).
+Числа из строки — <code>a_d</code> (#7D) с префиксами оснований <code>#</code>, <code>h</code>, <code>%</code>, <code>b</code>, <code>.</code>, <code>d</code>, <code>o</code>.</p>
+<p>Пример (по <code>wait.com</code>):</p>
+<pre><code>        LD   C,#43           ; opcat
+        RST  #10
+        JR   C,ERR
+        JR   NZ,…            ; ...
+        EXX                  ; HL — указатель на ключ
+        LD   A,(HL) : CP '/' ...
+</code></pre>
+<p>После разбора пути текущий каталог меняется. Функция <code>fmrst</code> (#41) восстанавливает прежнее окружение.</p>
+<h2 id="47-работа-с-файлами">4.7. Работа с файлами</h2>
+<p>Дескриптор текущего файла находится в векторе <code>bkfcb</code> (#35): адрес в <code>HL'</code>, поля FNAME, FTYPE,
+FSTAT, FLSA, FLENG, FSDBN… (раздел 6.6). Типичная последовательность чтения:</p>
+<pre><code>        LD   HL,NAME         ; 11 байт: имя (8) + тип (3), дополненные пробелами
+        LD   C,#34           ; find — найти и открыть файл
+        RST  #10
+        RET  C               ; 81 — нет файла
+        XOR  A
+        LD   H,A : LD L,A    ; A,HL = 0 — позиция в файле (24 бита)
+        LD   IX,BUFFER       ; куда читать
+        LD   DE,LENGTH       ; сколько байт
+        LD   C,#29           ; rpart
+        RST  #10
+        RET  C               ; 100 — конец файла
+</code></pre>
+<p>Запись: <code>crfil</code> (#23) — создать файл по дескриптору, <code>wpart</code> (#2A) — записать часть,
+<code>eadd</code> / <code>ecut</code> — изменить длину, <code>putf</code> (#28) — закрыть и сохранить дескриптор.
+Удаление — <code>erfil</code> (#24). Блочный доступ без кэша — <code>rifle</code> / <code>wifle</code>, через кэш — <code>rvblk</code> / <code>wvblk</code>.
+После записи вызовите <code>flush</code> (#02) или выйдите в оболочку с кодом, который сбрасывает кэш.</p>
+<p>Особенности файловой системы:</p>
+<ul>
+<li>в сегментированный файл можно вставлять и удалять блоки в середине (<code>fadd</code>, <code>fcut</code>);
+непрерывный файл — только укорачивать (ошибка 102);</li>
+<li>у сегментированного файла не более 85 сегментов (ошибка 94);</li>
+<li>в каталоге не более 127 файлов (ошибка 84).</li>
+</ul>
+<h2 id="48-перемещаемые-модули">4.8. Перемещаемые модули</h2>
+<p>Резиденты и драйверы — <strong>перемещаемые модули</strong>. Модуль собирается для произвольного адреса;
+за кодом и данными следует таблица перемещения <strong>[Д]</strong>:</p>
+<pre><code>        &lt;код и данные модуля&gt;
+        DEFW #FFFF           ; маркер таблицы перемещения
+        DEFW A1, A2, ...     ; адреса байтов, за которыми стоит абсолютный адрес
+        [DEFW 0]             ; конец таблицы (в файле — до конца файла)
+</code></pre>
+<p>Элемент таблицы <code>e</code> означает: слово по адресу <code>e+1</code> — абсолютный адрес внутри модуля. Обычно <code>e</code> —
+адрес кода команды (<code>CD</code> — CALL, <code>21</code> — LD HL,nn, <code>3A</code> — LD A,(nn)…); для команд с префиксом
+(<code>DD 21</code>, <code>ED 5B</code>) <code>e</code> указывает на второй байт кода. Если <code>e</code> указывает на данные, по <code>e+1</code> лежит
+адрес-указатель. При установке программа <code>set</code> (или функция <code>retrn</code> #39) прибавляет к каждому
+такому слову разницу между фактическим адресом и адресом сборки.</p>
+<p>Пример из ядра (модуль <code>mon.res</code>, загружен с #B2A2, таблица перемещения с #B4C1): первый элемент
+таблицы <code>#B2B3</code> указывает на байты <code>21 BA B3</code>, то есть на команду <code>LD HL,#B3BA</code>.
+Такие таблицы создаёт компоновщик LINK при ключе <code>/res</code>.</p>
+<h2 id="49-резидентные-программы-res">4.9. Резидентные программы (.res)</h2>
+<p>Заголовок резидента — 4 байта <strong>[Д]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Содержимое</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+0</td>
+<td>слово: адрес процедуры установки (0 — нет; по аналогии с драйверами)</td>
+</tr>
+<tr>
+<td>+2</td>
+<td>слово: адрес входа (0 — вход сразу за заголовком, +4)</td>
+</tr>
+<tr>
+<td>+4</td>
+<td>код</td>
+</tr>
+</tbody>
+</table></div>
+<p>После установки резидент описывается каналом #D8–#E7 (18 байт: устройство, каталог и номер файла,
+откуда загружен, адрес LSA, длина, имя). Вызов <code>@имя параметры</code> выполняет <code>exeres</code> (#53):
+он находит канал (<code>fndev</code> #51), берёт LSA и переходит по адресу входа. Резидент получает все
+регистры, кроме AF. Командную строку резидент разбирает так же, как программа (<code>opcat</code>).</p>
+<p><strong>Фоновые задачи</strong> подключаются к прерыванию IM 2 функцией <code>l_im2</code> (#1E): HL — адрес процедуры,
+A≠0 — добавить, A=0 — удалить. Перед процедурой нужно оставить 2 байта для связи цепочки.
+Так работают индикатор <code>RES/indi.res</code> (загружен в снимок ядра этого диска) и хранитель экрана
+<code>RES/RARE/st_4.res</code> («ST_4», запуск — <code>st_4.com</code>, например <code>st_4 /t1500</code> в <code>=30sec=.bat</code>) <strong>[Ф]</strong>.</p>
+<h2 id="410-драйверы">4.10. Драйверы</h2>
+<p>Тело драйвера начинается со стандартного вектора <strong>[РП]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Длина</th>
+<th>Поле</th>
+<th>Блочный драйвер (.blk)</th>
+<th>Драйвер ввода (.key)</th>
+<th>Драйвер вывода (.typ, .lpr)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+0</td>
+<td>2</td>
+<td>INSTL</td>
+<td>процедура установки (0 — нет)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>+2</td>
+<td>2</td>
+<td>вход 1</td>
+<td>BREAD — чтение</td>
+<td>key (TTYIN)</td>
+<td>PRCHR — вывод символа</td>
+</tr>
+<tr>
+<td>+4</td>
+<td>2</td>
+<td>вход 2</td>
+<td>BWRIT — запись</td>
+<td>kwait</td>
+<td>PRCPL — режим инверсии</td>
+</tr>
+<tr>
+<td>+6</td>
+<td>2</td>
+<td>вход 3</td>
+<td>BINIT — инициализация</td>
+<td>ktest</td>
+<td>PRAD — позиция печати</td>
+</tr>
+<tr>
+<td>+8</td>
+<td>8</td>
+<td>вектор состояния</td>
+<td>SCCSR, DRCSR, OFIM2, TPSYS, QRDWR, TMBUF…</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ядро копирует входы драйвера в вектор устройства (например, <code>jp BREAD</code> по адресу <code>blk_vector-9</code>),
+и функции <code>read</code>/<code>write</code>/<code>binit</code>, <code>key</code>/<code>kwait</code>/<code>ktest</code>, <code>type</code>/<code>tycpl</code>/<code>typos</code> переходят
+прямо в драйвер. Блочный драйвер получает те же регистры, что и функции #0D/#0E
+(B — число блоков, DE — номер блока, HL — адрес). При ошибке драйвер вызывает <code>erdrv</code> (#1F)
+с B = видом ошибки (0 — ошибка диска, D — дорожка, E — сектор; 1 — только чтение; 2 — нет диска; 3 — BREAK).</p>
+<p>Полное описание тела блочного драйвера (типы дисководов, таблица секторов, буфер) — в разделе 6.4.</p>
+<p>Примеры на этом диске: <code>SERVICE/BLK/ed128ram.blk</code>, <code>ed128-b.blk</code>, <code>atm2.blk</code>, <code>tur2_384.blk</code> (RAM-диски),
+<code>BOOT/LBA/NEMO/lba_m.blk</code>, <code>lba_s.blk</code> и <code>BOOT/LBA/ATM/lba_mc.blk</code>, <code>lba_sc.blk</code> (LBA-винчестер, master/slave),
+драйверы клавиатуры <code>SERVICE/KEY/*/*.key</code> (<code>tt</code>, <code>ttyin</code>, <code>tt_ext</code>, <code>tt+</code>, <code>tt_x+</code>), драйвер экрана
+<code>SERVICE/mtyp64.typ</code> (судя по имени и упакованному шрифту — 64 символа в строке; <strong>вывод</strong>), драйвер вывода
+<code>RES/RARE/window+.lpr</code> (назначение не разбиралось; в нём строка <code>SCROLL ?</code>; у него в каталоге адрес 1 —
+это не адрес загрузки: модули перемещаемые).</p>
+<h2 id="411-оверлеи">4.11. Оверлеи</h2>
+<p>Большие программы делятся на основную часть и оверлеи <code>.ovr</code>, которые загружаются по фиксированному
+адресу поверх друг друга. Пример: редактор <code>EDIT/edit+.com</code> и оверлеи <code>ed0+.ovr</code>…<code>ed7+.ovr</code>
+(адрес #6482). Оверлей вызывает подпрограммы основной программы по их абсолютным адресам.</p>
+<h2 id="412-окна-и-меню">4.12. Окна и меню</h2>
+<p><strong>Вектор окна</strong> (8 байт) передаётся в IX функциям WIND.SYS:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+0</td>
+<td>XCOOR</td>
+<td>X окна (знакоместа экрана, 1–32)</td>
+</tr>
+<tr>
+<td>+1</td>
+<td>YCOOR</td>
+<td>Y окна</td>
+</tr>
+<tr>
+<td>+2</td>
+<td>YSIZE</td>
+<td>высота</td>
+</tr>
+<tr>
+<td>+3</td>
+<td>XSIZE</td>
+<td>ширина</td>
+</tr>
+<tr>
+<td>+4</td>
+<td>ATTR</td>
+<td>атрибут цвета</td>
+</tr>
+<tr>
+<td>+5</td>
+<td>SHADE</td>
+<td>атрибут тени (бит 7 = 1 — без тени)</td>
+</tr>
+<tr>
+<td>+6</td>
+<td>Xcoor</td>
+<td>X начала текста (символы 42-колоночного шрифта, 1–42)</td>
+</tr>
+<tr>
+<td>+7</td>
+<td>Xsize</td>
+<td>ширина текста</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>        LD   IX,WINDOW
+        LD   A,2             ; двойная рамка
+        LD   C,#61           ; wt — нарисовать окно
+        RST  #10
+        LD   C,#66           ; adrwt — напечатать текст, идущий за вектором
+        RST  #10
+        ...
+WINDOW  DEFB 8,6,7,19,%00111000,%00000111,10,36
+        DEFM &quot; Hello, iS-DOS!&quot;
+        DEFB 13
+        DEFB 3               ; конец текста
+</code></pre>
+<p>Вид окна задаёт A функции <code>wt</code>: биты 6–0 = 0 — одинарная рамка, 2 — двойная, другое — без рамки; бит 7 = 1 —
+«прозрачное» окно (меняются только атрибуты, изображение под окном остаётся). Рамка занимает знакоместо
+8×8 по периметру, тень — полоса шириной в знакоместо справа и снизу (SHADE = #FF — без тени). X и ширина
+текста (+6, +7) — в знакоместах 6×8 и отсчитываются от края экрана: Xcoor = X·8/6 + левое поле
+<strong>[РС]</strong>. Что было под окном, не сохраняется.</p>
+<p><strong>Меню</strong> (<code>menu</code> #91, <strong>[РС]</strong>): IX — вектор окна; перед ним по отрицательным смещениям:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Длина</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−12</td>
+<td>1</td>
+<td>цвет курсора во время отработки Enter</td>
+</tr>
+<tr>
+<td>−11</td>
+<td>1</td>
+<td>управление: бит 0 — тип курсора (<code>avft</code>/<code>awtc</code>), бит 1 — новый стандарт вектора, бит 7 — вызывать процедуру −6 до/после ожидания клавиши</td>
+</tr>
+<tr>
+<td>−10</td>
+<td>1</td>
+<td>цвет курсора</td>
+</tr>
+<tr>
+<td>−9</td>
+<td>1</td>
+<td>позиция курсора (с 1)</td>
+</tr>
+<tr>
+<td>−8</td>
+<td>2</td>
+<td>процедура инициализации символьного массива (при входе и после выхода строковой функции с NZ, A=1)</td>
+</tr>
+<tr>
+<td>−6</td>
+<td>2</td>
+<td>процедура пользователя, вызываемая при нажатии любой клавиши</td>
+</tr>
+<tr>
+<td>−4</td>
+<td>2</td>
+<td>список «горячих» клавиш: по 3 байта — код клавиши, адрес процедуры (B = код клавиши); если старший байт адреса 0, младший — номер строки, клавиша работает как Enter на ней; 0 — списка нет</td>
+</tr>
+<tr>
+<td>−2</td>
+<td>2</td>
+<td>список адресов процедур Enter, по одному на строку (0 — ничего не делать)</td>
+</tr>
+<tr>
+<td>0</td>
+<td>8</td>
+<td>вектор окна</td>
+</tr>
+<tr>
+<td>+8</td>
+<td></td>
+<td>старый стандарт: массив CSR (по байту на строку: 0 — пропускать, 1 — останавливаться), затем текст; новый стандарт: +8 — адрес массива CSR − 1, +10 — адрес текста</td>
+</tr>
+</tbody>
+</table></div>
+<p>Процедура Enter возвращает Z — ничего не делать, NZ и A=255 — выйти из меню, NZ и A=1 — вызвать
+инициализацию. Процедура «горячей» клавиши, вернувшая Z, выполняет строку с номером A (0 — ничего).
+SS+A выходит из меню с A=255, NZ. Пример — <code>SHELL/gmen.com</code> (<code>src/SHELL/gmen.com.asm</code>).</p>
+<h2 id="413-пример-программы">4.13. Пример программы</h2>
+<pre><code>; hello.com — пример программы для iS-DOS (синтаксис sjasmplus)
+        OUTPUT &quot;hello.com&quot;
+        ORG  #5DC0
+
+START   LD   A,0
+        LD   C,#73           ; cls — очистить экран
+        RST  #10
+        LD   HL,#0A08        ; строка 10, колонка 8
+        LD   C,#0C           ; typos
+        RST  #10
+        LD   HL,MSG
+        LD   C,#6C           ; str — вывод строки до кода 13
+        RST  #10
+        LD   C,#07           ; key — ждать клавишу
+        RST  #10
+        XOR  A
+        LD   A,#F4           ; cshell: перерисовать экран оболочки
+        RET
+
+MSG     DEFM &quot;Hello from iS-DOS!&quot;
+        DEFB 13
+</code></pre>
+<p>Перед запуском запишите файл на диск iS-DOS (например, утилитой <code>from_msd</code> или в образ диска)
+и установите в дескрипторе адрес загрузки #5DC0.</p>
+<h2 id="414-ассемблер-is-assembler-и-компоновщик-link">4.14. Ассемблер IS-ASSEMBLER и компоновщик LINK</h2>
+<p>Сведения <strong>[РП]</strong> (гл. 1731–1735, 1749–1750).</p>
+<p><strong>Формат строки:</strong> <code>[метка:] [операция операнды] [; комментарий]</code>, длина строки до 256 символов.
+Метки — буквы, цифры (не первой), <code>. $ [ ] ~ _</code>, русские буквы. Числа — десятичные,
+<code>#</code> — шестнадцатеричные, <code>%</code> — двоичные. Операции: <code>+ - * /</code>, <code>&amp;</code> (И), <code>@</code> (ИЛИ), <code>!</code> (исключающее ИЛИ),
+<code>?</code> (остаток), <code>2~</code> (степень двойки).</p>
+<p><strong>Директивы:</strong> <code>ORG</code>, <code>EQU</code>, <code>DEFB</code>, <code>DEFW</code>, <code>DEFM</code>, <code>DEFS</code>, <code>IF / ELSE / END</code>, <code>ENT</code> (игнорируется),
+<code>.RUS+ / .RUS-</code>, <code>.CODE</code>, <code>.EMPTY</code>, <code>.HEAD</code>. Команды листинга: <code>*L+ / *L-</code>, <code>*IF</code>, <code>*A</code>, <code>*C</code>, <code>*N</code>, <code>*T</code>,
+<code>*H / *D / *O</code>, <code>*S</code>.</p>
+<p><strong>Ключи AS.COM:</strong> <code>/obj [путь][файл]</code> или <code>/obj n</code>, <code>/sym n</code> или <code>/sym [путь][файл]</code>, <code>/.key n</code>,
+<code>/-rus / +rus</code>, <code>/-ob</code>, <code>/-ob n</code> (адрес ассемблирования), <code>/lp</code> (листинг на принтер), <code>/-stop</code>, <code>/-error</code>,
+<code>/scroll</code>, <code>/cut</code>, <code>/+list / -list</code>, <code>/+if / -if</code>, <code>/+address / -address</code>, <code>/+code / -code / code n</code>,
+<code>/+number / -number</code>, <code>/+text / -text</code>, <code>/+hex / +dec / +oct</code>. Проверяются первые 3 буквы ключа.</p>
+<p><strong>Ключи LINK.COM:</strong> <code>/a число</code> (адрес компоновки) или <code>/a [путь]файл.ext</code> (адрес из дескриптора файла),
+<code>/out [путь]файл</code> (выходной файл), <code>/sym [путь]файл</code> (таблица глобальных имён), <code>/old</code>, <code>/-del</code>,
+<code>/res [n]</code> (создать перемещаемый <code>.res</code>), <code>/-stop</code>, <code>/p</code>, <code>/+o</code>, <code>/+d</code>. Глобальные имена начинаются с <code>$</code>.</p>
+<p>Пример (<code>CACHE.BAT</code> из руководства):</p>
+<pre><code>as cache.as
+link cache.obj /a24000
+</code></pre>
+<p>Ошибки ассемблера — в разделе <a href="07-kody-oshibok.html#74-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8-%D0%B0%D1%81%D1%81%D0%B5%D0%BC%D0%B1%D0%BB%D0%B5%D1%80%D0%B0-is-assembler">7.4</a>.</p>
+<h2 id="415-отладка-и-исследование-программ">4.15. Отладка и исследование программ</h2>
+<ul>
+<li>Дизассемблированные тексты всех программ диска — в каталоге <code>src/</code> (синтаксис sjasmplus). Вызовы
+<code>RST #10</code> прокомментированы именем функции.</li>
+<li>Ядро <code>src/BOOT/is_dos.sys.asm</code> содержит именованные обработчики всех функций (<code>fnNN_имя</code>),
+системные векторы (<code>cnfg_vector</code>, <code>key_vector</code>, <code>typ_vector</code>, <code>blk_vector</code>, <code>file_desc</code>) и каналы
+(<code>chan_NN_имя</code>). По ним удобно изучать реализацию функций.</li>
+<li>Сборка: <code>sjasmplus файл.asm</code> или <code>make verify</code> для всех файлов (раздел 9).</li>
+</ul>
+<h2 id="416-определение-версии-системы">4.16. Определение версии системы</h2>
+<p><strong>Дата версии ядра.</strong> Номера версии в ядре нет, но есть <strong>дата версии</strong>: постоянное слово в формате MS-DOS
+за 9 байт до вектора оболочки. Адрес вектора оболочки возвращает функция #87 <code>gmpan</code> в BC′ <strong>[Д]</strong>.
+Код ядра это слово не меняет. Этим оно отличается от системной даты (раздел 6.11), которая меняется
+при загрузке и программой <code>date</code>. В этом ядре вектор оболочки — #C5E3, дата версии лежит по адресу #C5DA = #2735 = 21.09.1999.</p>
+<pre><code>        ld c,#87
+        rst #10             ; gmpan: BC' = вектор оболочки
+        exx
+        ld hl,-9
+        add hl,bc
+        ld e,(hl)
+        inc hl
+        ld d,(hl)           ; DE = дата версии (биты 15–9: год − 1980, 8–5: месяц, 4–0: день)
+        exx
+</code></pre>
+<p>Сравнивают так же, как <code>SERVICE/check.com</code>: <code>LD HL,граница : AND A : SBC HL,DE</code>, CY = 1 — ядро новее
+границы. <code>gmpan</code> — функция уровня SHELL, поэтому способ работает, когда загружен SHELL.SYS (так во всех
+снимках ядер этого собрания).</p>
+<p>Даты версий ядер на дисках этого собрания <strong>[Д]</strong> (<code>make version</code>, <code>tools/kernel_version.py</code>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Диск</th>
+<th>Ядро</th>
+<th>Вектор оболочки</th>
+<th>Дата версии</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISDOS.TD0 («V.3.2 от 7.10.93»)</td>
+<td>Classic, #A500</td>
+<td>#C5EC</td>
+<td>#1B47 = 07.10.1993</td>
+</tr>
+<tr>
+<td>ISDBASE1.FDI</td>
+<td>Classic, #A200</td>
+<td>#C61B</td>
+<td>#1C98 = 24.04.1994</td>
+</tr>
+<tr>
+<td>IS-DOS v4_5 Base.fdi (CLASSIC 4.5)</td>
+<td>Classic, #A500</td>
+<td>#C5CB</td>
+<td>#20F0 = 16.07.1996</td>
+</tr>
+<tr>
+<td>chic_501.fdi (Chic v5.01)</td>
+<td>Chic, #D700 + <code>is_dos.rom</code></td>
+<td>#F39C</td>
+<td>#249E = 30.04.1998</td>
+</tr>
+<tr>
+<td>isdos-classic.fdi</td>
+<td>Classic, #9D00</td>
+<td>#C5E3</td>
+<td>#2735 = 21.09.1999</td>
+</tr>
+</tbody>
+</table></div>
+<p>Этим же способом версию проверяют сами программы системы <strong>[Д]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Условие</th>
+<th>Сообщение при отказе</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SERVICE/check.com</code></td>
+<td>дата &gt; 27.12.94</td>
+<td>«Система старше 28.12.94 !»</td>
+</tr>
+<tr>
+<td><code>new_cats.com</code></td>
+<td>дата &gt; 23.12.96 (новый стандарт каталогов)</td>
+<td>«Советуем сперва приобрести новую версию системы (24.12.96)»</td>
+</tr>
+<tr>
+<td><code>atomiz+4.com</code>, <code>rezimo+4.com</code></td>
+<td>дата от 21.06.96 до даты своей редакции: 16.07.96 (диск 4.5), 30.04.98 (Chic), 21.09.99 (isdos-classic); программы правят внутренние данные оболочки</td>
+<td>«Система старше 21.6.96 !», «Система новее … !»</td>
+</tr>
+<tr>
+<td><code>UTIL/sysinfo.com</code>, <code>UTIL/show.com</code></td>
+<td>выводят дату версии в строке <code>DATE:</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Classic или Chic.</strong> Так проверяют <code>UTIL/show.com</code> и <code>trd_ram.com</code>. Chic ставит ОЗУ в окно #0000–#3FFF,
+и байт #0044 там можно изменить <strong>[Д]</strong>:</p>
+<pre><code>        di
+        ld hl,#0044
+        ld a,(hl)
+        ld e,a
+        dec (hl)
+        dec a
+        xor (hl)            ; Z — запись прошла (ОЗУ): Chic; NZ — ПЗУ: Classic
+        ld (hl),e
+        ei
+</code></pre>
+<p>В Chic по адресам #00FA–#00FE ПЗУ-части (<code>is_dos.rom</code>) лежит описание машины. По нему <code>show.com</code>
+определяет машину <strong>[Д]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#00FE (старший байт порта, слово #00FD)</th>
+<th>#00FA</th>
+<th>Машина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#7F (#7FFD)</td>
+<td>#00</td>
+<td>128К / ATM (диск chic_501)</td>
+</tr>
+<tr>
+<td>#DF (#DFFD)</td>
+<td>—</td>
+<td>Profi</td>
+</tr>
+<tr>
+<td>#1F (#1FFD)</td>
+<td>#10</td>
+<td>KAY (<code>HDD_DRV/KAY/is_dos.rom</code> на диске 4.5)</td>
+</tr>
+<tr>
+<td>#1F (#1FFD)</td>
+<td>#15</td>
+<td>Scorpion ZS</td>
+</tr>
+</tbody>
+</table></div>
+<p>Если байт #00FD = #FF, <code>trd_ram.com</code> сообщает «Неизвестная или старая версия Chic».</p>
+<p><strong>Признаки редакции в самом коде ядра</strong> — согласуются с датой версии 21.09.1999 <strong>[РС]</strong>, <strong>[Д]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Изменение по <strong>[РС]</strong></th>
+<th>Где видно в этом ядре</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24.12.1996: уровень вложенности каталога в +23 заголовка (раньше +16)</td>
+<td><code>gcat</code> #33 читает <code>cd_LEVEL</code> = +23 (#EDC4)</td>
+</tr>
+<tr>
+<td>22.01.1997: имя устройства 11 символов, <code>DSK</code> по +13 (раньше +10)</td>
+<td><code>open</code> #20 сравнивает «DSK» с +13 (#F175); в CLASSIC 4.5 — с +10</td>
+</tr>
+<tr>
+<td>25.02.1997: <code>opres</code> #52 возвращает ошибку 37 вместо NC, NZ</td>
+<td>— (не проверялось)</td>
+</tr>
+<tr>
+<td>30.04.1998: байт +66 вектора <code>g_cnfg</code> — <code>EI</code>/<code>DI</code></td>
+<td>есть: #F7F9 (<code>cf_EIDI</code>); в ядре CLASSIC 4.5 его нет</td>
+</tr>
+<tr>
+<td>21.09.1999: в именах файлов разрешены <code>! @ % ' ( ) { | } ~</code></td>
+<td><code>fncor</code> #50 их пропускает (таблица #E738); CLASSIC 4.5 — нет</td>
+</tr>
+<tr>
+<td>различаются значением регистра I (6 и 0) <strong>[Ф adapt.txt диска chic_501]</strong>.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

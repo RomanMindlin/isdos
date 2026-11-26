@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Справочник системных функций (RST #10) — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Classic 4.5 Base</a> / 5. Справочник системных функций (RST #10)</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Classic 4.5 Base · 1996</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы iS-DOS CLASSIC 4.5</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя iS-DOS CLASSIC 4.5</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста iS-DOS</a></li><li><a class="cur" href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок iS-DOS</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «IS-DOS v4_5 Base»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке iS-DOS CLASSIC 4.5</a></li><li><a href="11-otlichiya-ot-isdbase1.html">11. Отличия от диска ISDBASE1</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#%D1%83%D1%80%D0%BE%D0%B2%D0%B5%D0%BD%D1%8C-0-dossys--%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0-%D0%BA%D1%8D%D1%88-%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D1%8B-001f-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0-f740">Уровень 0: DOS.SYS — устройства, кэш, каналы (#00–#1F, таблица #F740)</a></li><li class="l2"><a href="#%D1%83%D1%80%D0%BE%D0%B2%D0%B5%D0%BD%D1%8C-1-dudsys--%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F-%D1%81%D0%BB%D1%83%D0%B6%D0%B1%D0%B0-203f-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0-ed36">Уровень 1: DUD.SYS — файловая служба (#20–#3F, таблица #ED36)</a></li><li class="l2"><a href="#%D1%83%D1%80%D0%BE%D0%B2%D0%B5%D0%BD%D1%8C-2-comsys--%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D1%8B%D0%B9-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%BF%D1%80%D0%B5%D1%82%D0%B0%D1%82%D0%BE%D1%80-4054-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0-e468">Уровень 2: COM.SYS — командный интерпретатор (#40–#54, таблица #E468)</a></li><li class="l2"><a href="#%D1%83%D1%80%D0%BE%D0%B2%D0%B5%D0%BD%D1%8C-3-windsys--%D0%BE%D0%BA%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0-607f-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0-d610">Уровень 3: WIND.SYS — оконная система (#60–#7F, таблица #D610)</a></li><li class="l2"><a href="#%D1%83%D1%80%D0%BE%D0%B2%D0%B5%D0%BD%D1%8C-4-shellsys--%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B0-8093-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0-c4b1">Уровень 4: SHELL.SYS — файловая оболочка (#80–#93, таблица #C4B1)</a></li><li class="l2"><a href="#%D1%83%D1%80%D0%BE%D0%B2%D0%BD%D0%B8-57">Уровни 5–7</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="5-справочник-системных-функций-rst-10">5. Справочник системных функций (RST #10)</h1>
+<p>Вызов: <code>LD C,номер : RST #10</code> (RST 16). Старшие 3 бита C — уровень (компонент ОС), младшие 5 бит — номер функции в уровне. Признак ошибки — флаг CY, код ошибки — в A (см. <a href="07-kody-oshibok.html">коды ошибок</a>). Результаты, помеченные штрихом (HL', DE', BC'), возвращаются в альтернативном наборе регистров: после вызова выполните <code>EXX</code>.</p>
+<p>Колонка «Обработчик» — адрес процедуры в ядре <code>SERVICE/is_dos.sys</code> (метка <code>fnNN_имя</code> в <code>src/SERVICE/is_dos.sys.asm</code>); таблицы уровней находятся по адресам из <code>cf_APWR</code> (#F7D0).</p>
+<p>Таблица составлена по «Руководству программиста IS-DOS» (Искра Софт/Слот, 1994) и сверена с таблицами диспетчера в дизассемблированном ядре.</p>
+<h2 id="уровень-0-dossys--устройства-кэш-каналы-001f-таблица-f740">Уровень 0: DOS.SYS — устройства, кэш, каналы (#00–#1F, таблица #F740)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>C</th>
+<th>Имя</th>
+<th>Обработчик</th>
+<th>Назначение</th>
+<th>Вход</th>
+<th>Выход</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#00</td>
+<td><code>creat</code></td>
+<td>#FBFA</td>
+<td>Создать (пересоздать) кэш блоков: A блоков по 256 байт ниже области каналов (минимум 6 блоков).</td>
+<td>A = размер кэша в блоках</td>
+<td>CY = ошибка (A=130 — нет памяти)</td>
+</tr>
+<tr>
+<td>#01</td>
+<td><code>clear</code></td>
+<td>#FC34</td>
+<td>Очистить блоки кэша, относящиеся к текущему устройству.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#02</td>
+<td><code>flush</code></td>
+<td>#FE98</td>
+<td>Записать на текущее устройство все модифицированные блоки кэша.</td>
+<td>—</td>
+<td>NC = успех; CY: A = код ошибки</td>
+</tr>
+<tr>
+<td>#03</td>
+<td><code>modwr</code></td>
+<td>#FE4A</td>
+<td>Записать 256-байтный блок из памяти в блок устройства через кэш.</td>
+<td>HL = адрес в памяти, DE = номер блока</td>
+<td>CY = ошибка</td>
+</tr>
+<tr>
+<td>#04</td>
+<td><code>unird</code></td>
+<td>#FD5F</td>
+<td>Прочитать блок устройства в память через кэш.</td>
+<td>DE = номер блока, HL = адрес</td>
+<td>CY = ошибка</td>
+</tr>
+<tr>
+<td>#05</td>
+<td><code>mltrd</code></td>
+<td>#FC9C</td>
+<td>Прочитать B блоков подряд через кэш.</td>
+<td>B = число блоков, DE = первый блок, HL = адрес</td>
+<td>CY = ошибка</td>
+</tr>
+<tr>
+<td>#06</td>
+<td><code>quard</code></td>
+<td>#F97D</td>
+<td>Поместить блок устройства в кэш и вернуть его адрес в кэше.</td>
+<td>DE = номер блока</td>
+<td>HL' = адрес блока в кэше, DE' = элемент каталога кэша; CY = ошибка</td>
+</tr>
+<tr>
+<td>#07</td>
+<td><code>key (ttyin)</code></td>
+<td>#F78B</td>
+<td>Ввод символа с клавиатуры; если буфер пуст — ожидание нажатия.</td>
+<td>—</td>
+<td>A = код клавиши</td>
+</tr>
+<tr>
+<td>#08</td>
+<td><code>kwait</code></td>
+<td>#F78E</td>
+<td>Ожидать отпускания всех клавиш.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#09</td>
+<td><code>ktest</code></td>
+<td>#F791</td>
+<td>Проверить, нажата ли клавиша.</td>
+<td>—</td>
+<td>Z = не нажата; NZ: A = код клавиши</td>
+</tr>
+<tr>
+<td>#0A</td>
+<td><code>type (ttyout)</code></td>
+<td>#F9BF</td>
+<td>Вывести символ в текущую позицию печати и продвинуть позицию.</td>
+<td>A = символ</td>
+<td>A сохраняется; ошибки принтера 150, 151</td>
+</tr>
+<tr>
+<td>#0B</td>
+<td><code>tycpl</code></td>
+<td>#F7A0</td>
+<td>Установить инверсный (A&lt;&gt;0) или нормальный (A=0) режим печати.</td>
+<td>A = режим</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#0C</td>
+<td><code>typos</code></td>
+<td>#F9D1</td>
+<td>Установить позицию печати.</td>
+<td>H = строка, L = колонка</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#0D</td>
+<td><code>read</code></td>
+<td>#FB1E</td>
+<td>Прочитать B блоков с блочного устройства минуя кэш.</td>
+<td>B, DE = первый блок, HL = адрес</td>
+<td>CY = ошибка</td>
+</tr>
+<tr>
+<td>#0E</td>
+<td><code>write</code></td>
+<td>#FB2A</td>
+<td>Записать B блоков на текущее устройство минуя кэш.</td>
+<td>B, HL = адрес, DE = первый блок</td>
+<td>CY = ошибка</td>
+</tr>
+<tr>
+<td>#0F</td>
+<td><code>binit</code></td>
+<td>#FB18</td>
+<td>Инициализировать драйвер текущего блочного устройства, проверить сигнатуру &quot;DSK&quot;.</td>
+<td>—</td>
+<td>CY: A=9 — диск не IS-DOS, A=10 — несоответствие сторон/дорожек</td>
+</tr>
+<tr>
+<td>#10</td>
+<td><code>g_cnfg</code></td>
+<td>#F975</td>
+<td>Получить адрес вектора конфигурации системы.</td>
+<td>—</td>
+<td>HL' = адрес вектора, A = номер системного канала</td>
+</tr>
+<tr>
+<td>#11</td>
+<td><code>g_key</code></td>
+<td>#F994</td>
+<td>Получить адрес вектора клавиатуры (ввода).</td>
+<td>—</td>
+<td>HL' = адрес вектора, A = канал</td>
+</tr>
+<tr>
+<td>#12</td>
+<td><code>g_typ</code></td>
+<td>#F99C</td>
+<td>Получить адрес вектора символьного вывода.</td>
+<td>—</td>
+<td>HL' = адрес вектора, A = канал</td>
+</tr>
+<tr>
+<td>#13</td>
+<td><code>g_blk</code></td>
+<td>#F9A5</td>
+<td>Получить адрес вектора блочного устройства.</td>
+<td>—</td>
+<td>HL' = адрес вектора, A = канал</td>
+</tr>
+<tr>
+<td>#14</td>
+<td><code>g_drv</code></td>
+<td>#F9AD</td>
+<td>Получить адрес тела драйвера устройства с номером A (0..#17).</td>
+<td>A = номер устройства</td>
+<td>HL' = тело драйвера, A = номер драйвера</td>
+</tr>
+<tr>
+<td>#15</td>
+<td><code>—</code></td>
+<td>#F806</td>
+<td>Не используется (RET).</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#16</td>
+<td><code>stchn</code></td>
+<td>#FB54</td>
+<td>Проверить канал A.</td>
+<td>A = номер канала</td>
+<td>CY: A = ошибка; NC: A = канал, HL' = тело канала, BC' = длина, DE' = PTCHN</td>
+</tr>
+<tr>
+<td>#17</td>
+<td><code>delchn</code></td>
+<td>#FB88</td>
+<td>Удалить канал.</td>
+<td>A = номер канала</td>
+<td>CY = ошибка (125 — нет канала)</td>
+</tr>
+<tr>
+<td>#18</td>
+<td><code>crchn</code></td>
+<td>#F98C</td>
+<td>Создать канал A длиной DE.</td>
+<td>A = номер, DE = длина</td>
+<td>CY = ошибка (126, 127, 128)</td>
+</tr>
+<tr>
+<td>#19</td>
+<td><code>newchn</code></td>
+<td>#F987</td>
+<td>Создать пользовательский канал со свободным номером.</td>
+<td>DE = длина</td>
+<td>A = номер канала, HL' = адрес тела; CY = ошибка (128, 129)</td>
+</tr>
+<tr>
+<td>#1A</td>
+<td><code>swkey</code></td>
+<td>#F9DB</td>
+<td>Переключить текущее устройство ввода с клавиатуры.</td>
+<td>B = канал</td>
+<td>CY = ошибка</td>
+</tr>
+<tr>
+<td>#1B</td>
+<td><code>swtyp</code></td>
+<td>#F9E5</td>
+<td>Переключить текущее устройство символьного вывода.</td>
+<td>B = канал</td>
+<td>CY = ошибка</td>
+</tr>
+<tr>
+<td>#1C</td>
+<td><code>swblk</code></td>
+<td>#F9EF</td>
+<td>Переключить текущее блочное устройство.</td>
+<td>B = канал (младшие 3 бита)</td>
+<td>CY = ошибка</td>
+</tr>
+<tr>
+<td>#1D</td>
+<td><code>ldnew</code></td>
+<td>#FA60</td>
+<td>Подключить новое устройство любого типа.</td>
+<td>A = канал, HL = адрес на 9 байт ниже вектора из #11/#12/#13</td>
+<td>CY = ошибка</td>
+</tr>
+<tr>
+<td>#1E</td>
+<td><code>l_im2</code></td>
+<td>#FA8F</td>
+<td>Добавить (A&lt;&gt;0) или удалить (A=0) процедуру в цепочке фоновых задач прерывания IM 2.</td>
+<td>HL = адрес процедуры (перед ней 2 резервных байта)</td>
+<td>CY = ошибка (39)</td>
+</tr>
+<tr>
+<td>#1F</td>
+<td><code>erdrv</code></td>
+<td>#FB10</td>
+<td>Вызывается драйверами при ошибке; переходит по вектору ERDEV из g_cnfg.</td>
+<td>B=0 ошибка диска (D=дорожка, E=сектор), B=1 только чтение, B=2 нет диска, B=3 BREAK</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="уровень-1-dudsys--файловая-служба-203f-таблица-ed36">Уровень 1: DUD.SYS — файловая служба (#20–#3F, таблица #ED36)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>C</th>
+<th>Имя</th>
+<th>Обработчик</th>
+<th>Назначение</th>
+<th>Вход</th>
+<th>Выход</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#20</td>
+<td><code>open</code></td>
+<td>#F17A</td>
+<td>Открыть устройство и его корневой каталог.</td>
+<td>—</td>
+<td>CY = ошибка (87)</td>
+</tr>
+<tr>
+<td>#21</td>
+<td><code>openl</code></td>
+<td>#F1B5</td>
+<td>Открыть каталог, первый блок которого DE.</td>
+<td>DE = блок</td>
+<td>CY = ошибка (86)</td>
+</tr>
+<tr>
+<td>#22</td>
+<td><code>—</code></td>
+<td>#ED99</td>
+<td>Не используется (RET).</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#23</td>
+<td><code>crfil</code></td>
+<td>#F56F</td>
+<td>Создать файл по дескриптору (имя, тип, атрибуты, длина); проверяет повтор имени.</td>
+<td>HL = дескриптор</td>
+<td>CY = ошибка (82, 92, 105)</td>
+</tr>
+<tr>
+<td>#24</td>
+<td><code>erfil</code></td>
+<td>#F482</td>
+<td>Удалить файл по дескриптору (имя, тип); отсутствие файла не ошибка.</td>
+<td>HL = дескриптор</td>
+<td>CY = ошибка (83, 88, 89)</td>
+</tr>
+<tr>
+<td>#25</td>
+<td><code>fopen</code></td>
+<td>#EE5F</td>
+<td>Найти и открыть файл или каталог по имени/типу (каталог открывается как текущий).</td>
+<td>HL = имя (11 байт)</td>
+<td>A = FSTAT, HL' = дескриптор FNAME; CY = ошибка (81, 86)</td>
+</tr>
+<tr>
+<td>#26</td>
+<td><code>opnum</code></td>
+<td>#EDFC</td>
+<td>Открыть файл с номером A в текущем каталоге.</td>
+<td>A = номер файла</td>
+<td>HL' = FNAME; CY = ошибка (80)</td>
+</tr>
+<tr>
+<td>#27</td>
+<td><code>gname</code></td>
+<td>#EE31</td>
+<td>Получить дескриптор файла номер E, не открывая его.</td>
+<td>E = номер</td>
+<td>HL' = дескриптор в кэше устройства</td>
+</tr>
+<tr>
+<td>#28</td>
+<td><code>putf</code></td>
+<td>#EE49</td>
+<td>Закрыть файл и записать его дескриптор в каталог (номер в $FNUMB).</td>
+<td>—</td>
+<td>CY = ошибка</td>
+</tr>
+<tr>
+<td>#29</td>
+<td><code>rpart</code></td>
+<td>#F65B</td>
+<td>Прочитать часть файла.</td>
+<td>A,HL = указатель в файле (24 бита), IX = адрес памяти, DE = число байт</td>
+<td>CY = ошибка (100, 106, 170, 171)</td>
+</tr>
+<tr>
+<td>#2A</td>
+<td><code>wpart</code></td>
+<td>#F648</td>
+<td>Записать часть файла.</td>
+<td>как у rpart</td>
+<td>CY = ошибка (100, 106, 170, 172)</td>
+</tr>
+<tr>
+<td>#2B</td>
+<td><code>rifle</code></td>
+<td>#F5FE</td>
+<td>Прочитать целые блоки файла минуя кэш.</td>
+<td>B = число, DE = первый блок файла, HL = адрес</td>
+<td>CY = ошибка (101, 106)</td>
+</tr>
+<tr>
+<td>#2C</td>
+<td><code>wifle</code></td>
+<td>#F5F3</td>
+<td>Записать целые блоки файла минуя кэш.</td>
+<td>B, DE, HL</td>
+<td>CY = ошибка (101)</td>
+</tr>
+<tr>
+<td>#2D</td>
+<td><code>qrvbl</code></td>
+<td>#EE15</td>
+<td>Получить адрес в кэше виртуального блока DE открытого файла.</td>
+<td>DE = блок файла</td>
+<td>HL' = адрес в кэше, DE' = элемент каталога кэша, A=1 блок был в кэше / 0 прочитан</td>
+</tr>
+<tr>
+<td>#2E</td>
+<td><code>modo</code></td>
+<td>#EE1D</td>
+<td>Пометить блок, уже находящийся в кэше, как модифицированный.</td>
+<td>DE = элемент каталога (DE' из #2D/#06)</td>
+<td>CY = ошибка (62)</td>
+</tr>
+<tr>
+<td>#2F</td>
+<td><code>fadd</code></td>
+<td>#F4C3</td>
+<td>Вставить A блоков в файл в позицию DE (только сегментированные файлы).</td>
+<td>A = число блоков, DE = позиция</td>
+<td>CY = ошибка (92, 94, 102, 103)</td>
+</tr>
+<tr>
+<td>#30</td>
+<td><code>fcut</code></td>
+<td>#F4F5</td>
+<td>Удалить A блоков из файла с позиции DE.</td>
+<td>A, DE</td>
+<td>CY = ошибка (102, 103, 104)</td>
+</tr>
+<tr>
+<td>#31</td>
+<td><code>eadd</code></td>
+<td>#F503</td>
+<td>Добавить DE байт в конец файла.</td>
+<td>DE = число байт</td>
+<td>CY = ошибка</td>
+</tr>
+<tr>
+<td>#32</td>
+<td><code>ecut</code></td>
+<td>#F529</td>
+<td>Удалить DE байт с конца файла.</td>
+<td>DE = число байт</td>
+<td>CY = ошибка</td>
+</tr>
+<tr>
+<td>#33</td>
+<td><code>gcat</code></td>
+<td>#EDC9</td>
+<td>Информация о текущем каталоге.</td>
+<td>—</td>
+<td>HL' = блок 0 каталога, A = номер устройства, E' = число файлов, D' = уровень вложенности, BC' = блок родителя</td>
+</tr>
+<tr>
+<td>#34</td>
+<td><code>find</code></td>
+<td>#EE52</td>
+<td>Найти и открыть файл или каталог по имени как файл.</td>
+<td>HL = имя</td>
+<td>HL' = FNAME; CY = ошибка (81)</td>
+</tr>
+<tr>
+<td>#35</td>
+<td><code>bkfcb</code></td>
+<td>#EDE8</td>
+<td>Адрес дескриптора текущего файла.</td>
+<td>—</td>
+<td>HL' = FNAME (см. вектор bkfcb)</td>
+</tr>
+<tr>
+<td>#36</td>
+<td><code>pstat</code></td>
+<td>#ED76</td>
+<td>Сохранить состояние системы в канал A (A&lt;&gt;0) или в буфер IX (A=0).</td>
+<td>A, IX</td>
+<td>HL' = тело канала; CY = ошибка</td>
+</tr>
+<tr>
+<td>#37</td>
+<td><code>gstat</code></td>
+<td>#ED9A</td>
+<td>Восстановить состояние системы (соглашения как у pstat).</td>
+<td>A, IX</td>
+<td>CY = ошибка</td>
+</tr>
+<tr>
+<td>#38</td>
+<td><code>distr</code></td>
+<td>#EDE3</td>
+<td>Выделить A непрерывных блоков на текущем устройстве.</td>
+<td>A = число блоков</td>
+<td>BC' = первый блок; CY = ошибка (92, 162)</td>
+</tr>
+<tr>
+<td>#39</td>
+<td><code>retrn</code></td>
+<td>#F714</td>
+<td>Переместить резидентную программу или драйвер.</td>
+<td>BC = длина, HL = старый адрес, DE = новый адрес</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#3A</td>
+<td><code>—</code></td>
+<td>#ED99</td>
+<td>Не используется (RET).</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#3B</td>
+<td><code>crf_</code></td>
+<td>#EDDD</td>
+<td>Создать файл по имени без проверки повтора.</td>
+<td>HL = имя</td>
+<td>CY = ошибка (84, 105)</td>
+</tr>
+<tr>
+<td>#3C</td>
+<td><code>erf_</code></td>
+<td>#F48C</td>
+<td>Удалить текущий открытый файл.</td>
+<td>—</td>
+<td>CY = ошибка</td>
+</tr>
+<tr>
+<td>#3D</td>
+<td><code>rvblk</code></td>
+<td>#EDEE</td>
+<td>Прочитать виртуальный блок DE открытого файла в буфер HL.</td>
+<td>DE, HL</td>
+<td>CY = ошибка (101)</td>
+</tr>
+<tr>
+<td>#3E</td>
+<td><code>wvblk</code></td>
+<td>#EDF5</td>
+<td>Записать виртуальный блок DE открытого файла из буфера HL.</td>
+<td>DE, HL</td>
+<td>CY = ошибка (101)</td>
+</tr>
+<tr>
+<td>#3F</td>
+<td><code>free</code></td>
+<td>#F0C2</td>
+<td>Освободить A блоков начиная с блока DE на текущем устройстве.</td>
+<td>A, DE</td>
+<td>CY = ошибка (93, 163, 164)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="уровень-2-comsys--командный-интерпретатор-4054-таблица-e468">Уровень 2: COM.SYS — командный интерпретатор (#40–#54, таблица #E468)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>C</th>
+<th>Имя</th>
+<th>Обработчик</th>
+<th>Назначение</th>
+<th>Вход</th>
+<th>Выход</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#40</td>
+<td><code>oparm</code></td>
+<td>#E689</td>
+<td>Открыть файл-параметр из командной строки.</td>
+<td>—</td>
+<td>NZ = нет пути или ошибка</td>
+</tr>
+<tr>
+<td>#41</td>
+<td><code>fmrst</code></td>
+<td>#E66C</td>
+<td>Восстановить окружение (устройство, каталог, файл), сохранённое функциями разбора пути.</td>
+<td>—</td>
+<td>AF сохраняется</td>
+</tr>
+<tr>
+<td>#42</td>
+<td><code>comstr</code></td>
+<td>#E698</td>
+<td>Разобрать путь в командной строке HL, открыть устройство и каталог.</td>
+<td>HL = строка</td>
+<td>CY = ошибка ввода-вывода; NC,Z: A=0, HL' = 11-байтный шаблон; A&gt;0: HL' = позиция ключа '/', A = символ после ключа</td>
+</tr>
+<tr>
+<td>#43</td>
+<td><code>opcat</code></td>
+<td>#E69B</td>
+<td>То же, что comstr, но для внутреннего буфера командной строки.</td>
+<td>—</td>
+<td>как у comstr</td>
+</tr>
+<tr>
+<td>#44</td>
+<td><code>exebat</code></td>
+<td>#EA66</td>
+<td>Выполнить файл, имя которого во внутреннем буфере командной строки.</td>
+<td>A=0 — стандартная обработка по S:extent.txt; A&gt;0: DE = буфер с именем</td>
+<td>CY = серьёзная ошибка; Z = OK; NZ = несущественная</td>
+</tr>
+<tr>
+<td>#45</td>
+<td><code>gcom</code></td>
+<td>#E6D5</td>
+<td>Адрес внутреннего буфера командной строки.</td>
+<td>—</td>
+<td>HL' = буфер (128 байт)</td>
+</tr>
+<tr>
+<td>#46</td>
+<td><code>trans</code></td>
+<td>#E957</td>
+<td>Преобразовать &quot;name.ext&quot; или маску в 11-байтный дескриптор имени (* и ? → #FF).</td>
+<td>HL = строка, DE = результат</td>
+<td>CY = это маска</td>
+</tr>
+<tr>
+<td>#47</td>
+<td><code>g_way</code></td>
+<td>#E585</td>
+<td>Построить текст текущего пути в канал A или в буфер HL размером DE.</td>
+<td>A = канал, или A=0 и HL, DE</td>
+<td>CY = ошибка</td>
+</tr>
+<tr>
+<td>#48</td>
+<td><code>run</code></td>
+<td>#E6B7</td>
+<td>pcom (#49) + exebat (#44).</td>
+<td>HL = командная строка</td>
+<td>как у exebat</td>
+</tr>
+<tr>
+<td>#49</td>
+<td><code>pcom</code></td>
+<td>#E6BF</td>
+<td>Заполнить внутренний буфер командной строки строкой HL (конец — код 13).</td>
+<td>HL = строка</td>
+<td>CY: A=139 — строка длиннее 128 символов</td>
+</tr>
+<tr>
+<td>#4A</td>
+<td><code>dvtrn</code></td>
+<td>#E606</td>
+<td>Преобразовать логическое имя устройства в физическое.</td>
+<td>A = буква</td>
+<td>A = номер; NZ = нет устройства</td>
+</tr>
+<tr>
+<td>#4B</td>
+<td><code>newcom</code></td>
+<td>#E6E0</td>
+<td>comstr для нового диска (с вызовом binit).</td>
+<td>HL</td>
+<td>как у comstr</td>
+</tr>
+<tr>
+<td>#4C</td>
+<td><code>newcat</code></td>
+<td>#E6DD</td>
+<td>opcat для нового диска.</td>
+<td>—</td>
+<td>как у opcat</td>
+</tr>
+<tr>
+<td>#4D</td>
+<td><code>rcdel</code></td>
+<td>#E557</td>
+<td>Удалить рекурсивные каналы.</td>
+<td>A = канал, завершающий цепочку</td>
+<td>CY = ошибка (138)</td>
+</tr>
+<tr>
+<td>#4E</td>
+<td><code>cpir</code></td>
+<td>#E8BD</td>
+<td>Найти в таблице DE слово, совпадающее со строкой HL (строка завершается символом &lt; #41).</td>
+<td>HL = строка, DE = таблица (первые 2 байта — длина)</td>
+<td>Z: A = индекс</td>
+</tr>
+<tr>
+<td>#4F</td>
+<td><code>convr</code></td>
+<td>#E644</td>
+<td>Преобразовать 11-байтный дескриптор имени в строку &quot;NAME.EXT&quot;+13.</td>
+<td>HL = имя, DE = буфер (13 байт)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#50</td>
+<td><code>fncor</code></td>
+<td>#E6FD</td>
+<td>Проверить корректность имени файла/каталога.</td>
+<td>HL = имя, A бит 5 — режим каталога</td>
+<td>CY: A=31</td>
+</tr>
+<tr>
+<td>#51</td>
+<td><code>fndev</code></td>
+<td>#E837</td>
+<td>Найти драйвер или резидент по 8-буквенному имени.</td>
+<td>HL = имя, A = начальный канал (#D8 для .res), B = число каналов</td>
+<td>CY: A=37 нет; NC: A = канал, HL' = тело канала</td>
+</tr>
+<tr>
+<td>#52</td>
+<td><code>opres</code></td>
+<td>#E79C</td>
+<td>Найти резидент или драйвер по имени.тип в буфере командной строки (&quot;@&quot; = bat.res).</td>
+<td>—</td>
+<td>как у fndev</td>
+</tr>
+<tr>
+<td>#53</td>
+<td><code>exeres</code></td>
+<td>#E7ED</td>
+<td>Запустить резидент по номеру канала; передаются все регистры кроме AF.</td>
+<td>A = канал</td>
+<td>зависит от резидента</td>
+</tr>
+<tr>
+<td>#54</td>
+<td><code>swrun</code></td>
+<td>#ECBA</td>
+<td>Запустить .COM-программу с сохранением окружения (состояние в swap0.swp).</td>
+<td>IX = адрес старта, DE = длина сохраняемой области, HL = строка запуска</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="уровень-3-windsys--оконная-система-607f-таблица-d610">Уровень 3: WIND.SYS — оконная система (#60–#7F, таблица #D610)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>C</th>
+<th>Имя</th>
+<th>Обработчик</th>
+<th>Назначение</th>
+<th>Вход</th>
+<th>Выход</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#60</td>
+<td><code>—</code></td>
+<td>#D683</td>
+<td>Не используется.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#61</td>
+<td><code>wt</code></td>
+<td>#DD0E</td>
+<td>Нарисовать окно.</td>
+<td>IX = вектор окна; A: 0 одинарная рамка, 1 без рамки, 2 двойная рамка, 3..127 без рамки, 128..255 только цвет</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#62</td>
+<td><code>box</code></td>
+<td>#DD2B</td>
+<td>Нарисовать/стереть рамку.</td>
+<td>IX = вектор, DE = отступы Y/X, A: бит 7 — стереть, биты 0-3 — стороны</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#63</td>
+<td><code>avft</code></td>
+<td>#D730</td>
+<td>Окрасить строку внутри рамки.</td>
+<td>IX, A = номер строки (с 1), B = цвет</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#64</td>
+<td><code>awtc</code></td>
+<td>#D739</td>
+<td>Окрасить строку, не затрагивая рамку.</td>
+<td>IX, A = строка, B = цвет</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#65</td>
+<td><code>lwt</code></td>
+<td>#D6B7</td>
+<td>Напечатать B строк текста HL в окне начиная со строки A.</td>
+<td>IX, HL, A, B</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#66</td>
+<td><code>adrwt</code></td>
+<td>#D6C6</td>
+<td>Напечатать текст окна, расположенный сразу после вектора (13 — новая строка, 3 — конец).</td>
+<td>IX</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#67</td>
+<td><code>lenwt</code></td>
+<td>#D6CD</td>
+<td>То же, что adrwt, текст по адресу HL.</td>
+<td>IX, HL</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#68</td>
+<td><code>prstr</code></td>
+<td>#DE7D</td>
+<td>Печать строки в окне; подфункция в E: 0 по имени с выравниванием, 1 фиксированной длины, 2 найти строку B, 3 по номеру строки.</td>
+<td>E, HL, B</td>
+<td>HL, B (для E=2)</td>
+</tr>
+<tr>
+<td>#69</td>
+<td><code>—</code></td>
+<td>#D683</td>
+<td>Не используется.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#6A</td>
+<td><code>panel</code></td>
+<td>#D9F1</td>
+<td>Операции с панелью; подфункция в A (0..#0B — таблица пользователя, #0C..#15 — встроенные).</td>
+<td>A = подфункция</td>
+<td>CY: A=98 — нет такой функции</td>
+</tr>
+<tr>
+<td>#6B</td>
+<td><code>wtpos</code></td>
+<td>#D684</td>
+<td>Установить позицию печати по вектору окна IX (H = IX+1 — Y, L = IX+6 — X).</td>
+<td>IX, HL = смещение</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#6C</td>
+<td><code>str</code></td>
+<td>#D675</td>
+<td>Напечатать строку, оканчивающуюся кодом 13, с текущей позиции.</td>
+<td>HL = строка</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#6D</td>
+<td><code>lnstr</code></td>
+<td>#DEB7</td>
+<td>Напечатать B символов строки HL через ttyout.</td>
+<td>HL, B</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#6E</td>
+<td><code>smbgt</code></td>
+<td>#DEDC</td>
+<td>Строчный редактор.</td>
+<td>HL = буфер, A = ширина, B = высота и флаги</td>
+<td>Z (Enter): A = длина; NZ: A = код специальной клавиши</td>
+</tr>
+<tr>
+<td>#6F</td>
+<td><code>—</code></td>
+<td>#D683</td>
+<td>Не используется.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#70</td>
+<td><code>scrol</code></td>
+<td>#E3E8</td>
+<td>Прокрутка окна: A=0 установить параметры, A=1 вверх, A=2 вниз.</td>
+<td>A, HL = слово заполнения</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#71</td>
+<td><code>tylin</code></td>
+<td>#E200</td>
+<td>Напечатать строку от позиции edstr до конца видимой области.</td>
+<td>IX</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#72</td>
+<td><code>gscr</code></td>
+<td>#D67F</td>
+<td>Адрес вектора экрана WIND.SYS и вектора бипера.</td>
+<td>—</td>
+<td>HL' = вектор</td>
+</tr>
+<tr>
+<td>#73</td>
+<td><code>els</code></td>
+<td>#D7A3</td>
+<td>Очистить экран (A=0, цвета PAPER и BORDER) или залить цветом A.</td>
+<td>A</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#74</td>
+<td><code>—</code></td>
+<td>#D683</td>
+<td>Не используется.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#75</td>
+<td><code>—</code></td>
+<td>#D683</td>
+<td>Не используется.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#76</td>
+<td><code>y_</code></td>
+<td>#D7CD</td>
+<td>Включить мигающий курсор.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#77</td>
+<td><code>n_</code></td>
+<td>#D7F3</td>
+<td>Выключить мигающий курсор.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#78</td>
+<td><code>—</code></td>
+<td>#D683</td>
+<td>Не используется.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#79</td>
+<td><code>—</code></td>
+<td>#D683</td>
+<td>Не используется.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#7A</td>
+<td><code>—</code></td>
+<td>#D683</td>
+<td>Не используется.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#7B</td>
+<td><code>—</code></td>
+<td>#D683</td>
+<td>Не используется.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#7C</td>
+<td><code>d_a</code></td>
+<td>#E33B</td>
+<td>Число → ASCII.</td>
+<td>HL = буфер, A = длина, DE = значение (или указатель на 4 байта при CY), B = основание</td>
+<td>CY = переполнение (код 1)</td>
+</tr>
+<tr>
+<td>#7D</td>
+<td><code>a_d</code></td>
+<td>#E273</td>
+<td>ASCII → 32-битное число (префиксы оснований: # h H . d o 0 % b B).</td>
+<td>HL = буфер, A = длина (0 — до 13), B = основание по умолчанию</td>
+<td>DE'HL' = число; CY: A=0 не цифра, A=1 переполнение</td>
+</tr>
+<tr>
+<td>#7E</td>
+<td><code>analys</code></td>
+<td>#D69D</td>
+<td>Переход по таблице команд HL (элементы по 3 байта: код, адрес; #FF — конец) для кода A.</td>
+<td>A, HL</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#7F</td>
+<td><code>edstr</code></td>
+<td>#DF83</td>
+<td>Редактирование строки в окне.</td>
+<td>IX = вектор редактора (см. edstr)</td>
+<td>CY = системная ошибка</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="уровень-4-shellsys--файловая-оболочка-8093-таблица-c4b1">Уровень 4: SHELL.SYS — файловая оболочка (#80–#93, таблица #C4B1)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>C</th>
+<th>Имя</th>
+<th>Обработчик</th>
+<th>Назначение</th>
+<th>Вход</th>
+<th>Выход</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#80</td>
+<td><code>shel0</code></td>
+<td>#C4D9</td>
+<td>Выход в оболочку с пересозданием электронного диска.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#81</td>
+<td><code>shell</code></td>
+<td>#C4DF</td>
+<td>Выход в оболочку с очисткой экрана, переустановкой ERDEV, PAPER, BORDER, принтера.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#82</td>
+<td><code>shel2</code></td>
+<td>#C4E3</td>
+<td>Выход в оболочку с перерисовкой верхней строки подсказки и обеих панелей.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#83</td>
+<td><code>pnview</code></td>
+<td>#C59A</td>
+<td>Дождаться отпускания клавиш и обновить панели.</td>
+<td>—</td>
+<td>CY = ошибка</td>
+</tr>
+<tr>
+<td>#84</td>
+<td><code>shout</code></td>
+<td>#D1E0</td>
+<td>Выход в оболочку с выполнением внутренней команды оболочки A (коды #F0..#FB).</td>
+<td>A = команда</td>
+<td>CY = ошибка</td>
+</tr>
+<tr>
+<td>#85</td>
+<td><code>p_csr</code></td>
+<td>#C4F6</td>
+<td>Установить маску отметки файлов на панели.</td>
+<td>A = маска (по умолчанию 1)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#86</td>
+<td><code>_csr</code></td>
+<td>#CA10</td>
+<td>Состояние отметки файла номер E.</td>
+<td>E = номер файла</td>
+<td>A = байт состояния, (HL'-1) = порядковый номер отметки</td>
+</tr>
+<tr>
+<td>#87</td>
+<td><code>gmpan</code></td>
+<td>#C4FA</td>
+<td>Информация о текущей панели.</td>
+<td>—</td>
+<td>A = число отмеченных файлов, L'=0, H' = максимальный номер файла, DE' = вектор панели-48, BC' = вектор оболочки</td>
+</tr>
+<tr>
+<td>#88</td>
+<td><code>eddig</code></td>
+<td>#C560</td>
+<td>Редактирование десятичного числа в окне.</td>
+<td>A = число цифр, DE = координаты, HL = значение, IX = вектор</td>
+<td>CY = ошибка; NC,Z: HL' = новое значение</td>
+</tr>
+<tr>
+<td>#89</td>
+<td><code>mmenu</code></td>
+<td>#D4F8</td>
+<td>Перерисовать верхнюю строку подсказки.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#8A</td>
+<td><code>gcurs</code></td>
+<td>#C534</td>
+<td>Курсор панели.</td>
+<td>—</td>
+<td>A = E' = номер файла, D' = Y, B' = номер панели (0 левая, 1 правая), HL' = вектор окна</td>
+</tr>
+<tr>
+<td>#8B</td>
+<td><code>mat</code></td>
+<td>#C543</td>
+<td>Вывести &quot;Please Wait&quot; в позицию курсора.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#8C</td>
+<td><code>g_dev</code></td>
+<td>#CEFC</td>
+<td>Выбор устройства: ввод буквы с мигающим курсором.</td>
+<td>—</td>
+<td>CY: A = номер устройства</td>
+</tr>
+<tr>
+<td>#8D</td>
+<td><code>—</code></td>
+<td>#C4F9</td>
+<td>Не описана в руководстве (обработчик общий с p_csr+3).</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#8E</td>
+<td><code>shsubr</code></td>
+<td>#C4E8</td>
+<td>Выполнить команду оболочки из прикладной программы.</td>
+<td>A = код команды</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#8F</td>
+<td><code>cpfil</code></td>
+<td>#CB05</td>
+<td>Сравнить 11-байтный шаблон DE с дескриптором файла HL.</td>
+<td>DE, HL</td>
+<td>Z = совпадает</td>
+</tr>
+<tr>
+<td>#90</td>
+<td><code>shpanl</code></td>
+<td>#D209</td>
+<td>Команды панели: A=0 как shel0, 1 как shell, 2 как shel2, 3 движение курсора, 5 печать обеих панелей, 6 одной.</td>
+<td>A, B = состояние pnCSR</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#91</td>
+<td><code>menu</code></td>
+<td>#CDAF</td>
+<td>Меню в окне: IX = вектор окна, за ним массив CSR; настройки по отрицательным смещениям (цвет курсора, процедуры Enter и «горячих» клавиш).</td>
+<td>IX</td>
+<td>Z/NZ и A — от процедур-обработчиков</td>
+</tr>
+<tr>
+<td>#92</td>
+<td><code>funct</code></td>
+<td>#CF31</td>
+<td>Выполнить служебные функции из текстового файла (используется extkey.txt).</td>
+<td>HL = путь, A = код функции</td>
+<td>—</td>
+</tr>
+<tr>
+<td>#93</td>
+<td><code>shexe</code></td>
+<td>#C50C</td>
+<td>Выход в оболочку с выполнением exebat (#44) при A=0.</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="уровни-57">Уровни 5–7</h2>
+<p>В <code>cf_APWR</code> записи уровней 5 и 6 равны нулю (не установлены). Уровень 7 (#E0–#FF) зарезервирован руководством для пользовательских оверлеев; в образе ядра его запись содержит #0000 (не используется установленной системой).</p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

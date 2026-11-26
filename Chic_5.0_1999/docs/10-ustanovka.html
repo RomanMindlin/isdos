@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Руководство по установке — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Chic 5.0</a> / 10. Руководство по установке</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Chic 5.0 · 1999</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы: два ядра, загрузка, память</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «ISDOS50.FDI»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a class="cur" href="10-ustanovka.html">10. Руководство по установке</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#101-%D1%87%D1%82%D0%BE-%D0%BD%D1%83%D0%B6%D0%BD%D0%BE">10.1. Что нужно</a></li><li class="l2"><a href="#102-%D0%BF%D0%B5%D1%80%D0%B2%D0%B0%D1%8F-%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0-classic">10.2. Первая загрузка (Classic)</a></li><li class="l2"><a href="#103-%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B0%D1%8F-%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F">10.3. Рабочая копия</a></li><li class="l2"><a href="#104-%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C-%D0%B4%D0%B8%D1%81%D0%BA%D0%B5%D1%82%D1%83-%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BE%D1%87%D0%BD%D0%BE%D0%B9">10.4. Сделать дискету загрузочной</a></li><li class="l3"><a href="#classic">Classic</a></li><li class="l3"><a href="#chic-kay">Chic (KAY)</a></li><li class="l2"><a href="#105-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-%D0%B8-%D0%B5%D1%91-%D1%81%D0%BE%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5">10.5. Настройка и её сохранение</a></li><li class="l2"><a href="#106-%D0%B2%D0%B8%D0%BD%D1%87%D0%B5%D1%81%D1%82%D0%B5%D1%80">10.6. Винчестер</a></li><li class="l2"><a href="#107-%D0%BD%D0%B5%D0%BF%D0%BE%D0%BB%D0%B0%D0%B4%D0%BA%D0%B8">10.7. Неполадки</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="10-руководство-по-установке">10. Руководство по установке</h1>
+<p>Шаги проверены по файлам и коду этого диска <strong>[Д, Ф]</strong>. Где нажатия клавиш или поведение эмулятора не
+проверены, стоит <strong>вывод</strong>. Подробности о Classic — в <code>../Classic_2000_2000/docs/10-ustanovka.md</code>.</p>
+<h2 id="101-что-нужно">10.1. Что нужно</h2>
+<ul>
+<li><strong>Classic:</strong> ZX Spectrum 48/128 с TR-DOS и дисководом 80 дорожек, двусторонним (диск — 80 цилиндров ×
+2 стороны × 5 секторов по 1024 байта).</li>
+<li><strong>Chic:</strong> машина с портом памяти #1FFD — KAY-256 или KAY-1024 (на них Chic «хорошо себя чувствует»).
+Для Scorpion ZS-256 нужна особая версия Chic-ZS, которой на этой дискете нет: в 1999 году на неё шла
+подписка <strong>[Ф =NEW=/Chic-ZS.txt]</strong>. Для Profi есть заплатки <code>pr_rom_*.rom</code>, <code>profi3.rom</code>.</li>
+<li><strong>Образ:</strong> <code>ISDOS50.FDI</code>. Форматы FDI, UDI, TD0 сохраняют секторы по 1024 байта с номером 9. TRD и SCL этого
+не умеют, перевести дискету в них нельзя (<strong>вывод</strong> по формату).</li>
+</ul>
+<h2 id="102-первая-загрузка-classic">10.2. Первая загрузка (Classic)</h2>
+<ol>
+<li>Вставьте дискету в дисковод A: и войдите в TR-DOS.</li>
+<li>Выполните любую дисковую операцию (например, <code>RUN</code> или <code>CAT</code>). TR-DOS прочитает сектор 9 и через
+подменённый канал K передаст управление загрузчику (раздел 2.5). Достаточно ли любой операции, по коду
+не проверялось (<strong>вывод</strong>).</li>
+<li>Загрузится Classic; откроется оболочка с панелями <code>A:BOOT\</code> и <code>A:BOOT\CLASSIC\</code>.</li>
+</ol>
+<p>В эмуляторе: подключите <code>ISDOS50.FDI</code> как диск A: в режиме Pentagon/128 с TR-DOS. Поддержка FDI в
+конкретных эмуляторах здесь не проверялась.</p>
+<h2 id="103-рабочая-копия">10.3. Рабочая копия</h2>
+<p><strong>Работайте только с копией</strong> <strong>[Ф readme.txt]</strong>. Варианты:</p>
+<ul>
+<li>скопировать образ FDI (в эмуляторе);</li>
+<li>на машине: отформатировать дискету <code>SERVICE/ANALECTA/DOCTOR/format.com</code> (формат iS-DOS, только для
+дисководов через TR-DOS) и создать устройство <code>SERVICE/create.com</code> (имя, 80 дорожек, две стороны, сектор
+1024, «boot: Classic», 3200 блоков). Затем скопировать каталоги (<code>SHELL/coca.com</code>, клавиша <code>k</code>) или всё
+устройство (<code>SHELL/abc.com</code>). Чтобы копия загружалась, нужно записать загрузчик и подключить ядро
+(раздел 10.4).</li>
+</ul>
+<h2 id="104-сделать-дискету-загрузочной">10.4. Сделать дискету загрузочной</h2>
+<h3 id="classic">Classic</h3>
+<pre><code>BOOT\CLASSIC\boot A:\                 ; загрузчик Classic в boot.sys (BOOT/CLASSIC/boot.com)
+BOOT\con A:BOOT\CLASSIC\is_dos.sys    ; дескриптор ядра в блок 0
+</code></pre>
+<p>Командная строка <code>boot.com</code> — по коду (<code>opcat</code> → <code>open</code> устройства) <strong>[Д]</strong>. <code>con.com</code> пишет в блок 0
+дескриптор указанного файла, XOR-сумму, контрольное слово из работающего ядра и дату <strong>[Д, Ф con.hlp]</strong>.
+Файл ядра должен лежать на том же устройстве и быть непрерывным.</p>
+<h3 id="chic-kay">Chic (KAY)</h3>
+<ol>
+<li>Настроить ПЗУ-часть под машину. Для KAY-1024 она уже настроена. Для KAY-256 запустите
+<code>BOOT\kay-256.bat</code>:<pre><code>put kay_256m.rom is_dos.rom
+put kay_256n.rom is_dos.rom
+put kay_3.rom is_dos.rom
+Q:UTIL\calc is_dos.rom
+</code></pre>
+<code>put</code> вписывает заплатку в <code>is_dos.rom</code> по адресу из её дескриптора. Последняя строка ссылается на
+<code>Q:UTIL\calc</code>, но <code>calc.com</code> лежит в <code>RES</code>. Если команда не найдена, запустите <code>Q:RES\calc is_dos.rom</code>
+(<strong>вывод</strong>: строка должна пересчитать контрольную сумму файла).</li>
+<li>Запустить <code>BOOT\boot_kay.bat</code>:<pre><code>boot_kay A:\ A:BOOT\is_dos.rom
+A:BOOT\con A:BOOT\is_dos.sys
+</code></pre>
+<code>boot_kay.com</code> пишет загрузчик Chic в <code>boot.sys</code> и запоминает в нём первый блок и контрольную сумму
+<code>is_dos.rom</code>. Поэтому после любой правки <code>is_dos.rom</code> (и после <code>calc</code>) <code>boot_kay</code> надо запустить снова
+(<strong>вывод</strong> из кода: сумма запоминается в момент установки; при несовпадении загрузчик просто перечитает
+образ с диска).</li>
+<li>Перезагрузиться.</li>
+</ol>
+<p>Вернуть Classic — повторить шаги для Classic (раздел 10.4).</p>
+<h2 id="105-настройка-и-её-сохранение">10.5. Настройка и её сохранение</h2>
+<ul>
+<li>Резиденты и драйверы ставит <code>RES\set.com</code> (<code>Enter</code> на <code>.res</code>, <code>.blk</code>, <code>.key</code>, <code>.typ</code>, <code>.lpr</code>, <code>.sys</code>),
+удаляет <code>set … /r</code> или <code>/e</code> <strong>[Ф RES/HELP/set.hlp, bat.hlp]</strong>. Устройства к драйверам подключает
+<code>UTIL\dev.com</code>, размер области каналов задаёт <code>RES\channel.com /N</code>, размер кэша — <code>SHELL\cache.com</code> (не
+меньше 6 блоков, iSnews99 4.6.99).</li>
+<li>Электронный диск: драйверы <code>SERVICE/BLK/ed*.blk</code> (<code>ed128ram</code>, <code>ed16+</code>, <code>ed128-b</code>, <code>edkay-b</code>, <code>edprof-b</code>,
+<code>edsco-b</code>, <code>edkay1mb</code>) <strong>[Ф readme.txt, ed_blk.hlp]</strong>. В снимке Classic стоит <code>edsco-b</code> (устройство C:),
+в снимке Chic — <code>ed128ram</code> (H:) <strong>[Д]</strong>. <code>SERVICE/ed256.bat</code> создаёт на C: устройство и копирует туда
+оболочку.</li>
+<li>Сохранить настроенную систему: переключить <code>S:</code> на нужное устройство, затем <code>BOOT\sv.com</code> записывает
+снимок памяти в <code>S:BOOT\is_dos.sys</code> (по <code>uni_con.hlp</code>, <code>is_FAQ.txt</code>), затем <code>con</code> <strong>[Ф]</strong>. FAQ
+предупреждает: если сохранить систему после сбоя, «глюк сохранится вместе с системой».</li>
+<li>Отдельный резидент с его состоянием сохраняет <code>RES/RARE/svres.com</code> (<code>svres mon.res</code>).</li>
+</ul>
+<h2 id="106-винчестер">10.6. Винчестер</h2>
+<p>На дискете есть только справки: <code>BOOT/HELP/uni_con.hlp</code>, <code>ide_tune.hlp</code>, <code>=NEW=/ide_inst.txt</code>, FAQ.
+Программ <code>uni_con.com</code>, <code>ide_tune.com</code>, загрузчиков <code>uni_Chic.sys</code>/<code>uni_Clas.sys</code> и драйверов IDE здесь нет
+<strong>[Д]</strong>. Порядок по справкам <strong>[Ф]</strong>: каталог <code>BOOT</code> на системном устройстве винчестера (C:); туда
+<code>is_dos.rom</code> (для Classic — любой файл с таким именем), <code>sv.com</code>, <code>uni_con.com</code> и <code>uni_Clas.sys</code> или
+<code>uni_Chic.sys</code>; <code>S:</code> на это устройство; <code>sv</code>; переименовать загрузчик в <code>uni_boot.sys</code>; <code>uni_con</code>.
+Загрузчик с винчестера должен быть прошит в ПЗУ машины (с марта 1998 года — для KAY-256/1024,
+<code>=NEW=/реклама.txt</code>). Устройство — не больше 65 528 блоков (16 Мб) <strong>[Ф is_FAQ.txt]</strong>.</p>
+<h2 id="107-неполадки">10.7. Неполадки</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Симптом</th>
+<th>Причина и что делать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Error No: 130</code> при запуске программы</td>
+<td>программа не помещается под кэш: уменьшить кэш (<code>cache</code>), снять резиденты (<code>set … /r</code>)</td>
+</tr>
+<tr>
+<td><code>Error No: 128</code></td>
+<td>мало места в области каналов: <code>RES\channel.com /2000</code> (FAQ советует не меньше 2000)</td>
+</tr>
+<tr>
+<td><code>Error No: 250</code></td>
+<td>контрольная сумма <code>.com</code> не совпала: файл испорчен или изменён; пересчитать <code>@calc</code> / <code>RES\ch</code></td>
+</tr>
+<tr>
+<td>программа для 128K «взрывается» в Chic</td>
+<td>программа обращается к ПЗУ Бейсика; Chic-ZS несовместим со старыми 128K-программами до 6.6.99 <strong>[Ф iSnews99]</strong></td>
+</tr>
+<tr>
+<td>после правки <code>is_dos.rom</code> Chic грузится медленнее</td>
+<td>загрузчик каждый раз перечитывает образ, потому что запомненная сумма устарела; перезапустить <code>boot_kay</code> (<strong>вывод</strong>)</td>
+</tr>
+<tr>
+<td>в FDI 79 цилиндров вместо 80</td>
+<td>ничего не потеряно: последний цилиндр по битовой карте свободен (раздел 1.2)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Русские пояснения к кодам ошибок можно включить резидентом <code>RES/RARE/err_hlp</code> (раздел 7).</p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

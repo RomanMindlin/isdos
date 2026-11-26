@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. Отличия от диска ISDBASE1 — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Classic 4.5</a> / 11. Отличия от диска ISDBASE1</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Classic 4.5 · 1996</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы iS-DOS CLASSIC 4.5</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя iS-DOS CLASSIC 4.5</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста iS-DOS</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок iS-DOS</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «ISDCL45»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке iS-DOS CLASSIC 4.5</a></li><li><a class="cur" href="11-otlichiya-ot-isdbase1.html">11. Отличия от диска ISDBASE1</a></li><li><a href="12-proishozhdenie-obraza.html">12. Происхождение образа: ISDCL45.FDI и IS-DOS v4_5 Base.fdi</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#111-%D0%B4%D0%B8%D1%81%D0%BA-%D0%B8-%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0">11.1. Диск и файловая система</a></li><li class="l2"><a href="#112-%D1%8F%D0%B4%D1%80%D0%BE">11.2. Ядро</a></li><li class="l2"><a href="#113-%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D1%87%D0%B8%D0%BA">11.3. Загрузчик</a></li><li class="l2"><a href="#114-%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC">11.4. Состав программ</a></li><li class="l2"><a href="#115-%D0%B4%D0%B0%D1%82%D1%8B-%D0%BD%D0%B0-%D0%B4%D0%B8%D1%81%D0%BA%D0%B5">11.5. Даты на диске</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="11-отличия-от-диска-isdbase1">11. Отличия от диска ISDBASE1</h1>
+<p>Соседний проект <code>../Classic_4.0_1995</code> — исследование другого диска iS-DOS: «Classic + UPGRADE», ядро
+сохранено 11.10.1993. Этот раздел сравнивает два диска по извлечённым файлам и дизассемблированным
+ядрам <strong>[Д]</strong>. Ядро и почти все файлы этого диска совпадают с диском <code>IS-DOS v4_5 Base</code> (раздел 12),
+поэтому сравнение одинаково верно для обоих.</p>
+<h2 id="111-диск-и-файловая-система">11.1. Диск и файловая система</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>ISDBASE1.FDI</th>
+<th>ISDCL45.FDI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Цилиндров в образе</td>
+<td>79 (80-й не занят)</td>
+<td>80</td>
+</tr>
+<tr>
+<td>Метка тома</td>
+<td><code>iS-DOS</code></td>
+<td><code>CLASS_45</code></td>
+</tr>
+<tr>
+<td>Корневой каталог</td>
+<td>сегментированный: дескриптор в блоке 3, данные 4–10</td>
+<td>непрерывный, блоки 3–6</td>
+</tr>
+<tr>
+<td>Каталоги</td>
+<td>45 сегментированных</td>
+<td>27 непрерывных, 11 сегментированных</td>
+</tr>
+<tr>
+<td>Файлов / каталогов</td>
+<td>416 / 46</td>
+<td>507 / 39</td>
+</tr>
+<tr>
+<td>Свободно блоков</td>
+<td>86</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Контрольное слово блока 0 (+28) и <code>boot.sys</code> (#61B1)</td>
+<td>#0384</td>
+<td>#0398</td>
+</tr>
+<tr>
+<td>Ядро</td>
+<td>блок 290, 94 блока, #A200</td>
+<td>блок 117, 91 блок, #A500</td>
+</tr>
+</tbody>
+</table></div>
+<p>Пофайловое сравнение (<code>tools/compare_disks.py ../Classic_4.0_1995/ISDBASE1 ISDCL45</code>): 34 файла совпадают
+по пути и содержимому, ещё 14 совпадают, но лежат в других каталогах; 68 файлов с теми же путями изменены
+(среди них ядро, <code>boot.sys</code>, <code>device.sys</code>, редактор, программы печати и сервиса), 19 перенесены и изменены;
+372 файла есть только здесь. На ISDBASE1 есть 281 файл, которого здесь нет: каталоги <code>GAMES</code>, <code>UPGRADE</code>,
+<code>RECLAME</code>, исходные тексты <code>*.as</code>, ассемблерные и архиваторные утилиты.</p>
+<h2 id="112-ядро">11.2. Ядро</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>ISDBASE1</th>
+<th>Этот диск</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Адрес / длина снимка</td>
+<td>#A200–#FFFF, 24 064 байта</td>
+<td>#A500–#FFFF, 23 296 байт</td>
+</tr>
+<tr>
+<td>Дата снимка (системная)</td>
+<td>11.10.1993 (#E6D2)</td>
+<td>16.07.1996 (#E4CD)</td>
+</tr>
+<tr>
+<td>Программа запуска</td>
+<td>копируется на #6325</td>
+<td>копируется на #6311</td>
+</tr>
+<tr>
+<td><code>$ANLZ</code></td>
+<td>#F851</td>
+<td>#F7FF</td>
+</tr>
+<tr>
+<td>Диспетчер</td>
+<td>#F85C (сразу за <code>$ANLZ</code>)</td>
+<td>#F94E</td>
+</tr>
+<tr>
+<td>Векторы g_key/g_typ/g_blk/g_cnfg</td>
+<td>#F7E6/#F7F8/#F80A/#F81A</td>
+<td>#F794/#F7A6/#F7B8/#F7C8 (−#52)</td>
+</tr>
+<tr>
+<td>Таблицы уровней 0–4</td>
+<td>#F792, #ED97, #E4C9, #D611, #C4E0</td>
+<td>#F740, #ED36, #E468, #D610, #C4B1</td>
+</tr>
+<tr>
+<td>Функций в уровнях</td>
+<td>32, 32, 21, 32, 20</td>
+<td>32, 32, 21, 32, 20</td>
+</tr>
+<tr>
+<td>Дескриптор текущего файла</td>
+<td>#EF08</td>
+<td>#EEA7 (−#61)</td>
+</tr>
+<tr>
+<td>Кэш</td>
+<td>ADCAT #85E8, 29 блоков</td>
+<td>ADCAT #88F5, 29 блоков</td>
+</tr>
+<tr>
+<td>Область каналов</td>
+<td>#A35C–#AB2B</td>
+<td>#A669–#AA50</td>
+</tr>
+<tr>
+<td>Модули в снимке</td>
+<td>mon, date, mkdir, gmen, ttyin, ty42, sys_driv</td>
+<td>tt_x+, date+3, mkdir, gmen, mon+, calc, t42, sys_driv</td>
+</tr>
+<tr>
+<td>Дисководы в снимке</td>
+<td>A–D</td>
+<td>A, B</td>
+</tr>
+</tbody>
+</table></div>
+<p>Набор и нумерация системных функций одинаковы, но адреса всех обработчиков другие. Код компонентов
+переписан или пересобран: например, DUD.SYS сдвинут на #61 байт, WIND.SYS почти не сдвинут (#D611 → #D610).
+Справочник функций (раздел 5) сгенерирован по таблицам именно этого ядра.</p>
+<h2 id="113-загрузчик">11.3. Загрузчик</h2>
+<p>Структура <code>boot.sys</code> та же: префикс #1D байт на #5D25, тело на #61A8, драйвер диска через ПЗУ TR-DOS,
+загрузочный код в блоке 0; префикс (#5D25–#5D41) побайтно одинаковый. Отличаются 185 байт тела. Заметные
+отличия <strong>[Д]</strong>:</p>
+<ul>
+<li>блок 0 читается по адресу #69A2 (в ISDBASE1 — #6990);</li>
+<li>контрольное слово — #0398 вместо #0384.</li>
+</ul>
+<h2 id="114-состав-программ">11.4. Состав программ</h2>
+<p>Новое на этом диске <strong>[Ф]</strong>:</p>
+<ul>
+<li><strong>Menu Commander</strong> 1.02 (Alex Wolf, IskraSoft Edition 12.09.96) — меню в стиле Norton Commander
+(<code>SHELL/MNU</code>);</li>
+<li>стартовое меню <code>main.mnu</code> «Is-Dos CLASSIC 4.5»;</li>
+<li>драйвер клавиатуры <code>tt_x+.key</code> (4.11.95) с таблицами <code>x+_*.tab</code> вместо <code>ttyin.key</code>;</li>
+<li>драйверы экрана <code>t42.typ</code> (стандартный), <code>typ42_f.typ</code>, <code>ty64.typ</code>;</li>
+<li>каталог <code>HELP</code> с таблицей кодов ошибок <code>error.txt</code>;</li>
+<li><code>MSDOS</code> — работа с дискетами MS-DOS;</li>
+<li><code>HDD_DRV</code> — винчестеры KAY (LBA, 2011) и Scorpion (SMUC, 1998), файл <code>is_dos.rom</code>;</li>
+<li><code>RES/TRANS</code> — перекодировщики текстов (GENS, IBM, TASWORD, BASIC, Pascal, C);</li>
+<li><code>RES/STAR/star.res</code> — хранитель экрана (1997);</li>
+<li>утилиты <code>abc</code>, <code>copy_all</code>, <code>cache</code>, <code>channel</code>, <code>show</code>, <code>fileshow</code>, <code>kit-kat</code>, <code>netto</code>, <code>saw</code>, <code>eradicat</code>
+и другие, которых на ISDBASE1 не было (там раздел 10 отмечал отсутствие <code>abc</code>, <code>copy_all</code>, <code>cache</code>,
+<code>channel</code>, <code>show</code>).</li>
+</ul>
+<h2 id="115-даты-на-диске">11.5. Даты на диске</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Годы</th>
+<th style="text-align:right">Файлов</th>
+<th>Что</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1992–1996</td>
+<td style="text-align:right">475</td>
+<td>основная поставка</td>
+</tr>
+<tr>
+<td>1997</td>
+<td style="text-align:right">4</td>
+<td><code>RES/STAR</code> (23.10.1997)</td>
+</tr>
+<tr>
+<td>1998</td>
+<td style="text-align:right">9</td>
+<td><code>HDD_DRV/SCORPION</code>, <code>HDD_DRV/KAY/is_dos.rom</code></td>
+</tr>
+<tr>
+<td>2004</td>
+<td style="text-align:right">1</td>
+<td><code>HDD_DRV/KAY/turbocon.com</code></td>
+</tr>
+<tr>
+<td>2011</td>
+<td style="text-align:right">16</td>
+<td>пакет LBA для KAY (С. Баган)</td>
+</tr>
+<tr>
+<td>2016</td>
+<td style="text-align:right">1</td>
+<td><code>UTIL/ADS.bas</code> — посторонний файл (раздел 12)</td>
+</tr>
+<tr>
+<td>2072</td>
+<td style="text-align:right">1</td>
+<td><code>PRINT/PL/мс6304.tab</code> — явно ошибочная дата</td>
+</tr>
+</tbody>
+</table></div>
+<p>Сам диск и каталоги верхнего уровня созданы 16.07.1996. Каталог <code>HDD_DRV</code> создан 02.10.2008.
+Дата в блоке 0 — 29.05.2016 (на <code>IS-DOS v4_5 Base</code> — 23.05.1997, как у удалённого каталога <code>SCR</code>). Вывод:
+это поставка CLASSIC 4.5 1996 г., дополненная до 2011 г. и слегка изменённая 29.05.2016 (раздел 12).</p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

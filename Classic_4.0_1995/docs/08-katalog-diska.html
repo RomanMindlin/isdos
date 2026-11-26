@@ -1,0 +1,4113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. Каталог диска ISDBASE1 — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Classic 4.0</a> / 8. Каталог диска ISDBASE1</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Classic 4.0 · 1995</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система iS-DOS</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы iS-DOS</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя iS-DOS</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста iS-DOS</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок iS-DOS</a></li><li><a class="cur" href="08-katalog-diska.html">8. Каталог диска ISDBASE1</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке iS-DOS</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#-%D0%BA%D0%BE%D1%80%D0%BD%D0%B5%D0%B2%D0%BE%D0%B9-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3">/ (корневой каталог)</a></li><li class="l2"><a href="#shell">/SHELL</a></li><li class="l2"><a href="#util">/UTIL</a></li><li class="l2"><a href="#service">/SERVICE</a></li><li class="l2"><a href="#serviceram_copy">/SERVICE/RAM_COPY</a></li><li class="l2"><a href="#servicearc">/SERVICE/ARC</a></li><li class="l2"><a href="#res">/RES</a></li><li class="l2"><a href="#resram_disk">/RES/RAM_DISK</a></li><li class="l2"><a href="#print">/PRINT</a></li><li class="l2"><a href="#printhelp">/PRINT/HELP</a></li><li class="l2"><a href="#edit">/EDIT</a></li><li class="l2"><a href="#edithelp">/EDIT/HELP</a></li><li class="l2"><a href="#reclame">/RECLAME</a></li><li class="l2"><a href="#upgrade">/UPGRADE</a></li><li class="l2"><a href="#upgradeutil">/UPGRADE/UTIL</a></li><li class="l2"><a href="#upgradeutilhelp">/UPGRADE/UTIL/HELP</a></li><li class="l2"><a href="#upgraderes">/UPGRADE/RES</a></li><li class="l2"><a href="#upgraderesstar">/UPGRADE/RES/STAR</a></li><li class="l2"><a href="#upgraderesstarhelp">/UPGRADE/RES/STAR/HELP</a></li><li class="l2"><a href="#upgraderestyp">/UPGRADE/RES/TYP</a></li><li class="l2"><a href="#upgraderestyphelp">/UPGRADE/RES/TYP/HELP</a></li><li class="l2"><a href="#upgradereskey">/UPGRADE/RES/KEY</a></li><li class="l2"><a href="#upgradereskeyhelp">/UPGRADE/RES/KEY/HELP</a></li><li class="l2"><a href="#upgradeservice">/UPGRADE/SERVICE</a></li><li class="l2"><a href="#upgradeservicehelp">/UPGRADE/SERVICE/HELP</a></li><li class="l2"><a href="#upgradespeed">/UPGRADE/SPEED</a></li><li class="l2"><a href="#upgradespeedhelp">/UPGRADE/SPEED/HELP</a></li><li class="l2"><a href="#upgraderam">/UPGRADE/RAM</a></li><li class="l2"><a href="#upgradespace">/UPGRADE/SPACE</a></li><li class="l2"><a href="#upgrademkdir">/UPGRADE/MKDIR</a></li><li class="l2"><a href="#upgradesdrecord">/UPGRADE/SDRECORD</a></li><li class="l2"><a href="#upgradefidosoft">/UPGRADE/FIDOSOFT</a></li><li class="l2"><a href="#upgradefidosofthelp">/UPGRADE/FIDOSOFT/HELP</a></li><li class="l2"><a href="#upgrademdemo">/UPGRADE/MDEMO</a></li><li class="l2"><a href="#upgradezx-next">/UPGRADE/ZX-NEXT</a></li><li class="l2"><a href="#upgradekay">/UPGRADE/KAY</a></li><li class="l2"><a href="#upgradehardware">/UPGRADE/HARDWARE</a></li><li class="l2"><a href="#upgradehardwarehdd_ide">/UPGRADE/HARDWARE/HDD_IDE</a></li><li class="l2"><a href="#games">/GAMES</a></li><li class="l2"><a href="#gamesder_wald">/GAMES/DER_WALD</a></li><li class="l2"><a href="#games%D0%BE%D0%B1%D1%83%D1%87%D0%B0%D0%BB%D0%BA%D0%B0">/GAMES/ОБУЧАЛКА</a></li><li class="l2"><a href="#games%D0%BE%D0%B1%D1%83%D1%87%D0%B0%D0%BB%D0%BA%D0%B0help">/GAMES/ОБУЧАЛКА/HELP</a></li><li class="l2"><a href="#gamesairwolf2">/GAMES/AIRWOLF2</a></li><li class="l2"><a href="#gamesvid_pool">/GAMES/VID_POOL</a></li><li class="l2"><a href="#gamesscrusade">/GAMES/SCRUSADE</a></li><li class="l2"><a href="#gamesdizzy_4r">/GAMES/DIZZY_4R</a></li><li class="l2"><a href="#%D1%83%D0%B4%D0%B0%D0%BB%D1%91%D0%BD%D0%BD%D1%8B%D0%B5-%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8">Удалённые записи</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="8-каталог-диска-isdbase1">8. Каталог диска ISDBASE1</h1>
+<p>Полный список файлов диска (после извлечения: <code>ISDBASE1/files/</code>). Колонки: длина в байтах, адрес загрузки (из каталога), дата, атрибуты (непр. — непрерывный, сегм. — сегментированный), назначение. Для файлов с кодом есть исходный текст <code>src/&lt;путь&gt;.asm</code>.</p>
+<p>Удалённые записи каталога перечислены в конце; их данные перезаписаны и не восстанавливаются.</p>
+<h2 id="-корневой-каталог">/ (корневой каталог)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>device.sys ⚙</td>
+<td style="text-align:right">768</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>системный</td>
+<td>системная область: загрузочный сектор + битовая карта</td>
+</tr>
+<tr>
+<td>boot.sys ⚙</td>
+<td style="text-align:right">1024</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>системный</td>
+<td>загрузчик системы (блоки #10-#13)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="shell">/SHELL</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tv.com ⚙</td>
+<td style="text-align:right">3087</td>
+<td>#61A8</td>
+<td>1994-03-23</td>
+<td>непр.</td>
+<td>просмотр текстовых файлов (viewer)</td>
+</tr>
+<tr>
+<td>extview.txt</td>
+<td style="text-align:right">233</td>
+<td>#A1BC</td>
+<td>2002-04-18</td>
+<td>непр.</td>
+<td>программы просмотра по расширению файла</td>
+</tr>
+<tr>
+<td>extprint.txt</td>
+<td style="text-align:right">127</td>
+<td>#A1BC</td>
+<td>1993-02-26</td>
+<td>непр.</td>
+<td>программы печати по расширению файла</td>
+</tr>
+<tr>
+<td>extkey.txt</td>
+<td style="text-align:right">730</td>
+<td>#0000</td>
+<td>2002-04-18</td>
+<td>непр.</td>
+<td>назначение программ на клавиши оболочки</td>
+</tr>
+<tr>
+<td>ask.txt</td>
+<td style="text-align:right">88</td>
+<td>#0000</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>copy.ink</td>
+<td style="text-align:right">2</td>
+<td>#0000</td>
+<td>1994-10-06</td>
+<td>непр.</td>
+<td>цвета (UniColor)</td>
+</tr>
+<tr>
+<td>wait.com ⚙</td>
+<td style="text-align:right">111</td>
+<td>#61A8</td>
+<td>1992-03-22</td>
+<td>непр.</td>
+<td>пауза (для .bat)</td>
+</tr>
+<tr>
+<td>viewtune.com ⚙</td>
+<td style="text-align:right">996</td>
+<td>#5DC0</td>
+<td>1993-06-07</td>
+<td>непр.</td>
+<td>настройка программы просмотра</td>
+</tr>
+<tr>
+<td>mkdir.com ⚙</td>
+<td style="text-align:right">512</td>
+<td>#61A8</td>
+<td>1993-09-28</td>
+<td>непр.</td>
+<td>создание каталога</td>
+</tr>
+<tr>
+<td>gmen.com ⚙</td>
+<td style="text-align:right">204</td>
+<td>#5DC0</td>
+<td>1994-05-30</td>
+<td>непр.</td>
+<td>меню System / Quick / Current / Exit</td>
+</tr>
+<tr>
+<td>exit.com ⚙</td>
+<td style="text-align:right">64</td>
+<td>#61A8</td>
+<td>1993-08-18</td>
+<td>непр.</td>
+<td>выход из системы (запрос EXIT ?)</td>
+</tr>
+<tr>
+<td>exepac.com ⚙</td>
+<td style="text-align:right">685</td>
+<td>#6970</td>
+<td>1994-04-17</td>
+<td>непр.</td>
+<td>запуск упакованных .pac-программ</td>
+</tr>
+<tr>
+<td>exebat.com ⚙</td>
+<td style="text-align:right">244</td>
+<td>#5B00</td>
+<td>1994-01-18</td>
+<td>непр.</td>
+<td>выполнение командных .bat-файлов</td>
+</tr>
+<tr>
+<td>exescr.com ⚙</td>
+<td style="text-align:right">286</td>
+<td>#5FB4</td>
+<td>1992-07-08</td>
+<td>непр.</td>
+<td>показ экранных файлов .scr</td>
+</tr>
+<tr>
+<td>copy25.com ⚙</td>
+<td style="text-align:right">1939</td>
+<td>#61A8</td>
+<td>1993-09-27</td>
+<td>непр.</td>
+<td>копирование файлов (вариант)</td>
+</tr>
+<tr>
+<td>copy.com ⚙</td>
+<td style="text-align:right">1940</td>
+<td>#5DC0</td>
+<td>1993-09-27</td>
+<td>непр.</td>
+<td>копирование файлов</td>
+</tr>
+<tr>
+<td>coca.com ⚙</td>
+<td style="text-align:right">522</td>
+<td>#5DC4</td>
+<td>1993-12-20</td>
+<td>непр.</td>
+<td>копирование каталога с подкаталогами на другую панель</td>
+</tr>
+<tr>
+<td>cls.com ⚙</td>
+<td style="text-align:right">8</td>
+<td>#61A8</td>
+<td>1993-08-20</td>
+<td>непр. защ.удал.</td>
+<td>очистка экрана (для .bat)</td>
+</tr>
+<tr>
+<td>ask.com ⚙</td>
+<td style="text-align:right">175</td>
+<td>#5DC0</td>
+<td>1993-08-21</td>
+<td>непр. защ.удал.</td>
+<td>запрос Да/Нет с показом текста (для .bat)</td>
+</tr>
+<tr>
+<td>menu.com ⚙</td>
+<td style="text-align:right">1174</td>
+<td>#5DA4</td>
+<td>1992-12-30</td>
+<td>непр.</td>
+<td>пользовательское меню по .mnu-файлу</td>
+</tr>
+<tr>
+<td>echo.com ⚙</td>
+<td style="text-align:right">51</td>
+<td>#5DC0</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>вывод строки на экран (для .bat)</td>
+</tr>
+<tr>
+<td>disk.mnu</td>
+<td style="text-align:right">872</td>
+<td>#A44A</td>
+<td>1993-10-13</td>
+<td>непр.</td>
+<td>меню</td>
+</tr>
+<tr>
+<td>k48.mnu</td>
+<td style="text-align:right">197</td>
+<td>#A44A</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>меню</td>
+</tr>
+<tr>
+<td>menu.mnu</td>
+<td style="text-align:right">540</td>
+<td>#A44A</td>
+<td>1997-05-16</td>
+<td>сегм.</td>
+<td>меню выбора русской раскладки клавиатуры; фрагментов: 3</td>
+</tr>
+<tr>
+<td>ms_dos.mnu</td>
+<td style="text-align:right">388</td>
+<td>#0000</td>
+<td>1993-12-22</td>
+<td>непр.</td>
+<td>меню</td>
+</tr>
+<tr>
+<td>pack.mnu</td>
+<td style="text-align:right">225</td>
+<td>#0000</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>меню</td>
+</tr>
+<tr>
+<td>r_dsk.mnu</td>
+<td style="text-align:right">435</td>
+<td>#A44A</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>меню</td>
+</tr>
+<tr>
+<td>res.mnu</td>
+<td style="text-align:right">556</td>
+<td>#A44A</td>
+<td>1997-05-16</td>
+<td>непр.</td>
+<td>меню</td>
+</tr>
+<tr>
+<td>tr_dos.mnu</td>
+<td style="text-align:right">227</td>
+<td>#0000</td>
+<td>1993-07-25</td>
+<td>непр.</td>
+<td>меню</td>
+</tr>
+<tr>
+<td>attr.bat</td>
+<td style="text-align:right">70</td>
+<td>#0000</td>
+<td>1993-12-19</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>attrh.bat</td>
+<td style="text-align:right">69</td>
+<td>#0000</td>
+<td>1993-06-27</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>move.com ⚙</td>
+<td style="text-align:right">327</td>
+<td>#5DCC</td>
+<td>1994-05-03</td>
+<td>непр.</td>
+<td>перенос файлов между каталогами</td>
+</tr>
+<tr>
+<td>remote.com ⚙</td>
+<td style="text-align:right">160</td>
+<td>#5DC0</td>
+<td>1993-06-14</td>
+<td>непр.</td>
+<td>удалённое управление</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="util">/UTIL</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>copytune.com ⚙</td>
+<td style="text-align:right">2226</td>
+<td>#5DC8</td>
+<td>1993-05-19</td>
+<td>непр.</td>
+<td>настройка копировщика</td>
+</tr>
+<tr>
+<td>delete.com ⚙</td>
+<td style="text-align:right">635</td>
+<td>#5DC0</td>
+<td>1993-12-23</td>
+<td>непр.</td>
+<td>удаление файлов (клавиша 8)</td>
+</tr>
+<tr>
+<td>dev.com ⚙</td>
+<td style="text-align:right">705</td>
+<td>#61A8</td>
+<td>1993-05-22</td>
+<td>непр.</td>
+<td>подключение устройств к блочному драйверу</td>
+</tr>
+<tr>
+<td>eliminat.com ⚙</td>
+<td style="text-align:right">461</td>
+<td>#5DC0</td>
+<td>1993-05-23</td>
+<td>непр.</td>
+<td>просмотр памяти и удаление резидентов</td>
+</tr>
+<tr>
+<td>fdir.com ⚙</td>
+<td style="text-align:right">1012</td>
+<td>#5DE8</td>
+<td>1993-06-16</td>
+<td>непр.</td>
+<td>список файлов</td>
+</tr>
+<tr>
+<td>filecopy.com ⚙</td>
+<td style="text-align:right">2757</td>
+<td>#5DC0</td>
+<td>1993-08-26</td>
+<td>непр.</td>
+<td>копирование/перенос файлов (клавиша 5)</td>
+</tr>
+<tr>
+<td>find.com ⚙</td>
+<td style="text-align:right">1019</td>
+<td>#5DD6</td>
+<td>1993-07-17</td>
+<td>непр.</td>
+<td>поиск файла на диске</td>
+</tr>
+<tr>
+<td>free.com ⚙</td>
+<td style="text-align:right">184</td>
+<td>#5DC0</td>
+<td>1992-11-26</td>
+<td>непр.</td>
+<td>свободное место на устройстве</td>
+</tr>
+<tr>
+<td>from_msd.com ⚙</td>
+<td style="text-align:right">5125</td>
+<td>#5EC4</td>
+<td>1993-08-26</td>
+<td>непр.</td>
+<td>чтение файлов с дисков MS-DOS</td>
+</tr>
+<tr>
+<td>mark.com ⚙</td>
+<td style="text-align:right">604</td>
+<td>#5DC0</td>
+<td>1993-04-19</td>
+<td>непр.</td>
+<td>отметка файлов по маске</td>
+</tr>
+<tr>
+<td>mon.com ⚙</td>
+<td style="text-align:right">92</td>
+<td>#5D64</td>
+<td>1993-05-02</td>
+<td>непр.</td>
+<td>монитор командной строки</td>
+</tr>
+<tr>
+<td>path.com ⚙</td>
+<td style="text-align:right">108</td>
+<td>#5DC0</td>
+<td>1993-11-08</td>
+<td>непр.</td>
+<td>вывод текущего пути</td>
+</tr>
+<tr>
+<td>rename.com ⚙</td>
+<td style="text-align:right">2343</td>
+<td>#61A8</td>
+<td>1993-06-17</td>
+<td>непр.</td>
+<td>переименование файлов (клавиша 6)</td>
+</tr>
+<tr>
+<td>sysinfo.com ⚙</td>
+<td style="text-align:right">1100</td>
+<td>#5DC0</td>
+<td>1992-12-16</td>
+<td>непр.</td>
+<td>информация о системе</td>
+</tr>
+<tr>
+<td>menu.com ⚙</td>
+<td style="text-align:right">1174</td>
+<td>#5DA4</td>
+<td>1992-12-30</td>
+<td>непр.</td>
+<td>пользовательское меню</td>
+</tr>
+<tr>
+<td>mask.com ⚙</td>
+<td style="text-align:right">862</td>
+<td>#5DC0</td>
+<td>1992-05-27</td>
+<td>непр.</td>
+<td>маска (фильтр) файлов на панели (клавиша 0)</td>
+</tr>
+<tr>
+<td>tree.com ⚙</td>
+<td style="text-align:right">634</td>
+<td>#5DC0</td>
+<td>1993-05-02</td>
+<td>непр.</td>
+<td>дерево каталогов на экране</td>
+</tr>
+<tr>
+<td>cd+.com ⚙</td>
+<td style="text-align:right">663</td>
+<td>#5DC0</td>
+<td>1994-09-05</td>
+<td>непр.</td>
+<td>быстрая смена каталога</td>
+</tr>
+<tr>
+<td>calculat.com ⚙</td>
+<td style="text-align:right">1402</td>
+<td>#6482</td>
+<td>1993-12-20</td>
+<td>непр.</td>
+<td>калькулятор</td>
+</tr>
+<tr>
+<td>qu.com ⚙</td>
+<td style="text-align:right">618</td>
+<td>#5DC0</td>
+<td>1994-04-26</td>
+<td>непр.</td>
+<td>быстрые операции</td>
+</tr>
+<tr>
+<td>sort.com ⚙</td>
+<td style="text-align:right">555</td>
+<td>#5DC0</td>
+<td>1994-04-07</td>
+<td>непр.</td>
+<td>сортировка каталога</td>
+</tr>
+<tr>
+<td>to_trdos.com ⚙</td>
+<td style="text-align:right">3112</td>
+<td>#61C1</td>
+<td>1993-08-26</td>
+<td>непр.</td>
+<td>запись файлов на диски TR-DOS</td>
+</tr>
+<tr>
+<td>from_trd.com ⚙</td>
+<td style="text-align:right">4092</td>
+<td>#5EC4</td>
+<td>1993-11-23</td>
+<td>непр.</td>
+<td>чтение файлов с дисков TR-DOS</td>
+</tr>
+<tr>
+<td>rcache.com ⚙</td>
+<td style="text-align:right">184</td>
+<td>#5DC0</td>
+<td>1994-01-25</td>
+<td>непр.</td>
+<td>восстановление кэш-памяти</td>
+</tr>
+<tr>
+<td>treecat.com ⚙</td>
+<td style="text-align:right">772</td>
+<td>#5DC0</td>
+<td>1994-03-23</td>
+<td>непр.</td>
+<td>дерево каталогов в текстовый файл</td>
+</tr>
+<tr>
+<td>treefile.com ⚙</td>
+<td style="text-align:right">1020</td>
+<td>#5DC0</td>
+<td>1992-12-16</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>date.com ⚙</td>
+<td style="text-align:right">1828</td>
+<td>#61A8</td>
+<td>1992-12-27</td>
+<td>непр.</td>
+<td>дата</td>
+</tr>
+<tr>
+<td>diskname.com ⚙</td>
+<td style="text-align:right">830</td>
+<td>#61A8</td>
+<td>1992-05-05</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>from_tlw.com ⚙</td>
+<td style="text-align:right">239</td>
+<td>#61A8</td>
+<td>1992-12-11</td>
+<td>непр.</td>
+<td>преобразование текстов TLW</td>
+</tr>
+<tr>
+<td>cls.com ⚙</td>
+<td style="text-align:right">7</td>
+<td>#5D64</td>
+<td>1994-05-21</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>renam.com ⚙</td>
+<td style="text-align:right">314</td>
+<td>#5DC0</td>
+<td>1994-07-29</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>to_msdos.com ⚙</td>
+<td style="text-align:right">4256</td>
+<td>#5EC4</td>
+<td>1993-08-26</td>
+<td>непр.</td>
+<td>запись файлов на диски MS-DOS</td>
+</tr>
+<tr>
+<td>formms.com ⚙</td>
+<td style="text-align:right">2133</td>
+<td>#5DC0</td>
+<td>1993-12-08</td>
+<td>непр.</td>
+<td>форматирование диска MS-DOS 720 Кб</td>
+</tr>
+<tr>
+<td>msdos.com ⚙</td>
+<td style="text-align:right">4995</td>
+<td>#5EC4</td>
+<td>1993-05-06</td>
+<td>непр.</td>
+<td>работа с диском MS-DOS (каталоги, удаление, переименование)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="service">/SERVICE</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+</table></div>
+<h2 id="serviceram_copy">/SERVICE/RAM_COPY</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ram_copy.com ⚙</td>
+<td style="text-align:right">938</td>
+<td>#5DC0</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>qbackup.com ⚙</td>
+<td style="text-align:right">619</td>
+<td>#5DC0</td>
+<td>1993-08-06</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>is_dos.sys ⚙</td>
+<td style="text-align:right">24064</td>
+<td>#A200</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>ЯДРО СИСТЕМЫ — образ памяти установленной ОС (#A200-#FFFF)</td>
+</tr>
+<tr>
+<td>arzt.com ⚙</td>
+<td style="text-align:right">1647</td>
+<td>#5E00</td>
+<td>1994-04-25</td>
+<td>непр.</td>
+<td>служебная программа</td>
+</tr>
+<tr>
+<td>atom.com ⚙</td>
+<td style="text-align:right">212</td>
+<td>#6000</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>bad.com ⚙</td>
+<td style="text-align:right">896</td>
+<td>#5DC0</td>
+<td>1993-08-31</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>blk_tune.com ⚙</td>
+<td style="text-align:right">870</td>
+<td>#5E24</td>
+<td>1993-11-30</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>boot.com ⚙</td>
+<td style="text-align:right">2424</td>
+<td>#6018</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>запись загрузчика на диск</td>
+</tr>
+<tr>
+<td>con.com ⚙</td>
+<td style="text-align:right">499</td>
+<td>#6000</td>
+<td>1993-07-22</td>
+<td>непр.</td>
+<td>присоединение системы к диску</td>
+</tr>
+<tr>
+<td>create.com ⚙</td>
+<td style="text-align:right">3134</td>
+<td>#5DC0</td>
+<td>1993-08-31</td>
+<td>непр.</td>
+<td>создание устройства (форматирование логического диска)</td>
+</tr>
+<tr>
+<td>doctor.com ⚙</td>
+<td style="text-align:right">4412</td>
+<td>#5DC0</td>
+<td>1994-10-17</td>
+<td>непр. защ.удал.</td>
+<td>проверка и восстановление файловой структуры</td>
+</tr>
+<tr>
+<td>doctor_2.com ⚙</td>
+<td style="text-align:right">3967</td>
+<td>#5DC0</td>
+<td>1994-10-17</td>
+<td>непр. защ.удал.</td>
+<td>проверка дисков TR-DOS в формате IS-DOS</td>
+</tr>
+<tr>
+<td>format1.com ⚙</td>
+<td style="text-align:right">4722</td>
+<td>#5DC0</td>
+<td>1993-11-15</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>is_tune.com ⚙</td>
+<td style="text-align:right">1444</td>
+<td>#5DC0</td>
+<td>1992-11-04</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>isrld.com ⚙</td>
+<td style="text-align:right">1280</td>
+<td>#61A8</td>
+<td>1993-01-17</td>
+<td>непр.</td>
+<td>перезагрузка системы из .sys</td>
+</tr>
+<tr>
+<td>shell1.com ⚙</td>
+<td style="text-align:right">457</td>
+<td>#61A8</td>
+<td>1993-10-22</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>sheltune.com ⚙</td>
+<td style="text-align:right">1475</td>
+<td>#5DC0</td>
+<td>1993-05-08</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>sv.com ⚙</td>
+<td style="text-align:right">581</td>
+<td>#61A8</td>
+<td>1993-03-21</td>
+<td>непр.</td>
+<td>сохранение системы (образа памяти) в is_dos.sys</td>
+</tr>
+<tr>
+<td>wfds_s.com ⚙</td>
+<td style="text-align:right">877</td>
+<td>#5DC0</td>
+<td>1994-03-30</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>shell.ink</td>
+<td style="text-align:right">32</td>
+<td>#0000</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>цвета (UniColor)</td>
+</tr>
+<tr>
+<td>wfds_s.ink</td>
+<td style="text-align:right">25</td>
+<td>#0000</td>
+<td>1994-03-23</td>
+<td>непр.</td>
+<td>цвета (UniColor)</td>
+</tr>
+<tr>
+<td>image.com ⚙</td>
+<td style="text-align:right">702</td>
+<td>#5DC4</td>
+<td>1994-04-25</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>format.com ⚙</td>
+<td style="text-align:right">1570</td>
+<td>#5DC0</td>
+<td>1993-12-08</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="servicearc">/SERVICE/ARC</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cdpacker.com ⚙</td>
+<td style="text-align:right">2015</td>
+<td>#61A8</td>
+<td>1992-08-05</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>nmipack.com ⚙</td>
+<td style="text-align:right">2686</td>
+<td>#61A8</td>
+<td>1992-08-05</td>
+<td>непр. защ.удал.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>spacker.com ⚙</td>
+<td style="text-align:right">875</td>
+<td>#61A8</td>
+<td>1992-08-05</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="res">/RES</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>atm_256.bat</td>
+<td style="text-align:right">219</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm_512.bat</td>
+<td style="text-align:right">222</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>both.bat</td>
+<td style="text-align:right">67</td>
+<td>#0000</td>
+<td>1993-09-21</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>calc.bat</td>
+<td style="text-align:right">58</td>
+<td>#0000</td>
+<td>1993-06-23</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ch.bat</td>
+<td style="text-align:right">54</td>
+<td>#0000</td>
+<td>1993-06-23</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>dry.bat</td>
+<td style="text-align:right">131</td>
+<td>#0000</td>
+<td>1994-10-05</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_1.bat</td>
+<td style="text-align:right">195</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_128.bat</td>
+<td style="text-align:right">192</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_16.bat</td>
+<td style="text-align:right">185</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_256.bat</td>
+<td style="text-align:right">194</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_256atm.bat</td>
+<td style="text-align:right">190</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_512.bat</td>
+<td style="text-align:right">196</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_512atm.bat</td>
+<td style="text-align:right">192</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_s.bat</td>
+<td style="text-align:right">194</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ram_128.bat</td>
+<td style="text-align:right">221</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ram_16.bat</td>
+<td style="text-align:right">214</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ram_1m.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ram_256.bat</td>
+<td style="text-align:right">223</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ram_512.bat</td>
+<td style="text-align:right">225</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ram_scor.bat</td>
+<td style="text-align:right">223</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>set_bas.bat</td>
+<td style="text-align:right">30</td>
+<td>#0000</td>
+<td>1992-06-27</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>set_date.bat</td>
+<td style="text-align:right">24</td>
+<td>#0000</td>
+<td>1993-10-13</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>set_indi.bat</td>
+<td style="text-align:right">20</td>
+<td>#0000</td>
+<td>1992-12-16</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>set_mon.bat</td>
+<td style="text-align:right">30</td>
+<td>#0000</td>
+<td>1993-07-25</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>set_ren.bat</td>
+<td style="text-align:right">32</td>
+<td>#0000</td>
+<td>1992-08-28</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>t42_f.bat</td>
+<td style="text-align:right">43</td>
+<td>#0000</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ed16.blk ⚙</td>
+<td style="text-align:right">71</td>
+<td>#C350</td>
+<td>1993-06-27</td>
+<td>непр.</td>
+<td>блочный драйвер</td>
+</tr>
+<tr>
+<td>ed_atm.blk ⚙</td>
+<td style="text-align:right">528</td>
+<td>#ADF6</td>
+<td>1993-11-01</td>
+<td>непр.</td>
+<td>блочный драйвер</td>
+</tr>
+<tr>
+<td>ed_ips80.blk ⚙</td>
+<td style="text-align:right">237</td>
+<td>#C350</td>
+<td>1993-06-26</td>
+<td>непр.</td>
+<td>блочный драйвер</td>
+</tr>
+<tr>
+<td>ed_scorp.blk ⚙</td>
+<td style="text-align:right">524</td>
+<td>#AE2C</td>
+<td>1993-11-01</td>
+<td>непр.</td>
+<td>блочный драйвер</td>
+</tr>
+<tr>
+<td>pr384ips.blk ⚙</td>
+<td style="text-align:right">254</td>
+<td>#C350</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>блочный драйвер</td>
+</tr>
+<tr>
+<td>junc.com ⚙</td>
+<td style="text-align:right">163</td>
+<td>#5DC0</td>
+<td>1992-05-17</td>
+<td>непр.</td>
+<td>присоединение таблицы перекодировки к драйверу клавиатуры</td>
+</tr>
+<tr>
+<td>ktest.com ⚙</td>
+<td style="text-align:right">143</td>
+<td>#5DC0</td>
+<td>1993-12-26</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>set.com ⚙</td>
+<td style="text-align:right">1579</td>
+<td>#61A8</td>
+<td>1993-10-04</td>
+<td>непр.</td>
+<td>установка резидентов и драйверов (.res .blk .key .typ .lpr)</td>
+</tr>
+<tr>
+<td>svres.com ⚙</td>
+<td style="text-align:right">113</td>
+<td>#5DC0</td>
+<td>1993-09-29</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>tt_dl.key ⚙</td>
+<td style="text-align:right">1017</td>
+<td>#EA60</td>
+<td>1993-03-29</td>
+<td>непр.</td>
+<td>драйвер клавиатуры</td>
+</tr>
+<tr>
+<td>ttyin.key ⚙</td>
+<td style="text-align:right">968</td>
+<td>#EA60</td>
+<td>1993-05-11</td>
+<td>непр.</td>
+<td>стандартный драйвер клавиатуры</td>
+</tr>
+<tr>
+<td>ttyin48.key ⚙</td>
+<td style="text-align:right">942</td>
+<td>#C350</td>
+<td>1993-10-14</td>
+<td>непр.</td>
+<td>драйвер клавиатуры</td>
+</tr>
+<tr>
+<td>ttyin_mh.key ⚙</td>
+<td style="text-align:right">1006</td>
+<td>#EA60</td>
+<td>1994-01-22</td>
+<td>непр.</td>
+<td>драйвер клавиатуры</td>
+</tr>
+<tr>
+<td>bas.res ⚙</td>
+<td style="text-align:right">2272</td>
+<td>#EE48</td>
+<td>1993-11-10</td>
+<td>непр.</td>
+<td>резидентный модуль</td>
+</tr>
+<tr>
+<td>bat.res ⚙</td>
+<td style="text-align:right">352</td>
+<td>#C350</td>
+<td>1992-06-06</td>
+<td>непр.</td>
+<td>резидент выполнения .bat-файлов (вызов @)</td>
+</tr>
+<tr>
+<td>calc.res ⚙</td>
+<td style="text-align:right">81</td>
+<td>#C350</td>
+<td>1992-10-18</td>
+<td>непр.</td>
+<td>резидент подсчёта контрольных сумм</td>
+</tr>
+<tr>
+<td>ch.res ⚙</td>
+<td style="text-align:right">164</td>
+<td>#A698</td>
+<td>1993-06-17</td>
+<td>непр.</td>
+<td>резидентный модуль</td>
+</tr>
+<tr>
+<td>coder.res ⚙</td>
+<td style="text-align:right">249</td>
+<td>#61A8</td>
+<td>1993-01-05</td>
+<td>непр.</td>
+<td>резидентный модуль</td>
+</tr>
+<tr>
+<td>date.res ⚙</td>
+<td style="text-align:right">314</td>
+<td>#1000</td>
+<td>1994-05-04</td>
+<td>непр.</td>
+<td>резидент даты</td>
+</tr>
+<tr>
+<td>del.res ⚙</td>
+<td style="text-align:right">18</td>
+<td>#A288</td>
+<td>1993-11-10</td>
+<td>непр.</td>
+<td>резидентный модуль</td>
+</tr>
+<tr>
+<td>gmen.res ⚙</td>
+<td style="text-align:right">252</td>
+<td>#C350</td>
+<td>1994-05-24</td>
+<td>непр.</td>
+<td>резидент меню System/Quick/Current/Exit</td>
+</tr>
+<tr>
+<td>indi.res ⚙</td>
+<td style="text-align:right">134</td>
+<td>#A694</td>
+<td>1992-12-27</td>
+<td>непр.</td>
+<td>резидентный модуль</td>
+</tr>
+<tr>
+<td>indi+.res ⚙</td>
+<td style="text-align:right">134</td>
+<td>#A694</td>
+<td>1993-11-10</td>
+<td>непр.</td>
+<td>резидентный модуль</td>
+</tr>
+<tr>
+<td>mkdir.res ⚙</td>
+<td style="text-align:right">357</td>
+<td>#C350</td>
+<td>1993-09-26</td>
+<td>непр.</td>
+<td>резидент создания каталогов</td>
+</tr>
+<tr>
+<td>mon.res ⚙</td>
+<td style="text-align:right">581</td>
+<td>#B284</td>
+<td>1994-03-29</td>
+<td>непр.</td>
+<td>монитор командной строки (резидент)</td>
+</tr>
+<tr>
+<td>ren.res ⚙</td>
+<td style="text-align:right">262</td>
+<td>#C350</td>
+<td>1993-11-16</td>
+<td>непр.</td>
+<td>резидентный модуль</td>
+</tr>
+<tr>
+<td>scan.res ⚙</td>
+<td style="text-align:right">325</td>
+<td>#C350</td>
+<td>1994-04-26</td>
+<td>непр.</td>
+<td>резидентный модуль</td>
+</tr>
+<tr>
+<td>univ.res ⚙</td>
+<td style="text-align:right">321</td>
+<td>#C350</td>
+<td>1993-10-05</td>
+<td>непр.</td>
+<td>универсальный обработчик файлов по маске</td>
+</tr>
+<tr>
+<td>cont.tab</td>
+<td style="text-align:right">241</td>
+<td>#AFB0</td>
+<td>1992-08-03</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>цукен.tab</td>
+<td style="text-align:right">241</td>
+<td>#AEA8</td>
+<td>1993-03-22</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>яверты.tab</td>
+<td style="text-align:right">241</td>
+<td>#AFB0</td>
+<td>1992-08-16</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>яверты48.tab</td>
+<td style="text-align:right">249</td>
+<td>#94C7</td>
+<td>1993-11-12</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>ram.txt</td>
+<td style="text-align:right">89</td>
+<td>#0000</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>ty64.typ ⚙</td>
+<td style="text-align:right">2021</td>
+<td>#CF17</td>
+<td>1992-12-06</td>
+<td>непр.</td>
+<td>драйвер экрана 64 символа в строке</td>
+</tr>
+<tr>
+<td>typ42_f.typ ⚙</td>
+<td style="text-align:right">2270</td>
+<td>#AB66</td>
+<td>1993-05-13</td>
+<td>непр.</td>
+<td>драйвер экрана 42 символа в строке</td>
+</tr>
+<tr>
+<td>ttyi48mg.key ⚙</td>
+<td style="text-align:right">950</td>
+<td>#C350</td>
+<td>1994-09-14</td>
+<td>непр.</td>
+<td>драйвер клавиатуры</td>
+</tr>
+<tr>
+<td>tt_ukr.key ⚙</td>
+<td style="text-align:right">1008</td>
+<td>#EA60</td>
+<td>1993-03-29</td>
+<td>непр.</td>
+<td>драйвер клавиатуры</td>
+</tr>
+<tr>
+<td>ukr.bat</td>
+<td style="text-align:right">54</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>sti.tab</td>
+<td style="text-align:right">241</td>
+<td>#AFB0</td>
+<td>1992-08-16</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>яверты.bat</td>
+<td style="text-align:right">187</td>
+<td>#0000</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>цукен.bat</td>
+<td style="text-align:right">129</td>
+<td>#0000</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>48яверт.bat</td>
+<td style="text-align:right">100</td>
+<td>#0000</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>48йцукен.bat</td>
+<td style="text-align:right">49</td>
+<td>#0000</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>dl.tab</td>
+<td style="text-align:right">241</td>
+<td>#AEA8</td>
+<td>1993-03-22</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="resram_disk">/RES/RAM_DISK</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>r_sc_a.bat</td>
+<td style="text-align:right">226</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_1m_a.bat</td>
+<td style="text-align:right">227</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm512_a.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_128_a.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_sc_b.bat</td>
+<td style="text-align:right">226</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_1m_b.bat</td>
+<td style="text-align:right">227</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm512_b.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_128_b.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_sc_c.bat</td>
+<td style="text-align:right">226</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_1m_c.bat</td>
+<td style="text-align:right">227</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm512_c.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_128_c.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_sc_d.bat</td>
+<td style="text-align:right">226</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_1m_d.bat</td>
+<td style="text-align:right">227</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm512_d.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_128_d.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_sc_e.bat</td>
+<td style="text-align:right">226</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_1m_e.bat</td>
+<td style="text-align:right">227</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm512_e.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_128_e.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_sc_f.bat</td>
+<td style="text-align:right">226</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_1m_f.bat</td>
+<td style="text-align:right">227</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm512_f.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_128_f.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>r_dsk.mnu</td>
+<td style="text-align:right">653</td>
+<td>#A44A</td>
+<td>2002-02-28</td>
+<td>непр.</td>
+<td>меню</td>
+</tr>
+<tr>
+<td>ram_128.mnu</td>
+<td style="text-align:right">475</td>
+<td>#A44A</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>меню</td>
+</tr>
+<tr>
+<td>scr_256.mnu</td>
+<td style="text-align:right">469</td>
+<td>#A44A</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>меню</td>
+</tr>
+<tr>
+<td>atm_512.mnu</td>
+<td style="text-align:right">481</td>
+<td>#A44A</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>меню</td>
+</tr>
+<tr>
+<td>ram_1m.mnu</td>
+<td style="text-align:right">469</td>
+<td>#A44A</td>
+<td>1993-06-04</td>
+<td>непр.</td>
+<td>меню</td>
+</tr>
+<tr>
+<td>atm2_1m.mnu</td>
+<td style="text-align:right">481</td>
+<td>#0000</td>
+<td>2002-02-28</td>
+<td>непр.</td>
+<td>меню</td>
+</tr>
+<tr>
+<td>atm2_512.mnu</td>
+<td style="text-align:right">481</td>
+<td>#A44A</td>
+<td>2002-02-28</td>
+<td>непр.</td>
+<td>меню</td>
+</tr>
+<tr>
+<td>atm205_a.bat</td>
+<td style="text-align:right">227</td>
+<td>#0000</td>
+<td>2002-02-28</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm205_b.bat</td>
+<td style="text-align:right">227</td>
+<td>#0000</td>
+<td>2002-02-28</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm205_c.bat</td>
+<td style="text-align:right">227</td>
+<td>#0000</td>
+<td>2002-02-28</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm205_d.bat</td>
+<td style="text-align:right">227</td>
+<td>#0000</td>
+<td>2002-02-28</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm205_e.bat</td>
+<td style="text-align:right">227</td>
+<td>#0000</td>
+<td>2002-02-28</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm205_f.bat</td>
+<td style="text-align:right">227</td>
+<td>#0000</td>
+<td>2002-02-28</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm21m_a.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>2002-02-28</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm21m_b.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>2002-02-28</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm21m_c.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>2002-02-28</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm21m_d.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>2002-02-28</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm21m_e.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>2002-02-28</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm21m_f.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>2002-02-28</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>йцукен.bat</td>
+<td style="text-align:right">56</td>
+<td>#0000</td>
+<td>2002-04-18</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>йцукен.tab</td>
+<td style="text-align:right">241</td>
+<td>#AEE6</td>
+<td>1993-03-22</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>ed_t2.blk ⚙</td>
+<td style="text-align:right">218</td>
+<td>#0000</td>
+<td>1994-04-25</td>
+<td>непр.</td>
+<td>блочный драйвер</td>
+</tr>
+<tr>
+<td>atm2_1m.bat</td>
+<td style="text-align:right">222</td>
+<td>#0000</td>
+<td>2002-02-28</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>atm2_512.bat</td>
+<td style="text-align:right">225</td>
+<td>#0000</td>
+<td>2002-02-28</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="print">/PRINT</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+</table></div>
+<h2 id="printhelp">/PRINT/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inilp.hlp</td>
+<td style="text-align:right">838</td>
+<td>#0000</td>
+<td>1993-06-17</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>print.hlp</td>
+<td style="text-align:right">14519</td>
+<td>#0000</td>
+<td>1993-08-14</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>printune.hlp</td>
+<td style="text-align:right">4418</td>
+<td>#0000</td>
+<td>1993-02-26</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>prt.hlp</td>
+<td style="text-align:right">240</td>
+<td>#0000</td>
+<td>1992-08-04</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>prt_menu.hlp</td>
+<td style="text-align:right">238</td>
+<td>#0000</td>
+<td>1992-08-04</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>prt.txt</td>
+<td style="text-align:right">2682</td>
+<td>#9C40</td>
+<td>1992-10-23</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>inilp.com ⚙</td>
+<td style="text-align:right">122</td>
+<td>#61A8</td>
+<td>1992-11-07</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>lp_init.com ⚙</td>
+<td style="text-align:right">83</td>
+<td>#61A8</td>
+<td>1991-12-26</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>lpset.com ⚙</td>
+<td style="text-align:right">110</td>
+<td>#61A8</td>
+<td>1992-09-26</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>print.com ⚙</td>
+<td style="text-align:right">676</td>
+<td>#5DC4</td>
+<td>1994-01-16</td>
+<td>непр.</td>
+<td>программа печати текстов iS-DOS PRINTER</td>
+</tr>
+<tr>
+<td>printune.com ⚙</td>
+<td style="text-align:right">1427</td>
+<td>#5DC0</td>
+<td>1993-05-03</td>
+<td>непр.</td>
+<td>настройка программы печати</td>
+</tr>
+<tr>
+<td>prt.com ⚙</td>
+<td style="text-align:right">4706</td>
+<td>#6244</td>
+<td>1994-01-16</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>prt_menu.com ⚙</td>
+<td style="text-align:right">4692</td>
+<td>#6050</td>
+<td>1994-01-16</td>
+<td>непр.</td>
+<td>меню печати</td>
+</tr>
+<tr>
+<td>print.ink</td>
+<td style="text-align:right">43</td>
+<td>#0000</td>
+<td>1992-03-14</td>
+<td>непр.</td>
+<td>цвета (UniColor)</td>
+</tr>
+<tr>
+<td>fontest.txt</td>
+<td style="text-align:right">464</td>
+<td>#0000</td>
+<td>1994-01-08</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>inilp.txt</td>
+<td style="text-align:right">11</td>
+<td>#0000</td>
+<td>1992-11-25</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>print.txt</td>
+<td style="text-align:right">248</td>
+<td>#0000</td>
+<td>1993-08-14</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>printest.txt</td>
+<td style="text-align:right">67</td>
+<td>#0000</td>
+<td>1993-08-14</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>555ИР23.lpr ⚙</td>
+<td style="text-align:right">119</td>
+<td>#C350</td>
+<td>1993-04-26</td>
+<td>непр.</td>
+<td>драйвер принтера</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="edit">/EDIT</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+</table></div>
+<h2 id="edithelp">/EDIT/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>coder.hlp</td>
+<td style="text-align:right">1540</td>
+<td>#0000</td>
+<td>1993-12-21</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>cut.hlp</td>
+<td style="text-align:right">1002</td>
+<td>#0000</td>
+<td>1994-10-15</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>dry.hlp</td>
+<td style="text-align:right">1440</td>
+<td>#0000</td>
+<td>1994-03-25</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed.hlp</td>
+<td style="text-align:right">681</td>
+<td>#0000</td>
+<td>1993-11-15</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed0.hlp</td>
+<td style="text-align:right">5355</td>
+<td>#0000</td>
+<td>1994-02-19</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed1.hlp</td>
+<td style="text-align:right">3351</td>
+<td>#0000</td>
+<td>1994-09-16</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed2.hlp</td>
+<td style="text-align:right">4374</td>
+<td>#0000</td>
+<td>1994-09-14</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed3.hlp</td>
+<td style="text-align:right">2291</td>
+<td>#0000</td>
+<td>1994-09-14</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed4.hlp</td>
+<td style="text-align:right">3165</td>
+<td>#0000</td>
+<td>1993-11-10</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed5.hlp</td>
+<td style="text-align:right">2347</td>
+<td>#0000</td>
+<td>1993-11-16</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed7.hlp</td>
+<td style="text-align:right">863</td>
+<td>#0000</td>
+<td>1994-09-09</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed_ext.hlp</td>
+<td style="text-align:right">484</td>
+<td>#0000</td>
+<td>1993-05-14</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>edit.hlp</td>
+<td style="text-align:right">11009</td>
+<td>#0000</td>
+<td>1995-05-30</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>editor.hlp</td>
+<td style="text-align:right">3250</td>
+<td>#0000</td>
+<td>1994-03-17</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>tab.hlp</td>
+<td style="text-align:right">1035</td>
+<td>#0000</td>
+<td>1993-05-14</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>wet.hlp</td>
+<td style="text-align:right">692</td>
+<td>#0000</td>
+<td>1993-11-15</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>edit+.hlp</td>
+<td style="text-align:right">1656</td>
+<td>#0000</td>
+<td>1995-05-30</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed6.hlp</td>
+<td style="text-align:right">2198</td>
+<td>#0000</td>
+<td>1995-06-02</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>edit_aux.wet</td>
+<td style="text-align:right">512</td>
+<td>#0000</td>
+<td>1993-10-11</td>
+<td>сегм.</td>
+<td>рабочий файл редактора; фрагментов: 1</td>
+</tr>
+<tr>
+<td>editor.com ⚙</td>
+<td style="text-align:right">1748</td>
+<td>#5D64</td>
+<td>1995-01-22</td>
+<td>непр.</td>
+<td>запуск редактора с выбором действия (клавиша 4)</td>
+</tr>
+<tr>
+<td>edit+.com ⚙</td>
+<td style="text-align:right">6259</td>
+<td>#6E28</td>
+<td>1995-05-31</td>
+<td>непр.</td>
+<td>редактор с блочными операциями (UPGRADE 1995)</td>
+</tr>
+<tr>
+<td>ed2+.ovr ⚙</td>
+<td style="text-align:right">1813</td>
+<td>#6482</td>
+<td>1995-05-05</td>
+<td>непр.</td>
+<td>оверлей</td>
+</tr>
+<tr>
+<td>ed4+.ovr ⚙</td>
+<td style="text-align:right">400</td>
+<td>#6482</td>
+<td>1995-05-05</td>
+<td>непр.</td>
+<td>оверлей</td>
+</tr>
+<tr>
+<td>ed5+.ovr ⚙</td>
+<td style="text-align:right">1474</td>
+<td>#6482</td>
+<td>1995-05-05</td>
+<td>непр.</td>
+<td>оверлей</td>
+</tr>
+<tr>
+<td>ed6+.ovr ⚙</td>
+<td style="text-align:right">925</td>
+<td>#6482</td>
+<td>1995-05-05</td>
+<td>непр.</td>
+<td>оверлей</td>
+</tr>
+<tr>
+<td>ed3+.ovr ⚙</td>
+<td style="text-align:right">1729</td>
+<td>#6401</td>
+<td>1995-05-13</td>
+<td>непр.</td>
+<td>оверлей</td>
+</tr>
+<tr>
+<td>ed0+.ovr ⚙</td>
+<td style="text-align:right">2350</td>
+<td>#64A2</td>
+<td>1995-05-31</td>
+<td>непр.</td>
+<td>оверлей</td>
+</tr>
+<tr>
+<td>ed1+.ovr ⚙</td>
+<td style="text-align:right">1827</td>
+<td>#6482</td>
+<td>1995-05-31</td>
+<td>непр.</td>
+<td>оверлей</td>
+</tr>
+<tr>
+<td>ed7+.ovr ⚙</td>
+<td style="text-align:right">1381</td>
+<td>#6482</td>
+<td>1995-05-31</td>
+<td>непр.</td>
+<td>оверлей</td>
+</tr>
+<tr>
+<td>cut.com ⚙</td>
+<td style="text-align:right">765</td>
+<td>#62D4</td>
+<td>1994-10-15</td>
+<td>непр.</td>
+<td>обрезка строк текста</td>
+</tr>
+<tr>
+<td>dry.com ⚙</td>
+<td style="text-align:right">443</td>
+<td>#5E24</td>
+<td>1994-10-13</td>
+<td>непр.</td>
+<td>«высушивание»: .wet → текст</td>
+</tr>
+<tr>
+<td>ed_copy.com ⚙</td>
+<td style="text-align:right">818</td>
+<td>#639C</td>
+<td>1994-03-31</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>coder.res ⚙</td>
+<td style="text-align:right">249</td>
+<td>#61A8</td>
+<td>1993-01-05</td>
+<td>непр.</td>
+<td>резидентный модуль</td>
+</tr>
+<tr>
+<td>ed_ext.txt</td>
+<td style="text-align:right">50</td>
+<td>#0000</td>
+<td>1993-11-01</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>ed_mac.txt</td>
+<td style="text-align:right">878</td>
+<td>#0000</td>
+<td>1995-01-13</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>ed_macS.txt</td>
+<td style="text-align:right">1074</td>
+<td>#0000</td>
+<td>1993-11-10</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>edit_aux.txt</td>
+<td style="text-align:right">1</td>
+<td>#0000</td>
+<td>1993-11-01</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>segm80.res ⚙</td>
+<td style="text-align:right">214</td>
+<td>#0100</td>
+<td>1995-04-14</td>
+<td>непр.</td>
+<td>резидентный модуль</td>
+</tr>
+<tr>
+<td>wet.com ⚙</td>
+<td style="text-align:right">452</td>
+<td>#5E24</td>
+<td>1995-02-02</td>
+<td>непр.</td>
+<td>«замачивание»: текст → .wet</td>
+</tr>
+<tr>
+<td>tab.com ⚙</td>
+<td style="text-align:right">1978</td>
+<td>#6720</td>
+<td>1993-12-29</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>from_tlw.com ⚙</td>
+<td style="text-align:right">239</td>
+<td>#61A8</td>
+<td>1992-12-11</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>coder.com ⚙</td>
+<td style="text-align:right">222</td>
+<td>#61A8</td>
+<td>1993-01-05</td>
+<td>непр.</td>
+<td>перекодировка текстов IBM ↔ IS-DOS</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reclame">/RECLAME</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>реклама.txt</td>
+<td style="text-align:right">9775</td>
+<td>#0000</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>zx_recl.txt</td>
+<td style="text-align:right">18708</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>zx_lbus.txt</td>
+<td style="text-align:right">6078</td>
+<td>#0000</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="upgrade">/UPGRADE</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+</table></div>
+<h2 id="upgradeutil">/UPGRADE/UTIL</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+</table></div>
+<h2 id="upgradeutilhelp">/UPGRADE/UTIL/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dev.hlp</td>
+<td style="text-align:right">2186</td>
+<td>#0000</td>
+<td>1995-05-26</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>find.hlp</td>
+<td style="text-align:right">989</td>
+<td>#0000</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>clock.hlp</td>
+<td style="text-align:right">201</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>findtext.hlp</td>
+<td style="text-align:right">426</td>
+<td>#0000</td>
+<td>1994-06-15</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>s_f_tran.hlp</td>
+<td style="text-align:right">7561</td>
+<td>#0000</td>
+<td>1993-11-01</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>modem_v.hlp</td>
+<td style="text-align:right">10357</td>
+<td>#0000</td>
+<td>1994-07-29</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>sv-track.hlp</td>
+<td style="text-align:right">1030</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>unirdisk.hlp</td>
+<td style="text-align:right">1693</td>
+<td>#0000</td>
+<td>1994-11-03</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>dev.com ⚙</td>
+<td style="text-align:right">712</td>
+<td>#61A8</td>
+<td>1995-05-26</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>find.com ⚙</td>
+<td style="text-align:right">1104</td>
+<td>#5DD6</td>
+<td>1995-05-14</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>clockset.bat</td>
+<td style="text-align:right">41</td>
+<td>#0000</td>
+<td>1994-07-13</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>clock.res ⚙</td>
+<td style="text-align:right">402</td>
+<td>#C350</td>
+<td>1994-10-10</td>
+<td>непр.</td>
+<td>программные часы и будильник</td>
+</tr>
+<tr>
+<td>clock.com ⚙</td>
+<td style="text-align:right">472</td>
+<td>#5DC0</td>
+<td>1994-10-10</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>findtext.com ⚙</td>
+<td style="text-align:right">789</td>
+<td>#5DC0</td>
+<td>1994-06-05</td>
+<td>непр.</td>
+<td>поиск текста в файлах</td>
+</tr>
+<tr>
+<td>s_f_tran.com ⚙</td>
+<td style="text-align:right">10240</td>
+<td>#5D5C</td>
+<td>1994-07-21</td>
+<td>непр.</td>
+<td>перевод экранов .scr в шрифт для печати графики из текста</td>
+</tr>
+<tr>
+<td>modem_v.com ⚙</td>
+<td style="text-align:right">7367</td>
+<td>#5E00</td>
+<td>1994-09-13</td>
+<td>непр.</td>
+<td>IsDOS Terminal — связь по модему</td>
+</tr>
+<tr>
+<td>sv-track.com ⚙</td>
+<td style="text-align:right">1262</td>
+<td>#5DC0</td>
+<td>1994-11-08</td>
+<td>непр.</td>
+<td>Save Tracker — перенос дорожки на другую дорожку</td>
+</tr>
+<tr>
+<td>sv-track.ink</td>
+<td style="text-align:right">25</td>
+<td>#0000</td>
+<td>1994-11-06</td>
+<td>непр.</td>
+<td>цвета (UniColor)</td>
+</tr>
+<tr>
+<td>unirdisk.blk ⚙</td>
+<td style="text-align:right">334</td>
+<td>#C350</td>
+<td>1994-10-26</td>
+<td>непр.</td>
+<td>универсальный драйвер RAM-диска 16-512 Кб</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="upgraderes">/UPGRADE/RES</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+</table></div>
+<h2 id="upgraderesstar">/UPGRADE/RES/STAR</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+</table></div>
+<h2 id="upgraderesstarhelp">/UPGRADE/RES/STAR/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>star.hlp</td>
+<td style="text-align:right">1402</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>starnew.res ⚙</td>
+<td style="text-align:right">413</td>
+<td>#C350</td>
+<td>1994-10-07</td>
+<td>непр.</td>
+<td>хранитель экрана «звёздное небо»</td>
+</tr>
+<tr>
+<td>starnew.bak</td>
+<td style="text-align:right">46</td>
+<td>#0000</td>
+<td>1993-11-01</td>
+<td>непр.</td>
+<td>резервная копия</td>
+</tr>
+<tr>
+<td>starnew.bat</td>
+<td style="text-align:right">98</td>
+<td>#0000</td>
+<td>1997-05-28</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="upgraderestyp">/UPGRADE/RES/TYP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+</table></div>
+<h2 id="upgraderestyphelp">/UPGRADE/RES/TYP/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>общий.txt</td>
+<td style="text-align:right">486</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>new.bat</td>
+<td style="text-align:right">50</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>new.typ ⚙</td>
+<td style="text-align:right">2270</td>
+<td>#AB66</td>
+<td>1994-03-31</td>
+<td>непр.</td>
+<td>драйвер экрана (шрифт)</td>
+</tr>
+<tr>
+<td>ty42_1.bat</td>
+<td style="text-align:right">53</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ty42_1.typ ⚙</td>
+<td style="text-align:right">2014</td>
+<td>#AB66</td>
+<td>1993-11-26</td>
+<td>непр.</td>
+<td>драйвер экрана (шрифт)</td>
+</tr>
+<tr>
+<td>ty42_2.bat</td>
+<td style="text-align:right">53</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ty64.typ ⚙</td>
+<td style="text-align:right">2021</td>
+<td>#CF17</td>
+<td>1992-12-06</td>
+<td>непр.</td>
+<td>драйвер экрана (шрифт)</td>
+</tr>
+<tr>
+<td>typ42_2.typ ⚙</td>
+<td style="text-align:right">2270</td>
+<td>#AB66</td>
+<td>1993-05-13</td>
+<td>непр.</td>
+<td>драйвер экрана (шрифт)</td>
+</tr>
+<tr>
+<td>ty64lit.typ ⚙</td>
+<td style="text-align:right">2021</td>
+<td>#CF17</td>
+<td>1992-12-06</td>
+<td>непр.</td>
+<td>драйвер экрана (шрифт)</td>
+</tr>
+<tr>
+<td>ty42lit.typ ⚙</td>
+<td style="text-align:right">2270</td>
+<td>#AB66</td>
+<td>1993-05-13</td>
+<td>непр.</td>
+<td>драйвер экрана (шрифт)</td>
+</tr>
+<tr>
+<td>shift.mnu</td>
+<td style="text-align:right">514</td>
+<td>#A44A</td>
+<td>1997-05-16</td>
+<td>непр.</td>
+<td>меню</td>
+</tr>
+<tr>
+<td>ty64lat.bat</td>
+<td style="text-align:right">72</td>
+<td>#0000</td>
+<td>1997-05-16</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ty64lit.bat</td>
+<td style="text-align:right">72</td>
+<td>#0000</td>
+<td>1997-05-16</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ty64rus.bat</td>
+<td style="text-align:right">72</td>
+<td>#0000</td>
+<td>1997-05-16</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ty42lat.bat</td>
+<td style="text-align:right">72</td>
+<td>#0000</td>
+<td>1997-05-16</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ty42lit.bat</td>
+<td style="text-align:right">72</td>
+<td>#0000</td>
+<td>1997-05-16</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ty42rus.bat</td>
+<td style="text-align:right">72</td>
+<td>#0000</td>
+<td>1997-05-16</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ty42rus.typ ⚙</td>
+<td style="text-align:right">2270</td>
+<td>#AB66</td>
+<td>1993-05-13</td>
+<td>непр.</td>
+<td>драйвер экрана (шрифт)</td>
+</tr>
+<tr>
+<td>ty64rus.typ ⚙</td>
+<td style="text-align:right">2021</td>
+<td>#CF17</td>
+<td>1992-12-06</td>
+<td>непр.</td>
+<td>драйвер экрана (шрифт)</td>
+</tr>
+<tr>
+<td>ty42lat.typ ⚙</td>
+<td style="text-align:right">2270</td>
+<td>#AB66</td>
+<td>1993-05-13</td>
+<td>непр.</td>
+<td>драйвер экрана (шрифт)</td>
+</tr>
+<tr>
+<td>ty64lat.typ ⚙</td>
+<td style="text-align:right">2021</td>
+<td>#CF17</td>
+<td>1992-12-06</td>
+<td>непр.</td>
+<td>драйвер экрана (шрифт)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="upgradereskey">/UPGRADE/RES/KEY</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+</table></div>
+<h2 id="upgradereskeyhelp">/UPGRADE/RES/KEY/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ttyi48mg.hlp</td>
+<td style="text-align:right">511</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ttyin48.hlp</td>
+<td style="text-align:right">2127</td>
+<td>#6786</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ttyin_mh.hlp</td>
+<td style="text-align:right">367</td>
+<td>#0000</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ty42_f.hlp</td>
+<td style="text-align:right">395</td>
+<td>#0000</td>
+<td>1993-10-17</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ttyin.hlp</td>
+<td style="text-align:right">1787</td>
+<td>#0000</td>
+<td>1993-10-11</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ttyi48mg.key ⚙</td>
+<td style="text-align:right">950</td>
+<td>#C350</td>
+<td>1994-09-14</td>
+<td>непр.</td>
+<td>драйвер клавиатуры</td>
+</tr>
+<tr>
+<td>ttyin48.key ⚙</td>
+<td style="text-align:right">942</td>
+<td>#C350</td>
+<td>1994-12-01</td>
+<td>непр.</td>
+<td>драйвер клавиатуры</td>
+</tr>
+<tr>
+<td>tt_dl.key ⚙</td>
+<td style="text-align:right">1017</td>
+<td>#EA60</td>
+<td>1993-03-29</td>
+<td>непр.</td>
+<td>драйвер клавиатуры</td>
+</tr>
+<tr>
+<td>ttyin.key ⚙</td>
+<td style="text-align:right">968</td>
+<td>#EA60</td>
+<td>1993-05-11</td>
+<td>непр.</td>
+<td>драйвер клавиатуры</td>
+</tr>
+<tr>
+<td>ttyin_mh.key ⚙</td>
+<td style="text-align:right">1006</td>
+<td>#EA60</td>
+<td>1994-01-22</td>
+<td>непр.</td>
+<td>драйвер клавиатуры</td>
+</tr>
+<tr>
+<td>cont.tab</td>
+<td style="text-align:right">241</td>
+<td>#AFB0</td>
+<td>1992-08-03</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>цукен.tab</td>
+<td style="text-align:right">241</td>
+<td>#AEA8</td>
+<td>1993-03-22</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>яверты.tab</td>
+<td style="text-align:right">241</td>
+<td>#AFB0</td>
+<td>1992-08-16</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>яверты48.tab</td>
+<td style="text-align:right">249</td>
+<td>#94C7</td>
+<td>1993-11-12</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>typ42_f.typ ⚙</td>
+<td style="text-align:right">2270</td>
+<td>#AB66</td>
+<td>1993-05-13</td>
+<td>непр.</td>
+<td>драйвер экрана (шрифт)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="upgradeservice">/UPGRADE/SERVICE</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+</table></div>
+<h2 id="upgradeservicehelp">/UPGRADE/SERVICE/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dump.hlp</td>
+<td style="text-align:right">408</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>dump.com ⚙</td>
+<td style="text-align:right">480</td>
+<td>#5DC0</td>
+<td>1994-09-04</td>
+<td>непр.</td>
+<td>шестнадцатеричный дамп файла в текст</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="upgradespeed">/UPGRADE/SPEED</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+</table></div>
+<h2 id="upgradespeedhelp">/UPGRADE/SPEED/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>speedisk.hlp</td>
+<td style="text-align:right">1900</td>
+<td>#0000</td>
+<td>1993-11-01</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>freenew.hlp</td>
+<td style="text-align:right">4581</td>
+<td>#0000</td>
+<td>1994-10-01</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>freen.com ⚙</td>
+<td style="text-align:right">2053</td>
+<td>#5DC0</td>
+<td>1994-10-15</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>speed.com ⚙</td>
+<td style="text-align:right">3411</td>
+<td>#5DC0</td>
+<td>1994-10-24</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>freenew.com ⚙</td>
+<td style="text-align:right">3137</td>
+<td>#5DC0</td>
+<td>1994-06-05</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>diskmap.bat</td>
+<td style="text-align:right">32</td>
+<td>#0000</td>
+<td>1993-11-01</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="upgraderam">/UPGRADE/RAM</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inst_ram.hlp</td>
+<td style="text-align:right">1164</td>
+<td>#0000</td>
+<td>1995-01-17</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ram_load.as</td>
+<td style="text-align:right">2315</td>
+<td>#0000</td>
+<td>1995-02-21</td>
+<td>непр.</td>
+<td>исходный текст на ассемблере</td>
+</tr>
+<tr>
+<td>ram_load.com ⚙</td>
+<td style="text-align:right">434</td>
+<td>#5D60</td>
+<td>1995-02-21</td>
+<td>непр.</td>
+<td>загрузка RAM-диска из ram.dat (с исходным текстом .as)</td>
+</tr>
+<tr>
+<td>ram_save.as</td>
+<td style="text-align:right">2732</td>
+<td>#0000</td>
+<td>1995-02-21</td>
+<td>непр.</td>
+<td>исходный текст на ассемблере</td>
+</tr>
+<tr>
+<td>ram_save.com ⚙</td>
+<td style="text-align:right">458</td>
+<td>#5D60</td>
+<td>1995-02-21</td>
+<td>непр.</td>
+<td>сохранение RAM-диска в ram.dat (с исходным текстом .as)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="upgradespace">/UPGRADE/SPACE</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>space.com ⚙</td>
+<td style="text-align:right">833</td>
+<td>#5D5C</td>
+<td>1995-04-03</td>
+<td>непр.</td>
+<td>карта занятости блоков устройства</td>
+</tr>
+<tr>
+<td>space.hlp</td>
+<td style="text-align:right">1256</td>
+<td>#0000</td>
+<td>1995-04-06</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="upgrademkdir">/UPGRADE/MKDIR</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mkdir.com ⚙</td>
+<td style="text-align:right">1008</td>
+<td>#5D60</td>
+<td>1995-04-06</td>
+<td>непр.</td>
+<td>расширенная mkdir (Double Star Software)</td>
+</tr>
+<tr>
+<td>mkdir.hlp</td>
+<td style="text-align:right">663</td>
+<td>#0000</td>
+<td>1995-04-06</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>mkdir.res ⚙</td>
+<td style="text-align:right">30</td>
+<td>#9C40</td>
+<td>1995-04-07</td>
+<td>непр.</td>
+<td>резидентный модуль</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="upgradesdrecord">/UPGRADE/SDRECORD</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sdrecord.com ⚙</td>
+<td style="text-align:right">1429</td>
+<td>#5D5C</td>
+<td>1995-04-16</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>priwet1.spk</td>
+<td style="text-align:right">1050</td>
+<td>#0000</td>
+<td>1995-04-16</td>
+<td>непр.</td>
+<td>звуковые данные</td>
+</tr>
+<tr>
+<td>priwet2.spk</td>
+<td style="text-align:right">2400</td>
+<td>#0000</td>
+<td>1995-04-16</td>
+<td>непр.</td>
+<td>звуковые данные</td>
+</tr>
+<tr>
+<td>priwet3.spk</td>
+<td style="text-align:right">3700</td>
+<td>#0000</td>
+<td>1995-04-16</td>
+<td>непр.</td>
+<td>звуковые данные</td>
+</tr>
+<tr>
+<td>sdrecord.hlp</td>
+<td style="text-align:right">1139</td>
+<td>#0000</td>
+<td>1995-05-05</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="upgradefidosoft">/UPGRADE/FIDOSOFT</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+</table></div>
+<h2 id="upgradefidosofthelp">/UPGRADE/FIDOSOFT/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>files.bbs</td>
+<td style="text-align:right">712</td>
+<td>#0000</td>
+<td>2002-03-11</td>
+<td>непр.</td>
+<td></td>
+</tr>
+<tr>
+<td>ftl.diz</td>
+<td style="text-align:right">127</td>
+<td>#0000</td>
+<td>1998-11-21</td>
+<td>непр.</td>
+<td></td>
+</tr>
+<tr>
+<td>hobeta.hlp</td>
+<td style="text-align:right">45</td>
+<td>#0000</td>
+<td>2002-03-11</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>isunzjr.hlp</td>
+<td style="text-align:right">1172</td>
+<td>#0000</td>
+<td>1997-10-24</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>term1_2c.hlp</td>
+<td style="text-align:right">817</td>
+<td>#0000</td>
+<td>1997-10-24</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>uudc.hlp</td>
+<td style="text-align:right">28</td>
+<td>#0000</td>
+<td>2002-03-11</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>uuencode.hlp</td>
+<td style="text-align:right">1582</td>
+<td>#0000</td>
+<td>1997-10-24</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>join.hlp</td>
+<td style="text-align:right">31</td>
+<td>#0000</td>
+<td>2002-01-31</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>dehobeta.com ⚙</td>
+<td style="text-align:right">673</td>
+<td>#5DC0</td>
+<td>1997-10-24</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>hobeta.com ⚙</td>
+<td style="text-align:right">556</td>
+<td>#6000</td>
+<td>1998-01-25</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>irza0505.com ⚙</td>
+<td style="text-align:right">5457</td>
+<td>#5F00</td>
+<td>1997-10-24</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>isunzjr.$C</td>
+<td style="text-align:right">4113</td>
+<td>#0000</td>
+<td>1997-10-24</td>
+<td>непр.</td>
+<td></td>
+</tr>
+<tr>
+<td>isunzjr.com ⚙</td>
+<td style="text-align:right">4096</td>
+<td>#6000</td>
+<td>1998-01-25</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>join.com ⚙</td>
+<td style="text-align:right">591</td>
+<td>#5DC0</td>
+<td>1998-01-25</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>term1_2c.com ⚙</td>
+<td style="text-align:right">2816</td>
+<td>#5E00</td>
+<td>1997-10-24</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>terminal.com ⚙</td>
+<td style="text-align:right">2616</td>
+<td>#5E00</td>
+<td>1997-10-24</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>uudc.com ⚙</td>
+<td style="text-align:right">668</td>
+<td>#5DC0</td>
+<td>1999-10-27</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>uuencode.com ⚙</td>
+<td style="text-align:right">1474</td>
+<td>#5DC0</td>
+<td>1997-10-24</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="upgrademdemo">/UPGRADE/MDEMO</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>is-mdemo.com ⚙</td>
+<td style="text-align:right">1333</td>
+<td>#5DC0</td>
+<td>1994-11-10</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>is-mdemo.hed</td>
+<td style="text-align:right">594</td>
+<td>#0000</td>
+<td>1994-11-10</td>
+<td>непр.</td>
+<td></td>
+</tr>
+<tr>
+<td>is-mdemo.m01 ⚙</td>
+<td style="text-align:right">4987</td>
+<td>#C000</td>
+<td>1994-11-09</td>
+<td>непр.</td>
+<td></td>
+</tr>
+<tr>
+<td>is-mdemo.m02 ⚙</td>
+<td style="text-align:right">6605</td>
+<td>#C000</td>
+<td>1994-11-09</td>
+<td>непр.</td>
+<td></td>
+</tr>
+<tr>
+<td>is-mdemo.txt</td>
+<td style="text-align:right">2264</td>
+<td>#0000</td>
+<td>1994-11-10</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="upgradezx-next">/UPGRADE/ZX-NEXT</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pcx+view.a+s</td>
+<td style="text-align:right">161</td>
+<td>#0000</td>
+<td>1994-11-12</td>
+<td>непр.</td>
+<td></td>
+</tr>
+<tr>
+<td>pcx+view.as</td>
+<td style="text-align:right">1904</td>
+<td>#0000</td>
+<td>1994-11-12</td>
+<td>непр.</td>
+<td>исходный текст на ассемблере</td>
+</tr>
+<tr>
+<td>pcx+view.com ⚙</td>
+<td style="text-align:right">289</td>
+<td>#5DC0</td>
+<td>1994-11-12</td>
+<td>непр.</td>
+<td>просмотр PCX для ZX-NEXT (с исходным текстом .as)</td>
+</tr>
+<tr>
+<td>extview.txt</td>
+<td style="text-align:right">488</td>
+<td>#A1BC</td>
+<td>1994-11-12</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="upgradekay">/UPGRADE/KAY</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>s_kay.lpr ⚙</td>
+<td style="text-align:right">209</td>
+<td>#0001</td>
+<td>1995-01-17</td>
+<td>непр.</td>
+<td>драйвер принтера</td>
+</tr>
+<tr>
+<td>m_kay.lpr ⚙</td>
+<td style="text-align:right">217</td>
+<td>#0001</td>
+<td>1995-01-17</td>
+<td>непр.</td>
+<td>драйвер принтера</td>
+</tr>
+<tr>
+<td>m+_kay.lpr ⚙</td>
+<td style="text-align:right">213</td>
+<td>#0001</td>
+<td>1995-01-17</td>
+<td>непр.</td>
+<td>драйвер принтера</td>
+</tr>
+<tr>
+<td>k8_kay.lpr ⚙</td>
+<td style="text-align:right">257</td>
+<td>#0001</td>
+<td>1995-01-17</td>
+<td>непр.</td>
+<td>драйвер принтера</td>
+</tr>
+<tr>
+<td>k7_kay.lpr ⚙</td>
+<td style="text-align:right">333</td>
+<td>#0001</td>
+<td>1995-01-17</td>
+<td>непр.</td>
+<td>драйвер принтера</td>
+</tr>
+<tr>
+<td>e_kay.lpr ⚙</td>
+<td style="text-align:right">125</td>
+<td>#0010</td>
+<td>1995-01-17</td>
+<td>непр.</td>
+<td>драйвер принтера</td>
+</tr>
+<tr>
+<td>d_kay.lpr ⚙</td>
+<td style="text-align:right">229</td>
+<td>#0001</td>
+<td>1995-01-17</td>
+<td>непр.</td>
+<td>драйвер принтера</td>
+</tr>
+<tr>
+<td>M_kay.lpr ⚙</td>
+<td style="text-align:right">213</td>
+<td>#0001</td>
+<td>1995-01-17</td>
+<td>непр.</td>
+<td>драйвер принтера</td>
+</tr>
+<tr>
+<td>K8_kay.lpr ⚙</td>
+<td style="text-align:right">211</td>
+<td>#0001</td>
+<td>1995-01-17</td>
+<td>непр.</td>
+<td>драйвер принтера</td>
+</tr>
+<tr>
+<td>K7_kay.lpr ⚙</td>
+<td style="text-align:right">355</td>
+<td>#0001</td>
+<td>1995-01-17</td>
+<td>непр.</td>
+<td>драйвер принтера</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="upgradehardware">/UPGRADE/HARDWARE</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XT-KEYB/</td>
+<td style="text-align:right"></td>
+<td></td>
+<td></td>
+<td>удалённый каталог</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="upgradehardwarehdd_ide">/UPGRADE/HARDWARE/HDD_IDE</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>idenext0.blk ⚙</td>
+<td style="text-align:right">1017</td>
+<td>#0000</td>
+<td>1998-11-21</td>
+<td>непр.</td>
+<td>драйвер жёсткого диска IDE</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="games">/GAMES</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+</table></div>
+<h2 id="gamesder_wald">/GAMES/DER_WALD</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>der_Wald.com ⚙</td>
+<td style="text-align:right">974</td>
+<td>#5DC0</td>
+<td>1995-05-21</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>der_Wald.hlp</td>
+<td style="text-align:right">2567</td>
+<td>#0000</td>
+<td>1995-05-21</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gamesобучалка">/GAMES/ОБУЧАЛКА</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+</table></div>
+<h2 id="gamesобучалкаhelp">/GAMES/ОБУЧАЛКА/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>обучалка.hlp</td>
+<td style="text-align:right">737</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>реклaма.txt</td>
+<td style="text-align:right">2635</td>
+<td>#0000</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>oписание.txt</td>
+<td style="text-align:right">7419</td>
+<td>#6786</td>
+<td>1994-10-08</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>обучалка.com ⚙</td>
+<td style="text-align:right">2272</td>
+<td>#5DC0</td>
+<td>1994-03-17</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gamesairwolf2">/GAMES/AIRWOLF2</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>airwolf2.com ⚙</td>
+<td style="text-align:right">610</td>
+<td>#5D5C</td>
+<td>1995-02-16</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>airwolf2.dat</td>
+<td style="text-align:right">37497</td>
+<td>#615D</td>
+<td>1994-12-11</td>
+<td>сегм.</td>
+<td>данные; фрагментов: 1</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gamesvid_pool">/GAMES/VID_POOL</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vid_pool.com ⚙</td>
+<td style="text-align:right">692</td>
+<td>#5D5C</td>
+<td>1995-03-08</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>vid_pool.dat</td>
+<td style="text-align:right">21783</td>
+<td>#9E0D</td>
+<td>1995-01-09</td>
+<td>непр.</td>
+<td>данные</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gamesscrusade">/GAMES/SCRUSADE</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scrusade.com ⚙</td>
+<td style="text-align:right">759</td>
+<td>#5D5C</td>
+<td>1995-04-30</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>scrusade.dat</td>
+<td style="text-align:right">68352</td>
+<td>#5B00</td>
+<td>1995-04-30</td>
+<td>сегм.</td>
+<td>данные; фрагментов: 2</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gamesdizzy_4r">/GAMES/DIZZY_4R</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dizzy_4r.com ⚙</td>
+<td style="text-align:right">616</td>
+<td>#5D5C</td>
+<td>1994-12-08</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>dizzy_4r.dat</td>
+<td style="text-align:right">55552</td>
+<td>#0000</td>
+<td>1994-12-08</td>
+<td>сегм.</td>
+<td>данные; фрагментов: 1</td>
+</tr>
+<tr>
+<td>extent.txt</td>
+<td style="text-align:right">337</td>
+<td>#A2CA</td>
+<td>2002-04-18</td>
+<td>непр.</td>
+<td>таблица действий по расширению файла (Enter на панели)</td>
+</tr>
+<tr>
+<td>autoexec.bat</td>
+<td style="text-align:right">846</td>
+<td>#0000</td>
+<td>1993-06-04</td>
+<td>сегм.</td>
+<td>командный файл, выполняемый при загрузке системы; фрагментов: 4</td>
+</tr>
+<tr>
+<td>menu.mnu</td>
+<td style="text-align:right">416</td>
+<td>#A44A</td>
+<td>2002-03-01</td>
+<td>непр.</td>
+<td>меню выбора русской раскладки клавиатуры</td>
+</tr>
+<tr>
+<td>treecat.txt</td>
+<td style="text-align:right">2085</td>
+<td>#0000</td>
+<td>1997-05-16</td>
+<td>сегм.</td>
+<td>дерево каталогов диска (результат treecat.com); фрагментов: 1</td>
+</tr>
+<tr>
+<td>zx_sp$.scr</td>
+<td style="text-align:right">6912</td>
+<td>#0000</td>
+<td></td>
+<td>непр.</td>
+<td>заставка, показываемая при загрузке</td>
+</tr>
+</tbody>
+</table></div>
+<p>⚙ — есть дизассемблированный исходный текст.</p>
+<h2 id="удалённые-записи">Удалённые записи</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Путь</th>
+<th style="text-align:right">Длина</th>
+<th>Дата</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/UTIL/atm_pal.com</td>
+<td style="text-align:right">59</td>
+<td>1997-06-03</td>
+</tr>
+<tr>
+<td>/SERVICE/image.txt</td>
+<td style="text-align:right">2110</td>
+<td>1993-09-27</td>
+</tr>
+<tr>
+<td>/PRINT/zukovsk1.txt</td>
+<td style="text-align:right">10405</td>
+<td>1997-06-03</td>
+</tr>
+<tr>
+<td>/PRINT/engl.txt</td>
+<td style="text-align:right">1122</td>
+<td>1997-06-03</td>
+</tr>
+<tr>
+<td>/PRINT/zukovsk2.txt</td>
+<td style="text-align:right">5203</td>
+<td>1997-06-03</td>
+</tr>
+<tr>
+<td>/PRINT/inform.txt</td>
+<td style="text-align:right">1858</td>
+<td>1996-10-28</td>
+</tr>
+<tr>
+<td>/PRINT/letter.txt</td>
+<td style="text-align:right">385</td>
+<td>1996-11-04</td>
+</tr>
+<tr>
+<td>/PRINT/text.txt</td>
+<td style="text-align:right">1152</td>
+<td>1996-04-15</td>
+</tr>
+<tr>
+<td>/UPGRADE/SERVICE/dump.txt</td>
+<td style="text-align:right">1501</td>
+<td>1994-09-04</td>
+</tr>
+<tr>
+<td>/GAMES/EXOLON</td>
+<td style="text-align:right">512</td>
+<td>1993-06-04</td>
+</tr>
+<tr>
+<td>/extent.txt</td>
+<td style="text-align:right">277</td>
+<td>1993-10-13</td>
+</tr>
+<tr>
+<td>/file0.bad</td>
+<td style="text-align:right">4096</td>
+<td></td>
+</tr>
+<tr>
+<td>/zx.bas</td>
+<td style="text-align:right">177</td>
+<td>1997-05-31</td>
+</tr>
+<tr>
+<td>/hiromi.txt</td>
+<td style="text-align:right">1395</td>
+<td>2000-08-04</td>
+</tr>
+<tr>
+<td>/hiromi2.txt</td>
+<td style="text-align:right">1544</td>
+<td>2000-08-14</td>
+</tr>
+<tr>
+<td>/sashik.txt</td>
+<td style="text-align:right">2900</td>
+<td>2000-08-14</td>
+</tr>
+</tbody>
+</table></div>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

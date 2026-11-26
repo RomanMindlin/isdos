@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Формат диска и файловая система — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Chic 5.01 для ATM</a> / 1. Формат диска и файловая система</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Chic 5.01 для ATM · 1999</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a class="cur" href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «chic_501.fdi»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#11-%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%B9%D0%BD%D0%B5%D1%80-%D0%B8-%D1%84%D0%B8%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9-%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82">1.1. Контейнер и физический формат</a></li><li class="l2"><a href="#12-%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B1%D0%BB%D0%BE%D0%BA%D0%BE%D0%B2">1.2. Распределение блоков</a></li><li class="l2"><a href="#13-%D0%B1%D0%BB%D0%BE%D0%BA-0--%D0%B4%D0%B5%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D1%80-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0">1.3. Блок 0 — дескриптор устройства</a></li><li class="l2"><a href="#14-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B8">1.4. Каталоги</a></li><li class="l2"><a href="#15-%D1%84%D0%B0%D0%B9%D0%BB%D1%8B">1.5. Файлы</a></li><li class="l2"><a href="#16-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BD%D1%8B%D0%B5-%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%84%D0%B0%D0%B9%D0%BB%D1%8B">1.6. Системные псевдофайлы</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="1-формат-диска-и-файловая-система">1. Формат диска и файловая система</h1>
+<p>Файловая система iS-DOS подробно описана в документации соседних проектов
+(<a href="../../Classic_3.2_1993/docs/01-format-diska.html">../../Classic_3.2_1993/docs/01-format-diska.md</a>). Здесь — значения
+этого диска и отличия. Все числа раздела проверяются <code>make extract</code> (<code>tools/isdos_extract.py</code>,
+<code>tools/fs_check.py</code>) <strong>[Д]</strong>.</p>
+<h2 id="11-контейнер-и-физический-формат">1.1. Контейнер и физический формат</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Контейнер</td>
+<td>FDI (UKV): сигнатура <code>FDI</code>, 80 цилиндров, 2 стороны, заголовки дорожек с 7-байтными заголовками секторов</td>
+</tr>
+<tr>
+<td>Текстовое поле FDI</td>
+<td><code>TASiS v5.40  set key driver EXT_mART.key special for Users</code></td>
+</tr>
+<tr>
+<td>Секторов на дорожке</td>
+<td>5 по 1024 байта (N = 3), номера <strong>1, 2, 3, 4, 9</strong></td>
+</tr>
+<tr>
+<td>Флаги секторов</td>
+<td>у всех 800 секторов #08 = «CRC в порядке для N = 3»; пропусков и ошибок нет</td>
+</tr>
+<tr>
+<td>Объём данных</td>
+<td>819 200 байт = 3200 блоков по 256 байт</td>
+</tr>
+</tbody>
+</table></div>
+<p>В отличие от <code>ISDOS.TD0</code>, лишних (шестых) заголовков секторов нет: это обычная разметка, а не
+«мастер-диск». Пятый сектор имеет номер 9; логический номер переводится в физический по таблице в блоке 0
+(+64): <code>00 01 02 03 08</code>, физический номер = значение + 1. Логический порядок: цилиндр, сторона, сектор;
+блок N лежит по смещению N × 256.</p>
+<p>Формат FDI хранит номера секторов и их размер, поэтому сохраняет эту разметку. TRD и SCL её представить
+не могут (1024-байтные секторы, номер 9).</p>
+<h2 id="12-распределение-блоков">1.2. Распределение блоков</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Блоки</th>
+<th>Содержимое</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–2</td>
+<td>дескриптор устройства (блок 0) и битовая карта (блоки 1–2) = псевдофайл <code>device.sys</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>дескриптор сегментов корневого каталога: 1 сегмент, блоки 4–5</td>
+</tr>
+<tr>
+<td>4–5</td>
+<td>корневой каталог</td>
+</tr>
+<tr>
+<td>6–144</td>
+<td>подкаталоги (непрерывные), между ними — <code>autoexec.bat</code> (15) и короткие файлы <code>RES/…</code></td>
+</tr>
+<tr>
+<td>16–19</td>
+<td>загрузчик <code>boot.sys</code> (физически сектор 9 дорожки 0)</td>
+</tr>
+<tr>
+<td>145–152</td>
+<td><code>extent.txt</code>, <code>start.mnu</code></td>
+</tr>
+<tr>
+<td>153–3199</td>
+<td>файлы по каталогам: <code>SHELL</code> (153–714), <code>UTIL</code> (715–…), <code>SERVICE</code>, <code>EDIT</code>, <code>HELP</code>, <code>BOOT</code> (1986–2211), <code>RES</code>, <code>MY_PROGS</code>, <code>MY_DOCS</code>, <code>MY_GAMES</code></td>
+</tr>
+<tr>
+<td>2086–2149</td>
+<td><code>BOOT/FLOPPY/is_dos.rom</code> (64 блока, непрерывный — загрузчик читает его одним куском)</td>
+</tr>
+<tr>
+<td>2154–2194</td>
+<td><code>BOOT/FLOPPY/is_dos.sys</code> (41 блок, непрерывный)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Свободных блоков нет</strong>: занято 3200 из 3200. Каждый блок принадлежит ровно одному файлу, каталогу или
+дескриптору сегментов; битовая карта совпадает с объединением блоков файлов; пересечений и ссылок за
+конец диска нет <strong>[Д]</strong>. Удалённых записей нет.</p>
+<h2 id="13-блок-0--дескриптор-устройства">1.3. Блок 0 — дескриптор устройства</h2>
+<p>Значения этого диска <strong>[Д]</strong>; формат — <strong>[РП]</strong> (прил. 1, по соседним проектам).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Длина</th>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+0</td>
+<td>2</td>
+<td><code>JR</code> на загрузочный код (+#60)</td>
+<td><code>18 5E</code></td>
+</tr>
+<tr>
+<td>+2</td>
+<td>11</td>
+<td>имя устройства (метка тома)</td>
+<td><code>Chic 2005  </code></td>
+</tr>
+<tr>
+<td>+13</td>
+<td>3</td>
+<td>сигнатура</td>
+<td><code>DSK</code></td>
+</tr>
+<tr>
+<td>+16</td>
+<td>2</td>
+<td>резерв</td>
+<td>0</td>
+</tr>
+<tr>
+<td>+18</td>
+<td>2</td>
+<td>размер устройства в блоках</td>
+<td>3200 (#0C80)</td>
+</tr>
+<tr>
+<td>+20</td>
+<td>2</td>
+<td>первый блок корневого каталога</td>
+<td>4</td>
+</tr>
+<tr>
+<td>+22</td>
+<td>1</td>
+<td>число цилиндров</td>
+<td>80</td>
+</tr>
+<tr>
+<td>+23</td>
+<td>1</td>
+<td>тип: бит 0 — 80 дорожек, бит 1 — 2 стороны</td>
+<td>3</td>
+</tr>
+<tr>
+<td>+24</td>
+<td>1</td>
+<td>размер сектора: 1/2/4 = 256/512/1024</td>
+<td>4</td>
+</tr>
+<tr>
+<td>+25</td>
+<td>1</td>
+<td>секторов на дорожке</td>
+<td>5</td>
+</tr>
+<tr>
+<td>+27</td>
+<td>1</td>
+<td>контрольная сумма дескриптора системного файла</td>
+<td>#B9</td>
+</tr>
+<tr>
+<td>+28</td>
+<td>2</td>
+<td>контрольное слово</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>+30</td>
+<td>2</td>
+<td>дата устройства</td>
+<td>#34B6 = 22.05.2006</td>
+</tr>
+<tr>
+<td>+32</td>
+<td>32</td>
+<td>дескриптор файла ядра (формат элемента каталога)</td>
+<td><code>is_dos.sys</code>, атрибут #43, адрес #D700, длина #2900, блок 2154</td>
+</tr>
+<tr>
+<td>+51</td>
+<td>2</td>
+<td>(в дескрипторе ядра) адрес <code>$ANLZ</code></td>
+<td>#FEA3</td>
+</tr>
+<tr>
+<td>+54</td>
+<td>1</td>
+<td>(в дескрипторе ядра) значение регистра I</td>
+<td>6</td>
+</tr>
+<tr>
+<td>+62</td>
+<td>2</td>
+<td>(в дескрипторе ядра) дата</td>
+<td>#3456 = 22.02.2006</td>
+</tr>
+<tr>
+<td>+64</td>
+<td>16</td>
+<td>таблица номеров секторов</td>
+<td><code>00 01 02 03 08</code></td>
+</tr>
+<tr>
+<td>+96</td>
+<td>…</td>
+<td>загрузочный код классической iS-DOS (подключение ядра)</td>
+<td>до +#D5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Отличия от классических дисков:</p>
+<ul>
+<li>Метка занимает 11 байт, сигнатура <code>DSK</code> стоит в +13. Загрузчик Chic проверяет именно +13…+15
+(<code>boot.sys</code>, #62FE) <strong>[Д]</strong>. На дисках ISDBASE1 и <code>IS-DOS v4_5</code> метка 8 байт и <code>DSK</code> в +10, а в +13 нули;
+на <code>isdos-classic</code> <code>DSK</code> записан и в +10, и в +13 <strong>[Д]</strong>.</li>
+<li>Контрольное слово равно 0 (на классических дисках — #0384). Загрузчик Chic его не проверяет <strong>[Д]</strong>.</li>
+<li>Дескриптор ядра указывает на <code>BOOT/FLOPPY/is_dos.sys</code> — по нему грузит ядро <code>boot.sys</code> (+44 адрес,
++49 блок, +54 регистр I) <strong>[Д]</strong>.</li>
+</ul>
+<h2 id="14-каталоги">1.4. Каталоги</h2>
+<p>Элемент каталога — 32 байта: имя (8) и расширение (3) в CP866, атрибуты (+11), адрес (+12), длина
+24 бита (+14), первый блок / блок дескриптора (+17), блок каталога (+19), дата MS-DOS (+30).
+Атрибуты: бит 0 — запись жива, бит 5 — каталог, бит 6 — непрерывный файл (иначе +17 указывает на
+дескриптор сегментов), #FF — системный псевдофайл.</p>
+<p>Заголовок каталога (элемент 0): +12 — блок родителя, +14 — длина каталога, +17/+19 — его первый блок,
++21 — занятых слотов, +22 — живых записей, <strong>+23 — уровень вложенности</strong> (корень 0, <code>SHELL</code> 1,
+<code>SHELL/HELP</code> 2) <strong>[Д]</strong>. Это «новый стандарт»; на <code>ISDOS.TD0</code> уровень хранился в +16.</p>
+<p>Пример — заголовок <code>SHELL</code> (блок 6):</p>
+<pre><code>53 48 45 4C 4C 20 20 20 20 20 20  61  04 00  00 05 00  06 00  06 00  26  25  01  … 56 34
+ S  H  E  L  L                   атр. род.   длина    блок   блок   слоты живых ур.  дата
+</code></pre>
+<p>Корневой каталог сегментирован (атрибут #A1, дескриптор в блоке 3), все 41 подкаталог непрерывны.</p>
+<h2 id="15-файлы">1.5. Файлы</h2>
+<ul>
+<li>449 файлов, 42 каталога (с корнем), 740 620 байт данных.</li>
+<li>23 файла сегментированы (атрибут #03), у всех — один сегмент сразу за блоком дескриптора: такие файлы
+создаются при записи без заранее известной длины (редактор, копирование текстов) (<strong>вывод</strong>).</li>
+<li>Атрибуты FSTAT <strong>[РП]</strong>: бит 0 — запись действительна, 2 — защита от чтения, 3 — от записи, 4 —
+невидимый, 5 — каталог, 6 — непрерывный, 7 — защита от удаления. На диске: #43 (непрерывный) у 417
+файлов, #03 — 23 сегментированных, #41 — 5 файлов (<code>is_dos.sys</code>, <code>autoexec.bat</code>,
+<code>start.mnu</code>, <code>zx_sp$.scr</code>, <code>golubka.pt3</code>), #C3 — 2 файла с защитой от удаления (<code>SHELL/isunzjr.com</code>,
+<code>UTIL/ask.com</code>) <strong>[Д]</strong>.</li>
+<li>Файлы с адресом #FFFF: <code>BOOT/*/is_dos.rom</code> — адрес служит признаком для <code>set_boot.com</code> и загрузчика
+<code>BOOT/HDD/boot.sys</code> (Chic/TASiS — #FFFF, Classic — любое другое) <strong>[Ф install.txt, hddboot.hlp]</strong>.</li>
+</ul>
+<h2 id="16-системные-псевдофайлы">1.6. Системные псевдофайлы</h2>
+<p>В корне: <code>device.sys</code> (#FF, 768 байт, блоки 0–2) и <code>boot.sys</code> (#FF, 1024 байта, блоки 16–19), оба датированы
+22.02.2006. <code>boot.sys</code> — это <code>BOOT/FLOPPY/boot_t.sys</code>, отличающийся двумя байтами: в +40 записан номер
+блока <code>is_dos.rom</code> (#0826 = 2086). Так его записывает <code>BOOT/FLOPPY/t_boot.com</code> <strong>[Д]</strong> (раздел 2.2).</p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12. Происхождение образа: ISDCL45.FDI и IS-DOS v4_5 Base.fdi — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Classic 4.5</a> / 12. Происхождение образа: ISDCL45.FDI и IS-DOS v4_5 Base.fdi</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Classic 4.5 · 1996</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы iS-DOS CLASSIC 4.5</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя iS-DOS CLASSIC 4.5</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста iS-DOS</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок iS-DOS</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «ISDCL45»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке iS-DOS CLASSIC 4.5</a></li><li><a href="11-otlichiya-ot-isdbase1.html">11. Отличия от диска ISDBASE1</a></li><li><a class="cur" href="12-proishozhdenie-obraza.html">12. Происхождение образа: ISDCL45.FDI и IS-DOS v4_5 Base.fdi</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#121-%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%B9%D0%BD%D0%B5%D1%80">12.1. Контейнер</a></li><li class="l2"><a href="#122-%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9-%D0%BE%D0%B1%D1%80%D0%B0%D0%B7">12.2. Логический образ</a></li><li class="l2"><a href="#123-%D1%87%D1%82%D0%BE-%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%BE%D1%88%D0%BB%D0%BE-29052016">12.3. Что произошло 29.05.2016</a></li><li class="l2"><a href="#124-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4">12.4. Вывод</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="12-происхождение-образа-isdcl45fdi-и-is-dos-v4_5-basefdi">12. Происхождение образа: ISDCL45.FDI и IS-DOS v4_5 Base.fdi</h1>
+<p>В собрании есть два образа CLASSIC 4.5: этот (<code>ISDCL45.FDI</code>, из архива <code>Classic.ver.4.5.Russian.rar</code>) и
+<code>../Classic_4.5_Base_1996</code> (исследован в соседнем проекте). Раздел показывает, что это один и тот же диск,
+и перечисляет все различия. Всё ниже установлено сравнением образов и файлов <strong>[Д]</strong>, кроме мест,
+помеченных как вывод.</p>
+<h2 id="121-контейнер">12.1. Контейнер</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>IS-DOS v4_5 Base.fdi</th>
+<th>ISDCL45.FDI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>размер файла</td>
+<td>825 935 байт</td>
+<td>825 990 байт</td>
+</tr>
+<tr>
+<td>текстовое описание FDI (с #1A4E)</td>
+<td>1 байт #00</td>
+<td><code>Created by img2fdi converter by Prusak http://zxbyte.ru</code> + #0D (56 байт)</td>
+</tr>
+<tr>
+<td>смещение данных</td>
+<td>#1A4F</td>
+<td>#1A86</td>
+</tr>
+<tr>
+<td>геометрия, номера секторов, флаги CRC</td>
+<td>80 × 2 × 5 × 1024, ID 1, 2, 3, 4, 9, ошибок нет</td>
+<td>то же</td>
+</tr>
+</tbody>
+</table></div>
+<p>Разница в длине файлов (55 байт) — только за счёт описания: 56 байт вместо 1. Описание говорит, что <code>ISDCL45.FDI</code> получен конвертером
+img2fdi из образа другого формата (<strong>вывод</strong>: исходный формат не установить).</p>
+<h2 id="122-логический-образ">12.2. Логический образ</h2>
+<p>Логические образы (819 200 байт, 3200 блоков) различаются только в блоках 0, 2, 22, 23, 27, 1322, 2954 и
+3174–3199:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Блок</th>
+<th>Где</th>
+<th>Было (v4_5 Base)</th>
+<th>Стало (ISDCL45)</th>
+<th>Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0, +30</td>
+<td>дата устройства</td>
+<td>#22B7 = 23.05.1997</td>
+<td>#48BD = 29.05.2016</td>
+<td>запуск <code>date.com</code></td>
+</tr>
+<tr>
+<td>2, +#8C</td>
+<td>битовая карта, блоки 3168–3175</td>
+<td>#FC</td>
+<td>#FE</td>
+<td>занят блок 3174 (<code>ADS.bas</code>)</td>
+</tr>
+<tr>
+<td>22, +#16</td>
+<td>заголовок каталога <code>UTIL</code>, число действующих файлов</td>
+<td>39</td>
+<td>40</td>
+<td>новый файл <code>ADS.bas</code></td>
+</tr>
+<tr>
+<td>23, +#9A</td>
+<td>элемент <code>UTIL/date.com</code>, FSUM (+26)</td>
+<td>#C1A2</td>
+<td>#C1A7</td>
+<td>изменён <code>date.com</code></td>
+</tr>
+<tr>
+<td>27, элемент 0</td>
+<td>каталог <code>UTIL</code></td>
+<td>удалённая запись <code>calc+.com</code> (1995)</td>
+<td><code>ADS.bas</code></td>
+<td>запись использована повторно</td>
+</tr>
+<tr>
+<td>1322, +2</td>
+<td><code>UTIL/date.com</code>, байт #61AA</td>
+<td>#8C</td>
+<td>#87</td>
+<td><code>date.com</code> сохранил свои настройки</td>
+</tr>
+<tr>
+<td>2954</td>
+<td>каталог <code>HDD_DRV</code></td>
+<td>—</td>
+<td>удалённая запись <code>IMG</code>, число занятых элементов 3 → 4</td>
+<td>создан и удалён <code>IMG</code></td>
+</tr>
+<tr>
+<td>3174</td>
+<td>данные</td>
+<td>старые данные</td>
+<td><code>ADS.bas</code></td>
+<td>новый файл</td>
+</tr>
+<tr>
+<td>3175–3199</td>
+<td>свободные блоки</td>
+<td>старые данные</td>
+<td>другие старые данные</td>
+<td>работа в 2016 г.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Из 506 файлов диска <code>IS-DOS v4_5 Base</code> 504 совпадают побайтно. В том числе совпадают ядро
+<code>SERVICE/is_dos.sys</code> (дата версии 16.07.1996), <code>boot.sys</code>, все драйверы и резиденты. Различаются <code>device.sys</code>
+(псевдофайл блоков 0–2: дата и битовая карта) и <code>UTIL/date.com</code>. Новый файл — <code>UTIL/ADS.bas</code>.
+Сравнение: <code>python3 -I tools/compare_disks.py &quot;../Classic_4.5_Base_1996/ISDOS45&quot; ISDCL45</code>.</p>
+<h2 id="123-что-произошло-29052016">12.3. Что произошло 29.05.2016</h2>
+<p><strong>Запуск <code>date.com</code>.</strong> <code>UTIL/date.com</code> записывает новую дату в блок 0 (<code>quard</code> блока 0 → <code>modo</code> → <code>flush</code>).
+Изменённый байт настроек <code>dt_FLAGS</code> (#61AA) программа сохраняет в собственный файл: <code>L62AC</code> сравнивает его
+с копией, сделанной при запуске (#61A5), и при отличии открывает себя (<code>gstat</code> по окружению из <code>gcom</code>−9) и
+пишет 1 байт со смещения 2 (<code>wpart</code> #2A) <strong>[Д]</strong>, см. <code>src/UTIL/date.com.asm</code>. Одного запуска хватает,
+чтобы объяснить и дату в блоке 0, и байт в <code>date.com</code>.</p>
+<p>Контрольная сумма файла в каталоге (FSUM, +26) изменилась на +5, а байт — на −5 (#8C → #87). Сумма
+осталась согласованной с содержимым. Значит, файл менялся средствами iS-DOS, а не правкой образа извне
+(<strong>вывод</strong>: сама формула FSUM не разбиралась, видно только, что она меняется против суммы байтов).
+Что означают биты #61AA <strong>[Д]</strong>: бит 1 выбирает подпись окна — «Дата» (#6393) или «Date» (#6397); биты 0 и 1
+передаются в <code>smbgt</code> (#6E) в регистре E как K_CSR — начальный режим клавиатуры (бит 0 заглавные, бит 1
+русские); остальные биты разбирает подпрограмма вывода даты <code>L650C</code> (формат даты, не разбирался).
+Было #8C (биты 7, 3, 2), стало #87 (биты 7, 2, 1, 0): в 2016 г. включили русскую подпись и русскую раскладку
+с заглавными и сбросили бит 3.</p>
+<p><strong>Файл <code>UTIL/ADS.bas</code></strong> (146 байт, атрибут #41, поле адреса #0092 = длина) — программа на Бейсике для
+TR-DOS, к iS-DOS не относится. Расшифровка токенов <strong>[Д]</strong>:</p>
+<pre><code>1 PAPER SGN PI: INK VAL &quot;7&quot;: BORDER SGN PI: CLEAR VAL &quot;24520&quot;:
+  PRINT #NOT PI;&quot; Super improved version&quot;;USR VAL &quot;23966&quot;:
+  CLEAR VAL &quot;65367&quot;: RANDOMIZE USR VAL &quot;15619&quot;: REM : RUN
+2 REM &lt;код&gt;   LD HL,#5FCD : LD DE,(#5CF4) : LD BC,#5205 : CALL #3D13 : JP #5FCD
+3 REM &lt;код&gt;   LD HL,#9C40 : LD DE,(#5CF4) : LD BC,#3905 : CALL #3D13 : JP #D483
+</code></pre>
+<p>При обычном для TR-DOS начале программы (PROG = #5D3B) <code>USR 23966</code> = #5D9E попадает в код строки 2: чтение
+82 секторов (функция 5 TR-DOS через #3D13) с позиции за файлом Бейсика (#5CF4) по адресу #5FCD и переход
+туда. Строка 3 не выполняется. После конца программы в блоке остались байты <code>DS 3.0i&quot;</code>. Какую программу
+загружает этот загрузчик, по диску не установить. Поле адреса #0092 = 146 = длина файла: так программа
+копирования, видимо, перенесла заголовок TR-DOS (<strong>вывод</strong>).</p>
+<p><strong>Удалённая запись <code>HDD_DRV/IMG</code></strong>: 768 байт (3 блока), поле +17 = 3175, поле +19 = 3176, дата 29.05.2016,
+атрибут 0. Каталоги <code>HDD_DRV</code> этого диска тоже занимают по 3 блока, и у каталога поле +19 — первый блок
+данных. Вероятно, <code>IMG</code> был сегментированным каталогом (дескриптор 3175, данные с 3176), созданным и
+удалённым в тот же день (<strong>вывод</strong>).</p>
+<p><strong>Свободные блоки 3175–3199</strong> содержат начала файлов из <code>HDD_DRV/SCORPION/ZHDD</code> и <code>RHDD</code> и вторую копию
+<code>ADS.bas</code>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Блоки</th>
+<th>Совпадает с</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3175–3180, 3181–3186, 3195–3199</td>
+<td><code>ZHddSave.com</code> (блоки 0–1) и <code>ZhddServ.com</code>/<code>RhddServ.com</code> (блоки 0–3) — три раза</td>
+</tr>
+<tr>
+<td>3187–3190</td>
+<td><code>Zhdd_.blk</code></td>
+</tr>
+<tr>
+<td>3191–3192</td>
+<td><code>ZHddConn.com</code>/<code>RhddConn.com</code></td>
+</tr>
+<tr>
+<td>3193</td>
+<td>нули</td>
+</tr>
+<tr>
+<td>3194</td>
+<td><code>ADS.bas</code></td>
+</tr>
+<tr>
+<td>Это следы копирования в 2016 г.; к живым файлам они не</td>
+<td></td>
+</tr>
+<tr>
+<td>относятся, битовая карта помечает их свободными.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="124-вывод">12.4. Вывод</h2>
+<p><code>ISDCL45.FDI</code> — копия диска <code>IS-DOS v4_5 Base.fdi</code>, с которой 29.05.2016 поработали под iS-DOS: запустили
+<code>date.com</code>, записали <code>ADS.bas</code>, создали и удалили <code>HDD_DRV/IMG</code>, затем образ перевели в FDI конвертером
+img2fdi. Для изучения системы CLASSIC 4.5 оба образа равноценны; исходное состояние диска точнее передаёт
+<code>IS-DOS v4_5 Base.fdi</code>. Подробный разбор ядра в этой документации верен для обоих.</p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

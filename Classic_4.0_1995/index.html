@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISDBASE1.FDI: IS-DOS disk, extracted and disassembled — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="index.html">iS-DOS Classic 4.0</a> / ISDBASE1.FDI: IS-DOS disk, extracted and disassembled</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Classic 4.0 · 1995</h2><ul><li><a class="cur" href="index.html">Обзор проекта</a></li><li><a href="docs/index.html">Документация: оглавление</a></li><li><a href="docs/01-format-diska.html">1. Формат диска и файловая система iS-DOS</a></li><li><a href="docs/02-struktura-os.html">2. Структура операционной системы iS-DOS</a></li><li><a href="docs/03-rukovodstvo-polzovatelya.html">3. Руководство пользователя iS-DOS</a></li><li><a href="docs/04-rukovodstvo-programmista.html">4. Руководство программиста iS-DOS</a></li><li><a href="docs/05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="docs/06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="docs/07-kody-oshibok.html">7. Коды ошибок iS-DOS</a></li><li><a href="docs/08-katalog-diska.html">8. Каталог диска ISDBASE1</a></li><li><a href="docs/09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="docs/10-ustanovka.html">10. Руководство по установке iS-DOS</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#rebuilding">Rebuilding</a></li><li class="l2"><a href="#disk-format-worked-out-from-this-image">Disk format (worked out from this image)</a></li><li class="l2"><a href="#disassembly-method-toolsisdispy">Disassembly method (tools/isdis.py)</a></li><li class="l2"><a href="#the-kernel-serviceis_dossys-24-kb-loaded-at-a200">The kernel SERVICE/is_dos.sys (24 KB, loaded at #A200)</a></li><li class="l2"><a href="#notes-from-the-analysis">Notes from the analysis</a></li><li class="l2"><a href="#documentation">Documentation</a></li><li class="l2"><a href="#limitations--possible-next-steps">Limitations / possible next steps</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a class="cur" href="index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="isdbase1fdi-is-dos-disk-extracted-and-disassembled">ISDBASE1.FDI: IS-DOS disk, extracted and disassembled</h1>
+<pre><code>ISDBASE1.FDI            original disk image (untouched)
+ISDBASE1/files/         all 416 live files, original directory tree (46 dirs)
+ISDBASE1/catalog.txt    directory listing: attributes, load address, length, block, date
+ISDBASE1/manifest.json  same as machine-readable data, incl. extents of fragmented files
+src/                    204 sjasmplus sources, same tree, &lt;file&gt;.asm per code file
+src/coverage.txt        per file: bytes, bytes proven to be code
+build/                  output of `make verify` (rebuilt binaries)
+tools/                  extractor, disassembler, build checker
+</code></pre>
+<h2 id="rebuilding">Rebuilding</h2>
+<pre><code>make verify      # assemble all src/**/*.asm with sjasmplus, compare with ISDBASE1/files
+make sources     # re-extract from the FDI and regenerate src/ (overwrites src/!)
+make selftest    # check all Z80 opcode forms re-assemble identically
+make version     # kernel version date (shell vector − 9 = #C612: 24.04.1994), see docs/04 section 4.16
+</code></pre>
+<p>Each source is standalone: <code>sjasmplus tv.com.asm</code> writes <code>tv.com</code> (<code>OUTPUT</code> + <code>ORG</code>).
+Current result: <strong>204 / 204 files rebuild byte-identical</strong>.</p>
+<h2 id="disk-format-worked-out-from-this-image">Disk format (worked out from this image)</h2>
+<p><strong>FDI container</strong> (&quot;FDI&quot; signature, written by TDCVT): 79 cylinders × 2 heads × 5 sectors ×
+1024 bytes. Sector IDs are 1, 2, 3, 4, 9, all with CRC OK. The linear image is in
+cylinder, head, sector-in-track order (808,960 bytes).</p>
+<p><strong>IS-DOS file system</strong>, in 256-byte logical blocks (block N = byte N·256 of the linear image):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>where</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>block 0</td>
+<td>boot sector: <code>JR</code>, <code>&quot;iS-DOS DSK&quot;</code>, geometry, entry of kernel <code>is_dos.sys</code> at +#20, boot code at +#60</td>
+</tr>
+<tr>
+<td>bytes #100–#2FF</td>
+<td>allocation bitmap, 1 bit per block, MSB first, 1 = used</td>
+</tr>
+<tr>
+<td>block 3</td>
+<td>extent descriptor of the root directory</td>
+</tr>
+<tr>
+<td>extent descriptor</td>
+<td><code>n</code>, then <code>n</code> × (<code>start:u16</code>, <code>count:u8</code>)</td>
+</tr>
+<tr>
+<td>directory</td>
+<td>32-byte entries; entry 0 is the directory's own header</td>
+</tr>
+</tbody>
+</table></div>
+<p>Directory entry layout:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>offset</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>name 8 + extension 3 (CP866)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>attributes: bit0 = live (0 = deleted), bit5 = directory, bit6 = contiguous; if bit6 = 0, <em>start</em> points to an extent descriptor; #FF = system pseudo-file</td>
+</tr>
+<tr>
+<td>12–13</td>
+<td>load/start address (code files)</td>
+</tr>
+<tr>
+<td>14–16</td>
+<td>length in bytes (24 bit)</td>
+</tr>
+<tr>
+<td>17–18</td>
+<td>first block, or extent-descriptor block (fragmented files and directories)</td>
+</tr>
+<tr>
+<td>19–20</td>
+<td>directories: first data block</td>
+</tr>
+<tr>
+<td>21 / 22</td>
+<td>header only: slots used / live entries</td>
+</tr>
+<tr>
+<td>30–31</td>
+<td>date, MS-DOS format</td>
+</tr>
+</tbody>
+</table></div>
+<p>The header entry also holds the parent's descriptor (12–13) and the depth (16).
+The extractor checks every file against the bitmap: all used blocks are accounted for, with no overlaps.
+There are 16 deleted entries, all listed in <code>catalog.txt</code>; their blocks have been reused, so none can be recovered.</p>
+<h2 id="disassembly-method-toolsisdispy">Disassembly method (<code>tools/isdis.py</code>)</h2>
+<ul>
+<li>
+<p>Recursive-descent tracing from the entry points:</p>
+<ul>
+<li><code>.com</code>, <code>.ovr</code>: the load address.</li>
+<li><code>.res</code>: offset 4, after the 4-byte header.</li>
+<li><code>.blk</code>, <code>.key</code>, <code>.typ</code>, <code>.lpr</code>: the vector words at +2/+4/+6.</li>
+</ul>
+</li>
+<li>
+<p><strong>Relocatable modules</strong> (<code>.res</code>, <code>.key</code>, <code>.typ</code>, <code>.blk</code>, <code>.lpr</code> and the modules inside the kernel) end with
+<code>#FFFF</code> and a relocation list. Each entry <code>e</code> means &quot;the word at <code>e+1</code> is an absolute address&quot;.
+So <code>e</code> is a certain instruction start, or <code>e+1</code> is a data pointer.
+The lists are used as anchors and rendered symbolically (<code>DW LAB3C+1</code>), so moving code keeps them correct.</p>
+</li>
+<li>
+<p>Extra code is found heuristically:</p>
+<ul>
+<li>CALL/JP targets referenced at least twice;</li>
+<li>JP tables;</li>
+<li><code>analys</code>-style command tables (code byte + handler word, <code>#FF</code> end);</li>
+<li>pointers in data and immediates;</li>
+<li>for the kernel only, gaps that follow a <code>ret</code>/<code>jp</code>.</li>
+</ul>
+<p>Each candidate is checked by a <strong>speculative trace of every reachable path</strong>. All paths must decode cleanly and end in
+<code>ret</code>/<code>jp</code>, or join known code at an instruction boundary. A candidate is rejected if a path:</p>
+<ul>
+<li>starts with a NOP or contains two NOPs in a row;</li>
+<li>contains redundant repeats (<code>ld h,b / ld h,b</code>);</li>
+<li>jumps or calls outside the program, unless another call site or traced code uses that target too;</li>
+<li>uses unusual ports;</li>
+<li>contains <code>rst #00</code> or <code>rst #38</code>;</li>
+<li>calls into the middle of known code.</li>
+</ul>
+<p>This keeps font, keyboard and channel tables as data.</p>
+</li>
+<li>
+<p>Anything not shown to be code is emitted as <code>DB</code>/<code>DW</code>:</p>
+<ul>
+<li>ASCII text as <code>'...'</code>;</li>
+<li>CP866 Russian text as bytes plus a decoded comment;</li>
+<li><code>'x'+#80</code> for bit-7 terminated strings;</li>
+<li><code>DW label</code> for code pointers, dispatch tables, relocation lists, and words accessed with 16-bit loads.</li>
+</ul>
+</li>
+<li>
+<p>Labels are <code>Lxxxx</code>, or names from hints. A reference into the middle of an instruction
+(self-modifying code) becomes <code>Lxxxx+n</code>. Each line carries its address and raw bytes as a comment.</p>
+</li>
+<li>
+<p>Blocks that execute at a different address are emitted inside <code>DISP addr … ENT</code>
+(the second half of <code>boot.sys</code>, and the kernel's loader stub).</p>
+</li>
+<li>
+<p>Byte sequences without a unique encoding stay as <code>DB</code>, which guarantees identical rebuilds. These are:
+redundant prefixes, ED duplicates, DDCB register-copy forms, and long-form <code>ld (nn),hl</code>.</p>
+</li>
+<li>
+<p><strong>IS-DOS system calls</strong> (<code>LD C,fn : RST #10</code>) get their name and short semantics.
+4,061 calls are annotated. C is tracked through <code>ld c</code>/<code>ld bc</code>/<code>inc c</code>/<code>dec c</code>,
+and &quot;probable&quot; values carried across a previous call are marked with <code>?</code>.
+The table is in <code>tools/isdos_calls.py</code>, from the IS-DOS programmer's manual (Iskra Soft/Slot 1994,
+https://zxpress.ru/book.php?id=129, chapters 6–12).</p>
+</li>
+<li>
+<p>Per-file hints are in <code>tools/hints.py</code>: origin, entries, data/word ranges, phased blocks, names, comments,
+and the dispatch-table spec. <code>tools/pagemap.py SRC.asm BIN ORG</code> prints a code-coverage map of one file.</p>
+</li>
+</ul>
+<h2 id="the-kernel-serviceis_dossys-24-kb-loaded-at-a200">The kernel <code>SERVICE/is_dos.sys</code> (24 KB, loaded at #A200)</h2>
+<p>The kernel is 66% code; the rest is data: the channel area, leftover memory, the 42-column font, buffers and messages.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>address</th>
+<th>content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A200–A2D8</td>
+<td>stub: copies #A211–#A2D8 to #6325 and runs it there (<code>DISP #6325</code>); it uses RST #10 (g_cnfg, g_drv, binit, open …) and ends with #93/#84 (exit to shell)</td>
+</tr>
+<tr>
+<td>A2D9–A35B</td>
+<td>not part of the OS: leftover memory of the electronic disk = block cache (#85E8–#A35B at run time, 29 × 260 bytes)</td>
+</tr>
+<tr>
+<td>A35C–A597</td>
+<td><strong>channel area</strong> (<code>cf_DGCHN</code>..<code>cf_PTCHN</code>): 19 channels, decoded field by field (block devices #00–#03, output #08, input #10, drivers #F8 sys_driv / #F0 ty42 / #E8 ttyin, residents #D8–#DB, user channels #18–#1C: search paths and the two shell panels)</td>
+</tr>
+<tr>
+<td>A598–AB2B</td>
+<td>free part of the channel area (to <code>cf_BTCHN</code>); leftover memory, incl. a never-executed stale copy of WIND.SYS #D7DD–#DC9A at #A66E</td>
+</tr>
+<tr>
+<td>AB2C</td>
+<td>= <code>cf_Stop</code> (top of OS): module 1 <code>mon.res</code> (relocated copy of <code>RES/mon.res</code>)</td>
+</tr>
+<tr>
+<td>AD71</td>
+<td>module 2 <code>date.res</code></td>
+</tr>
+<tr>
+<td>AEAB</td>
+<td>module 3 <code>mkdir.res</code></td>
+</tr>
+<tr>
+<td>B010</td>
+<td>module 4 <code>gmen.res</code></td>
+</tr>
+<tr>
+<td>B10C</td>
+<td>module 5 keyboard driver <code>ttyin.key</code> (key / kwait / ktest)</td>
+</tr>
+<tr>
+<td>B4D4</td>
+<td>module 6 screen driver <code>ty42</code> (PRCHR / PRCPL / PRAD + font)</td>
+</tr>
+<tr>
+<td>BCB2</td>
+<td>module 7 disk driver <code>sys_driv</code> (BREAD #BE17, BWRIT #BE1B, BINIT #BD97)</td>
+</tr>
+<tr>
+<td>C4E0</td>
+<td><strong>SHELL.SYS</strong>: file shell, functions #80–#93</td>
+</tr>
+<tr>
+<td>D611</td>
+<td><strong>WIND.SYS</strong>: window system, functions #60–#7F</td>
+</tr>
+<tr>
+<td>E4C9</td>
+<td><strong>COM.SYS</strong>: command interpreter, functions #40–#54</td>
+</tr>
+<tr>
+<td>ED97</td>
+<td><strong>DUD.SYS</strong>: file service, functions #20–#3F (current file descriptor <code>file_desc</code> at #EF08)</td>
+</tr>
+<tr>
+<td>F792</td>
+<td><strong>DOS.SYS</strong>: devices, cache, channels, functions #00–#1F</td>
+</tr>
+<tr>
+<td>F7D2–F850</td>
+<td>system vectors <code>key_vector</code>, <code>typ_vector</code>, <code>blk_vector</code>, <code>cnfg_vector</code> (all fields named)</td>
+</tr>
+<tr>
+<td>F851</td>
+<td><code>cf_ANLZ</code>: where RST #10 arrives (CALL dispatcher, drop the ROM return addresses)</td>
+</tr>
+<tr>
+<td>F85C</td>
+<td><code>rst10_dispatch</code>: level = C&gt;&gt;5 → <code>cf_APWR[level]</code> (component table) → handler = table[C &amp; #1F]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>is_dos.sys</code> is a memory image</strong> of the installed system from #A200 to #FFFF, with the stub put in front.
+Evidence: the channel area and config vector hold live state, and self-modified operands contain
+values left from the last call (e.g. <code>fn47_g_way</code> stores a buffer address into <code>LE57D+1</code>).
+Loading the file puts the OS back in place; the stub then fixes system variables and exits to the shell.
+Module load addresses and lengths in the driver/resident channels match the module positions in the image.</p>
+<p>Each OS component begins with its function table, and <code>cf_APWR</code> (g_cnfg +8) holds the components'
+load addresses. Every system function handler is a named entry point: 127 labels <code>fnNN_name</code>,
+e.g. <code>fn25_fopen</code>, <code>fn61_wt</code>, <code>fn91_menu</code>. The empty handlers (#15, #22/#3A, #60/#69/#6F/…) are labelled too.</p>
+<p><code>boot.sys</code> (blocks #10–#13) is loaded at #5D25. A #1D-byte prefix copies the body to #61A8, where it
+sets up the Spectrum system variables and channels. It provides the boot disk driver: a device table at
+#62C8, dispatch through <code>(#61AC)</code>, and disk access through the TR-DOS ROM (<code>JP #3D2F</code>).</p>
+<h2 id="notes-from-the-analysis">Notes from the analysis</h2>
+<ul>
+<li>
+<p><strong>Programs.</strong> <code>.com</code> files load and start at the address in the directory entry (mostly #5DC0 or #61A8).
+They exit with <code>LD A,#F2 : RET</code> (or similar #Fx codes) back to the shell.
+Many start with <code>JR</code>/<code>JP</code> over a header: <code>&quot;UnCo&quot;</code> + count + colour bytes.
+<code>unicolor.com</code> patches those bytes after linking (see <code>UPGRADE/ZX-NEXT/pcx+view.a+s</code>).</p>
+</li>
+<li>
+<p><strong>Cross-check against the original sources on the disk</strong> (<code>*.as</code>):</p>
+<ul>
+<li><code>ram_save.as</code> assembles with sjasmplus to exactly <code>ram_save.com</code>;</li>
+<li><code>pcx+view.as</code> differs only in the 1 colour byte that unicolor patches;</li>
+<li><code>ram_load.as</code> is an older revision: the binary is 1 byte longer.</li>
+</ul>
+<p>The generated <code>ram_load.com.asm</code> follows the original source's structure line for line.</p>
+</li>
+<li>
+<p><strong>System files:</strong></p>
+<ul>
+<li><code>device.sys</code> is blocks 0–2 (boot sector and bitmap).</li>
+<li><code>boot.sys</code> and the kernel <code>is_dos.sys</code>: see the section above.</li>
+<li>The boot sector says 80 cylinders (3200 blocks), but the FDI holds 79. The bitmap shows no
+allocated block in the missing cylinder, so no data is lost.</li>
+</ul>
+</li>
+<li>
+<p><strong>Coverage</strong> (bytes proven to be code): <code>.com</code> 69%, <code>.res</code> 71%, <code>.key</code> 76%, <code>.ovr</code> 63%, <code>.lpr</code> 63%,
+<code>.blk</code> 57%, <code>boot.sys</code> 85%, kernel 66%. The rest is real data (text, tables, buffers);
+discovery is deliberately conservative.</p>
+<ul>
+<li>Font drivers <code>.typ</code> are 6%: about 2 KB of glyphs and a small driver.</li>
+<li><code>is-mdemo.m01/.m02</code> are music data.</li>
+</ul>
+</li>
+</ul>
+<h2 id="documentation">Documentation</h2>
+<p>Comprehensive technical documentation in Russian is in <a href="docs/index.html"><code>docs/</code></a>: disk format,
+OS structure, user manual, programmer's guide, system call reference, structures, error codes,
+disk catalogue and tools.</p>
+<h2 id="limitations--possible-next-steps">Limitations / possible next steps</h2>
+<ul>
+<li>Kernel: the remaining 34% is data (channel area, leftover memory, font, buffers, messages).
+The user channels' internal fields (shell panel state) are left as bytes.
+The low resident routines the stub and disk driver call (#6544–#6640) are not in this image.
+Naming the kernel's internal routines and variables beyond the system functions would be manual work.</li>
+<li>Heuristic code discovery can still miss code reached only through computed jumps (it stays as <code>DB</code>).
+Rarely, it may also show a short data fragment as code. Both are safe for rebuilding.
+Add <code>entries</code>/<code>data</code>/<code>names</code> in <code>tools/hints.py</code> and run <code>make sources</code> to refine a file.</li>
+<li>Not disassembled: games (<code>GAMES/*/*.dat</code>: 21–68 KB game images), text, BAT, HLP, MNU,
+keyboard tables <code>.tab</code>, <code>.ink</code> colour files.</li>
+</ul>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Структура операционной системы: два ядра, загрузка, память — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Chic 5.0</a> / 2. Структура операционной системы: два ядра, загрузка, память</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Chic 5.0 · 1999</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a class="cur" href="02-struktura-os.html">2. Структура операционной системы: два ядра, загрузка, память</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «ISDOS50.FDI»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#21-%D1%82%D1%80%D0%B5%D0%B1%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F-%D0%BA-%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D1%83">2.1. Требования к компьютеру</a></li><li class="l2"><a href="#22-%D1%83%D1%80%D0%BE%D0%B2%D0%BD%D0%B8-%D0%BA%D0%BE%D0%BC%D0%BF%D0%BE%D0%BD%D0%B5%D0%BD%D1%82%D1%8B-%D1%8F%D0%B4%D1%80%D0%B0">2.2. Уровни (компоненты) ядра</a></li><li class="l2"><a href="#23-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BD%D1%8B%D0%B5-%D1%84%D0%B0%D0%B9%D0%BB%D1%8B">2.3. Системные файлы</a></li><li class="l2"><a href="#24-%D1%8F%D0%B4%D1%80%D0%BE--%D0%BE%D0%B1%D1%80%D0%B0%D0%B7-%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8">2.4. Ядро — образ памяти</a></li><li class="l3"><a href="#%D0%BA%D0%B0%D1%80%D1%82%D0%B0-%D1%81%D0%BD%D0%B8%D0%BC%D0%BA%D0%B0-classic-bootclassicis_dossys-a800ffff">Карта снимка Classic (BOOT/CLASSIC/is_dos.sys, #A800–#FFFF)</a></li><li class="l3"><a href="#%D0%BA%D0%B0%D1%80%D1%82%D0%B0-%D0%BE%D0%B7%D1%83-%D1%87%D0%B0%D1%81%D1%82%D0%B8-chic-bootis_dossys-d300ffff">Карта ОЗУ-части Chic (BOOT/is_dos.sys, #D300–#FFFF)</a></li><li class="l2"><a href="#25-%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B">2.5. Загрузка системы</a></li><li class="l3"><a href="#classic-%D0%BA%D0%B0%D0%BA-%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%BE-%D0%BD%D0%B0-%D0%B4%D0%B8%D1%81%D0%BA%D0%B5-%D1%81%D0%B5%D0%B9%D1%87%D0%B0%D1%81">Classic (как записано на диске сейчас)</a></li><li class="l3"><a href="#chic-%D0%BF%D0%BE%D1%81%D0%BB%D0%B5-bootboot_kaybat">Chic (после BOOT\boot_kay.bat)</a></li><li class="l2"><a href="#26-%D0%BA%D0%B0%D0%BA-%D0%B2%D1%8B%D0%B7%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%D1%81%D1%8F-%D1%8F%D0%B4%D1%80%D0%BE-rst-10">2.6. Как вызывается ядро (RST #10)</a></li><li class="l2"><a href="#27-%D0%BA%D0%B0%D1%80%D1%82%D0%B0-%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D1%8E%D1%89%D0%B5%D0%B9-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B">2.7. Карта памяти работающей системы</a></li><li class="l2"><a href="#28-%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D1%8B">2.8. Каналы</a></li><li class="l2"><a href="#29-%D0%BA%D1%8D%D1%88-%D0%B1%D0%BB%D0%BE%D0%BA%D0%BE%D0%B2">2.9. Кэш блоков</a></li><li class="l2"><a href="#210-%D0%BF%D1%80%D0%B5%D1%80%D1%8B%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F">2.10. Прерывания</a></li><li class="l2"><a href="#211-%D0%BF%D0%B7%D1%83-%D1%87%D0%B0%D1%81%D1%82%D1%8C-chic-%D0%B8-%D0%B5%D1%91-%D0%B7%D0%B0%D0%BF%D0%BB%D0%B0%D1%82%D0%BA%D0%B8">2.11. ПЗУ-часть Chic и её заплатки</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="2-структура-операционной-системы-два-ядра-загрузка-память">2. Структура операционной системы: два ядра, загрузка, память</h1>
+<h2 id="21-требования-к-компьютеру">2.1. Требования к компьютеру</h2>
+<ul>
+<li><strong>Classic</strong> — любой ZX Spectrum 48/128 с TR-DOS. Ядро пользуется ПЗУ Бейсика (печать через <code>RST #10</code>
+ПЗУ) и ПЗУ TR-DOS (загрузчик и драйвер <code>sys_driv</code>) <strong>[Д]</strong>.</li>
+<li><strong>Chic</strong> — машины, где страница ОЗУ подключается вместо ПЗУ через порт <strong>#1FFD</strong>: KAY-256, KAY-1024,
+Scorpion ZS-256 (особая версия Chic-ZS), а также Profi (порт #DFFD) <strong>[Ф readme.txt, BOOT/*.asm,
+=NEW=/Chic-ZS.txt]</strong>. <code>is_dos.rom</code> на этом диске настроен под KAY-1024 (раздел 2.11).</li>
+</ul>
+<h2 id="22-уровни-компоненты-ядра">2.2. Уровни (компоненты) ядра</h2>
+<p>Состав уровней одинаков в обоих ядрах: 32, 32, 21, 32 и 20 функций <strong>[Д]</strong>. Таблицы и обработчики сверены с
+<code>isdos-classic.fdi</code> и <code>chic_501.fdi</code>; полный список функций — в <a href="05-sistemnye-vyzovy.html">разделе 5</a>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Уровень</th>
+<th>Компонент</th>
+<th>Функции</th>
+<th>Classic: адрес таблицы и кода</th>
+<th>Chic: таблица в ОЗУ</th>
+<th>Chic: код</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>DOS.SYS — драйверы, кэш, каналы</td>
+<td>#00–#1F</td>
+<td>#F72F–#FFFF</td>
+<td>#FDE4</td>
+<td>ПЗУ-часть #3172…</td>
+</tr>
+<tr>
+<td>1</td>
+<td>DUD.SYS — файловая служба</td>
+<td>#20–#3F</td>
+<td>#ED29–#F72E</td>
+<td>#FC09</td>
+<td>ПЗУ-часть #2B6B…</td>
+</tr>
+<tr>
+<td>2</td>
+<td>COM.SYS — командная строка, запуск</td>
+<td>#40–#54</td>
+<td>#E47C–#ED28</td>
+<td>#FA8B</td>
+<td>ПЗУ-часть #21E2…</td>
+</tr>
+<tr>
+<td>3</td>
+<td>WIND.SYS — окна, строки, числа</td>
+<td>#60–#7F</td>
+<td>#D61B–#E47B</td>
+<td>#F78F</td>
+<td>ПЗУ-часть #1687…</td>
+</tr>
+<tr>
+<td>4</td>
+<td>SHELL.SYS — оболочка</td>
+<td>#80–#93</td>
+<td>#C4C7–#D61A</td>
+<td>#F368</td>
+<td>ПЗУ-часть #094D…</td>
+</tr>
+<tr>
+<td>5–7</td>
+<td>не установлены</td>
+<td></td>
+<td><code>APWR</code> = 0</td>
+<td><code>APWR</code> = 0</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Адреса кода в ПЗУ-части Chic взяты из <code>chic_501.fdi</code>: ПЗУ-часть та же <strong>[Д]</strong>. В Chic 124 из 137
+обработчиков лежат в ПЗУ-части, 13 — в ОЗУ-части (функции клавиатуры и экрана, которые прыгают в векторы
+драйверов).</p>
+<p><strong>Ядро Classic этого диска и <code>isdos-classic.fdi</code></strong> <strong>[Д]</strong>: векторы на тех же адресах (g_cnfg #F7B7,
+<code>$ANLZ</code> #F7EE, диспетчер #F93F, IM 2-обработчик #FABC, <code>JP</code> в #FFFC). Уровни 0 и 1 начинаются там же,
+уровни 2–4 — на 2 байта ниже (#E47C/#D61B/#C4C7 против #E47E/#D61D/#C4C9). Дата версии здесь 30.04.1998,
+там 21.09.1999. Значит, перед нами более ранняя редакция того же ядра. Построчного сравнения не делалось.</p>
+<h2 id="23-системные-файлы">2.3. Системные файлы</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Что это</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>device.sys</code></td>
+<td>блоки 0–2: дескриптор устройства, загрузочный код, битовая карта</td>
+</tr>
+<tr>
+<td><code>boot.sys</code></td>
+<td>блоки 16–23: загрузчик. Сейчас — загрузчик <strong>Classic</strong> (первые 1024 байта = <code>boot.sys</code> из <code>isdos-classic.fdi</code>), остальные 1024 байта не загружаются (почти одни нули)</td>
+</tr>
+<tr>
+<td><code>BOOT/CLASSIC/is_dos.sys</code></td>
+<td>ядро Classic: снимок памяти #A800–#FFFF (22 528 байт). На него указывает блок 0</td>
+</tr>
+<tr>
+<td><code>BOOT/CLASSIC/boot.com</code>, <code>con.com</code></td>
+<td>запись загрузчика Classic в <code>boot.sys</code> и дескриптора ядра в блок 0 (те же файлы, что в <code>isdos-classic.fdi</code>)</td>
+</tr>
+<tr>
+<td><code>BOOT/is_dos.rom</code></td>
+<td>ядро Chic, ПЗУ-часть: 16 384 байта, код уровней и шрифты</td>
+</tr>
+<tr>
+<td><code>BOOT/is_dos.sys</code></td>
+<td>ядро Chic, ОЗУ-часть: снимок памяти #D300–#FFFF (11 520 байт)</td>
+</tr>
+<tr>
+<td><code>BOOT/boot_kay.com</code></td>
+<td>запись загрузчика Chic в <code>boot.sys</code></td>
+</tr>
+<tr>
+<td><code>BOOT/con.com</code></td>
+<td>= <code>BOOT/CLASSIC/con.com</code> (побайтно)</td>
+</tr>
+<tr>
+<td><code>BOOT/sv.com</code></td>
+<td>сохраняет работающую систему в <code>is_dos.sys</code> (раздел 10)</td>
+</tr>
+<tr>
+<td><code>BOOT/*.rom</code>, <code>*.asm</code>, <code>kay-*.bat</code></td>
+<td>заплатки ПЗУ-части (раздел 2.11)</td>
+</tr>
+</tbody>
+</table></div>
+<p>На диске <strong>нет</strong> <code>autoexec.bat</code>, хотя оба ядра после загрузки выполняют <code>Q:SHELL\exebat Q:autoexec.bat</code>
+(командная строка в снимках). Ошибка 81 «файл не найден» при этом не выводится: <code>shexe</code> (#93) подавляет её
+один раз <strong>[РС]</strong>. Нет и программ <code>uni_con.com</code>, <code>ide_tune.com</code> и драйверов IDE, хотя справки к
+ним в <code>BOOT/HELP</code> есть (раздел 10).</p>
+<h2 id="24-ядро--образ-памяти">2.4. Ядро — образ памяти</h2>
+<p>Оба <code>is_dos.sys</code> — <strong>снимки памяти</strong> работающей системы, сохранённые <code>sv.com</code> <strong>[Д]</strong>. Признаки: в них лежат
+загруженные модули (резиденты и драйверы, совпадающие с файлами после перемещения), каналы с путями панелей
+оболочки, системная дата, остатки кэша. Начало у обоих одинаковое: заглушка
+<code>DEC SP ×2 / POP DE / LD HL,#11 / ADD HL,DE / LD DE,#6322 / LD BC,#C8 / PUSH DE / LDIR / RET</code> копирует #C8
+байт стартового кода на #6322 и переходит туда.</p>
+<h3 id="карта-снимка-classic-bootclassicis_dossys-a800ffff">Карта снимка Classic (<code>BOOT/CLASSIC/is_dos.sys</code>, #A800–#FFFF)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Адреса</th>
+<th>Содержимое</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#A800–#A810</td>
+<td>заглушка; #A811–#A8D8 — стартовый код (работает на #6322)</td>
+</tr>
+<tr>
+<td>#A8D9–#A965</td>
+<td>остаток кэша (при работе кэш — #8BF2–#A965)</td>
+</tr>
+<tr>
+<td>#A966–#ABA9</td>
+<td>каналы (DGCHN … PTCHN), #ABAA–#AC21 — свободная часть</td>
+</tr>
+<tr>
+<td>#AC22–#C4C6</td>
+<td>8 модулей (таблица ниже)</td>
+</tr>
+<tr>
+<td>#C4C7–#FFFF</td>
+<td>SHELL, WIND, COM, DUD, DOS; векторы g_key #F783, g_typ #F795, g_blk #F7A7, g_cnfg #F7B7; <code>$ANLZ</code> #F7EE; диспетчер #F93F; IM 2 #FABC</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Модуль</th>
+<th>Канал</th>
+<th>Адрес</th>
+<th>Длина</th>
+<th>Файл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>edsco-b</code> — электронный диск Scorpion, устройство C:</td>
+<td>#F9</td>
+<td>#AC22</td>
+<td>219</td>
+<td><code>SERVICE/BLK/edsco-b.blk</code>, после перемещения совпадает. Каталог загрузки в канале — блок 64 = <code>SERVICE/BLK</code> этого диска</td>
+</tr>
+<tr>
+<td><code>date+3</code></td>
+<td>#DB</td>
+<td>#ACFD</td>
+<td>299</td>
+<td><code>RES/date+3.res</code> (отличаются только абсолютные адреса)</td>
+</tr>
+<tr>
+<td><code>indi</code></td>
+<td>#DA</td>
+<td>#AE28</td>
+<td>134</td>
+<td><code>RES/indi.res</code> (то же)</td>
+</tr>
+<tr>
+<td><code>calc</code></td>
+<td>#D9</td>
+<td>#AEAE</td>
+<td>72</td>
+<td><code>RES/calc.res</code> (совпадает)</td>
+</tr>
+<tr>
+<td><code>tt</code> — клавиатура</td>
+<td>#E8</td>
+<td>#AEF6</td>
+<td>938</td>
+<td>живого файла нет; удалённая запись <code>SERVICE/KEY/TT/tt.key</code> той же длины</td>
+</tr>
+<tr>
+<td><code>mon</code></td>
+<td>#D8</td>
+<td>#B2A0</td>
+<td>581</td>
+<td>близок к <code>RES/mon.res</code> (129 байт отличаются)</td>
+</tr>
+<tr>
+<td><code>t42</code> — экран 42 символа</td>
+<td>#F0</td>
+<td>#B4E5</td>
+<td>1985</td>
+<td>нет на диске; код как у <code>t42</code> в <code>isdos-classic.fdi</code> (13 байт отличаются)</td>
+</tr>
+<tr>
+<td><code>sys_driv</code> — дисковод, устройства A:, B:</td>
+<td>#F8</td>
+<td>#BCA6</td>
+<td>2081</td>
+<td>нет на диске</td>
+</tr>
+</tbody>
+</table></div>
+<p>Состояние в снимке: системная дата #24DE = <strong>30.06.1998</strong>; текущий файл — <code>is_dos.sys</code>, текущий каталог
+<code>CLASSIC</code>; панели оболочки — <code>A:BOOT\</code> и <code>A:BOOT\CLASSIC\</code>; PATH (#19) = <code>Q:</code>, <code>Q:SHELL</code>, <code>Q:UTIL</code>, <code>Q:AS</code>,
+<code>Q:RES</code> <strong>[Д]</strong>.</p>
+<h3 id="карта-озу-части-chic-bootis_dossys-d300ffff">Карта ОЗУ-части Chic (<code>BOOT/is_dos.sys</code>, #D300–#FFFF)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Адреса</th>
+<th>Содержимое</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#D300–#D310</td>
+<td>заглушка; #D311–#D3D8 — стартовый код (работает на #6322)</td>
+</tr>
+<tr>
+<td>#D3D9–#D499</td>
+<td>остаток кэша (при работе кэш — #B726–#D499)</td>
+</tr>
+<tr>
+<td>#D49A–#D73E</td>
+<td>каналы, #D73F–#DC69 — свободная часть</td>
+</tr>
+<tr>
+<td>#DC6A–#F367</td>
+<td>12 модулей (таблица ниже)</td>
+</tr>
+<tr>
+<td>#F368–#FFFF</td>
+<td>таблицы функций уровней 4…0 с рабочими областями (вектор оболочки #F39C, системная дата #FAF0, командная строка #FAF3, текущий файл #FC61), векторы g_key #FE38, g_typ #FE4A, g_blk #FE5C, g_cnfg #FE6C, <code>$ANLZ</code> #FEA3, IM 2 #FFF4</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Модуль</th>
+<th>Канал</th>
+<th>Адрес</th>
+<th>Длина</th>
+<th>Файл</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>date+3</code></td>
+<td>#DF</td>
+<td>#DC6A</td>
+<td>299</td>
+<td><code>RES/date+3.res</code></td>
+</tr>
+<tr>
+<td><code>indi</code></td>
+<td>#DE</td>
+<td>#DD95</td>
+<td>134</td>
+<td><code>RES/indi.res</code></td>
+</tr>
+<tr>
+<td><code>mkdir</code></td>
+<td>#DD</td>
+<td>#DE1B</td>
+<td>362</td>
+<td><code>RES/RARE/mkdir.res</code>, совпадает после перемещения</td>
+</tr>
+<tr>
+<td><code>gmen</code></td>
+<td>#DC</td>
+<td>#DF85</td>
+<td>270</td>
+<td><code>RES/RARE/gmen.res</code> (3 байта отличаются)</td>
+</tr>
+<tr>
+<td><code>scan</code></td>
+<td>#DB</td>
+<td>#E093</td>
+<td>383</td>
+<td><code>RES/scan.res</code>, совпадает после перемещения</td>
+</tr>
+<tr>
+<td><code>calc</code></td>
+<td>#D9</td>
+<td>#E212</td>
+<td>72</td>
+<td><code>RES/calc.res</code>, совпадает</td>
+</tr>
+<tr>
+<td><code>ed128ram</code> — электронный диск, устройство H:</td>
+<td>#FA</td>
+<td>#E25A</td>
+<td>234</td>
+<td><code>SERVICE/BLK/ed128ram.blk</code> (1 байт состояния)</td>
+</tr>
+<tr>
+<td><code>ty64chic</code> — экран 64 символа</td>
+<td>#F1</td>
+<td>#E344</td>
+<td>192</td>
+<td>нет на диске; = <code>RES/ty64chic.typ</code> из <code>chic_501.fdi</code></td>
+</tr>
+<tr>
+<td><code>tt_ext</code> — клавиатура</td>
+<td>#E8</td>
+<td>#E404</td>
+<td>1019</td>
+<td>живого файла нет; удалённая запись <code>SERVICE/KEY/X/tt_ext.key</code> той же длины</td>
+</tr>
+<tr>
+<td><code>mon</code></td>
+<td>#D8</td>
+<td>#E7FF</td>
+<td>632</td>
+<td><code>RES/mon+.res</code> (15 байт состояния)</td>
+</tr>
+<tr>
+<td><code>t42_rom</code> — экран 42 символа шрифтом ПЗУ-части</td>
+<td>#F0</td>
+<td>#EA77</td>
+<td>189</td>
+<td>нет на диске; = <code>RES/t42_rom.typ</code> из <code>chic_501.fdi</code></td>
+</tr>
+<tr>
+<td><code>kay</code> — дисковод, устройства A:, B:</td>
+<td>#F8</td>
+<td>#EB34</td>
+<td>2100</td>
+<td>нет на диске</td>
+</tr>
+</tbody>
+</table></div>
+<p>Состояние в снимке: системная дата #26BB = <strong>27.05.1999</strong>; текущий файл <code>is_dos.sys</code> (#D300, #2D00), каталог
+<code>BOOT</code>; панели — <code>A:BOOT\CLASSIC\</code> и <code>A:BOOT\</code> <strong>[Д]</strong>.</p>
+<p>Сверка модулей — <code>tools/modcmp.py</code> (раздел 9). Каналы модулей хранят каталог загрузки: у большинства это
+блоки #0017, #0025, #0287, #0A88, которые на этом диске каталогами не являются. Значит, система
+собиралась на другом диске (<strong>вывод</strong>).</p>
+<h2 id="25-загрузка-системы">2.5. Загрузка системы</h2>
+<h3 id="classic-как-записано-на-диске-сейчас">Classic (как записано на диске сейчас)</h3>
+<p>Загрузчик и загрузочный код блока 0 те же, что в <code>isdos-classic.fdi</code>, где они разобраны подробно
+(<code>../Classic_2000_2000/docs/02-struktura-os.md</code>, раздел 2.5) <strong>[Д]</strong>. Последовательность:</p>
+<ol>
+<li><strong>Автостарт.</strong> Перед первой дисковой операцией TR-DOS читает сектор 9 дорожки 0 в свой буфер #5D25. Сектор
+длиной 1024 байта затирает таблицу каналов за буфером. Байт +231 сектора равен #F6, а не #10, поэтому
+TR-DOS выводит «Disc Error» через канал K. Адрес вывода канала K (смещение 258–259 сектора) подменён на
+#5D25, и управление попадает в начало <code>boot.sys</code> <strong>[РС, Д]</strong>.</li>
+<li><strong><code>boot.sys</code></strong> (#5D25): возвращает подменённое слово на место, переносит тело на #61A8, настраивает
+переменные Бейсика и каналы ПЗУ, читает блок 0 в #6990 и передаёт управление его коду.</li>
+<li><strong>Код блока 0</strong> (+#60): сверяет +28 с #61B1 (здесь оба #0000) и XOR-сумму дескриптора (+27, ошибка 222),
+ставит <code>I := #3B</code>, записывает адрес системного канала (<code>$ANLZ</code> = #F7EE) в #61B1, дату диска — в #61A8 и
+читает ядро: <strong>88 блоков с блока 2719 по адресу #A800</strong>.</li>
+<li><strong>Стартовый код ядра</strong> (#6322): CURCHL := системный канал; дисковод загрузки становится <code>T:</code>, <code>Q:</code>, <code>S:</code>;
+кэш из 29 блоков (<code>creat</code>); дата диска (24.08.1999) становится системной; <code>IM 2</code>; подключение устройства,
+<code>binit</code>, <code>open</code>; выход в оболочку <code>shexe</code> (#93).</li>
+<li><strong>Оболочка</strong> выполняет <code>Q:SHELL\exebat Q:autoexec.bat</code>. Файла нет, поэтому просто открываются панели.</li>
+</ol>
+<h3 id="chic-после-bootboot_kaybat">Chic (после <code>BOOT\boot_kay.bat</code>)</h3>
+<p><code>boot_kay.com A:\ A:BOOT\is_dos.rom</code> записывает в <code>boot.sys</code> образ загрузчика из своего тела (#618B–#698A,
+2048 байт). Перед этим он вписывает в образ номер первого блока <code>is_dos.rom</code> (<code>ld_ROMBLK</code> #61B3) и его
+контрольную сумму FSUM (<code>ld_ROMSUM</code> #61B5). Затем <code>con A:BOOT\is_dos.sys</code> записывает в блок 0 дескриптор ОЗУ-части
+(загрузка #D300, <code>$ANLZ</code> = #FEA3, I = 6) <strong>[Д]</strong>. Что известно о загрузчике Chic <strong>[Д]</strong>:</p>
+<ol>
+<li>Первая половина (сектор 9) стартует, как у Classic (#5D25 → тело на #61A8): переменные Бейсика, каналы
+ПЗУ. Работа с диском идёт через собственную таблицу устройства <code>ld_devtab</code> (#62E0): +0 #6316, +2 #63A7
+(чтение), +4 #6584, +6 #6322. Загрузчик кладёт в стек адрес #6A21, читает туда блок 0 и дочитывает
+<strong>вторую половину <code>boot.sys</code></strong> (блок 20) по адресу #658B (#6242).</li>
+<li>Последним вызывается вектор +4, <code>ld_romload</code> (#6584). Его первые 7 байт лежат в первой половине, со
+смещения <code>JR Z</code> (#658B) начинается вторая. Если <code>ld_ROMBLK</code> = 0, загрузка ПЗУ-части пропускается.
+Иначе считается контрольная сумма области #0000–#3FFF и сравнивается с <code>ld_ROMSUM</code>. При несовпадении
+загрузчик читает 64 блока <code>is_dos.rom</code> в #C000 и копирует их в #0000, в страницу ОЗУ на месте ПЗУ. Затем
+выполняет <code>OUT (#1FFD),#10</code>. Совпадение суммы, видимо, означает, что после сброса образ уже лежит в
+странице и читать его не нужно (<strong>вывод</strong>).</li>
+<li><code>RET</code> уходит на #6A21 — в прочитанный блок 0. Его код общий для Classic и Chic: он читает ОЗУ-часть
+(45 блоков в #D300), а стартовый код ядра работает на #6322, как у Classic.</li>
+</ol>
+<p>Полностью загрузчик Chic не прослежен: не установлено, где включается страница ОЗУ на #0000 до шага 2, и
+не названы часть подпрограмм.</p>
+<h2 id="26-как-вызывается-ядро-rst-10">2.6. Как вызывается ядро (RST #10)</h2>
+<p>Программа вызывает систему командой <code>RST #10</code>, номер функции — в C (биты 7–5 — уровень, 4–0 — функция) <strong>[Д]</strong>.</p>
+<ul>
+<li><strong>Classic:</strong> <code>RST #10</code> — подпрограмма печати ПЗУ Бейсика. Она выводит «символ» через CURCHL, где стоит
+системный канал iS-DOS, и попадает в <code>$ANLZ</code> (#F7EE): <code>CALL #F93F : INC SP ×4 : RET</code>.</li>
+<li><strong>Chic:</strong> в ПЗУ-части по адресу #0010 стоит собственный код: <code>EXX : PUSH HL : CALL #FEA3</code>. Дальше
+<code>$ANLZ</code> (#FEA3) вызывает диспетчер в ПЗУ-части <code>CALL #314B</code>.</li>
+<li><strong>Диспетчер:</strong> уровень = C &gt;&gt; 5, функция = C &amp; #1F, таблица = <code>APWR[уровень]</code> (g_cnfg+8), переход по слову
+таблицы. Номер уровня не проверяется.</li>
+</ul>
+<p>Результаты многие функции возвращают в альтернативных регистрах (HL′, DE′, BC′). Подробнее — раздел 4.</p>
+<h2 id="27-карта-памяти-работающей-системы">2.7. Карта памяти работающей системы</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Адреса</th>
+<th>Classic</th>
+<th>Chic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#0000–#3FFF</td>
+<td>ПЗУ Бейсика / TR-DOS</td>
+<td>страница ОЗУ с <code>is_dos.rom</code> (код уровней, шрифты #0201 и #3800)</td>
+</tr>
+<tr>
+<td>#4000–#5AFF</td>
+<td>экран</td>
+<td>экран</td>
+</tr>
+<tr>
+<td>#5B00–#5DBF</td>
+<td>переменные Бейсика и TR-DOS; #5B00 — <code>exebat.com</code></td>
+<td>то же</td>
+</tr>
+<tr>
+<td>#5DC0…</td>
+<td>программы <code>.com</code> (адрес загрузки — из дескриптора; обычно #5DC0 или #61A8)</td>
+<td>то же</td>
+</tr>
+<tr>
+<td><code>Utop</code></td>
+<td>#683D — граница, которую проверяет <code>set.com</code></td>
+<td>#683D</td>
+</tr>
+<tr>
+<td>кэш</td>
+<td>#8BF2–#A965 (29 блоков × 260 байт)</td>
+<td>#B726–#D499 (29 блоков)</td>
+</tr>
+<tr>
+<td>каналы</td>
+<td>#A966–#AC21</td>
+<td>#D49A–#DC69</td>
+</tr>
+<tr>
+<td>модули</td>
+<td>#AC22–#C4C6</td>
+<td>#DC6A–#F367</td>
+</tr>
+<tr>
+<td>ядро</td>
+<td>#C4C7–#FFFF</td>
+<td>#F368–#FFFF (таблицы, переменные, векторы)</td>
+</tr>
+</tbody>
+</table></div>
+<p>При одинаковом кэше у программ в Chic свободно на <strong>11 060 байт</strong> больше (#B726 − #8BF2) <strong>[Д]</strong>.
+Автор называет «10–15 Кб» <strong>[Ф =NEW=/ide_inst.txt]</strong>. Обратное наблюдение в <code>=NEW=/iSnews99.txt</code> (13.6.99):
+«в Classic при наличии Chic … cache сидит на адресе 45766» (= #B2C6) <strong>[Ф]</strong> — это другая конфигурация.</p>
+<h2 id="28-каналы">2.8. Каналы</h2>
+<p>Канал: номер (1 байт), длина тела (2), тело <strong>[РП]</strong>. Номера: #00–#07 блочные устройства, #08–#0F вывод,
+#10–#17 ввод, #18–#D7 каналы пользователя (#18/#1B — пути панелей, #1A/#1C — панели, #19 — PATH), #D8–#E7
+резиденты, #E8–#EF драйверы клавиатуры, #F0–#F7 драйверы экрана/принтера, #F8–#FF блочные драйверы.
+Канал устройства — 10 байт (канал драйвера, PARM, 8 байт вектора); канал модуля — 18 байт (устройство,
+каталог, номер файла, LSA, длина, DCSR, число устройств, имя). В исходных текстах ядер каждый канал
+снабжён комментарием (<code>chan_NN_имя</code>, генерируется <code>expand_channels</code>).</p>
+<p>Устройства в снимках <strong>[Д]</strong>: Classic — A:, B: (<code>sys_driv</code>), C: (<code>edsco-b</code>); Chic — A:, B: (<code>kay</code>),
+H: (<code>ed128ram</code>).</p>
+<h2 id="29-кэш-блоков">2.9. Кэш блоков</h2>
+<p>«Электронный диск» / «виртуальный диск» в текстах iS-DOS — это <strong>кэш блоков</strong>, а не RAM-диск <strong>[РС]</strong>.
+ADCAT — начало, SZCAT — число блоков (здесь 29 в обоих ядрах, по умолчанию VDSIZE = 29). Элемент каталога
+кэша — 4 байта (флаги и устройство, счётчик обращений, номер блока), затем 256-байтные блоки. Настоящие
+RAM-диски на этом диске — драйверы <code>SERVICE/BLK/ed*.blk</code>.</p>
+<h2 id="210-прерывания">2.10. Прерывания</h2>
+<ul>
+<li><strong>Classic:</strong> I = #3B (байт +22 дескриптора ядра в блоке 0). Вектор читается из ПЗУ #3Bxx = #FFFF; в
+#FFFF лежит <code>JR</code> (#18), а его смещение — байт #0000 ПЗУ (#F3); переход приходит на #FFFC <code>JP #FABC</code>
+<strong>[Д]</strong>.</li>
+<li><strong>Chic:</strong> I = 6. Страница ПЗУ-части #0601–#06FF заполнена #FF, вектор — #FFFF; <code>JR</code> в #FFFF со
+смещением #F3 из #0000 ПЗУ-части ведёт на обработчик #FFF4 <strong>[Д]</strong>.</li>
+</ul>
+<p>Обработчик пишет <code>DI</code> в байт g_cnfg+66 на входе и <code>EI</code> на выходе (так <code>CALL cf_EIDI</code> восстанавливает
+состояние прерываний) и вызывает цепочку фоновых задач (голова — g_key−16, функция <code>l_im2</code> #1E).</p>
+<h2 id="211-пзу-часть-chic-и-её-заплатки">2.11. ПЗУ-часть Chic и её заплатки</h2>
+<p><code>BOOT/is_dos.rom</code> — тот же код, что <code>BOOT/FLOPPY/is_dos.rom</code> в <code>chic_501.fdi</code>. Отличие — три байта <strong>[Д]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Здесь</th>
+<th>chic_501.fdi</th>
+<th>Смысл (<code>BOOT/kay_3rom.asm</code>, «New Chic Standard Vector», 7.6.99) <strong>[Ф]</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#00FA</td>
+<td>#10</td>
+<td>#00</td>
+<td>значение для #7FFD по умолчанию</td>
+</tr>
+<tr>
+<td>#00FB</td>
+<td>#10</td>
+<td>#10</td>
+<td>страница «ПЗУ»</td>
+</tr>
+<tr>
+<td>#00FC</td>
+<td>#11</td>
+<td>#00</td>
+<td>страница «ОЗУ»</td>
+</tr>
+<tr>
+<td>#00FD–#00FE</td>
+<td>#1FFD</td>
+<td>#7FFD</td>
+<td>порт памяти</td>
+</tr>
+</tbody>
+</table></div>
+<p>Настройка под машину — заплатки, которые <code>put</code> вписывает в <code>is_dos.rom</code> по адресу из своего дескриптора
+<strong>[Д, Ф kay-256.bat]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>KAY-256</th>
+<th>KAY-1024</th>
+<th>Scorpion ZS-256</th>
+<th>Profi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#003B — переключение страниц (36–41 байт кода)</td>
+<td><code>kay_256m.rom</code></td>
+<td><code>kay_1m.rom</code> ✔</td>
+<td><code>zs_rom_m.rom</code> (= kay_256m)</td>
+<td><code>pr_rom_m.rom</code></td>
+</tr>
+<tr>
+<td>#0069 — номера страниц электронного диска</td>
+<td><code>kay_256n.rom</code></td>
+<td><code>kay_1n.rom</code> ✔</td>
+<td><code>zs_rom_n.rom</code> (= kay_256n)</td>
+<td><code>pr_rom_n.rom</code></td>
+</tr>
+<tr>
+<td>#00FA — вектор машины</td>
+<td><code>kay_3.rom</code></td>
+<td><code>kay_3.rom</code> ✔</td>
+<td>—</td>
+<td><code>profi3.rom</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>✔ — то, что стоит в <code>is_dos.rom</code> этого диска. <code>kay-256.bat</code> и <code>kay-1024.bat</code> после <code>put</code> запускают
+<code>calc is_dos.rom</code> — пересчёт контрольной суммы файла, которую проверяет загрузчик Chic (раздел 2.5).
+По <code>UTIL/show.com</code> и <code>tools/kernel_version.py</code> машина определяется по #00FD/#00FA: #1FFD и #10 — KAY.</p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

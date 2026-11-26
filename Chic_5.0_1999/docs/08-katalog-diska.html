@@ -1,0 +1,3992 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. Каталог диска «ISDOS50.FDI» — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Chic 5.0</a> / 8. Каталог диска «ISDOS50.FDI»</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Chic 5.0 · 1999</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы: два ядра, загрузка, память</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок</a></li><li><a class="cur" href="08-katalog-diska.html">8. Каталог диска «ISDOS50.FDI»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#-%D0%BA%D0%BE%D1%80%D0%BD%D0%B5%D0%B2%D0%BE%D0%B9-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3">/ (корневой каталог)</a></li><li class="l2"><a href="#shell">/SHELL</a></li><li class="l2"><a href="#shellhelp">/SHELL/HELP</a></li><li class="l2"><a href="#util">/UTIL</a></li><li class="l2"><a href="#util%D1%83%D1%82%D0%B8%D0%BB%D1%8C">/UTIL/УТИЛЬ</a></li><li class="l2"><a href="#util%D1%83%D1%82%D0%B8%D0%BB%D1%8Chelp">/UTIL/УТИЛЬ/HELP</a></li><li class="l2"><a href="#utilhelp">/UTIL/HELP</a></li><li class="l2"><a href="#boot">/BOOT</a></li><li class="l2"><a href="#bootclassic">/BOOT/CLASSIC</a></li><li class="l2"><a href="#boothelp">/BOOT/HELP</a></li><li class="l2"><a href="#edit">/EDIT</a></li><li class="l2"><a href="#edithelp">/EDIT/HELP</a></li><li class="l2"><a href="#service">/SERVICE</a></li><li class="l2"><a href="#servicehelp">/SERVICE/HELP</a></li><li class="l2"><a href="#serviceblk">/SERVICE/BLK</a></li><li class="l2"><a href="#servicekey">/SERVICE/KEY</a></li><li class="l2"><a href="#servicekeytt">/SERVICE/KEY/TT</a></li><li class="l2"><a href="#servicekeyx">/SERVICE/KEY/X</a></li><li class="l2"><a href="#servicekeyhelp">/SERVICE/KEY/HELP</a></li><li class="l2"><a href="#serviceanalecta">/SERVICE/ANALECTA</a></li><li class="l2"><a href="#serviceanalectaatomizer">/SERVICE/ANALECTA/ATOMIZER</a></li><li class="l2"><a href="#serviceanalectadoctor">/SERVICE/ANALECTA/DOCTOR</a></li><li class="l2"><a href="#print">/PRINT</a></li><li class="l2"><a href="#printhelp">/PRINT/HELP</a></li><li class="l2"><a href="#printlpr">/PRINT/LPR</a></li><li class="l2"><a href="#help">/HELP</a></li><li class="l2"><a href="#res">/RES</a></li><li class="l2"><a href="#restrans">/RES/TRANS</a></li><li class="l2"><a href="#restranshelp">/RES/TRANS/HELP</a></li><li class="l2"><a href="#restranstab">/RES/TRANS/TAB</a></li><li class="l2"><a href="#resrare">/RES/RARE</a></li><li class="l2"><a href="#reshelp">/RES/HELP</a></li><li class="l2"><a href="#new">/=NEW=</a></li><li class="l2"><a href="#%D1%83%D0%B4%D0%B0%D0%BB%D1%91%D0%BD%D0%BD%D1%8B%D0%B5-%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8">Удалённые записи</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="8-каталог-диска-isdos50fdi">8. Каталог диска «ISDOS50.FDI»</h1>
+<p>Полный список файлов диска (после извлечения: <code>ISDOS50/files/</code>). Колонки: длина в байтах, адрес загрузки (из каталога), дата, атрибуты (непр. — непрерывный, сегм. — сегментированный), назначение. Для файлов с кодом есть исходный текст <code>src/&lt;путь&gt;.asm</code>. Описания с пометкой [Ф] взяты из первой фразы справочного файла <code>.hlp</code> к программе на этом диске; остальные описания составлены по коду, именам и содержимому файлов.</p>
+<p>Удалённые записи перечислены в конце раздела.</p>
+<h2 id="-корневой-каталог">/ (корневой каталог)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>device.sys ⚙</td>
+<td style="text-align:right">768</td>
+<td>#0000</td>
+<td>1998-05-09</td>
+<td>системный</td>
+<td>системная область: загрузочный сектор + битовая карта (блоки 0-2)</td>
+</tr>
+<tr>
+<td>boot.sys ⚙</td>
+<td style="text-align:right">2048</td>
+<td>#0000</td>
+<td>1998-05-09</td>
+<td>системный</td>
+<td>загрузчик Classic (блоки 16-23; TR-DOS читает только первый Кб = сектор 9 дорожки 0); первые 1024 байта = boot.sys isdos-classic.fdi</td>
+</tr>
+<tr>
+<td>readme.txt</td>
+<td style="text-align:right">561</td>
+<td>#0000</td>
+<td>1998-10-03</td>
+<td>непр.</td>
+<td>почему на дискете установлен Classic и как подключить Chic (boot_kay.bat) [Ф]</td>
+</tr>
+<tr>
+<td>extent.txt</td>
+<td style="text-align:right">509</td>
+<td>#A2CA</td>
+<td>1999-06-16</td>
+<td>непр.</td>
+<td>таблица действий по расширению файла (Enter на панели)</td>
+</tr>
+<tr>
+<td>treecat.txt</td>
+<td style="text-align:right">468</td>
+<td>#0000</td>
+<td>1999-08-08</td>
+<td>непр.</td>
+<td>дерево каталогов диска (текст, вывод treecat.com)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="shell">/SHELL</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPod.bat</td>
+<td style="text-align:right">207</td>
+<td>#0000</td>
+<td>1995-01-03</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>cpOD.bat</td>
+<td style="text-align:right">191</td>
+<td>#0000</td>
+<td>1995-01-03</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>CPodM.bat</td>
+<td style="text-align:right">181</td>
+<td>#0000</td>
+<td>1995-10-15</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>wait.com ⚙</td>
+<td style="text-align:right">111</td>
+<td>#61A8</td>
+<td>1992-03-22</td>
+<td>непр.</td>
+<td>[Ф] WAIT.com - программа перевода указанных блочных устройств в в режим ожидания нажатия клавиши &lt;ENTER&gt; при переключениях. wait [ключи] Ключи указывают, какие устройства…</td>
+</tr>
+<tr>
+<td>help.com ⚙</td>
+<td style="text-align:right">129</td>
+<td>#6000</td>
+<td>1992-05-24</td>
+<td>непр.</td>
+<td>[Ф] ПОДПРОГРАММА ВЫЗОВА СПРАВОЧНОЙ ИНФОРМАЦИИ (ПОДСКАЗОК) Программа вызова справочной информации ( help ) в основном меню системы фигурирует как &quot; HELP &quot; и вызывается…</td>
+</tr>
+<tr>
+<td>exescr.com ⚙</td>
+<td style="text-align:right">286</td>
+<td>#5FB4</td>
+<td>1992-07-08</td>
+<td>непр.</td>
+<td>[Ф] Этот файл необходим для вывода на экран экранных файлов графических изображений (картинок) с расширением &quot;.scr&quot; (в том числе и упакованных программой spacker.com).</td>
+</tr>
+<tr>
+<td>remove.com ⚙</td>
+<td style="text-align:right">160</td>
+<td>#5DC0</td>
+<td>1993-06-14</td>
+<td>непр.</td>
+<td>[Ф] Программа REMOVE.com поможет Вам удалить из каталога ломаный файл или каталог, не удаляющийся обычным способом, (Error 85,86), а также быстро избавиться от каталога…</td>
+</tr>
+<tr>
+<td>exepac.com ⚙</td>
+<td style="text-align:right">681</td>
+<td>#6978</td>
+<td>1994-03-31</td>
+<td>непр.</td>
+<td>[Ф] Этот файл является распаковщиком файлов, которые упакованы с помощью программ nmipack.com или CDPACKER.com.</td>
+</tr>
+<tr>
+<td>put.com ⚙</td>
+<td style="text-align:right">90</td>
+<td>#5DC4</td>
+<td>1994-10-27</td>
+<td>непр.</td>
+<td>[Ф] PUT.com Программа put.com пишет первый файл- -параметр во второй файл.</td>
+</tr>
+<tr>
+<td>get.com ⚙</td>
+<td style="text-align:right">153</td>
+<td>#5DC0</td>
+<td>1994-11-02</td>
+<td>непр.</td>
+<td>[Ф] Программа get.com поможет Вам &quot;выковырять&quot; кусочек кода из большого файла и запишет его в маленький.</td>
+</tr>
+<tr>
+<td>pan.com ⚙</td>
+<td style="text-align:right">146</td>
+<td>#5DC0</td>
+<td>1994-12-23</td>
+<td>непр.</td>
+<td>[Ф] Программа PAN.com позволит Вам выполнить несколько полезных функций с панелями оболочки при работе с двумя устройствами как в ручном режиме, так и в bat-файлах.</td>
+</tr>
+<tr>
+<td>check.com ⚙</td>
+<td style="text-align:right">109</td>
+<td>#5DC0</td>
+<td>1994-12-28</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>exebat.com ⚙</td>
+<td style="text-align:right">245</td>
+<td>#5B00</td>
+<td>1995-01-08</td>
+<td>непр.</td>
+<td>[Ф] exebat.com Файл exebat.com в каталоге Q:SHELL\ обеспечивает работу командных файлов (или т.н.</td>
+</tr>
+<tr>
+<td>pause.com ⚙</td>
+<td style="text-align:right">4</td>
+<td>#5DC0</td>
+<td>1995-08-15</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>copy.com ⚙</td>
+<td style="text-align:right">1953</td>
+<td>#5DC0</td>
+<td>1995-12-12</td>
+<td>непр.</td>
+<td>[Ф] сopy - транзитная программа копирования или пересылки (move) copy [ключи] откуда куда [ключи] - необязательные параметры: /M - осуществляет операцию MOVE т.е. перенос…</td>
+</tr>
+<tr>
+<td>copy25.com ⚙</td>
+<td style="text-align:right">1952</td>
+<td>#61A8</td>
+<td>1995-12-12</td>
+<td>непр.</td>
+<td>[Ф] COPY25.com - аналог программы COPY.com с адресом загрузки 25000, что позволяет применять ее в базах данных а также в других утилитах, располагающихся ниже, например…</td>
+</tr>
+<tr>
+<td>viewtune.com ⚙</td>
+<td style="text-align:right">933</td>
+<td>#5DC0</td>
+<td>1996-01-05</td>
+<td>непр.</td>
+<td>[Ф] НАСТРОЙЩИК ВЬЮЕРА Командный файл viewtune.com позволит Вам настроить некоторые параметры программы просмотра текстовых файлов tv.com.</td>
+</tr>
+<tr>
+<td>flush.com ⚙</td>
+<td style="text-align:right">77</td>
+<td>#5DC0</td>
+<td>1996-12-31</td>
+<td>непр.</td>
+<td>[Ф] Программа FLUSH.com позволит Вам управлять работой виртуального диска (Cache) на текущем устройстве.</td>
+</tr>
+<tr>
+<td>mkdir.com ⚙</td>
+<td style="text-align:right">480</td>
+<td>#61A8</td>
+<td>1996-12-31</td>
+<td>непр.</td>
+<td>[Ф] mkdir - транзитная программа создания подкаталога mkdir.com - Используется в командных файлах со следующими ключами: [Устройство:][путь]&lt;имя подкалога&gt; /p -…</td>
+</tr>
+<tr>
+<td>gmen.com ⚙</td>
+<td style="text-align:right">218</td>
+<td>#5DC0</td>
+<td>1997-11-24</td>
+<td>непр.</td>
+<td>[Ф] Программа GMEN представляет собой меню выбора устройств S:,Q:,T:. СИСТЕМНОЕ МЕНЮ Данная команда в основном меню оболочки обозначена как &quot;menu&quot; и вызывается клавшей…</td>
+</tr>
+<tr>
+<td>new_cats.com ⚙</td>
+<td style="text-align:right">797</td>
+<td>#5DC0</td>
+<td>1997-11-29</td>
+<td>непр.</td>
+<td>[Ф] Программа NEW_CATS облегчит переход на новый стандарт каталогов. 24.12.96 уровень вложенности каталога перенесен из 16-го байта описателя файла в 23-ий, т.к. 16-ый…</td>
+</tr>
+<tr>
+<td>isunzjr.com ⚙</td>
+<td style="text-align:right">4207</td>
+<td>#6000</td>
+<td>1998-01-02</td>
+<td>непр. защ.удал.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>bad.com ⚙</td>
+<td style="text-align:right">982</td>
+<td>#5DC0</td>
+<td>1998-03-31</td>
+<td>непр.</td>
+<td>[Ф] Программа BAD.com позволит Вам объединить все плохо читаемые блоки устройства любого типа (флоппи-диска или винчестера) в специальных файлах с типом &quot;.bad&quot;, что даст…</td>
+</tr>
+<tr>
+<td>move.com ⚙</td>
+<td style="text-align:right">467</td>
+<td>#5DCC</td>
+<td>1998-04-27</td>
+<td>непр.</td>
+<td>[Ф] Программа MOVE.com поможет Вам быстро переместить один или несколько файлов в другой каталог того же устройства.</td>
+</tr>
+<tr>
+<td>subst.com ⚙</td>
+<td style="text-align:right">379</td>
+<td>#5DC0</td>
+<td>1998-05-29</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>nmi.com ⚙</td>
+<td style="text-align:right">402</td>
+<td>#5DC0</td>
+<td>1998-08-18</td>
+<td>непр.</td>
+<td>[Ф] ЗАГРУЗЧИК NMI-ФАЙЛОВ Программа nmi.com позволит Вам загружать игрушки, сброшенные трдосом на диск кнопкой &quot;MAGIC&quot;.</td>
+</tr>
+<tr>
+<td>cache.com ⚙</td>
+<td style="text-align:right">47</td>
+<td>#61A8</td>
+<td>1999-06-04</td>
+<td>непр.</td>
+<td>[Ф] Программа CACHE.com повысит надежность и удобство при работе с bat-файлами.</td>
+</tr>
+<tr>
+<td>tv.com ⚙</td>
+<td style="text-align:right">4485</td>
+<td>#61A8</td>
+<td>1999-06-11</td>
+<td>непр.</td>
+<td>[Ф] Командный файл TV.com позволит Вам просмотреть текстовые файлы следующих типов: txt,dpr,hlp,bat,wet.</td>
+</tr>
+<tr>
+<td>coca.com ⚙</td>
+<td style="text-align:right">502</td>
+<td>#5DC4</td>
+<td>1999-08-08</td>
+<td>непр.</td>
+<td>[Ф] COCA.com - Copy Catalogue - Программа, способная помочь Вам быстро скопировать каталог со всеми подкаталогами.</td>
+</tr>
+<tr>
+<td>abc.com ⚙</td>
+<td style="text-align:right">1090</td>
+<td>#5DC4</td>
+<td>1999-08-10</td>
+<td>непр.</td>
+<td>[Ф] Копирует диск в диск (уже отформатированный, если флоппи).</td>
+</tr>
+<tr>
+<td>set.mnu</td>
+<td style="text-align:right">363</td>
+<td>#0000</td>
+<td>1998-10-21</td>
+<td>непр.</td>
+<td>меню</td>
+</tr>
+<tr>
+<td>extview.txt</td>
+<td style="text-align:right">293</td>
+<td>#A1BC</td>
+<td>1997-11-05</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>menu.txt</td>
+<td style="text-align:right">617</td>
+<td>#A44A</td>
+<td>1999-06-17</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>extkey.txt</td>
+<td style="text-align:right">1051</td>
+<td>#0000</td>
+<td>1999-06-27</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>extprint.txt</td>
+<td style="text-align:right">163</td>
+<td>#A1BC</td>
+<td>1999-07-24</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="shellhelp">/SHELL/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>help.hlp</td>
+<td style="text-align:right">1955</td>
+<td>#0000</td>
+<td>1992-04-27</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>menu.hlp</td>
+<td style="text-align:right">4998</td>
+<td>#61A8</td>
+<td>1992-12-16</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>exepac.hlp</td>
+<td style="text-align:right">1827</td>
+<td>#0000</td>
+<td>1993-10-10</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>exescr.hlp</td>
+<td style="text-align:right">2415</td>
+<td>#0000</td>
+<td>1993-10-10</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>wait.hlp</td>
+<td style="text-align:right">791</td>
+<td>#0000</td>
+<td>1993-10-10</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>cache.hlp</td>
+<td style="text-align:right">1502</td>
+<td>#0000</td>
+<td>1993-11-23</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>pan.hlp</td>
+<td style="text-align:right">3839</td>
+<td>#0000</td>
+<td>1993-12-24</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>move.hlp</td>
+<td style="text-align:right">1628</td>
+<td>#0000</td>
+<td>1994-03-26</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>bad.hlp</td>
+<td style="text-align:right">2569</td>
+<td>#0000</td>
+<td>1994-11-18</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>channel.hlp</td>
+<td style="text-align:right">1162</td>
+<td>#0000</td>
+<td>1995-08-20</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>tv.hlp</td>
+<td style="text-align:right">4977</td>
+<td>#0000</td>
+<td>1995-11-27</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>viewtune.hlp</td>
+<td style="text-align:right">2618</td>
+<td>#0000</td>
+<td>1995-12-25</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>copy.hlp</td>
+<td style="text-align:right">2622</td>
+<td>#61A8</td>
+<td>1996-01-08</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>copy25.hlp</td>
+<td style="text-align:right">783</td>
+<td>#0000</td>
+<td>1996-01-08</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>coca.hlp</td>
+<td style="text-align:right">1691</td>
+<td>#0000</td>
+<td>1997-01-01</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>flush.hlp</td>
+<td style="text-align:right">1620</td>
+<td>#0000</td>
+<td>1997-01-01</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>mkdir.hlp</td>
+<td style="text-align:right">1815</td>
+<td>#61A8</td>
+<td>1997-01-01</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>new_cats.hlp</td>
+<td style="text-align:right">1769</td>
+<td>#0000</td>
+<td>1997-01-09</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>remove.hlp</td>
+<td style="text-align:right">1244</td>
+<td>#0000</td>
+<td>1997-10-30</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>CPod.hlp</td>
+<td style="text-align:right">1496</td>
+<td>#0000</td>
+<td>1997-10-31</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>cpOD.hlp</td>
+<td style="text-align:right">2291</td>
+<td>#0000</td>
+<td>1997-10-31</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>CPodM.hlp</td>
+<td style="text-align:right">339</td>
+<td>#0000</td>
+<td>1997-11-01</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>exebat.hlp</td>
+<td style="text-align:right">990</td>
+<td>#0000</td>
+<td>1997-11-01</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>extkey.hlp</td>
+<td style="text-align:right">975</td>
+<td>#0000</td>
+<td>1997-11-01</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>extprint.hlp</td>
+<td style="text-align:right">524</td>
+<td>#0000</td>
+<td>1997-11-01</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>extview.hlp</td>
+<td style="text-align:right">528</td>
+<td>#0000</td>
+<td>1997-11-01</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>put.hlp</td>
+<td style="text-align:right">467</td>
+<td>#0000</td>
+<td>1997-11-02</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>gmen.hlp</td>
+<td style="text-align:right">2477</td>
+<td>#0000</td>
+<td>1998-03-31</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>get.hlp</td>
+<td style="text-align:right">586</td>
+<td>#0000</td>
+<td>1998-05-26</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>nmi.hlp</td>
+<td style="text-align:right">853</td>
+<td>#0000</td>
+<td>1998-08-18</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>abc.hlp</td>
+<td style="text-align:right">3729</td>
+<td>#0000</td>
+<td>1999-06-27</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="util">/UTIL</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>menu.com ⚙</td>
+<td style="text-align:right">1174</td>
+<td>#5DA4</td>
+<td>1992-12-30</td>
+<td>непр.</td>
+<td>[Ф] menu - программа вертикального пользовательского меню Программа предназначена для удобства работы пользователя в SHELL ( аналог программирования реакции на нажатие…</td>
+</tr>
+<tr>
+<td>mon.com ⚙</td>
+<td style="text-align:right">92</td>
+<td>#5D64</td>
+<td>1993-05-02</td>
+<td>непр.</td>
+<td>[Ф] С помощью командного файла MON.com Вы можете набрать командную строку и, нажав &lt;Enter&gt;, предложить системе выполнить ее.</td>
+</tr>
+<tr>
+<td>eliminat.com ⚙</td>
+<td style="text-align:right">741</td>
+<td>#5DC0</td>
+<td>1995-01-19</td>
+<td>непр.</td>
+<td>[Ф] Командный файл ELIMINAT.com поможет Вам быстро освободить память компьютера от лишних резидентных задач или драйверов любых типов.</td>
+</tr>
+<tr>
+<td>mark.com ⚙</td>
+<td style="text-align:right">606</td>
+<td>#5DC0</td>
+<td>1995-02-06</td>
+<td>непр.</td>
+<td>[Ф] ОТМЕТКА ФАЙЛОВ ПО МАСКЕ может быть осуществлена с помощью командного файла MARK.com.</td>
+</tr>
+<tr>
+<td>dev.com ⚙</td>
+<td style="text-align:right">712</td>
+<td>#61A8</td>
+<td>1995-05-26</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>copytune.com ⚙</td>
+<td style="text-align:right">1011</td>
+<td>#5DC0</td>
+<td>1995-12-27</td>
+<td>непр.</td>
+<td>[Ф] НАСТРОЙКА ПАРАМЕТРОВ КОПИРОВЩИКОВ (FILECOPY.com FROM_TRD.com TO_TRDOS.com COPY.com COPY25.com FROM_MSD.com TO_MSDOS.com) Может быть осуществлена с помощью командного…</td>
+</tr>
+<tr>
+<td>sort.com ⚙</td>
+<td style="text-align:right">453</td>
+<td>#5DC0</td>
+<td>1996-03-03</td>
+<td>непр.</td>
+<td>[Ф] ПРОГРАММА СОРТИРОВКИ КАТАЛОГА Программа sort.com автоматически сортирует текущий каталог, сдвигая при этом описатели подкаталогов к началу каталога.</td>
+</tr>
+<tr>
+<td>qu.com ⚙</td>
+<td style="text-align:right">732</td>
+<td>#5DC0</td>
+<td>1996-03-31</td>
+<td>непр.</td>
+<td>[Ф] ВОССТАНОВЛЕНИЕ УДАЛЁННЫХ QU.com - Quick Unerase - программа, восстанавливающая стертые файлы.</td>
+</tr>
+<tr>
+<td>kit-kat.com ⚙</td>
+<td style="text-align:right">426</td>
+<td>#5DC0</td>
+<td>1996-07-02</td>
+<td>непр.</td>
+<td>[Ф] МИНИМИЗАЦИЯ КАТАЛОГОВ При создании новых файлов в каталоге (копировании в каталог) сегментированный каталог увеличивается автоматически.</td>
+</tr>
+<tr>
+<td>eradicat.com ⚙</td>
+<td style="text-align:right">615</td>
+<td>#5DC0</td>
+<td>1997-01-10</td>
+<td>непр.</td>
+<td>[Ф] УДАЛЕНИЕ КАТАЛОГОВ Программа ERADICAT.com (&quot;eradicate&quot; значит &quot;выкорчёвывать&quot;) поможет Вам быстро избавиться от каталога со всеми его потрохами, т.е. подкаталогами и…</td>
+</tr>
+<tr>
+<td>tree.com ⚙</td>
+<td style="text-align:right">682</td>
+<td>#5DFC</td>
+<td>1997-01-25</td>
+<td>непр.</td>
+<td>[Ф] БЫСТРЫЙ ПЕРЕХОД В ПОДКАТАЛОГ Программа tree.com считывает при запуске текстовый файл treecat.txt в главном каталоге текущего диска.</td>
+</tr>
+<tr>
+<td>cmp.com ⚙</td>
+<td style="text-align:right">819</td>
+<td>#5DC0</td>
+<td>1998-03-22</td>
+<td>непр.</td>
+<td>[Ф] Программа CMP.com сравнивает содержимое двух меченых файлов.</td>
+</tr>
+<tr>
+<td>cd+.com ⚙</td>
+<td style="text-align:right">803</td>
+<td>#5DC0</td>
+<td>1998-05-09</td>
+<td>непр.</td>
+<td>[Ф] Программа CD+.com сравнивает каталоги (32-байтовые описатели файлов) левой и правой панели и отмечает файлы текущей панели в зависимости от заданных инструкций.</td>
+</tr>
+<tr>
+<td>rename.com ⚙</td>
+<td style="text-align:right">2528</td>
+<td>#61A8</td>
+<td>1998-10-28</td>
+<td>непр.</td>
+<td>[Ф] РЕДАКТИРОВАНИЕ АТРИБУТОВ ФАЙЛА ИЛИ КАТАЛОГА Изменить имя файла, его расширение, а также и другие параметры файла поможет Вам программа RENAME.com.</td>
+</tr>
+<tr>
+<td>delete.com ⚙</td>
+<td style="text-align:right">709</td>
+<td>#5DC0</td>
+<td>1998-10-29</td>
+<td>непр.</td>
+<td>[Ф] УДАЛЕНИЕ ФАЙЛОВ И КАТАЛОГОВ Программа удаления файлов или каталогов называется delete и может работать как в командном, так и в интерактивном режиме.</td>
+</tr>
+<tr>
+<td>filecopy.com ⚙</td>
+<td style="text-align:right">2808</td>
+<td>#5DC0</td>
+<td>1999-05-21</td>
+<td>непр.</td>
+<td>[Ф] КОПИРОВАНИЕ ФАЙЛОВ Для того, чтобы скопировать файл (группу файлов), надо подвести к нему курсор (если надо копировать группу, то отметить пробелом) и нажать клавишу…</td>
+</tr>
+<tr>
+<td>show.com ⚙</td>
+<td style="text-align:right">1269</td>
+<td>#5DC0</td>
+<td>1999-06-07</td>
+<td>непр.</td>
+<td>[Ф] Программа SHOW.com в каталоге Q:UTIL позволит Вам ознакомиться с текущей конфигурацией системы.</td>
+</tr>
+<tr>
+<td>fileshow.com ⚙</td>
+<td style="text-align:right">1107</td>
+<td>#5DC0</td>
+<td>1999-06-13</td>
+<td>непр.</td>
+<td>[Ф] Программа &quot;fileshow.com&quot; покажет Вам расположение свободных и занятых областей устройства, а также файл, на котором стоит курсор, или, начиная с 17-го января 1996…</td>
+</tr>
+<tr>
+<td>from_trd.com ⚙</td>
+<td style="text-align:right">4301</td>
+<td>#5EC4</td>
+<td>1999-07-24</td>
+<td>непр.</td>
+<td>[Ф] КОПИРОВАНИЕ ИЗ ДИСКОВ ОС TRDOS Копирование из TRDOS-дисков запускается клавишей &lt;F&gt;. Или другой клавишей.</td>
+</tr>
+<tr>
+<td>netto.com ⚙</td>
+<td style="text-align:right">419</td>
+<td>#5DFC</td>
+<td>1999-08-11</td>
+<td>непр.</td>
+<td>[Ф] ОБЪЁМ СОДЕРЖИМОГО КАТАЛОГА может быть измерен программой NETTO. Рекомендуем &quot;повесить&quot; её на клавишу &lt;N&gt;. Программа сканирует текущий каталог и все его подкаталоги с…</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="utilутиль">/UTIL/УТИЛЬ</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>treefile.com ⚙</td>
+<td style="text-align:right">1020</td>
+<td>#5DC0</td>
+<td>1992-12-16</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>path.com ⚙</td>
+<td style="text-align:right">108</td>
+<td>#5DC0</td>
+<td>1993-11-08</td>
+<td>непр.</td>
+<td>[Ф] Программа path.com позволит Ввм задать список каталогов, в коих система будет искать командный файл, заданный в командной строке без указания пути к нему.</td>
+</tr>
+<tr>
+<td>fdir.com ⚙</td>
+<td style="text-align:right">1011</td>
+<td>#5DE8</td>
+<td>1995-01-30</td>
+<td>непр.</td>
+<td>[Ф] Не дай Вам Бог, но если Вы грохнули свой самый любимый и единственный диск, то первую помощь в вытаскивании всего ценного из-под обломков окажет Вам программа FDIR.com.</td>
+</tr>
+<tr>
+<td>date.com ⚙</td>
+<td style="text-align:right">1382</td>
+<td>#61A8</td>
+<td>1995-03-30</td>
+<td>непр.</td>
+<td>[Ф] ВВОД ТЕКУЩЕЙ ДАТЫ При запуске программа риcует на текущей панели маленькое окно с текущей датой: Дата: 1-Май-92 Пятница Управление программой: &lt;P&gt; - Увеличение даты…</td>
+</tr>
+<tr>
+<td>msdos.com ⚙</td>
+<td style="text-align:right">4154</td>
+<td>#5EC4</td>
+<td>1996-02-06</td>
+<td>непр.</td>
+<td>[Ф] РАБОТА С ДИСКОМ MSDOS ( msdos.com) Программа MSDOS.COM позволит Вам просматривать содержимое каталогов мсдосных дискет формата 360 и 720 kB, переименовывать файлы и…</td>
+</tr>
+<tr>
+<td>treecat.com ⚙</td>
+<td style="text-align:right">503</td>
+<td>#5DFC</td>
+<td>1996-02-28</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>mask.com ⚙</td>
+<td style="text-align:right">323</td>
+<td>#5DC0</td>
+<td>1996-04-08</td>
+<td>непр.</td>
+<td>[Ф] ВВОД МАСКИ-ШАБЛОНА ФАЙЛА УСТАНОВКА РЕЖИМОВ ПЕЧАТИ КАТАЛОГА Для поиска и индикации в текущем каталоге файлов с необходимыми Вам именами и (или) расширениями нажмите…</td>
+</tr>
+<tr>
+<td>unicolor.com ⚙</td>
+<td style="text-align:right">2016</td>
+<td>#5E24</td>
+<td>1999-05-22</td>
+<td>непр.</td>
+<td>[Ф] УНИВЕРСАЛЬНЫЙ НАСТРОЙЩИК ЦВЕТОВ Программа UNICOLOR.com поможет Вам настроить цвета таких программ как: CREA- TE.com, ED0.ovr, ED1.ovr, ED3.ovr, MO- DEM.com, SHOW.com,…</td>
+</tr>
+<tr>
+<td>from_msd.com ⚙</td>
+<td style="text-align:right">5181</td>
+<td>#5EC4</td>
+<td>1999-05-25</td>
+<td>непр.</td>
+<td>[Ф] Программа FROM_MSD.COM копирует файлы с мсдосных дисков на исдосные.</td>
+</tr>
+<tr>
+<td>to_msdos.com ⚙</td>
+<td style="text-align:right">4216</td>
+<td>#5EC4</td>
+<td>1999-07-24</td>
+<td>непр.</td>
+<td>[Ф] КОПИРОВАНИЕ НА ДИСКИ ОС MS DOS Копирование на &quot;MS·DOS-диски&quot; осуществляется программой TO_MSDOS.COM. Поддерживаются форматы 360 и 720 kB. Способы вызова см. from_msd.hlp.</td>
+</tr>
+<tr>
+<td>to_trdos.com ⚙</td>
+<td style="text-align:right">3158</td>
+<td>#61C1</td>
+<td>1999-07-24</td>
+<td>непр.</td>
+<td>[Ф] КОПИРОВАНИЕ НА ДИСКИ ОС TR DOS Копирование на &quot;TR·DOS-диски&quot; вызывается клавишей &lt;Т&gt;, если именно это указано в файле Q:SHELL\extkey.txt Отметив копируемые файлы…</td>
+</tr>
+<tr>
+<td>find.com ⚙</td>
+<td style="text-align:right">1439</td>
+<td>#5E12</td>
+<td>1999-08-15</td>
+<td>непр.</td>
+<td>[Ф] FIND.com - программа поиска файлов на диске После запуска программы, на противоположной панели появляется меню Quit Find file . Skip cat Return Case Sens.</td>
+</tr>
+<tr>
+<td>path.txt</td>
+<td style="text-align:right">30</td>
+<td>#0000</td>
+<td>1994-03-05</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="utilутильhelp">/UTIL/УТИЛЬ/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fdir.hlp</td>
+<td style="text-align:right">2470</td>
+<td>#0000</td>
+<td>1993-06-16</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>date.hlp</td>
+<td style="text-align:right">1546</td>
+<td>#0000</td>
+<td>1995-03-30</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>mask.hlp</td>
+<td style="text-align:right">1900</td>
+<td>#0000</td>
+<td>1995-03-30</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>dev.hlp</td>
+<td style="text-align:right">2186</td>
+<td>#0000</td>
+<td>1995-05-26</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>msdos.hlp</td>
+<td style="text-align:right">5250</td>
+<td>#0000</td>
+<td>1995-12-25</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>from_msd.hlp</td>
+<td style="text-align:right">6250</td>
+<td>#0000</td>
+<td>1995-12-30</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>to_msdos.hlp</td>
+<td style="text-align:right">4848</td>
+<td>#0000</td>
+<td>1995-12-30</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>path.hlp</td>
+<td style="text-align:right">869</td>
+<td>#0000</td>
+<td>1997-11-02</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>to_trdos.hlp</td>
+<td style="text-align:right">7016</td>
+<td>#0000</td>
+<td>1999-05-20</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>unicolor.hlp</td>
+<td style="text-align:right">7284</td>
+<td>#0000</td>
+<td>1999-05-22</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>find.hlp</td>
+<td style="text-align:right">2666</td>
+<td>#0000</td>
+<td>1999-06-12</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="utilhelp">/UTIL/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>menu.hlp</td>
+<td style="text-align:right">4998</td>
+<td>#61A8</td>
+<td>1992-12-16</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>mark.hlp</td>
+<td style="text-align:right">3333</td>
+<td>#0000</td>
+<td>1993-06-11</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>rename.hlp</td>
+<td style="text-align:right">3036</td>
+<td>#0000</td>
+<td>1993-06-16</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>elimina.hlp</td>
+<td style="text-align:right">5313</td>
+<td>#0000</td>
+<td>1994-06-02</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>eliminat.hlp</td>
+<td style="text-align:right">2137</td>
+<td>#0000</td>
+<td>1995-10-28</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>show.hlp</td>
+<td style="text-align:right">3406</td>
+<td>#0000</td>
+<td>1995-11-10</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>delete.hlp</td>
+<td style="text-align:right">4138</td>
+<td>#0000</td>
+<td>1995-12-06</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>copytune.hlp</td>
+<td style="text-align:right">4857</td>
+<td>#0000</td>
+<td>1995-12-13</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>from_trd.hlp</td>
+<td style="text-align:right">7761</td>
+<td>#0000</td>
+<td>1999-05-20</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>netto.hlp</td>
+<td style="text-align:right">765</td>
+<td>#0000</td>
+<td>1996-03-29</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>qu.hlp</td>
+<td style="text-align:right">2307</td>
+<td>#0000</td>
+<td>1996-03-31</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>eradicat.hlp</td>
+<td style="text-align:right">3293</td>
+<td>#0000</td>
+<td>1996-04-01</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>kit-kat.hlp</td>
+<td style="text-align:right">1602</td>
+<td>#0000</td>
+<td>1996-04-10</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>mon.hlp</td>
+<td style="text-align:right">1404</td>
+<td>#0000</td>
+<td>1997-11-02</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>sort.hlp</td>
+<td style="text-align:right">931</td>
+<td>#0000</td>
+<td>1997-11-02</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>tree.hlp</td>
+<td style="text-align:right">700</td>
+<td>#0000</td>
+<td>1997-11-02</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>cd+.hlp</td>
+<td style="text-align:right">4003</td>
+<td>#0000</td>
+<td>1998-05-25</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>cmp.hlp</td>
+<td style="text-align:right">758</td>
+<td>#0000</td>
+<td>1998-05-26</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>fileshow.hlp</td>
+<td style="text-align:right">1769</td>
+<td>#0000</td>
+<td>1998-05-26</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>filecopy.hlp</td>
+<td style="text-align:right">9358</td>
+<td>#0000</td>
+<td>1999-05-19</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boot">/BOOT</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>prof3rom.asm</td>
+<td style="text-align:right">155</td>
+<td>#0000</td>
+<td>1999-06-07</td>
+<td>непр.</td>
+<td>исходник profi3.rom: то же для Profi (порт #DFFD)</td>
+</tr>
+<tr>
+<td>kay_3rom.asm</td>
+<td style="text-align:right">155</td>
+<td>#0000</td>
+<td>1999-06-17</td>
+<td>непр.</td>
+<td>исходник kay_3.rom: «New Chic Standard Vector» #00FA-#00FE, 7.6.99</td>
+</tr>
+<tr>
+<td>boot_kay.bat</td>
+<td style="text-align:right">61</td>
+<td>#0000</td>
+<td>1999-06-08</td>
+<td>непр.</td>
+<td>установка Chic на дискету: boot_kay A:\ A:BOOT\is_dos.rom, затем con A:BOOT\is_dos.sys</td>
+</tr>
+<tr>
+<td>kay-1024.bat</td>
+<td style="text-align:right">220</td>
+<td>#0000</td>
+<td>1999-06-08</td>
+<td>непр.</td>
+<td>настройка is_dos.rom под KAY-1024 (put kay_1m/kay_1n/kay_3.rom, calc)</td>
+</tr>
+<tr>
+<td>kay-256.bat</td>
+<td style="text-align:right">224</td>
+<td>#0000</td>
+<td>1999-06-08</td>
+<td>непр.</td>
+<td>настройка is_dos.rom под KAY-256 (put kay_256m/kay_256n/kay_3.rom, calc)</td>
+</tr>
+<tr>
+<td>con.com ⚙</td>
+<td style="text-align:right">435</td>
+<td>#6000</td>
+<td>1995-12-22</td>
+<td>непр.</td>
+<td>подключает файл ядра к устройству: пишет его дескриптор в блок 0 [Ф con.hlp]</td>
+</tr>
+<tr>
+<td>sv.com ⚙</td>
+<td style="text-align:right">578</td>
+<td>#61A8</td>
+<td>1997-02-17</td>
+<td>непр.</td>
+<td>сохраняет работающую систему (снимок памяти) в is_dos.sys</td>
+</tr>
+<tr>
+<td>boot_kay.com ⚙</td>
+<td style="text-align:right">2569</td>
+<td>#6018</td>
+<td>1997-11-30</td>
+<td>непр.</td>
+<td>записывает загрузчик Chic (KAY/Scorpion, порт #1FFD) в boot.sys, запомнив блок и контрольную сумму is_dos.rom</td>
+</tr>
+<tr>
+<td>kay_256m.rom ⚙</td>
+<td style="text-align:right">36</td>
+<td>#003B</td>
+<td>1996-03-03</td>
+<td>непр.</td>
+<td>заплатка is_dos.rom #003B: переключение страниц, KAY-256</td>
+</tr>
+<tr>
+<td>kay_256n.rom ⚙</td>
+<td style="text-align:right">12</td>
+<td>#0069</td>
+<td>1996-03-03</td>
+<td>непр.</td>
+<td>заплатка is_dos.rom #0069: номера страниц электронного диска, KAY-256</td>
+</tr>
+<tr>
+<td>pr_rom_m.rom ⚙</td>
+<td style="text-align:right">41</td>
+<td>#003B</td>
+<td>1996-03-03</td>
+<td>непр.</td>
+<td>заплатка is_dos.rom #003B: переключение страниц, Profi</td>
+</tr>
+<tr>
+<td>pr_rom_n.rom ⚙</td>
+<td style="text-align:right">60</td>
+<td>#0069</td>
+<td>1996-03-03</td>
+<td>непр.</td>
+<td>заплатка is_dos.rom #0069: номера страниц электронного диска, Profi</td>
+</tr>
+<tr>
+<td>zs_rom_m.rom ⚙</td>
+<td style="text-align:right">36</td>
+<td>#003B</td>
+<td>1996-03-03</td>
+<td>непр.</td>
+<td>заплатка is_dos.rom #003B: переключение страниц, Scorpion ZS-256</td>
+</tr>
+<tr>
+<td>zs_rom_n.rom ⚙</td>
+<td style="text-align:right">12</td>
+<td>#0069</td>
+<td>1996-03-03</td>
+<td>непр.</td>
+<td>заплатка is_dos.rom #0069: номера страниц электронного диска, Scorpion ZS-256</td>
+</tr>
+<tr>
+<td>kay_1m.rom ⚙</td>
+<td style="text-align:right">39</td>
+<td>#003B</td>
+<td>1998-03-20</td>
+<td>непр.</td>
+<td>заплатка is_dos.rom #003B: переключение страниц, KAY-1024</td>
+</tr>
+<tr>
+<td>kay_1n.rom ⚙</td>
+<td style="text-align:right">60</td>
+<td>#0069</td>
+<td>1998-04-23</td>
+<td>непр.</td>
+<td>заплатка is_dos.rom #0069: номера страниц электронного диска, KAY-1024</td>
+</tr>
+<tr>
+<td>is_dos.rom ⚙</td>
+<td style="text-align:right">16384</td>
+<td>#0000</td>
+<td>1998-04-30</td>
+<td>непр.</td>
+<td>ЯДРО Chic, код уровней ОС: 16 Кб на месте ПЗУ; настроено под KAY-1024 (раздел 2)</td>
+</tr>
+<tr>
+<td>kay_3.rom ⚙</td>
+<td style="text-align:right">5</td>
+<td>#00FA</td>
+<td>1999-06-07</td>
+<td>непр.</td>
+<td>заплатка is_dos.rom #00FA: KAY (#10, #10, #11, порт #1FFD)</td>
+</tr>
+<tr>
+<td>profi3.rom ⚙</td>
+<td style="text-align:right">5</td>
+<td>#00FA</td>
+<td>1999-06-07</td>
+<td>непр.</td>
+<td>заплатка is_dos.rom #00FA: Profi (#10, #01, #11, порт #DFFD)</td>
+</tr>
+<tr>
+<td>is_dos.sys ⚙</td>
+<td style="text-align:right">11520</td>
+<td>#D300</td>
+<td>1999-05-27</td>
+<td>непр.</td>
+<td>ЯДРО Chic, часть в ОЗУ: снимок памяти #D300-#FFFF (27.05.1999) (раздел 2)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="bootclassic">/BOOT/CLASSIC</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>con.com ⚙</td>
+<td style="text-align:right">435</td>
+<td>#6000</td>
+<td>1995-12-22</td>
+<td>непр.</td>
+<td>подключает файл ядра к устройству: пишет его дескриптор в блок 0 (= BOOT/con.com)</td>
+</tr>
+<tr>
+<td>boot.com ⚙</td>
+<td style="text-align:right">2424</td>
+<td>#6018</td>
+<td>1998-10-28</td>
+<td>непр.</td>
+<td>записывает загрузчик Classic в boot.sys указанного устройства (= BOOT/boot.com isdos-classic.fdi)</td>
+</tr>
+<tr>
+<td>is_dos.sys ⚙</td>
+<td style="text-align:right">22528</td>
+<td>#A800</td>
+<td>1998-06-30</td>
+<td>непр.</td>
+<td>ЯДРО Classic, снимок памяти #A800-#FFFF (30.06.1998); его загружает этот диск (раздел 2)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="boothelp">/BOOT/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>con.hlp</td>
+<td style="text-align:right">268</td>
+<td>#0000</td>
+<td>1998-05-24</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>uni_con.hlp</td>
+<td style="text-align:right">3502</td>
+<td>#0000</td>
+<td>1998-05-28</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ide_tune.hlp</td>
+<td style="text-align:right">5720</td>
+<td>#0000</td>
+<td>1999-06-23</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="edit">/EDIT</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dry.com ⚙</td>
+<td style="text-align:right">443</td>
+<td>#5E24</td>
+<td>1994-10-13</td>
+<td>непр.</td>
+<td>[Ф] DRY.COM Командный файл dry.com в подкаталоге EDIT необходим для работы редактора и перекодировщика.</td>
+</tr>
+<tr>
+<td>cut.com ⚙</td>
+<td style="text-align:right">765</td>
+<td>#62D4</td>
+<td>1994-10-15</td>
+<td>непр.</td>
+<td>[Ф] Командный файл CUT.com в подкаталоге EDIT &quot;режет&quot; слишком длинные строки текстовых файлов (длиной более 253 символов), заботится о наличии кодов #0D и #03 в конце файла.</td>
+</tr>
+<tr>
+<td>editor.com ⚙</td>
+<td style="text-align:right">1748</td>
+<td>#5D64</td>
+<td>1995-01-22</td>
+<td>непр.</td>
+<td>[Ф] файл editor.com, находящийся в подкаталоге EDIT, необходим для нормальной работы редактора.</td>
+</tr>
+<tr>
+<td>wet.com ⚙</td>
+<td style="text-align:right">449</td>
+<td>#5E24</td>
+<td>1998-02-07</td>
+<td>непр.</td>
+<td>[Ф] файл wet.com, находящийся в подкаталоге EDIT, необходим для нормальной работы редактора и перекодировщика.</td>
+</tr>
+<tr>
+<td>edit+.com ⚙</td>
+<td style="text-align:right">6465</td>
+<td>#6E28</td>
+<td>1999-06-11</td>
+<td>непр.</td>
+<td>[Ф] Алексей Леонтьев представляет: НОВЫЙ ТЕКСТОВЫЙ РЕДАКТОР EDIT+ Основное отличие от предыдущих версий возможность отметки прямоугольного участка текста для блочных…</td>
+</tr>
+<tr>
+<td>ed2+.ovr ⚙</td>
+<td style="text-align:right">1821</td>
+<td>#6482</td>
+<td>1995-11-06</td>
+<td>непр.</td>
+<td>[Ф] Может быть осуществлена с помощью оверлея ed2.ovr.</td>
+</tr>
+<tr>
+<td>ed5+.ovr ⚙</td>
+<td style="text-align:right">1548</td>
+<td>#6482</td>
+<td>1996-04-07</td>
+<td>непр.</td>
+<td>[Ф] ED5.ovr - оверлей калькулятора текстового редактора iS-EDIT v3.04..3.11 Вызов: &quot;SS/Space+C&quot; (клавиша &lt;C&gt; на префиксе &lt;SS/Space&gt;) Первая версия создана 12.4.93 На…</td>
+</tr>
+<tr>
+<td>ed4++.ovr ⚙</td>
+<td style="text-align:right">561</td>
+<td>#6482</td>
+<td>1996-06-10</td>
+<td>непр.</td>
+<td>[Ф] ED4++.ovr Версия оверлея-макрушника ed4+.ovr текстового редактора с индикацией файла ed_mac.txt в специальном окне при вызове.</td>
+</tr>
+<tr>
+<td>ed4+.ovr ⚙</td>
+<td style="text-align:right">509</td>
+<td>#6482</td>
+<td>1996-07-01</td>
+<td>непр.</td>
+<td>[Ф] ED4.ovr - оверлей вызова макроса текстового редактора iS-EDIT v1.01 Вызов: &quot;CS/SS&quot; Первая версия создана 13.2.93 Индикация: слово &quot;MAC&quot; в верхней строке экрана.</td>
+</tr>
+<tr>
+<td>ed1+.ovr ⚙</td>
+<td style="text-align:right">1916</td>
+<td>#6482</td>
+<td>1998-04-29</td>
+<td>непр.</td>
+<td>[Ф] ED1.ovr - оверлей операции поиска с заменой текстового редактора iS-EDIT v2.12 Вызов: &quot;Ss/Space+F&quot; (клавиша &lt;F&gt; на префиксе &lt;Ss/Space&gt;) Первая версия создана 14.12.92…</td>
+</tr>
+<tr>
+<td>ed3+.ovr ⚙</td>
+<td style="text-align:right">1758</td>
+<td>#6401</td>
+<td>1999-06-04</td>
+<td>непр.</td>
+<td>[Ф] ED3.ovr - оверлей операции форматирования текстового редактора iS-EDIT v1.01 Вызов: &quot;SS/Space+SS/F&quot; (клавиши &lt;SS/F&gt; на префиксе &lt;SS/Space&gt;) Первая версия создана…</td>
+</tr>
+<tr>
+<td>ed6+.ovr ⚙</td>
+<td style="text-align:right">1180</td>
+<td>#6482</td>
+<td>1999-06-04</td>
+<td>непр.</td>
+<td>[Ф] ED6.ovr - оверлей, выполняющий 3 функции: 1.</td>
+</tr>
+<tr>
+<td>ed0+.ovr ⚙</td>
+<td style="text-align:right">2368</td>
+<td>#64A2</td>
+<td>1999-07-04</td>
+<td>непр.</td>
+<td>[Ф] ED0.ovr - оверлей блочных операций текстового редактора iS-EDIT v1.01.</td>
+</tr>
+<tr>
+<td>ed7+.ovr ⚙</td>
+<td style="text-align:right">1385</td>
+<td>#6482</td>
+<td>1999-08-06</td>
+<td>непр.</td>
+<td>[Ф] ED7.ovr - оверлей текстового редактора iS-EDIT. Он поможет Вам рисовать таблицы и рамочки из псевдографических символов.</td>
+</tr>
+<tr>
+<td>ed_ext.txt</td>
+<td style="text-align:right">73</td>
+<td>#0000</td>
+<td>1997-11-05</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>ed_mac.txt</td>
+<td style="text-align:right">1631</td>
+<td>#0000</td>
+<td>1999-07-28</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="edithelp">/EDIT/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cut.hlp</td>
+<td style="text-align:right">1002</td>
+<td>#0000</td>
+<td>1994-10-15</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>dry.hlp</td>
+<td style="text-align:right">1440</td>
+<td>#0000</td>
+<td>1994-03-25</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed0+.hlp</td>
+<td style="text-align:right">5355</td>
+<td>#0000</td>
+<td>1994-02-19</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed1+.hlp</td>
+<td style="text-align:right">3514</td>
+<td>#0000</td>
+<td>1995-09-02</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed2+.hlp</td>
+<td style="text-align:right">4779</td>
+<td>#0000</td>
+<td>1995-11-07</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed3+.hlp</td>
+<td style="text-align:right">2291</td>
+<td>#0000</td>
+<td>1994-09-14</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed4+.hlp</td>
+<td style="text-align:right">3637</td>
+<td>#0000</td>
+<td>1996-04-07</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed4++.hlp</td>
+<td style="text-align:right">441</td>
+<td>#0000</td>
+<td>1997-11-02</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed5+.hlp</td>
+<td style="text-align:right">2347</td>
+<td>#0000</td>
+<td>1993-11-16</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed6+.hlp</td>
+<td style="text-align:right">3123</td>
+<td>#0000</td>
+<td>1996-07-09</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed7+.hlp</td>
+<td style="text-align:right">890</td>
+<td>#0000</td>
+<td>1998-09-30</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed_ext.hlp</td>
+<td style="text-align:right">484</td>
+<td>#0000</td>
+<td>1993-05-14</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed_mac.hlp</td>
+<td style="text-align:right">485</td>
+<td>#0000</td>
+<td>1997-11-02</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>edit.hlp</td>
+<td style="text-align:right">11009</td>
+<td>#0000</td>
+<td>1995-05-30</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>edit+.hlp</td>
+<td style="text-align:right">1882</td>
+<td>#0000</td>
+<td>1999-06-04</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>editor.hlp</td>
+<td style="text-align:right">3250</td>
+<td>#0000</td>
+<td>1993-06-08</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>wet.hlp</td>
+<td style="text-align:right">692</td>
+<td>#0000</td>
+<td>1993-11-15</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>shortcut.txt</td>
+<td style="text-align:right">6587</td>
+<td>#0000</td>
+<td>1998-09-30</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="service">/SERVICE</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C_image.bat</td>
+<td style="text-align:right">56</td>
+<td>#0000</td>
+<td>1998-05-13</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ed256.bat</td>
+<td style="text-align:right">764</td>
+<td>#0000</td>
+<td>1998-10-13</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>demon.com ⚙</td>
+<td style="text-align:right">5818</td>
+<td>#5DC0</td>
+<td>1994-12-10</td>
+<td>непр.</td>
+<td>[Ф] Вашему вниманию предлагается программа demon.com эта программа предназеачена для просмотра,поиска и редактирования информации на дисках формата IS_DOS,TR_DOS,MS_DOS.…</td>
+</tr>
+<tr>
+<td>sv_image.com ⚙</td>
+<td style="text-align:right">985</td>
+<td>#5DC0</td>
+<td>1998-05-13</td>
+<td>непр.</td>
+<td>[Ф] Программа SV_IMAGE.com позволяет сохранить в отдельном файле образ (т.е. все занятые блоки устройства плюс свободные между ними) устройства.</td>
+</tr>
+<tr>
+<td>arzt+.com ⚙</td>
+<td style="text-align:right">3724</td>
+<td>#5F04</td>
+<td>1999-05-29</td>
+<td>непр.</td>
+<td>[Ф] Программа &quot;Arzt+&quot; представляет собой модернизированный вариант старого доброго Айболита &quot;der Arzt&quot;.</td>
+</tr>
+<tr>
+<td>image.com ⚙</td>
+<td style="text-align:right">1022</td>
+<td>#5DC8</td>
+<td>1999-06-27</td>
+<td>непр.</td>
+<td>[Ф] КОПИРОВАНИЕ ФАЙЛ -&gt; ДИСК Программа IMAGE.com позволяет скопировать на блочное устройство файл, содержащий его образ.</td>
+</tr>
+<tr>
+<td>create.com ⚙</td>
+<td style="text-align:right">3991</td>
+<td>#5DC0</td>
+<td>1999-06-30</td>
+<td>непр.</td>
+<td>[Ф] СОЗДАНИЕ ISDOS-УСТРОЙСТВА Программа CREATE.COM позволит Вам создавать каталоговые устройства в стандарте iS-DOS на уже отформатированной дискете или электронном диске.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="servicehelp">/SERVICE/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>demon.hlp</td>
+<td style="text-align:right">4464</td>
+<td>#0000</td>
+<td>1993-12-03</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>bad.hlp</td>
+<td style="text-align:right">2569</td>
+<td>#0000</td>
+<td>1994-11-18</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>sv_head.hlp</td>
+<td style="text-align:right">1121</td>
+<td>#0000</td>
+<td>1995-01-30</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>doctor.hlp</td>
+<td style="text-align:right">9610</td>
+<td>#0000</td>
+<td>1995-11-02</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>trdoctor.hlp</td>
+<td style="text-align:right">3516</td>
+<td>#0000</td>
+<td>1995-11-02</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>tr-dos.hlp</td>
+<td style="text-align:right">2141</td>
+<td>#0000</td>
+<td>1995-12-09</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>msd_form.hlp</td>
+<td style="text-align:right">4851</td>
+<td>#0000</td>
+<td>1995-12-11</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>der_Wald.hlp</td>
+<td style="text-align:right">3304</td>
+<td>#0000</td>
+<td>1996-01-18</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>format.hlp</td>
+<td style="text-align:right">11690</td>
+<td>#0000</td>
+<td>1997-04-22</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>arzt+.hlp</td>
+<td style="text-align:right">6185</td>
+<td>#0000</td>
+<td>1998-05-25</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>atomiz+4.hlp</td>
+<td style="text-align:right">3789</td>
+<td>#0000</td>
+<td>1998-05-25</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>rezimo+4.hlp</td>
+<td style="text-align:right">312</td>
+<td>#0000</td>
+<td>1998-05-25</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>sv_image.hlp</td>
+<td style="text-align:right">1805</td>
+<td>#0000</td>
+<td>1998-05-25</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed128rom.hlp</td>
+<td style="text-align:right">1897</td>
+<td>#0000</td>
+<td>1999-05-27</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ed_blk.hlp</td>
+<td style="text-align:right">4483</td>
+<td>#0000</td>
+<td>1999-05-27</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>tr_boot.hlp</td>
+<td style="text-align:right">1250</td>
+<td>#0000</td>
+<td>1999-06-17</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>image.hlp</td>
+<td style="text-align:right">3167</td>
+<td>#0000</td>
+<td>1999-06-27</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>create.hlp</td>
+<td style="text-align:right">10890</td>
+<td>#0000</td>
+<td>1999-06-29</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="serviceblk">/SERVICE/BLK</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ed128ram.blk ⚙</td>
+<td style="text-align:right">234</td>
+<td>#C350</td>
+<td>1996-03-04</td>
+<td>непр.</td>
+<td>драйвер электронного диска 128K; загружен в ядро Chic этого диска</td>
+</tr>
+<tr>
+<td>ed16+.blk ⚙</td>
+<td style="text-align:right">92</td>
+<td>#C350</td>
+<td>1996-08-01</td>
+<td>непр.</td>
+<td>блочный драйвер</td>
+</tr>
+<tr>
+<td>ed128-b.blk ⚙</td>
+<td style="text-align:right">193</td>
+<td>#0000</td>
+<td>1996-08-02</td>
+<td>непр.</td>
+<td>блочный драйвер</td>
+</tr>
+<tr>
+<td>edkay-b.blk ⚙</td>
+<td style="text-align:right">236</td>
+<td>#0000</td>
+<td>1996-08-02</td>
+<td>непр.</td>
+<td>блочный драйвер</td>
+</tr>
+<tr>
+<td>edprof-b.blk ⚙</td>
+<td style="text-align:right">202</td>
+<td>#0000</td>
+<td>1996-08-02</td>
+<td>непр.</td>
+<td>блочный драйвер</td>
+</tr>
+<tr>
+<td>edsco-b.blk ⚙</td>
+<td style="text-align:right">219</td>
+<td>#0000</td>
+<td>1996-08-02</td>
+<td>непр.</td>
+<td>драйвер электронного диска Scorpion; загружен в ядро Classic этого диска</td>
+</tr>
+<tr>
+<td>tr-dos.blk ⚙</td>
+<td style="text-align:right">602</td>
+<td>#C350</td>
+<td>1997-11-27</td>
+<td>непр.</td>
+<td>блочный драйвер</td>
+</tr>
+<tr>
+<td>tr-dos+.blk ⚙</td>
+<td style="text-align:right">753</td>
+<td>#C350</td>
+<td>1997-11-27</td>
+<td>непр.</td>
+<td>блочный драйвер</td>
+</tr>
+<tr>
+<td>tr-dos0.blk ⚙</td>
+<td style="text-align:right">544</td>
+<td>#C350</td>
+<td>1997-11-27</td>
+<td>непр.</td>
+<td>блочный драйвер</td>
+</tr>
+<tr>
+<td>tr-dos0+.blk ⚙</td>
+<td style="text-align:right">695</td>
+<td>#C350</td>
+<td>1997-11-27</td>
+<td>непр.</td>
+<td>блочный драйвер</td>
+</tr>
+<tr>
+<td>edkay1mb.blk ⚙</td>
+<td style="text-align:right">269</td>
+<td>#0000</td>
+<td>1998-05-25</td>
+<td>непр.</td>
+<td>блочный драйвер</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="servicekey">/SERVICE/KEY</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ktest_2.com ⚙</td>
+<td style="text-align:right">317</td>
+<td>#5DC0</td>
+<td>1998-04-22</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="servicekeytt">/SERVICE/KEY/TT</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tt.tab</td>
+<td style="text-align:right">195</td>
+<td>#0000</td>
+<td>1995-05-03</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>tt_цукен.tab</td>
+<td style="text-align:right">195</td>
+<td>#0000</td>
+<td>1995-06-24</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>tt_яверт.tab</td>
+<td style="text-align:right">195</td>
+<td>#0000</td>
+<td>1995-06-24</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="servicekeyx">/SERVICE/KEY/X</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tt_ext.tab</td>
+<td style="text-align:right">234</td>
+<td>#0000</td>
+<td>1995-05-03</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>tt_ext1.tab</td>
+<td style="text-align:right">234</td>
+<td>#0000</td>
+<td>1995-05-04</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>x_цукен.tab</td>
+<td style="text-align:right">234</td>
+<td>#0000</td>
+<td>1995-06-22</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>x_яверты.tab</td>
+<td style="text-align:right">234</td>
+<td>#0000</td>
+<td>1995-06-23</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="servicekeyhelp">/SERVICE/KEY/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ttyin.hlp</td>
+<td style="text-align:right">3361</td>
+<td>#0000</td>
+<td>1995-05-03</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>tt.hlp</td>
+<td style="text-align:right">3069</td>
+<td>#0000</td>
+<td>1995-11-04</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>tt+.hlp</td>
+<td style="text-align:right">6163</td>
+<td>#0000</td>
+<td>1995-11-04</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>tt_ext.hlp</td>
+<td style="text-align:right">1363</td>
+<td>#0000</td>
+<td>1995-11-04</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>tt_x+.hlp</td>
+<td style="text-align:right">1377</td>
+<td>#0000</td>
+<td>1995-11-04</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="serviceanalecta">/SERVICE/ANALECTA</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>blk_tune.com ⚙</td>
+<td style="text-align:right">870</td>
+<td>#5E24</td>
+<td>1993-11-30</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>calculat.com ⚙</td>
+<td style="text-align:right">1405</td>
+<td>#6482</td>
+<td>1994-12-21</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>der_Wald.com ⚙</td>
+<td style="text-align:right">1404</td>
+<td>#5DC0</td>
+<td>1996-08-19</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>antipod.com ⚙</td>
+<td style="text-align:right">1139</td>
+<td>#5DC0</td>
+<td>1997-01-20</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>uns_head.com ⚙</td>
+<td style="text-align:right">258</td>
+<td>#5DC0</td>
+<td>1999-06-30</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>sv_head.com ⚙</td>
+<td style="text-align:right">177</td>
+<td>#5DC0</td>
+<td>1999-07-01</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>t42_f.typ ⚙</td>
+<td style="text-align:right">2241</td>
+<td>#C350</td>
+<td>1994-10-28</td>
+<td>непр.</td>
+<td>драйвер экрана (шрифт)</td>
+</tr>
+<tr>
+<td>mtyp64.typ ⚙</td>
+<td style="text-align:right">1220</td>
+<td>#A41D</td>
+<td>1995-02-13</td>
+<td>непр.</td>
+<td>драйвер экрана (шрифт)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="serviceanalectaatomizer">/SERVICE/ANALECTA/ATOMIZER</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>atomiz+3.com ⚙</td>
+<td style="text-align:right">492</td>
+<td>#5DC0</td>
+<td>1996-06-21</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>rezimo+3.com ⚙</td>
+<td style="text-align:right">371</td>
+<td>#5DC0</td>
+<td>1996-06-21</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>atomiz+4.com ⚙</td>
+<td style="text-align:right">515</td>
+<td>#5DC0</td>
+<td>1998-04-30</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>rezimo+4.com ⚙</td>
+<td style="text-align:right">392</td>
+<td>#5DC0</td>
+<td>1998-04-30</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>black+05.ink</td>
+<td style="text-align:right">25</td>
+<td>#0000</td>
+<td>1996-03-26</td>
+<td>непр.</td>
+<td>цвета (UniColor)</td>
+</tr>
+<tr>
+<td>black+07.ink</td>
+<td style="text-align:right">25</td>
+<td>#0000</td>
+<td>1996-03-26</td>
+<td>непр.</td>
+<td>цвета (UniColor)</td>
+</tr>
+<tr>
+<td>blue+.ink</td>
+<td style="text-align:right">25</td>
+<td>#0000</td>
+<td>1996-03-26</td>
+<td>непр.</td>
+<td>цвета (UniColor)</td>
+</tr>
+<tr>
+<td>shell.ink</td>
+<td style="text-align:right">25</td>
+<td>#0000</td>
+<td>1997-10-29</td>
+<td>непр.</td>
+<td>цвета (UniColor)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="serviceanalectadoctor">/SERVICE/ANALECTA/DOCTOR</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>msd_form.com ⚙</td>
+<td style="text-align:right">4038</td>
+<td>#5DC0</td>
+<td>1998-04-13</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>trdoctor.com ⚙</td>
+<td style="text-align:right">3755</td>
+<td>#5DC0</td>
+<td>1998-04-13</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>doctor.com ⚙</td>
+<td style="text-align:right">3842</td>
+<td>#5DC0</td>
+<td>1998-05-12</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>format.com ⚙</td>
+<td style="text-align:right">4481</td>
+<td>#5DC0</td>
+<td>1998-05-12</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="print">/PRINT</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>prn.com ⚙</td>
+<td style="text-align:right">296</td>
+<td>#5DC4</td>
+<td>1996-01-23</td>
+<td>непр.</td>
+<td>[Ф] ПРОГРАММА ПЕЧАТИ PRN-ФАЙЛОВ Программа prn.com посылает входной файл на принтер (через драйвер, разумеется) байт в байт без каких-либо преобразований.</td>
+</tr>
+<tr>
+<td>print.com ⚙</td>
+<td style="text-align:right">772</td>
+<td>#5DC4</td>
+<td>1996-04-30</td>
+<td>непр.</td>
+<td>[Ф] Эти четыре файла должны находиться в одном каталоге.</td>
+</tr>
+<tr>
+<td>prt.com ⚙</td>
+<td style="text-align:right">5019</td>
+<td>#6244</td>
+<td>1996-05-01</td>
+<td>непр.</td>
+<td>[Ф] Программа PRT.COM представляет собой оверлейный полуавтономный модуль программного комплекса печати текстовых файлов.</td>
+</tr>
+<tr>
+<td>prt_menu.com ⚙</td>
+<td style="text-align:right">5072</td>
+<td>#6050</td>
+<td>1996-06-25</td>
+<td>непр.</td>
+<td>[Ф] Программа PRT_MENU.COM представляет собой оверлейный модуль программного комплекса печати текстовых файлов.</td>
+</tr>
+<tr>
+<td>10cpi.prn</td>
+<td style="text-align:right">20</td>
+<td>#0000</td>
+<td>1996-04-24</td>
+<td>непр.</td>
+<td></td>
+</tr>
+<tr>
+<td>draft.prn</td>
+<td style="text-align:right">18</td>
+<td>#0000</td>
+<td>1996-04-24</td>
+<td>непр.</td>
+<td></td>
+</tr>
+<tr>
+<td>fontest.txt</td>
+<td style="text-align:right">442</td>
+<td>#0000</td>
+<td>1992-10-27</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>print.txt</td>
+<td style="text-align:right">775</td>
+<td>#0000</td>
+<td>1996-01-15</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>test.txt</td>
+<td style="text-align:right">287</td>
+<td>#0000</td>
+<td>1996-05-01</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="printhelp">/PRINT/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>prn.hlp</td>
+<td style="text-align:right">1078</td>
+<td>#0000</td>
+<td>1995-12-08</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>prt.hlp</td>
+<td style="text-align:right">2648</td>
+<td>#0000</td>
+<td>1995-12-09</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>print.hlp</td>
+<td style="text-align:right">19371</td>
+<td>#0000</td>
+<td>1996-06-18</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>prt_menu.hlp</td>
+<td style="text-align:right">4005</td>
+<td>#0000</td>
+<td>1996-06-18</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>lpr.hlp</td>
+<td style="text-align:right">2351</td>
+<td>#0000</td>
+<td>1997-01-15</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>prt.txt</td>
+<td style="text-align:right">2682</td>
+<td>#9C40</td>
+<td>1992-10-23</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>print_bk.txt</td>
+<td style="text-align:right">1023</td>
+<td>#0000</td>
+<td>1996-05-01</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="printlpr">/PRINT/LPR</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eKAY+.lpr ⚙</td>
+<td style="text-align:right">135</td>
+<td>#0010</td>
+<td>1998-04-20</td>
+<td>непр.</td>
+<td>[Ф] драйвер принтера (суффикс имени «eKAY+»); без перекодировки («alt»)</td>
+</tr>
+<tr>
+<td>eKAY1.lpr ⚙</td>
+<td style="text-align:right">132</td>
+<td>#0010</td>
+<td>1998-04-20</td>
+<td>непр.</td>
+<td>[Ф] драйвер принтера (суффикс имени «eKAY1»); без перекодировки («alt»)</td>
+</tr>
+<tr>
+<td>e_scorp.lpr ⚙</td>
+<td style="text-align:right">102</td>
+<td>#0010</td>
+<td>1996-01-14</td>
+<td>непр.</td>
+<td>[Ф] драйвер принтера (суффикс имени «scorp»); без перекодировки («alt»)</td>
+</tr>
+<tr>
+<td>e_zs256.lpr ⚙</td>
+<td style="text-align:right">102</td>
+<td>#0010</td>
+<td>1996-01-14</td>
+<td>непр.</td>
+<td>[Ф] драйвер принтера (суффикс имени «zs256»); без перекодировки («alt»)</td>
+</tr>
+<tr>
+<td>K7_scorp.lpr ⚙</td>
+<td style="text-align:right">332</td>
+<td>#0001</td>
+<td>1996-01-14</td>
+<td>непр.</td>
+<td>[Ф] драйвер принтера (суффикс имени «scorp»); КОИ-7, РУС/LAT по Esc &quot;R&quot; 0/1</td>
+</tr>
+<tr>
+<td>K7_zs256.lpr ⚙</td>
+<td style="text-align:right">332</td>
+<td>#0001</td>
+<td>1996-01-14</td>
+<td>непр.</td>
+<td>[Ф] драйвер принтера (суффикс имени «zs256»); КОИ-7, РУС/LAT по Esc &quot;R&quot; 0/1</td>
+</tr>
+<tr>
+<td>e_3s.lpr ⚙</td>
+<td style="text-align:right">136</td>
+<td>#0010</td>
+<td>1996-01-14</td>
+<td>непр.</td>
+<td>[Ф] драйвер принтера (суффикс имени «3s»); без перекодировки («alt»)</td>
+</tr>
+<tr>
+<td>e_pentS.lpr ⚙</td>
+<td style="text-align:right">114</td>
+<td>#0010</td>
+<td>1996-03-12</td>
+<td>непр.</td>
+<td>[Ф] драйвер принтера (суффикс имени «pentS»); без перекодировки («alt»)</td>
+</tr>
+<tr>
+<td>k7_pentS.lpr ⚙</td>
+<td style="text-align:right">322</td>
+<td>#0001</td>
+<td>1996-03-12</td>
+<td>непр.</td>
+<td>[Ф] драйвер принтера (суффикс имени «pentS»); КОИ-7, РУС/LAT по #0E/#0F</td>
+</tr>
+<tr>
+<td>K7_pentS.lpr ⚙</td>
+<td style="text-align:right">344</td>
+<td>#0001</td>
+<td>1996-03-12</td>
+<td>непр.</td>
+<td>[Ф] драйвер принтера (суффикс имени «pentS»); КОИ-7, РУС/LAT по Esc &quot;R&quot; 0/1</td>
+</tr>
+<tr>
+<td>e_ir23.lpr ⚙</td>
+<td style="text-align:right">93</td>
+<td>#0010</td>
+<td>1996-01-14</td>
+<td>непр.</td>
+<td>[Ф] драйвер принтера (суффикс имени «ir23»); без перекодировки («alt»)</td>
+</tr>
+<tr>
+<td>k7_ir23.lpr ⚙</td>
+<td style="text-align:right">301</td>
+<td>#0001</td>
+<td>1996-01-14</td>
+<td>непр.</td>
+<td>[Ф] драйвер принтера (суффикс имени «ir23»); КОИ-7, РУС/LAT по #0E/#0F</td>
+</tr>
+<tr>
+<td>K7_ir23.lpr ⚙</td>
+<td style="text-align:right">323</td>
+<td>#0001</td>
+<td>1996-01-14</td>
+<td>непр.</td>
+<td>[Ф] драйвер принтера (суффикс имени «ir23»); КОИ-7, РУС/LAT по Esc &quot;R&quot; 0/1</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="help">/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>autoexec.hlp</td>
+<td style="text-align:right">765</td>
+<td>#0000</td>
+<td>1993-06-12</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>extent.hlp</td>
+<td style="text-align:right">717</td>
+<td>#0000</td>
+<td>1993-06-12</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>shelhelp.hlp</td>
+<td style="text-align:right">2094</td>
+<td>#61A8</td>
+<td>1993-06-12</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="res">/RES</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>both.bat</td>
+<td style="text-align:right">67</td>
+<td>#0000</td>
+<td>1993-09-21</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>contig.bat</td>
+<td style="text-align:right">54</td>
+<td>#0000</td>
+<td>1994-05-04</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>calc.bat</td>
+<td style="text-align:right">100</td>
+<td>#0000</td>
+<td>1996-03-07</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ren.bat</td>
+<td style="text-align:right">50</td>
+<td>#0000</td>
+<td>1997-11-05</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>channel.com ⚙</td>
+<td style="text-align:right">254</td>
+<td>#5DC0</td>
+<td>1995-11-01</td>
+<td>непр.</td>
+<td>[Ф] Программа CHANNEL.com позволит Вам установить необходимый размер области каналов.</td>
+</tr>
+<tr>
+<td>junc.com ⚙</td>
+<td style="text-align:right">168</td>
+<td>#5DC0</td>
+<td>1996-12-24</td>
+<td>непр.</td>
+<td>[Ф] junc - программа подключения новой таблицы к указанному файлу.</td>
+</tr>
+<tr>
+<td>set.com ⚙</td>
+<td style="text-align:right">1685</td>
+<td>#61A8</td>
+<td>1997-11-30</td>
+<td>непр.</td>
+<td>[Ф] SET.com - программа, осуществляющая установку уровней, а также установку и ликвидацию драйверов и резидентных задач.</td>
+</tr>
+<tr>
+<td>calc.com ⚙</td>
+<td style="text-align:right">354</td>
+<td>#5DC0</td>
+<td>1998-05-04</td>
+<td>непр.</td>
+<td>[Ф] Файл calc.res содержит резидентную задачу, которая выполняет подсчет контрольной суммы открытого файла и помещает полученное число в 26-27-й байты описателя файла.</td>
+</tr>
+<tr>
+<td>ch.com ⚙</td>
+<td style="text-align:right">501</td>
+<td>#5DC0</td>
+<td>1998-05-04</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>ch+2.com ⚙</td>
+<td style="text-align:right">1001</td>
+<td>#5E06</td>
+<td>1999-06-24</td>
+<td>непр.</td>
+<td>[Ф] Файл CH+2.COM пришел на смену резидентам ch.res, ch+res и ch++.res.</td>
+</tr>
+<tr>
+<td>bat.res ⚙</td>
+<td style="text-align:right">352</td>
+<td>#C350</td>
+<td>1992-06-06</td>
+<td>непр.</td>
+<td>[Ф] bat - резидентная программа интерпретатор командных файлов. @bat &lt;командный файл - параметр&gt; или @ &lt;командный файл - параметр&gt; Программа bat.res выполняет все команды…</td>
+</tr>
+<tr>
+<td>indi.res ⚙</td>
+<td style="text-align:right">134</td>
+<td>#A694</td>
+<td>1992-12-27</td>
+<td>непр.</td>
+<td>[Ф] ДОПОЛНИТЕЛЬНАЯ ИНДИКАЦИЯ СТРОКОВОГО РЕДАКТОРА Резидентная задача INDI.res будучи установленой в систему и проинициализированной, отображает в третьей сверху строке…</td>
+</tr>
+<tr>
+<td>contig.res ⚙</td>
+<td style="text-align:right">178</td>
+<td>#0000</td>
+<td>1994-10-25</td>
+<td>непр.</td>
+<td>[Ф] Программка CONTIG.res в сочетании со старыми добрыми резидентами UNIV и SCAN позволит Вам сделать односегменьные файлы непрерывными хоть на всем диске сразу.</td>
+</tr>
+<tr>
+<td>mon.res ⚙</td>
+<td style="text-align:right">581</td>
+<td>#0000</td>
+<td>1995-10-20</td>
+<td>непр.</td>
+<td>[Ф] Резидентная программа MON.res представляет собой резидентный монитор командных строк и является т.о. усовершенствованной версией программы MON.com.</td>
+</tr>
+<tr>
+<td>calc.res ⚙</td>
+<td style="text-align:right">72</td>
+<td>#0000</td>
+<td>1996-01-02</td>
+<td>непр.</td>
+<td>[Ф] Файл calc.res содержит резидентную задачу, которая выполняет подсчет контрольной суммы открытого файла и помещает полученное число в 26-27-й байты описателя файла.</td>
+</tr>
+<tr>
+<td>mon+.res ⚙</td>
+<td style="text-align:right">632</td>
+<td>#0000</td>
+<td>1996-01-24</td>
+<td>непр.</td>
+<td>[Ф] MON+.res Усовершенствованный вариант резидентного монитора mon.res.</td>
+</tr>
+<tr>
+<td>date+3.res ⚙</td>
+<td style="text-align:right">299</td>
+<td>#1000</td>
+<td>1996-03-05</td>
+<td>непр.</td>
+<td>[Ф] ДОПОЛНИТЕЛЬНАЯ ИНДИКАЦИЯ ПАНЕЛИ Резидентная задача DATE+3.res будучи установленой в систему и проинициализированной, отображает в третьей сверху строке экрана дату и…</td>
+</tr>
+<tr>
+<td>ren.res ⚙</td>
+<td style="text-align:right">262</td>
+<td>#C350</td>
+<td>1996-06-18</td>
+<td>непр.</td>
+<td>[Ф] ren - резидентная программа изменения атрибутов файла или каталога Программа REN.res позволит Вам переименовать, защитить, сделать видимым файл, каталог или группу…</td>
+</tr>
+<tr>
+<td>scan.res ⚙</td>
+<td style="text-align:right">383</td>
+<td>#0000</td>
+<td>1997-02-25</td>
+<td>непр.</td>
+<td>[Ф] SCAN.res - Резидентная программа, обслуживающая другие резидентные задачи подобно программе UNIV.res, но позволяющая искать обрабатываемые файлы по каталогу со всеми…</td>
+</tr>
+<tr>
+<td>univ.res ⚙</td>
+<td style="text-align:right">321</td>
+<td>#C350</td>
+<td>1997-02-25</td>
+<td>непр.</td>
+<td>[Ф] univ - универсальная программа обслуживания резидентных задач Резидентная задача UNIV.res подбирает файлы для резидентных задач calc, ch, ren, del, coder и tran.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="restrans">/RES/TRANS</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gens_is.bat</td>
+<td style="text-align:right">60</td>
+<td>#0000</td>
+<td>1994-03-23</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>is_gens.bat</td>
+<td style="text-align:right">60</td>
+<td>#0000</td>
+<td>1994-03-23</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>ibm_is.bat</td>
+<td style="text-align:right">77</td>
+<td>#0000</td>
+<td>1997-08-21</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>unix_is.bat</td>
+<td style="text-align:right">120</td>
+<td>#0000</td>
+<td>1997-08-21</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>gens_is.com ⚙</td>
+<td style="text-align:right">485</td>
+<td>#5DC0</td>
+<td>1995-08-30</td>
+<td>непр.</td>
+<td>[Ф] Программа &quot;GENS_IS&quot; представляет собой перекодировщик текстовых файлов из формата ассемблера &quot;GENS&quot; (первые 2 символа в строке - номер строки, табуляторы вместо…</td>
+</tr>
+<tr>
+<td>is_gens.com ⚙</td>
+<td style="text-align:right">509</td>
+<td>#5DC0</td>
+<td>1995-08-30</td>
+<td>непр.</td>
+<td>[Ф] Программа &quot;IS_GENS&quot; представляет собой перекодировщик текстовых файлов из формата iS-DOS в формат ассемблера &quot;GENS&quot; (первые 2 символа в строке - номер строки,…</td>
+</tr>
+<tr>
+<td>saw.com ⚙</td>
+<td style="text-align:right">485</td>
+<td>#5DC0</td>
+<td>1995-12-23</td>
+<td>непр.</td>
+<td>[Ф] ПИЛЬЩИК ТЕКСТОВЫХ ФАЙЛОВ Иногда возникает необходимость &quot;распилить&quot; текстовый файл на кусочки поменьше.</td>
+</tr>
+<tr>
+<td>ibm_is+.com ⚙</td>
+<td style="text-align:right">496</td>
+<td>#5DC0</td>
+<td>1997-07-28</td>
+<td>непр.</td>
+<td>[Ф] Программа &quot;IBM_IS&quot; представляет собой перекодировщик текстовых файлов из формата Multi-Edit IBM PC (символ &quot;ПС&quot;, он же &quot;LF&quot;, он же #0A, после символа &quot;ВК&quot; (&quot;CR&quot;,…</td>
+</tr>
+<tr>
+<td>is_ibm+.com ⚙</td>
+<td style="text-align:right">430</td>
+<td>#5DC0</td>
+<td>1998-11-19</td>
+<td>непр.</td>
+<td>[Ф] Программа &quot;IS_IBM&quot; представляет собой перекодировщик текстовых файлов из формата iS-DOS в формат редактора &quot;Multi-Edit&quot; IBM PC (символ &quot;ПС&quot;, он же &quot;LF&quot;, он же #0A,…</td>
+</tr>
+<tr>
+<td>is_ibm.res ⚙</td>
+<td style="text-align:right">382</td>
+<td>#5DC0</td>
+<td>1994-10-31</td>
+<td>непр.</td>
+<td>[Ф] Программа &quot;IS_IBM&quot; представляет собой перекодировщик текстовых файлов из формата iS-DOS в формат редактора &quot;Multi-Edit&quot; IBM PC (символ &quot;ПС&quot;, он же &quot;LF&quot;, он же #0A,…</td>
+</tr>
+<tr>
+<td>ibm_is.res ⚙</td>
+<td style="text-align:right">472</td>
+<td>#5DC0</td>
+<td>1995-06-03</td>
+<td>непр.</td>
+<td>[Ф] Программа &quot;IBM_IS&quot; представляет собой перекодировщик текстовых файлов из формата Multi-Edit IBM PC (символ &quot;ПС&quot;, он же &quot;LF&quot;, он же #0A, после символа &quot;ВК&quot; (&quot;CR&quot;,…</td>
+</tr>
+<tr>
+<td>gens_is.res ⚙</td>
+<td style="text-align:right">570</td>
+<td>#5DC0</td>
+<td>1995-08-30</td>
+<td>непр.</td>
+<td>[Ф] Программа &quot;GENS_IS&quot; представляет собой перекодировщик текстовых файлов из формата ассемблера &quot;GENS&quot; (первые 2 символа в строке - номер строки, табуляторы вместо…</td>
+</tr>
+<tr>
+<td>is_gens.res ⚙</td>
+<td style="text-align:right">616</td>
+<td>#5DC0</td>
+<td>1995-08-30</td>
+<td>непр.</td>
+<td>[Ф] Программа &quot;IS_GENS&quot; представляет собой перекодировщик текстовых файлов из формата iS-DOS в формат ассемблера &quot;GENS&quot; (первые 2 символа в строке - номер строки,…</td>
+</tr>
+<tr>
+<td>ibm_is+.res ⚙</td>
+<td style="text-align:right">580</td>
+<td>#5DC0</td>
+<td>1997-07-28</td>
+<td>непр.</td>
+<td>[Ф] Программа &quot;IBM_IS&quot; представляет собой перекодировщик текстовых файлов из формата Multi-Edit IBM PC (символ &quot;ПС&quot;, он же &quot;LF&quot;, он же #0A, после символа &quot;ВК&quot; (&quot;CR&quot;,…</td>
+</tr>
+<tr>
+<td>is_ibm+.res ⚙</td>
+<td style="text-align:right">494</td>
+<td>#5DC0</td>
+<td>1998-11-19</td>
+<td>непр.</td>
+<td>[Ф] Программа &quot;IS_IBM&quot; представляет собой перекодировщик текстовых файлов из формата iS-DOS в формат редактора &quot;Multi-Edit&quot; IBM PC (символ &quot;ПС&quot;, он же &quot;LF&quot;, он же #0A,…</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="restranshelp">/RES/TRANS/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tran.hlp</td>
+<td style="text-align:right">719</td>
+<td>#0000</td>
+<td>1993-06-17</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>inv.hlp</td>
+<td style="text-align:right">805</td>
+<td>#0000</td>
+<td>1993-09-05</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>tasword.hlp</td>
+<td style="text-align:right">1109</td>
+<td>#0000</td>
+<td>1993-09-05</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>bas_is.hlp</td>
+<td style="text-align:right">626</td>
+<td>#0000</td>
+<td>1993-09-21</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>convert.hlp</td>
+<td style="text-align:right">1610</td>
+<td>#0000</td>
+<td>1994-11-22</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ibm_is.hlp</td>
+<td style="text-align:right">1486</td>
+<td>#0000</td>
+<td>1995-10-24</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>gens_is.hlp</td>
+<td style="text-align:right">1340</td>
+<td>#0000</td>
+<td>1995-10-25</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>is_gens.hlp</td>
+<td style="text-align:right">1288</td>
+<td>#0000</td>
+<td>1995-10-25</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>is_ibm.hlp</td>
+<td style="text-align:right">1414</td>
+<td>#0000</td>
+<td>1995-10-25</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>saw.hlp</td>
+<td style="text-align:right">1554</td>
+<td>#0000</td>
+<td>1995-12-21</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="restranstab">/RES/TRANS/TAB</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cv.com ⚙</td>
+<td style="text-align:right">602</td>
+<td>#5DC0</td>
+<td>1994-11-22</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>inv.com ⚙</td>
+<td style="text-align:right">169</td>
+<td>#5DC0</td>
+<td>1996-12-24</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>junc.com ⚙</td>
+<td style="text-align:right">168</td>
+<td>#5DC0</td>
+<td>1996-12-24</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>cv.res ⚙</td>
+<td style="text-align:right">667</td>
+<td>#5DC0</td>
+<td>1994-11-22</td>
+<td>непр.</td>
+<td>резидентный модуль</td>
+</tr>
+<tr>
+<td>tran.res ⚙</td>
+<td style="text-align:right">342</td>
+<td>#C350</td>
+<td>1997-09-11</td>
+<td>непр.</td>
+<td>резидентный модуль</td>
+</tr>
+<tr>
+<td>Xa_d0.tab</td>
+<td style="text-align:right">256</td>
+<td>#9E00</td>
+<td>1993-09-04</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>a_d.tab</td>
+<td style="text-align:right">256</td>
+<td>#9E00</td>
+<td>1993-09-04</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>voca_alt.tab</td>
+<td style="text-align:right">256</td>
+<td>#9E00</td>
+<td>1993-09-04</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>01234567.tab</td>
+<td style="text-align:right">256</td>
+<td>#0000</td>
+<td>1998-05-28</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>alt_koi.tab</td>
+<td style="text-align:right">256</td>
+<td>#0000</td>
+<td>1998-05-28</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>koi_alt.tab</td>
+<td style="text-align:right">256</td>
+<td>#0000</td>
+<td>1998-05-28</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>MIC_alt.tab</td>
+<td style="text-align:right">256</td>
+<td>#0000</td>
+<td>1999-05-19</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>alt_MIC.tab</td>
+<td style="text-align:right">256</td>
+<td>#0000</td>
+<td>1999-05-19</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>alt_mai.tab</td>
+<td style="text-align:right">256</td>
+<td>#0000</td>
+<td>1999-05-19</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>alt_tasw.tab</td>
+<td style="text-align:right">256</td>
+<td>#0000</td>
+<td>1999-05-19</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>mai_alt.tab</td>
+<td style="text-align:right">256</td>
+<td>#0000</td>
+<td>1999-05-19</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>tasw_alt.tab</td>
+<td style="text-align:right">256</td>
+<td>#0000</td>
+<td>1999-05-19</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>alt_ansi.tab</td>
+<td style="text-align:right">256</td>
+<td>#0000</td>
+<td>1999-05-29</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+<tr>
+<td>ansi_alt.tab</td>
+<td style="text-align:right">256</td>
+<td>#0000</td>
+<td>1999-05-29</td>
+<td>непр.</td>
+<td>таблица клавиатуры</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="resrare">/RES/RARE</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>=30sec=.bat</td>
+<td style="text-align:right">13</td>
+<td>#0000</td>
+<td>1998-05-26</td>
+<td>непр.</td>
+<td>командный файл</td>
+</tr>
+<tr>
+<td>svres.com ⚙</td>
+<td style="text-align:right">113</td>
+<td>#5DC0</td>
+<td>1993-09-29</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>err_hlp.com ⚙</td>
+<td style="text-align:right">367</td>
+<td>#5DC0</td>
+<td>1995-10-18</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>st_4.com ⚙</td>
+<td style="text-align:right">169</td>
+<td>#5DC0</td>
+<td>1998-05-26</td>
+<td>непр.</td>
+<td>программа</td>
+</tr>
+<tr>
+<td>err_hlp.res ⚙</td>
+<td style="text-align:right">812</td>
+<td>#C350</td>
+<td>1995-10-18</td>
+<td>непр.</td>
+<td>резидент: русские пояснения к сообщениям «Error No:» (таблица из 35 кодов, раздел 7)</td>
+</tr>
+<tr>
+<td>univ+.res ⚙</td>
+<td style="text-align:right">325</td>
+<td>#C350</td>
+<td>1996-06-18</td>
+<td>непр.</td>
+<td>резидентный модуль</td>
+</tr>
+<tr>
+<td>mkdir.res ⚙</td>
+<td style="text-align:right">362</td>
+<td>#61A8</td>
+<td>1996-12-31</td>
+<td>непр.</td>
+<td>резидентный модуль</td>
+</tr>
+<tr>
+<td>gmen.res ⚙</td>
+<td style="text-align:right">270</td>
+<td>#5DC0</td>
+<td>1997-11-24</td>
+<td>непр.</td>
+<td>резидентный модуль</td>
+</tr>
+<tr>
+<td>st_4.res ⚙</td>
+<td style="text-align:right">1060</td>
+<td>#1000</td>
+<td>1998-05-26</td>
+<td>непр.</td>
+<td>резидентный модуль</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reshelp">/RES/HELP</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bat.hlp</td>
+<td style="text-align:right">1751</td>
+<td>#0000</td>
+<td>1992-11-04</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>mon.hlp</td>
+<td style="text-align:right">1001</td>
+<td>#0000</td>
+<td>1993-05-13</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>indi.hlp</td>
+<td style="text-align:right">704</td>
+<td>#0000</td>
+<td>1993-06-17</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>junc.hlp</td>
+<td style="text-align:right">1025</td>
+<td>#0000</td>
+<td>1993-06-17</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>univ.hlp</td>
+<td style="text-align:right">1420</td>
+<td>#0000</td>
+<td>1993-06-17</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>date+3.hlp</td>
+<td style="text-align:right">772</td>
+<td>#0000</td>
+<td>1993-09-21</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>svres.hlp</td>
+<td style="text-align:right">469</td>
+<td>#0000</td>
+<td>1993-09-27</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>set.hlp</td>
+<td style="text-align:right">3256</td>
+<td>#0000</td>
+<td>1993-10-04</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ren.hlp</td>
+<td style="text-align:right">2116</td>
+<td>#0000</td>
+<td>1993-10-06</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>bas.hlp</td>
+<td style="text-align:right">5121</td>
+<td>#0000</td>
+<td>1993-11-10</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>dump.hlp</td>
+<td style="text-align:right">488</td>
+<td>#0000</td>
+<td>1994-10-20</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>contig.hlp</td>
+<td style="text-align:right">453</td>
+<td>#0000</td>
+<td>1994-11-18</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>calc.hlp</td>
+<td style="text-align:right">1406</td>
+<td>#0000</td>
+<td>1995-01-09</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>channel.hlp</td>
+<td style="text-align:right">1162</td>
+<td>#0000</td>
+<td>1995-08-20</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>scan.hlp</td>
+<td style="text-align:right">1873</td>
+<td>#0000</td>
+<td>1995-10-28</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>err_hlp.hlp</td>
+<td style="text-align:right">2942</td>
+<td>#0000</td>
+<td>1995-11-01</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>saw.hlp</td>
+<td style="text-align:right">1554</td>
+<td>#0000</td>
+<td>1995-12-21</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>mon+.hlp</td>
+<td style="text-align:right">395</td>
+<td>#0000</td>
+<td>1997-11-02</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>st_4.hlp</td>
+<td style="text-align:right">1219</td>
+<td>#0000</td>
+<td>1999-05-27</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+<tr>
+<td>ch+2.hlp</td>
+<td style="text-align:right">1963</td>
+<td>#0000</td>
+<td>1999-06-25</td>
+<td>непр.</td>
+<td>справка</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="new">/=NEW=</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th style="text-align:right">Длина</th>
+<th>Адрес</th>
+<th>Дата</th>
+<th>Атрибуты</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>реклама.txt</td>
+<td style="text-align:right">772</td>
+<td>#0000</td>
+<td>1998-05-27</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>ide_inst.txt</td>
+<td style="text-align:right">5891</td>
+<td>#0000</td>
+<td>1998-11-19</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>NEMOpric.txt</td>
+<td style="text-align:right">9497</td>
+<td>#894F</td>
+<td>1999-05-27</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>37_leo.txt</td>
+<td style="text-align:right">15092</td>
+<td>#0000</td>
+<td>1999-06-04</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>Chic-ZS.txt</td>
+<td style="text-align:right">3041</td>
+<td>#0000</td>
+<td>1999-06-12</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>is_FAQ.txt</td>
+<td style="text-align:right">24067</td>
+<td>#0000</td>
+<td>1999-06-15</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>db_1996.txt</td>
+<td style="text-align:right">1170</td>
+<td>#0000</td>
+<td>1999-08-07</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>is_price.txt</td>
+<td style="text-align:right">13022</td>
+<td>#0000</td>
+<td>1999-08-09</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>iSnews97.txt</td>
+<td style="text-align:right">2484</td>
+<td>#0000</td>
+<td>1999-08-17</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>iSnews98.txt</td>
+<td style="text-align:right">6607</td>
+<td>#0000</td>
+<td>1999-08-17</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+<tr>
+<td>iSnews99.txt</td>
+<td style="text-align:right">8777</td>
+<td>#0000</td>
+<td>1999-08-18</td>
+<td>непр.</td>
+<td>текст</td>
+</tr>
+</tbody>
+</table></div>
+<p>⚙ — есть дизассемблированный исходный текст.</p>
+<h2 id="удалённые-записи">Удалённые записи</h2>
+<p>Записи с атрибутом, у которого бит 0 сброшен (раздел 1.6). Отдельно они не извлекаются: у перенесённых файлов данные — у живой записи, остальные блоки свободны или заняты другими файлами.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Путь</th>
+<th style="text-align:right">Длина</th>
+<th style="text-align:right">Первый блок</th>
+<th>Дата</th>
+<th>Состояние данных</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/UTIL/HELP/from_msd.hlp</td>
+<td style="text-align:right">6250</td>
+<td style="text-align:right">984</td>
+<td>1995-12-30</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/EDIT/edit_aux.wet</td>
+<td style="text-align:right">512</td>
+<td style="text-align:right">3169</td>
+<td>1998-08-21</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/SERVICE/HELP/ram_trd.hlp</td>
+<td style="text-align:right">2483</td>
+<td style="text-align:right">2253</td>
+<td>1999-05-22</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/SERVICE/HELP/sv_trd.hlp</td>
+<td style="text-align:right">1761</td>
+<td style="text-align:right">2351</td>
+<td>1998-05-26</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/SERVICE/HELP/uns_trd.hlp</td>
+<td style="text-align:right">1295</td>
+<td style="text-align:right">2135</td>
+<td>1998-05-26</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/SERVICE/HELP/trd_ram.hlp</td>
+<td style="text-align:right">5322</td>
+<td style="text-align:right">3169</td>
+<td>1999-08-07</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/SERVICE/BLK/#1R_driv.blk</td>
+<td style="text-align:right">2120</td>
+<td style="text-align:right">1728</td>
+<td>1999-05-26</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/SERVICE/KEY/TT/tt.bat</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">1737</td>
+<td>1995-05-13</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/SERVICE/KEY/TT/tt.key</td>
+<td style="text-align:right">938</td>
+<td style="text-align:right">2181</td>
+<td>1996-04-08</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/SERVICE/KEY/X/tt_ext.bat</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">2185</td>
+<td>1995-05-21</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/SERVICE/KEY/X/tt_ext.key</td>
+<td style="text-align:right">1019</td>
+<td style="text-align:right">2186</td>
+<td>1996-04-08</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/SERVICE/ANALECTA/sv_trd.com</td>
+<td style="text-align:right">868</td>
+<td style="text-align:right">2394</td>
+<td>1998-05-04</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/SERVICE/ANALECTA/trd_ram.com</td>
+<td style="text-align:right">2395</td>
+<td style="text-align:right">2637</td>
+<td>1999-08-07</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/SERVICE/ANALECTA/ram_trd.com</td>
+<td style="text-align:right">982</td>
+<td style="text-align:right">232</td>
+<td>1999-06-07</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/SERVICE/ANALECTA/uns_trd.com</td>
+<td style="text-align:right">613</td>
+<td style="text-align:right">2468</td>
+<td>1998-04-24</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/SERVICE/ANALECTA/tr_boot.com</td>
+<td style="text-align:right">1250</td>
+<td style="text-align:right">2145</td>
+<td>1999-05-21</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/RES/TRANS/is_gens+.com</td>
+<td style="text-align:right">553</td>
+<td style="text-align:right">70</td>
+<td>1995-10-25</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/RES/TRANS/gens_is+.com</td>
+<td style="text-align:right">537</td>
+<td style="text-align:right">2534</td>
+<td>1995-10-25</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/RES/TRANS/cv.res</td>
+<td style="text-align:right">667</td>
+<td style="text-align:right">2807</td>
+<td>1994-11-22</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/RES/TRANS/inv.com</td>
+<td style="text-align:right">169</td>
+<td style="text-align:right">47</td>
+<td>1996-12-24</td>
+<td>перенесён: те же блоки, длина и дата у /RES/TRANS/TAB/inv.com</td>
+</tr>
+<tr>
+<td>/RES/TRANS/junc.com</td>
+<td style="text-align:right">168</td>
+<td style="text-align:right">134</td>
+<td>1996-12-24</td>
+<td>перенесён: те же блоки, длина и дата у /RES/TRANS/TAB/junc.com</td>
+</tr>
+<tr>
+<td>/RES/TRANS/ibm_is.com</td>
+<td style="text-align:right">389</td>
+<td style="text-align:right">2694</td>
+<td>1995-06-03</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/RES/TRANS/gens_is+.res</td>
+<td style="text-align:right">621</td>
+<td style="text-align:right">2434</td>
+<td>1995-10-25</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/RES/TRANS/is_gens+.res</td>
+<td style="text-align:right">659</td>
+<td style="text-align:right">2378</td>
+<td>1995-10-25</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/RES/TRANS/is_ibm.com</td>
+<td style="text-align:right">319</td>
+<td style="text-align:right">814</td>
+<td>1994-10-31</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/RES/TRANS/tran.res</td>
+<td style="text-align:right">342</td>
+<td style="text-align:right">2753</td>
+<td>1997-09-11</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/RES/TRANS/cv.com</td>
+<td style="text-align:right">602</td>
+<td style="text-align:right">2784</td>
+<td>1994-11-22</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/RES/RARE/vir.bat</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">1746</td>
+<td>1998-05-24</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/RES/RARE/vir.res</td>
+<td style="text-align:right">3738</td>
+<td style="text-align:right">1747</td>
+<td>1994-04-05</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/RES/RARE/rw_indi.res</td>
+<td style="text-align:right">326</td>
+<td style="text-align:right">2751</td>
+<td>1995-10-07</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/RES/RARE/segm80.res</td>
+<td style="text-align:right">214</td>
+<td style="text-align:right">1694</td>
+<td>1995-04-14</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/RES/HELP/vir.hlp</td>
+<td style="text-align:right">181</td>
+<td style="text-align:right">982</td>
+<td>1998-05-26</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/RES/HELP/segm80.hlp</td>
+<td style="text-align:right">1511</td>
+<td style="text-align:right">2537</td>
+<td>1995-04-14</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/RES/ch+.res</td>
+<td style="text-align:right">409</td>
+<td style="text-align:right">2760</td>
+<td>1995-10-07</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/RES/ch++.res</td>
+<td style="text-align:right">449</td>
+<td style="text-align:right">2777</td>
+<td>1998-04-03</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/RES/ch.res</td>
+<td style="text-align:right">164</td>
+<td style="text-align:right">2758</td>
+<td>1993-06-17</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+<tr>
+<td>/treecat.bak</td>
+<td style="text-align:right">449</td>
+<td style="text-align:right">135</td>
+<td>1997-10-31</td>
+<td>блоки заняты другими файлами или каталогами</td>
+</tr>
+</tbody>
+</table></div>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

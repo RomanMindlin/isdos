@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Формат диска и файловая система — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Classic 3.2</a> / 1. Формат диска и файловая система</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Classic 3.2 · 1993</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a class="cur" href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы iS-DOS</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя iS-DOS</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста iS-DOS</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок iS-DOS</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «ISDOS.TD0»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке iS-DOS</a></li><li><a href="11-otlichiya-ot-isdbase1.html">11. Отличия от диска ISDBASE1.FDI</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#11-%D1%84%D0%B8%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9-%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82-%D0%B4%D0%B8%D1%81%D0%BA%D0%B5%D1%82%D1%8B">1.1. Физический формат дискеты</a></li><li class="l3"><a href="#%D0%BC%D0%B0%D1%81%D1%82%D0%B5%D1%80-%D1%81%D0%B5%D0%BA%D1%82%D0%BE%D1%80-%D1%88%D0%B5%D1%81%D1%82%D0%BE%D0%B9-id-%D0%BD%D0%B0-%D0%BA%D0%B0%D0%B6%D0%B4%D0%BE%D0%B9-%D0%B4%D0%BE%D1%80%D0%BE%D0%B6%D0%BA%D0%B5">Мастер-сектор: шестой ID на каждой дорожке</a></li><li class="l3"><a href="#%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%B9%D0%BD%D0%B5%D1%80-td0-teledisk">Контейнер TD0 (Teledisk)</a></li><li class="l2"><a href="#12-%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5-%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8-%D1%8D%D1%82%D0%BE%D0%B3%D0%BE-%D0%B4%D0%B8%D1%81%D0%BA%D0%B0">1.2. Логические блоки этого диска</a></li><li class="l2"><a href="#13-%D0%B1%D0%BB%D0%BE%D0%BA-0--%D0%B4%D0%B5%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D1%80-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0">1.3. Блок 0 — дескриптор устройства</a></li><li class="l3"><a href="#%D0%B4%D0%B5%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D1%80-%D1%8F%D0%B4%D1%80%D0%B0-32">Дескриптор ядра (+32)</a></li><li class="l2"><a href="#14-%D0%B1%D0%B8%D1%82%D0%BE%D0%B2%D0%B0%D1%8F-%D0%BA%D0%B0%D1%80%D1%82%D0%B0">1.4. Битовая карта</a></li><li class="l2"><a href="#15-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B8">1.5. Каталоги</a></li><li class="l3"><a href="#%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0-%D0%B4%D0%B5%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D1%80-%D1%84%D0%B0%D0%B9%D0%BB%D0%B0-32-%D0%B1%D0%B0%D0%B9%D1%82%D0%B0">Элемент каталога (дескриптор файла), 32 байта</a></li><li class="l3"><a href="#%D0%B0%D1%82%D1%80%D0%B8%D0%B1%D1%83%D1%82%D1%8B-fstat">Атрибуты FSTAT</a></li><li class="l3"><a href="#%D0%B4%D0%B5%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D1%80-%D1%81%D0%B5%D0%B3%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2">Дескриптор сегментов</a></li><li class="l3"><a href="#%D0%B7%D0%B0%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%BE%D0%BA-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0-%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82-0--%D1%81%D1%82%D0%B0%D1%80%D1%8B%D0%B9-%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82">Заголовок каталога (элемент 0) — «старый стандарт»</a></li><li class="l2"><a href="#16-%D1%83%D0%B4%D0%B0%D0%BB%D1%91%D0%BD%D0%BD%D1%8B%D0%B5-%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8">1.6. Удалённые записи</a></li><li class="l2"><a href="#17-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0">1.7. Устройства</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="1-формат-диска-и-файловая-система">1. Формат диска и файловая система</h1>
+<p>Все значения в таблицах — для образа <code>ISDOS.TD0</code> <strong>[Д]</strong>, если не указано иное.
+Метки <strong>[РП]</strong> — «Руководство программиста IS-DOS», <strong>[Ф]</strong> — справочные файлы на диске.
+Общие сведения о формате iS-DOS совпадают с разделом 1 документации диска ISDBASE1.FDI; здесь —
+значения этого диска и найденные отличия.</p>
+<h2 id="11-физический-формат-дискеты">1.1. Физический формат дискеты</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Цилиндров в образе</td>
+<td>80</td>
+</tr>
+<tr>
+<td>Сторон</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Секторов данных на дорожке</td>
+<td>5 по 1024 байта (код размера N = 3)</td>
+</tr>
+<tr>
+<td>Номера секторов данных (ID)</td>
+<td>1, 2, 3, 4, 9</td>
+</tr>
+<tr>
+<td>Дополнительный ID на каждой дорожке</td>
+<td>1 сектор N = 2 (512 байт), номер 65–127, <strong>ошибка CRC</strong> — «мастер-сектор», см. ниже</td>
+</tr>
+<tr>
+<td>Ёмкость (секторы данных)</td>
+<td>80 × 2 × 5 × 1024 = 819 200 байт = 3200 блоков по 256 байт</td>
+</tr>
+<tr>
+<td>Размер устройства iS-DOS</td>
+<td>3200 блоков (80 цилиндров) — по дескриптору в блоке 0; совпадает с образом</td>
+</tr>
+<tr>
+<td>Пустые дорожки</td>
+<td>цилиндры 56–79 целиком заполнены байтом #E6 (заполнитель форматирования)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Пятый сектор данных каждой дорожки имеет номер 9, а не 5. Логический номер сектора переводится
+в физический по таблице в дескрипторе устройства (блок 0, +64): <code>00 01 02 03 08</code>, физический номер =
+значение + 1. Логическая нумерация: дорожка за дорожкой, сначала сторона 0, затем сторона 1 того же
+цилиндра; блок N лежит по смещению N × 256 логического образа, в одном секторе четыре блока.</p>
+<h3 id="мастер-сектор-шестой-id-на-каждой-дорожке">Мастер-сектор: шестой ID на каждой дорожке</h3>
+<p>На всех 160 дорожках после пяти секторов данных записан шестой заголовок сектора: C и H совпадают с
+дорожкой, <strong>N = 2</strong>, данные читаются с <strong>ошибкой CRC</strong> (Teledisk отметил флагом #02). Номера R этих
+заголовков образуют последовательность <strong>[Д]</strong>:</p>
+<pre><code>R(0) = 68, R(1) = 69, R(n) = 64 + (R(n−1) + R(n−2)) mod 64        (дорожки в порядке цил. 0 стор. 0, цил. 0 стор. 1, …)
+68 69 73 78 87 101 124 97 93 126 91 89 116 77 65 78 …
+</code></pre>
+<p>Правило выполняется для всех 160 дорожек. Ту же последовательность строит программа
+<code>SERVICE/doctor.com</code> (подпрограмма #645B в расшифрованном коде, раздел 4.16): первый номер — младший байт
+<strong>контрольного слова</strong> системы с установленным битом 6 и сброшенным битом 7 (#0384 → #84 → #44 = 68),
+каждый следующий — сумма двух предыдущих с тем же преобразованием. При восстановлении дорожки (Restore)
+<code>doctor.com</code> форматирует её шаблоном из 6 заголовков (#6E23: 1, 2, 3, 4, 9 с N = 3 и шестой с N = 2 и
+этим номером) с укороченными промежутками (18 байт); последний сектор не помещается до индексного
+импульса, отсюда ошибка CRC (<strong>вывод</strong>). Если «мастер-информацию» прочитать не удалось, программа
+выводит <code>Not a MASTER-DISK.</code> и после ответа Ignore форматирует дорожку обычным образом: 5 секторов,
+стандартные промежутки <strong>[Д]</strong>. По справке <code>SERVICE/HELP/doctor.hlp</code> «мастер-диск» — диск, с которого
+можно запускать программу FORMAT.com <strong>[Ф]</strong> (на этом диске её нет).</p>
+<p>Следовательно, этот диск размечен как <strong>мастер-диск для контрольного слова #0384</strong>. Сохранить такую
+разметку может только формат образа, хранящий заголовки секторов и ошибки CRC: TD0 (как здесь), UDI;
+FDI может хранить сектор с флагом ошибки CRC (сохранит ли его конкретный конвертер — нужно проверять). TRD и SCL не описывают ни 1024-байтные секторы, ни сектор 9,
+ни лишние заголовки.</p>
+<h3 id="контейнер-td0-teledisk">Контейнер TD0 (Teledisk)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Поле заголовка</th>
+<th>Значение в образе</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>сигнатура</td>
+<td><code>TD</code> — без «расширенного» сжатия LZSS-Huffman (<code>td</code>)</td>
+</tr>
+<tr>
+<td>версия Teledisk</td>
+<td>21 (2.1)</td>
+</tr>
+<tr>
+<td>скорость передачи</td>
+<td>0 (250 Кбит/с)</td>
+</tr>
+<tr>
+<td>тип дисковода</td>
+<td>2</td>
+</tr>
+<tr>
+<td>шаг</td>
+<td>0; бит 7 = 0 — блока комментария нет</td>
+</tr>
+<tr>
+<td>флаг DOS-allocation</td>
+<td>0 — записаны все секторы</td>
+</tr>
+<tr>
+<td>сторон</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Дальше — 160 записей дорожек (число секторов, цилиндр, сторона, CRC) и заголовков секторов
+(C, H, R, N, флаги, CRC). Данные сектора — блок «длина, способ, данные»; способ 0 — без сжатия
+(101 сектор), 1 — повтор 2-байтного образца (243), 2 — RLE (616). Конец образа — запись с числом
+секторов #FF. Читает формат <code>tools/td0.py</code> (поддерживает и сжатие <code>td</code>, хотя здесь оно не нужно).
+У всех 960 секторов C/H в заголовке совпадают с физическими, длина данных совпадает с N.</p>
+<h2 id="12-логические-блоки-этого-диска">1.2. Логические блоки этого диска</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Блоки</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>дескриптор устройства (загрузочный блок)</td>
+</tr>
+<tr>
+<td>1–2</td>
+<td>битовая карта занятости (байты #100–#28F); остаток блока 2 (#290–#2FF) — постороннее содержимое памяти: кусок <code>UTIL/filecopy.com</code> (#671–#6E0)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>дескриптор сегментов корневого каталога: 1 сегмент, блоки 4–8</td>
+</tr>
+<tr>
+<td>4–8</td>
+<td>корневой каталог (5 блоков)</td>
+</tr>
+<tr>
+<td>9–15</td>
+<td>каталоги <code>SHELL</code>, <code>UTIL</code> и их дескрипторы сегментов</td>
+</tr>
+<tr>
+<td>16–19</td>
+<td>загрузчик <code>boot.sys</code> (физически — сектор 9 дорожки 0)</td>
+</tr>
+<tr>
+<td>20–27</td>
+<td>каталоги <code>RES</code>, <code>EDIT</code>, <code>SERVICE</code></td>
+</tr>
+<tr>
+<td><strong>28–118</strong></td>
+<td><strong>ядро <code>SERVICE/is_dos.sys</code></strong> (91 блок, непрерывный файл)</td>
+</tr>
+<tr>
+<td>119–232</td>
+<td>каталоги второго уровня (<code>*/HELP</code>, <code>SERVICE/ARC</code>, <code>DRIVERS/*</code>, <code>РЕКЛАМА</code>), файлы корня</td>
+</tr>
+<tr>
+<td>233–2227</td>
+<td>файлы по каталогам в порядке обхода дерева: <code>SHELL</code> (233), <code>UTIL</code> (439), <code>RES</code> (967), <code>EDIT</code> (1147), <code>SERVICE</code> (1407), <code>HELP</code> (1694), <code>PRINT</code> (1798), <code>DRIVERS</code> (1945), <code>РЕКЛАМА</code> (2186), затем дописанные позже сегменты и дескрипторы сегментированных файлов (2201–2227: <code>read_me.txt</code>, <code>SERVICE/HELP/bad.hlp</code> и др.)</td>
+</tr>
+<tr>
+<td>2228–3199</td>
+<td>свободны (972 блока)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Свободно 979 блоков: 972 в конце и 7 внутри (1863–1866 — бывший <code>SERVICE/_lk_tune.com</code>, а также 2200,
+2202, 2222). Ядро стоит в начале диска, сразу за каталогами <code>SERVICE</code>: такой порядок получается, если
+системный диск собирают, записывая ядро первым (<strong>вывод</strong>). На диске isdos-classic, наоборот, ядро
+записано последним.</p>
+<p>Блоки 0–2 оформлены в корневом каталоге как системный псевдофайл <code>device.sys</code> (атрибут #FF, 768 байт),
+блоки 16–19 — как <code>boot.sys</code> (#FF, 1024 байта, поле FSDBN = 16).</p>
+<h2 id="13-блок-0--дескриптор-устройства">1.3. Блок 0 — дескриптор устройства</h2>
+<p>Формат — <strong>[РП]</strong> (прил. 1), значения — этого диска <strong>[Д]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Длина</th>
+<th>Поле</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+0</td>
+<td>2</td>
+<td><code>JR</code> на загрузочный код (+#60)</td>
+<td><code>18 5E</code></td>
+</tr>
+<tr>
+<td>+2</td>
+<td>8</td>
+<td>имя устройства (метка тома)</td>
+<td><code>isDos3.2</code></td>
+</tr>
+<tr>
+<td>+10</td>
+<td>3</td>
+<td>сигнатура iS-DOS</td>
+<td><code>DSK</code></td>
+</tr>
+<tr>
+<td>+13</td>
+<td>3</td>
+<td>(резерв)</td>
+<td>нули</td>
+</tr>
+<tr>
+<td>+16</td>
+<td>2</td>
+<td>резерв</td>
+<td>0</td>
+</tr>
+<tr>
+<td>+18</td>
+<td>2</td>
+<td>размер устройства в блоках</td>
+<td>3200 (#0C80)</td>
+</tr>
+<tr>
+<td>+20</td>
+<td>2</td>
+<td>номер первого блока корневого каталога</td>
+<td>4</td>
+</tr>
+<tr>
+<td>+22</td>
+<td>1</td>
+<td>число цилиндров</td>
+<td>80</td>
+</tr>
+<tr>
+<td>+23</td>
+<td>1</td>
+<td>тип диска: бит 0 — 80 дорожек, бит 1 — 2 стороны</td>
+<td>3</td>
+</tr>
+<tr>
+<td>+24</td>
+<td>1</td>
+<td>размер сектора: 1/2/4 = 256/512/1024 байт</td>
+<td>4</td>
+</tr>
+<tr>
+<td>+25</td>
+<td>1</td>
+<td>секторов на дорожке</td>
+<td>5</td>
+</tr>
+<tr>
+<td>+26</td>
+<td>1</td>
+<td>резерв</td>
+<td>0</td>
+</tr>
+<tr>
+<td>+27</td>
+<td>1</td>
+<td>контрольная сумма дескриптора системного файла</td>
+<td>#FB</td>
+</tr>
+<tr>
+<td>+28</td>
+<td>2</td>
+<td><strong>контрольное слово</strong>, сверяется загрузчиком</td>
+<td><strong>#0384</strong></td>
+</tr>
+<tr>
+<td>+30</td>
+<td>2</td>
+<td>дата устройства</td>
+<td>#1B4D = 13.10.1993</td>
+</tr>
+<tr>
+<td>+32</td>
+<td>32</td>
+<td>дескриптор файла ядра (формат элемента каталога)</td>
+<td><code>is_dos.sys</code>, блок 28</td>
+</tr>
+<tr>
+<td>+64</td>
+<td>16</td>
+<td>таблица номеров секторов дорожки</td>
+<td><code>00 01 02 03 08</code>, далее нули</td>
+</tr>
+<tr>
+<td>+96</td>
+<td>…</td>
+<td>загрузочный код (позиционно-независимый)</td>
+<td>до +#D5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Метка тома</strong> <code>isDos3.2</code> — имя, которое дали диску; то же «V.3.2» стоит в заголовке меню <code>menu.mnu</code>
+(«iS-Dos V.3.2 от 7.10.93») <strong>[Ф]</strong>. Номера версии в ядре нет, есть только дата версии 07.10.1993 (раздел 4.17).</p>
+<p><strong>Контрольная сумма</strong> (+27): XOR байта +27 и 32 байт дескриптора +32…+63 должен дать 0. На этом диске
+условие выполняется. При ошибке загрузочный код возвращает #DE = 222 «незагрузочный диск».</p>
+<p><strong>Контрольное слово</strong> (+28) должно совпасть со словом по адресу #61B1 загрузчика <code>boot.sys</code> (здесь оба
+#0384). То же значение хранится в ядре (<code>g_cnfg − 8</code> = #F818), переносится программой <code>create.com</code> на новые
+диски, служит ключом шифрования <code>doctor.com</code> и задаёт номера мастер-секторов (раздел 1.1, 4.16).
+На всех исследованных дисках три копии совпадают: ISDBASE1.FDI — #0384, «IS-DOS v4_5 Base» — #0398,
+isdos-classic — #0000.</p>
+<h3 id="дескриптор-ядра-32">Дескриптор ядра (+32)</h3>
+<p>Побайтная копия элемента каталога файла <code>SERVICE/is_dos.sys</code>; часть полей загрузочный код использует
+не по основному назначению <strong>[Д]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение в дескрипторе</th>
+<th>Поле</th>
+<th>Значение</th>
+<th>Использование при загрузке</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+0</td>
+<td>имя</td>
+<td><code>is_dos  sys</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>+11</td>
+<td>атрибуты</td>
+<td>#43</td>
+<td>—</td>
+</tr>
+<tr>
+<td>+12</td>
+<td>FLSA</td>
+<td>#A500</td>
+<td>адрес загрузки и запуска ядра</td>
+</tr>
+<tr>
+<td>+14</td>
+<td>длина</td>
+<td>23 296 байт (#005B00)</td>
+<td>средний байт (#5B = 91) — число читаемых блоков</td>
+</tr>
+<tr>
+<td>+17</td>
+<td>первый блок</td>
+<td>28 (#001C)</td>
+<td>откуда читать</td>
+</tr>
+<tr>
+<td>+19</td>
+<td>(рабочее поле)</td>
+<td>#F857</td>
+<td>адрес <code>$ANLZ</code> — процедуры системного канала (вход <code>RST #10</code>)</td>
+</tr>
+<tr>
+<td>+21</td>
+<td>(рабочее поле)</td>
+<td>#80</td>
+<td>прибавляется к номеру дисковода (#61AA); бит 7 — настроить параметры дисковода</td>
+</tr>
+<tr>
+<td>+22</td>
+<td>(рабочее поле)</td>
+<td>#3B</td>
+<td>загружается в регистр I (страница таблицы векторов IM 2)</td>
+</tr>
+<tr>
+<td>+26</td>
+<td>FSUM</td>
+<td>#4C15</td>
+<td>контрольная сумма файла (утилита calc); загрузчиком не проверяется</td>
+</tr>
+<tr>
+<td>+30</td>
+<td>дата</td>
+<td>#1B48 = 08.10.1993</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ядро должно быть <strong>непрерывным</strong> файлом: загрузчик читает его одним куском с первого блока.</p>
+<h2 id="14-битовая-карта">1.4. Битовая карта</h2>
+<p>Байты #100–#28F (блоки 1–2): <strong>1 бит на блок, старший бит байта — блок с меньшим номером,
+1 = блок занят</strong> (400 байт на 3200 блоков).</p>
+<p>Проверка (<code>tools/fs_check.py</code>) <strong>[Д]</strong>: занято 2221 блок, свободно 979. Каждый занятый блок принадлежит
+ровно одному файлу, каталогу или дескриптору сегментов; блоков, занятых в карте, но ничьих, нет;
+пересечений нет; блоков файлов, помеченных свободными, нет.</p>
+<h2 id="15-каталоги">1.5. Каталоги</h2>
+<p>Каталог — файл из 32-байтных элементов (8 на блок). Элемент 0 — заголовок самого каталога.</p>
+<h3 id="элемент-каталога-дескриптор-файла-32-байта">Элемент каталога (дескриптор файла), 32 байта</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Длина</th>
+<th>Поле [РП]</th>
+<th>Содержимое</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+0</td>
+<td>8</td>
+<td>FNAME</td>
+<td>имя (CP866, дополняется пробелами)</td>
+</tr>
+<tr>
+<td>+8</td>
+<td>3</td>
+<td>FTYPE</td>
+<td>расширение</td>
+</tr>
+<tr>
+<td>+11</td>
+<td>1</td>
+<td>FSTAT</td>
+<td>атрибуты</td>
+</tr>
+<tr>
+<td>+12</td>
+<td>2</td>
+<td>FLSA</td>
+<td>адрес загрузки по умолчанию</td>
+</tr>
+<tr>
+<td>+14</td>
+<td>3</td>
+<td>FLENG</td>
+<td>длина в байтах</td>
+</tr>
+<tr>
+<td>+17</td>
+<td>2</td>
+<td>FSDBN</td>
+<td>непрерывный файл: первый блок; сегментированный файл или каталог: блок дескриптора сегментов</td>
+</tr>
+<tr>
+<td>+19</td>
+<td>2</td>
+<td>—</td>
+<td>у каталога: первый блок данных каталога</td>
+</tr>
+<tr>
+<td>+21</td>
+<td>5</td>
+<td>—</td>
+<td>рабочие поля (в заголовке каталога — см. ниже)</td>
+</tr>
+<tr>
+<td>+26</td>
+<td>2</td>
+<td>FSUM</td>
+<td>контрольная сумма (утилита calc)</td>
+</tr>
+<tr>
+<td>+28</td>
+<td>2</td>
+<td>FTIME</td>
+<td>время</td>
+</tr>
+<tr>
+<td>+30</td>
+<td>2</td>
+<td>FDATE</td>
+<td>дата в формате MS-DOS: биты 15–9 — год − 1980, 8–5 — месяц, 4–0 — день</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="атрибуты-fstat">Атрибуты FSTAT</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Бит</th>
+<th>Значение = 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>запись действительна (0 — файл удалён)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>(у большинства файлов установлен; назначение не установлено)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>защита от чтения</td>
+</tr>
+<tr>
+<td>3</td>
+<td>защита от записи</td>
+</tr>
+<tr>
+<td>4</td>
+<td>невидимый файл</td>
+</tr>
+<tr>
+<td>5</td>
+<td>каталог</td>
+</tr>
+<tr>
+<td>6</td>
+<td>непрерывный (0 — сегментированный)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>защита от удаления</td>
+</tr>
+</tbody>
+</table></div>
+<p>Значения на этом диске <strong>[Д]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Атрибут</th>
+<th style="text-align:right">Сколько</th>
+<th>Что это</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#43</td>
+<td style="text-align:right">413 файлов</td>
+<td>непрерывный (с битом 1)</td>
+</tr>
+<tr>
+<td>#03</td>
+<td style="text-align:right">16 файлов</td>
+<td><strong>сегментированный</strong> (с битом 1)</td>
+</tr>
+<tr>
+<td>#01</td>
+<td style="text-align:right">10 файлов</td>
+<td>сегментированный</td>
+</tr>
+<tr>
+<td>#41</td>
+<td style="text-align:right">2 файла</td>
+<td>непрерывный: <code>SERVICE/blk_tune.com</code>, <code>RES/HELP/coder.hlp</code></td>
+</tr>
+<tr>
+<td>#C3</td>
+<td style="text-align:right">1 файл</td>
+<td>непрерывный, защищён от удаления: <code>SERVICE/ARC/nmipack.com</code></td>
+</tr>
+<tr>
+<td>#FF</td>
+<td style="text-align:right">2</td>
+<td>системные псевдофайлы <code>device.sys</code>, <code>boot.sys</code></td>
+</tr>
+<tr>
+<td>#21</td>
+<td style="text-align:right">42 каталога</td>
+<td>все каталоги сегментированные (у каждого свой дескриптор сегментов)</td>
+</tr>
+<tr>
+<td>#A1</td>
+<td style="text-align:right">1</td>
+<td>заголовок корневого каталога (сегментированный, защищён от удаления)</td>
+</tr>
+<tr>
+<td>#42, #00</td>
+<td style="text-align:right">9</td>
+<td>удалённые записи (раздел 1.6)</td>
+</tr>
+</tbody>
+</table></div>
+<p>В отличие от более поздних дисков серии (isdos-classic, CLASSIC 4.5), здесь <strong>26 файлов сегментированы</strong>:
+<code>autoexec.bat</code>, <code>menu.mnu</code>, <code>extent.txt</code>, <code>read_me.txt</code>, файлы меню <code>SHELL/*.mnu</code>, часть справок.
+Это текстовые файлы, которые редактировали на месте; сегменты добавлялись, когда файл рос.
+Пример — <code>read_me.txt</code> (1096 байт): дескриптор сегментов в блоке 2201, сегменты (230, 3 блока),
+(2203, 1), (2220, 1).</p>
+<h3 id="дескриптор-сегментов">Дескриптор сегментов</h3>
+<p>Блок: число сегментов n, затем n записей по 3 байта (первый блок — 2 байта, число блоков — 1 байт)
+<strong>[РП], [Д]</strong>. Например, блок 3 (корневой каталог): <code>01 04 00 05</code> — один сегмент, блоки 4–8.</p>
+<h3 id="заголовок-каталога-элемент-0--старый-стандарт">Заголовок каталога (элемент 0) — «старый стандарт»</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Содержимое</th>
+<th>Корень</th>
+<th>SHELL</th>
+<th>SHELL/HELP</th>
+<th>SERVICE/ARC/HELP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+0</td>
+<td>имя</td>
+<td>#FF <code>.</code></td>
+<td><code>SHELL</code></td>
+<td><code>HELP</code></td>
+<td><code>HELP</code></td>
+</tr>
+<tr>
+<td>+11</td>
+<td>атрибуты</td>
+<td>#A1</td>
+<td>#21</td>
+<td>#21</td>
+<td>#21</td>
+</tr>
+<tr>
+<td>+12</td>
+<td>первый блок родительского каталога</td>
+<td>4</td>
+<td>4</td>
+<td>10</td>
+<td>135</td>
+</tr>
+<tr>
+<td>+16</td>
+<td><strong>уровень вложенности</strong></td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>+17</td>
+<td>блок дескриптора сегментов каталога</td>
+<td>3</td>
+<td>9</td>
+<td>119</td>
+<td>137</td>
+</tr>
+<tr>
+<td>+19</td>
+<td>первый блок каталога</td>
+<td>4</td>
+<td>10</td>
+<td>120</td>
+<td>138</td>
+</tr>
+<tr>
+<td>+21</td>
+<td>занято элементов (с заголовком)</td>
+<td>17</td>
+<td>31</td>
+<td>20</td>
+<td>4</td>
+</tr>
+<tr>
+<td>+22</td>
+<td>живых файлов</td>
+<td>15</td>
+<td>30</td>
+<td>18</td>
+<td>3</td>
+</tr>
+<tr>
+<td>+23</td>
+<td>—</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Уровень вложенности лежит в байте <strong>+16</strong> — «старый стандарт» каталогов, как на ISDBASE1. Во всех 42
+каталогах байт +23 равен нулю. В ядре этого диска уровень текущего каталога хранится в <code>cd_LEVEL</code>
+(#EF3E = дескриптор каталога +16). «Новый стандарт» от 24.12.1996 (уровень в +23) появился позже, см.
+документацию isdos-classic.</p>
+<p>Корневой каталог заполнен нулями после последнего элемента; у подкаталогов остаток блока —
+байты #E6 (заполнитель форматирования).</p>
+<h2 id="16-удалённые-записи">1.6. Удалённые записи</h2>
+<p>Девять записей с битом 0 атрибута, равным нулю <strong>[Д]</strong>. Три из них — следы <strong>переноса</strong> файлов: живой
+файл в другом каталоге имеет те же первый блок, длину и дату (по-видимому, так работает перенос <code>SHELL/move.com</code>:
+новая запись указывает на старые блоки, старая помечается удалённой — <strong>вывод</strong>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Запись</th>
+<th style="text-align:right">Длина</th>
+<th style="text-align:right">Первый блок</th>
+<th>Судьба данных</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SHELL/HELP/connect.hlp</code></td>
+<td style="text-align:right">317</td>
+<td style="text-align:right">324</td>
+<td>перенесён и переименован: <code>SERVICE/HELP/con.hlp</code></td>
+</tr>
+<tr>
+<td><code>DRIVERS/lpr.txt</code></td>
+<td style="text-align:right">4016</td>
+<td style="text-align:right">1951</td>
+<td>перенесён: <code>DRIVERS/HELP/lpr.txt</code></td>
+</tr>
+<tr>
+<td><code>DRIVERS/lpr.hlp</code></td>
+<td style="text-align:right">1320</td>
+<td style="text-align:right">1945</td>
+<td>перенесён: <code>DRIVERS/HELP/lpr.hlp</code></td>
+</tr>
+<tr>
+<td><code>SERVICE/_lk_tune.com</code></td>
+<td style="text-align:right">869</td>
+<td style="text-align:right">1863</td>
+<td>блоки 1863–1866 свободны; содержимое = <code>SERVICE/blk_tune.com</code> (та же длина 869)</td>
+</tr>
+<tr>
+<td><code>PRINT/HELP/lpr.hlp</code></td>
+<td style="text-align:right">952</td>
+<td style="text-align:right">1863</td>
+<td>те же блоки, что у <code>_lk_tune.com</code> (см. ниже)</td>
+</tr>
+<tr>
+<td><code>PRINT/HELP/lpdrv.hlp</code></td>
+<td style="text-align:right">766</td>
+<td style="text-align:right">1860</td>
+<td>блоки заняты (<code>menu.mnu</code>)</td>
+</tr>
+<tr>
+<td><code>HELP/extkey.txt</code></td>
+<td style="text-align:right">829</td>
+<td style="text-align:right">1741</td>
+<td>блоки заняты (<code>SERVICE/bad.com</code>)</td>
+</tr>
+<tr>
+<td><code>EDIT/edit_aux.wet</code> (атрибут #00)</td>
+<td style="text-align:right">512</td>
+<td style="text-align:right">1239</td>
+<td>сегментированный; блок дескриптора 1239 теперь занят (<code>SERVICE/HELP/bad.hlp</code>)</td>
+</tr>
+<tr>
+<td><code>exeshow.hlp</code> (корень, атрибут #00)</td>
+<td style="text-align:right">1304</td>
+<td style="text-align:right">2201</td>
+<td>сегментированный; блок дескриптора 2201 теперь дескриптор <code>read_me.txt</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Две удалённые записи указывают на одни и те же свободные блоки 1863–1866. В них лежит код
+<code>blk_tune.com</code>, значит, данные принадлежат <code>_lk_tune.com</code> (копии <code>blk_tune.com</code>), а <code>lpr.hlp</code> удалили
+раньше, и его блоки потом заняла эта копия (<strong>вывод</strong> из содержимого). Экстрактор такие записи не
+восстанавливает (помечает «blocks also claimed by…»), чтобы не выдать чужие данные за файл.</p>
+<h2 id="17-устройства">1.7. Устройства</h2>
+<p>Устройства обозначаются буквами A:–F: (физические) и S:, T:, Q: (системное, текущее, «быстрое»).
+В снимке ядра этого диска все три логические буквы указывают на дисковод загрузки (CRDEV = QUDEV =
+SYDEV = 0); подключены блочные устройства #00 и #01 (дисководы A и B) драйвера <code>sys_driv</code>.</p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,4590 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Утилиты и инструменты по дистрибутивам — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="index.html">iS-DOS: исследование дисков</a><span class="crumbs">Утилиты и инструменты по дистрибутивам</span></header>
+<div class="wrap">
+<nav class="side"><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#%D0%B4%D0%B8%D1%81%D1%82%D1%80%D0%B8%D0%B1%D1%83%D1%82%D0%B8%D0%B2%D1%8B-%D1%81%D1%82%D0%BE%D0%BB%D0%B1%D1%86%D1%8B">Дистрибутивы (столбцы)</a></li><li class="l2"><a href="#%D0%BA%D0%B0%D0%BA-%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C-%D1%8F%D1%87%D0%B5%D0%B9%D0%BA%D0%B8">Как читать ячейки</a></li><li class="l2"><a href="#%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8-%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D1%85-%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%D0%BE%D0%B2">Версии основных пакетов</a></li><li class="l2"><a href="#%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC-%D0%BA%D0%B0%D0%B6%D0%B4%D0%BE%D0%B3%D0%BE-%D1%82%D0%B8%D0%BF%D0%B0">Сколько программ каждого типа</a></li><li class="l2"><a href="#%D1%8F%D0%B4%D1%80%D0%BE-%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0-%D0%B8-%D1%81%D0%BE%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B">Ядро, загрузка и сохранение системы</a></li><li class="l2"><a href="#%D0%B2%D0%B8%D0%BD%D1%87%D0%B5%D1%81%D1%82%D0%B5%D1%80-%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0-%D0%B8-%D0%BE%D0%B1%D1%81%D0%BB%D1%83%D0%B6%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5">Винчестер: загрузка и обслуживание</a></li><li class="l2"><a href="#%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B0-%D0%BC%D0%B5%D0%BD%D1%8E-%D0%B8-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D1%8B%D0%B5-%D1%84%D0%B0%D0%B9%D0%BB%D1%8B">Оболочка, меню и командные файлы</a></li><li class="l2"><a href="#%D1%84%D0%B0%D0%B9%D0%BB%D1%8B-%D0%B8-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B8">Файлы и каталоги</a></li><li class="l2"><a href="#%D0%BE%D0%B1%D1%81%D0%BB%D1%83%D0%B6%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2-%D0%B8-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2">Обслуживание дисков и устройств</a></li><li class="l2"><a href="#%D0%BE%D0%B1%D0%BC%D0%B5%D0%BD-%D1%81-tr-dos-%D0%B8-ms-dos">Обмен с TR-DOS и MS-DOS</a></li><li class="l2"><a href="#%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%BE%D0%B2%D1%8B%D0%B9-%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%82%D0%BE%D1%80-is-edit-%D0%B8-%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0-%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%BE%D0%B2">Текстовый редактор iS-EDIT и обработка текстов</a></li><li class="l2"><a href="#%D0%BF%D0%B5%D1%80%D0%B5%D0%BA%D0%BE%D0%B4%D0%B8%D1%80%D0%BE%D0%B2%D1%89%D0%B8%D0%BA%D0%B8-%D0%B8-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D1%8B-restrans">Перекодировщики и таблицы (RES/TRANS)</a></li><li class="l2"><a href="#%D1%83%D0%BF%D0%B0%D0%BA%D0%BE%D0%B2%D1%89%D0%B8%D0%BA%D0%B8-%D0%B0%D1%80%D1%85%D0%B8%D0%B2%D0%B0%D1%82%D0%BE%D1%80%D1%8B-uue">Упаковщики, архиваторы, UUE</a></li><li class="l2"><a href="#%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B">Резидентные программы</a></li><li class="l2"><a href="#%D0%BC%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80%D1%8B-%D0%BE%D1%82%D0%BB%D0%B0%D0%B4%D1%87%D0%B8%D0%BA%D0%B8-%D0%BA%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%D1%8B">Мониторы, отладчики, калькуляторы</a></li><li class="l2"><a href="#%D1%81%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F-%D0%BE-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B5-%D0%B8-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0">Сведения о системе и настройка</a></li><li class="l2"><a href="#%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%D1%8B-%D0%B1%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D1%85-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2-blk">Драйверы блочных устройств (.blk)</a></li><li class="l2"><a href="#%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%D1%8B-%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D1%8B-key">Драйверы клавиатуры (.key)</a></li><li class="l2"><a href="#%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%D1%8B-%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0-typ">Драйверы экрана (.typ)</a></li><li class="l2"><a href="#%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D1%8C-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B">Печать (программы)</a></li><li class="l2"><a href="#%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0-%D0%B8-%D0%B7%D0%B2%D1%83%D0%BA">Графика и звук</a></li><li class="l2"><a href="#%D1%81%D0%B2%D1%8F%D0%B7%D1%8C">Связь</a></li><li class="l2"><a href="#%D0%B8%D0%B3%D1%80%D1%8B-%D0%B8-%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5">Игры и обучение</a></li><li class="l2"><a href="#%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%D1%8B-%D0%BF%D1%80%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%BE%D0%B2-lpr">Драйверы принтеров (.lpr)</a></li></ul><h2>Общие справочники</h2><ul><li><a href="IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a class="cur" href="IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="утилиты-и-инструменты-is-dos-по-дистрибутивам">Утилиты и инструменты iS-DOS по дистрибутивам</h1>
+<p>Сводная таблица всех программ, драйверов и резидентов пяти исследованных дисков iS-DOS. Источники: каталоги извлечённых файлов (<code>*/manifest.json</code>), описания из <code>*/docs/08-katalog-diska.md</code>, строки программ (<code>*/strings.txt</code>) и справочные файлы дисков. Тексты, меню (<code>.mnu</code>), справки (<code>.hlp</code>) и командные файлы (<code>.bat</code>) в таблицу не входят. Как пользоваться программами — в <a href="IS-DOS-USER-GUIDE.html">IS-DOS-USER-GUIDE.md</a>.</p>
+<h2 id="дистрибутивы-столбцы">Дистрибутивы (столбцы)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Столбец</th>
+<th>Диск</th>
+<th>Поставка</th>
+<th>Дата версии ядра</th>
+<th>Ядро</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>3.2</strong></td>
+<td><a href="Classic_3.2_1993/index.html">ISDOS.TD0</a></td>
+<td>«iS-Dos V.3.2 от 7.10.93», метка <code>isDos3.2</code></td>
+<td>07.10.1993</td>
+<td>Classic, #A500</td>
+</tr>
+<tr>
+<td><strong>B1</strong></td>
+<td><a href="Classic_4.0_1995/index.html">ISDBASE1.FDI</a></td>
+<td>базовый диск Слот + каталог <code>UPGRADE</code> (1994–1995)</td>
+<td>24.04.1994</td>
+<td>Classic, #A200</td>
+</tr>
+<tr>
+<td><strong>4.5</strong></td>
+<td><a href="Classic_4.5_Base_1996/index.html">IS-DOS v4_5 Base.fdi</a></td>
+<td>«Is-Dos CLASSIC 4.5» (Искра Софт), метка <code>CLASS_45</code></td>
+<td>16.07.1996</td>
+<td>Classic, #A500</td>
+</tr>
+<tr>
+<td><strong>CL</strong></td>
+<td><a href="Classic_2000_2000/index.html">isdos-classic.fdi</a></td>
+<td>рабочий диск Classic, снимок 24.06.2000, дополнения до 2012</td>
+<td>21.09.1999</td>
+<td>Classic, #9D00</td>
+</tr>
+<tr>
+<td><strong>CH</strong></td>
+<td><a href="Chic_5.01_ATM_1999/index.html">chic_501.fdi</a></td>
+<td>«OS iS-DOS Chic v5.01, Distributive v1.00» для ATM Turbo 2+ (2006)</td>
+<td>30.04.1998</td>
+<td>Chic, #D700 + <code>is_dos.rom</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Дата версии ядра — постоянное слово «вектор оболочки − 9» (<code>make version</code> в каждом проекте). Столбцы идут по линии Classic, Chic — последним.</p>
+<h2 id="как-читать-ячейки">Как читать ячейки</h2>
+<ul>
+<li>В ячейке — <strong>дата файла</strong> из каталога диска (у программ без номера версии это единственный признак редакции).</li>
+<li><code>≡4.5</code> — файл побайтно совпадает с файлом того же столбца слева (здесь — с диском 4.5).</li>
+<li><code>`имя`</code> перед датой — на этом диске файл называется иначе (например, <code>calc+.com</code>, <code>date+3.res</code>). Варианты с суффиксом <code>+</code>/<code>+N</code> сведены в одну строку с базовым именем.</li>
+<li>Несколько файлов на одном диске (разные каталоги) — через перенос строки.</li>
+<li><strong>Жирным</strong> — номер версии: <strong>[п]</strong> — строка в самой программе, <strong>[с]</strong> — справка или меню; у <code>check</code>, <code>atomiz</code>, <code>rezimo</code>, <code>new_cats</code> — какую дату версии ядра программа требует.</li>
+<li>Пустая ячейка — программы на диске нет.</li>
+</ul>
+<h2 id="версии-основных-пакетов">Версии основных пакетов</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Пакет</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+<th>Источник</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ядро (дата версии)</td>
+<td>07.10.1993</td>
+<td>24.04.1994</td>
+<td>16.07.1996</td>
+<td>21.09.1999</td>
+<td>30.04.1998</td>
+<td>слово ядра, <code>make version</code></td>
+</tr>
+<tr>
+<td>Оболочка (справка)</td>
+<td>Shell for iSDOS-1.03</td>
+<td>—</td>
+<td>1.01 (старая справка)</td>
+<td>1.01 (старая справка)</td>
+<td>Shell for iS-DOS Chic v5.01</td>
+<td><code>HELP/shelhelp.hlp</code></td>
+</tr>
+<tr>
+<td>Menu Commander</td>
+<td>—</td>
+<td>—</td>
+<td>1.02 от 09.06.96 (IskraSoft Edition 12.09.96)</td>
+<td>—</td>
+<td>1.03 от 09.06.96</td>
+<td><code>SHELL/MNU/version.mnu</code></td>
+</tr>
+<tr>
+<td>Редактор iS-EDIT</td>
+<td>1.1 (1992)</td>
+<td>4.2</td>
+<td>4.2</td>
+<td>4.2</td>
+<td>4.2</td>
+<td><code>EDIT/HELP/edit.hlp</code></td>
+</tr>
+<tr>
+<td>Просмотрщик iS-DOS VIEWER (<code>tv</code>)</td>
+<td>1.0 (1992)</td>
+<td>?</td>
+<td>5.3 (1995)</td>
+<td>5.3</td>
+<td>5.3</td>
+<td><code>SHELL/HELP/tv.hlp</code></td>
+</tr>
+<tr>
+<td>iS-DOS PRINTER (<code>print</code>)</td>
+<td>1.0 (1992)</td>
+<td>1.0</td>
+<td>6.2 (1996, для iS-DOS 5.1+)</td>
+<td>—</td>
+<td>—</td>
+<td><code>PRINT/HELP/print.hlp</code></td>
+</tr>
+<tr>
+<td>MSDOS (<code>msdos</code>)</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>2.2</td>
+<td>2.2</td>
+<td>3.2 (<code>msdos_cl</code>)</td>
+<td>строки программ</td>
+</tr>
+<tr>
+<td>Форматтер (<code>format</code>)</td>
+<td>—</td>
+<td>без строки версии</td>
+<td>Disk Formatter 1996</td>
+<td>Disk Formatter 2000</td>
+<td>—</td>
+<td>строки программ</td>
+</tr>
+<tr>
+<td>Архиваторы</td>
+<td>cdpacker, nmipack, spacker</td>
+<td>то же + isunzjr 1.2</td>
+<td>—</td>
+<td>ispack 1.13, unispack 1.27, isunzjr 1.2</td>
+<td>isunzjr 1.2</td>
+<td>строки программ</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="сколько-программ-каждого-типа">Сколько программ каждого типа</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Тип</th>
+<th style="text-align:right">3.2</th>
+<th style="text-align:right">B1</th>
+<th style="text-align:right">4.5</th>
+<th style="text-align:right">CL</th>
+<th style="text-align:right">CH</th>
+<th style="text-align:right">Всего различных</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#kern">Ядро, загрузка и сохранение системы</a></td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">17</td>
+</tr>
+<tr>
+<td><a href="#hdd">Винчестер: загрузка и обслуживание</a></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">17</td>
+</tr>
+<tr>
+<td><a href="#shell">Оболочка, меню и командные файлы</a></td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">29</td>
+</tr>
+<tr>
+<td><a href="#file">Файлы и каталоги</a></td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">22</td>
+</tr>
+<tr>
+<td><a href="#disk">Обслуживание дисков и устройств</a></td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">41</td>
+</tr>
+<tr>
+<td><a href="#xchg">Обмен с TR-DOS и MS-DOS</a></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td><a href="#edit">Текстовый редактор iS-EDIT и обработка текстов</a></td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">23</td>
+</tr>
+<tr>
+<td><a href="#trans">Перекодировщики и таблицы (RES/TRANS)</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">31</td>
+</tr>
+<tr>
+<td><a href="#pack">Упаковщики, архиваторы, UUE</a></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">11</td>
+</tr>
+<tr>
+<td><a href="#res">Резидентные программы</a></td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">27</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">34</td>
+</tr>
+<tr>
+<td><a href="#prog">Мониторы, отладчики, калькуляторы</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td><a href="#sys">Сведения о системе и настройка</a></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">13</td>
+</tr>
+<tr>
+<td><a href="#blk">Драйверы блочных устройств (.blk)</a></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">37</td>
+</tr>
+<tr>
+<td><a href="#key">Драйверы клавиатуры (.key)</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">11</td>
+</tr>
+<tr>
+<td><a href="#typ">Драйверы экрана (.typ)</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td><a href="#print">Печать (программы)</a></td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td><a href="#media">Графика и звук</a></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">21</td>
+</tr>
+<tr>
+<td><a href="#comm">Связь</a></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td><a href="#game">Игры и обучение</a></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td><a href="#lpr">Драйверы принтеров (.lpr)</a></td>
+<td style="text-align:right">168</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">222 файлов</td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="kern"></a></p>
+<h2 id="ядро-загрузка-и-сохранение-системы">Ядро, загрузка и сохранение системы</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>boot.com</code></td>
+<td>запись загрузчика boot.sys на диск</td>
+<td>BOOT, SERVICE</td>
+<td>1993-10-11</td>
+<td>1994-10-08</td>
+<td>1995-03-01</td>
+<td>1998-10-28</td>
+<td></td>
+</tr>
+<tr>
+<td><code>boot.sys</code></td>
+<td>загрузчик системы (дорожка 0 / винчестер)</td>
+<td>/, BOOT/HDD, BOOT/LBA/ATM</td>
+<td>1993-06-04</td>
+<td>1993-06-04 ≡3.2</td>
+<td>1996-07-16</td>
+<td>/: 2000-06-24<br>BOOT/LBA/ATM: 2010-11-05</td>
+<td>/: 2006-02-22<br>BOOT/HDD: 2005-07-02</td>
+</tr>
+<tr>
+<td><code>boot_t.sys</code></td>
+<td>шаблон загрузчика Chic для дискеты</td>
+<td>BOOT/FLOPPY</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-06-30</td>
+</tr>
+<tr>
+<td><code>con.com</code></td>
+<td>присоединение is_dos.sys к устройству (дескриптор ядра в блок 0)</td>
+<td>BOOT, BOOT/FLOPPY, SERVICE</td>
+<td>1993-07-22</td>
+<td>1993-07-22 ≡3.2</td>
+<td>1995-12-22</td>
+<td>1995-12-22 ≡4.5</td>
+<td>1995-12-22 ≡4.5</td>
+</tr>
+<tr>
+<td><code>cr_boot.com</code></td>
+<td>создание пользовательского загрузчика с текущими настройками</td>
+<td>BOOT</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-04-07</td>
+</tr>
+<tr>
+<td><code>device.sys</code></td>
+<td>системная область: блок 0 (загрузочный сектор) и битовая карта</td>
+<td>/</td>
+<td>1993-06-04</td>
+<td>1993-06-04</td>
+<td>1996-07-16</td>
+<td>2000-06-24</td>
+<td>2006-02-22</td>
+</tr>
+<tr>
+<td><code>exit.com</code></td>
+<td>выход из системы (запрос EXIT ?)</td>
+<td>SHELL</td>
+<td></td>
+<td>1993-08-18</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_dos.rom</code></td>
+<td>ПЗУ-часть ядра Chic (16 Кб); в Classic — 2-байтовая заглушка для LBA-загрузчика</td>
+<td>BOOT, BOOT/FLOPPY, BOOT/HDD, HDD_DRV/KAY</td>
+<td></td>
+<td></td>
+<td>1998-04-30</td>
+<td>2000-06-24</td>
+<td>BOOT/FLOPPY: 1998-04-30<br>BOOT/HDD: 1998-04-30</td>
+</tr>
+<tr>
+<td><code>is_dos.sys</code></td>
+<td>ядро системы: снимок памяти с драйверами и резидентами</td>
+<td>BOOT, BOOT/FLOPPY, SERVICE</td>
+<td>1993-10-08; <strong>ядро 07.10.1993</strong></td>
+<td>1993-10-11; <strong>ядро 24.04.1994</strong></td>
+<td>1996-07-16; <strong>ядро 16.07.1996</strong></td>
+<td>2000-06-24; <strong>ядро 21.09.1999</strong></td>
+<td>2006-02-22; <strong>ядро 30.04.1998</strong></td>
+</tr>
+<tr>
+<td><code>isrld.com</code></td>
+<td>быстрая перезагрузка системы из файла ядра</td>
+<td>SERVICE</td>
+<td>1993-01-17</td>
+<td>1993-01-17 ≡3.2</td>
+<td>1993-01-17 ≡3.2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>quit.com</code></td>
+<td>выход в Бейсик-48/128 с возвратом по сбросу</td>
+<td>SHELL</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-07-26</td>
+</tr>
+<tr>
+<td><code>resident.com</code></td>
+<td>сохранение системы в страницах верхней памяти (ATM Turbo 2+)</td>
+<td>SHELL</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-08-06</td>
+</tr>
+<tr>
+<td><code>shell.com</code></td>
+<td>переинициализация уровня SHELL.SYS, сброс цепочки EXEBAT</td>
+<td>SERVICE</td>
+<td></td>
+<td></td>
+<td>1993-10-22</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>shell1.com</code></td>
+<td>вариант shell.com</td>
+<td>SERVICE</td>
+<td></td>
+<td>1993-10-22</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>standby.com</code></td>
+<td>режим ожидания (17 байт)</td>
+<td>SERVICE/ANALECTA</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1998-05-08</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sv.com</code></td>
+<td>сохранение ядра со всеми драйверами и резидентами в файл</td>
+<td>BOOT, BOOT/FLOPPY, BOOT/HDD, SERVICE, UTIL</td>
+<td>1993-03-21</td>
+<td>1993-03-21 ≡3.2</td>
+<td>1995-01-19</td>
+<td>1997-02-17</td>
+<td>BOOT/FLOPPY: 1997-02-17 ≡CL<br>BOOT/HDD: 1997-02-17 ≡CL<br>UTIL: 1997-02-17 ≡CL</td>
+</tr>
+<tr>
+<td><code>t_boot.com</code></td>
+<td>запись загрузчика Chic с номером блока is_dos.rom</td>
+<td>BOOT/FLOPPY</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2004-07-21</td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="hdd"></a></p>
+<h2 id="винчестер-загрузка-и-обслуживание">Винчестер: загрузка и обслуживание</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bootuni.sys</code></td>
+<td>универсальный загрузчик с винчестера</td>
+<td>BOOT/HDD, BOOT/LBA/NEMO, HDD_DRV/KAY</td>
+<td></td>
+<td></td>
+<td>2011-04-02</td>
+<td>2011-04-02 ≡4.5</td>
+<td>2005-07-02</td>
+</tr>
+<tr>
+<td><code>ch_tune.com</code></td>
+<td>правка таблицы треков устройств винчестера</td>
+<td>HDD_DRV/KAY</td>
+<td></td>
+<td></td>
+<td>2011-03-20</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>change.com</code></td>
+<td>выбор устройств винчестера сверх стандартного набора</td>
+<td>HDD_DRV/KAY</td>
+<td></td>
+<td></td>
+<td>2011-03-20</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>hdd_tune.com</code></td>
+<td>настройка драйвера винчестера ATM Turbo 2+ (геометрия)</td>
+<td>RES/BLK</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>1998-05-04</td>
+</tr>
+<tr>
+<td><code>hdh_tune.com</code></td>
+<td>то же для драйвера chic_HDD.blk</td>
+<td>RES/BLK</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>1998-05-04</td>
+</tr>
+<tr>
+<td><code>lba_scan.com</code></td>
+<td>поиск устройств iS-DOS на винчестере, таблица треков</td>
+<td>BOOT/LBA, HDD_DRV/KAY</td>
+<td></td>
+<td></td>
+<td>2011-04-02</td>
+<td>2011-04-02 ≡4.5</td>
+<td></td>
+</tr>
+<tr>
+<td><code>lba_tune.com</code></td>
+<td>настройка параметров драйверов LBA-винчестера</td>
+<td>BOOT/LBA, HDD_DRV/KAY</td>
+<td></td>
+<td></td>
+<td>2011-04-04</td>
+<td>2011-04-04 ≡4.5</td>
+<td></td>
+</tr>
+<tr>
+<td><code>loader.com</code></td>
+<td>загрузчик системы с LBA-винчестера (программа)</td>
+<td>BOOT/LBA</td>
+<td></td>
+<td></td>
+<td></td>
+<td>2011-04-21</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rhddconn.com</code></td>
+<td>SMUC/Scorpion HDD (драйвер Rhdd): присоединение системы к разделу</td>
+<td>HDD_DRV/SCORPION/RHDD</td>
+<td></td>
+<td></td>
+<td>1998-11-15</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rhddsave.com</code></td>
+<td>SMUC/Scorpion HDD (Rhdd): сохранение системы на винчестер</td>
+<td>HDD_DRV/SCORPION/RHDD</td>
+<td></td>
+<td></td>
+<td>1998-11-15</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rhddserv.com</code></td>
+<td>SMUC/Scorpion HDD (Rhdd): обслуживание разделов</td>
+<td>HDD_DRV/SCORPION/RHDD</td>
+<td></td>
+<td></td>
+<td>1998-11-15</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>set_boot.com</code></td>
+<td>пакет автозагрузки с LBA-винчестера: запись загрузчика</td>
+<td>BOOT/HDD, BOOT/LBA/ATM, BOOT/LBA/NEMO, HDD_DRV/KAY</td>
+<td></td>
+<td></td>
+<td>2011-04-02</td>
+<td>BOOT/LBA/ATM: 2011-03-10<br>BOOT/LBA/NEMO: 2011-04-02 ≡4.5</td>
+<td>2004-10-20</td>
+</tr>
+<tr>
+<td><code>testuniv.com</code></td>
+<td>проверка загрузки системы с винчестера</td>
+<td>BOOT</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-08-15</td>
+</tr>
+<tr>
+<td><code>turbocon.com</code></td>
+<td>запись в блок 0 IDE-устройства сведений о файлах ядра для загрузки</td>
+<td>BOOT/HDD, BOOT/LBA/ATM, BOOT/LBA/NEMO, HDD_DRV/KAY</td>
+<td></td>
+<td></td>
+<td>2004-02-10</td>
+<td>BOOT/LBA/ATM: 2004-02-10 ≡4.5<br>BOOT/LBA/NEMO: 2004-02-10 ≡4.5</td>
+<td>2004-02-10 ≡4.5</td>
+</tr>
+<tr>
+<td><code>zhddconn.com</code></td>
+<td>SMUC/Scorpion HDD (драйвер Zhdd): присоединение системы к разделу</td>
+<td>HDD_DRV/SCORPION/ZHDD</td>
+<td></td>
+<td></td>
+<td>1998-03-26</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>zhddsave.com</code></td>
+<td>SMUC/Scorpion HDD (Zhdd): сохранение системы на винчестер</td>
+<td>HDD_DRV/SCORPION/ZHDD</td>
+<td></td>
+<td></td>
+<td>1998-03-26</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>zhddserv.com</code></td>
+<td>SMUC/Scorpion HDD (Zhdd): обслуживание разделов</td>
+<td>HDD_DRV/SCORPION/ZHDD</td>
+<td></td>
+<td></td>
+<td>1998-03-26</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="shell"></a></p>
+<h2 id="оболочка-меню-и-командные-файлы">Оболочка, меню и командные файлы</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ask.com</code></td>
+<td>ветвление в .bat по ответу пользователя</td>
+<td>SHELL, UTIL</td>
+<td></td>
+<td>1993-08-21</td>
+<td></td>
+<td></td>
+<td>1993-08-21 ≡B1</td>
+</tr>
+<tr>
+<td><code>cd.com</code></td>
+<td>сравнение каталогов левой и правой панели</td>
+<td>UTIL</td>
+<td>1993-04-17</td>
+<td><code>cd+.com</code> 1994-09-05</td>
+<td><code>cd+.com</code> 1995-04-14</td>
+<td><code>cd+.com</code> 1998-05-09</td>
+<td><code>cd+.com</code> 1998-05-09 ≡CL</td>
+</tr>
+<tr>
+<td><code>cls.com</code></td>
+<td>очистка экрана текущими атрибутами</td>
+<td>SHELL, UTIL</td>
+<td></td>
+<td>SHELL: 1993-08-20<br>UTIL: 1994-05-21</td>
+<td>1994-05-21 ≡B1</td>
+<td>1993-08-20 ≡B1</td>
+<td>1993-08-20 ≡B1</td>
+</tr>
+<tr>
+<td><code>echo.com</code></td>
+<td>вывод строки на экран (для .bat)</td>
+<td>SHELL</td>
+<td></td>
+<td>1993-10-11</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>eliminat.com</code></td>
+<td>выгрузка лишних резидентов из памяти</td>
+<td>UTIL</td>
+<td>1993-05-23</td>
+<td>1993-05-23 ≡3.2</td>
+<td>1995-01-19</td>
+<td>1995-01-19 ≡4.5</td>
+<td>1995-01-19 ≡4.5</td>
+</tr>
+<tr>
+<td><code>exebat.com</code></td>
+<td>интерпретатор командных (.bat) файлов</td>
+<td>SHELL, SHELL/MNU</td>
+<td>1992-10-17</td>
+<td>1994-01-18</td>
+<td>SHELL: 1995-01-08<br>SHELL/MNU: <code>exebat+.com</code> 1995-01-08</td>
+<td>1995-01-08 ≡4.5</td>
+<td>SHELL: 1995-01-08 ≡4.5<br>SHELL/MNU: <code>exebat+.com</code> 1995-01-08 ≡4.5</td>
+</tr>
+<tr>
+<td><code>exenew.com</code></td>
+<td>запуск кодовых блоков с RAM-диска или винчестера (старая)</td>
+<td>SHELL</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-08-01</td>
+</tr>
+<tr>
+<td><code>free.com</code></td>
+<td>размер и свободное место устройства в верхней строке</td>
+<td>SHELL/MNU, UTIL</td>
+<td>1992-11-26</td>
+<td>1992-11-26 ≡3.2</td>
+<td>SHELL/MNU: <code>free+.com</code> 1996-05-16<br>UTIL: 1992-11-26 ≡3.2</td>
+<td></td>
+<td><code>free+.com</code> 1996-05-16 ≡4.5</td>
+</tr>
+<tr>
+<td><code>gmen.com</code></td>
+<td>меню выбора устройств S:, Q:, T:</td>
+<td>SHELL</td>
+<td>1993-09-24</td>
+<td>1994-05-30</td>
+<td>1996-04-03</td>
+<td>1997-11-24</td>
+<td></td>
+</tr>
+<tr>
+<td><code>help.com</code></td>
+<td>вызов справки (.hlp)</td>
+<td>SHELL, SHELL/GARBAGE, UTIL</td>
+<td>1992-05-24</td>
+<td></td>
+<td>1992-05-24 ≡3.2</td>
+<td>1992-05-24 ≡3.2</td>
+<td>1992-05-24 ≡3.2</td>
+</tr>
+<tr>
+<td><code>ltdev.com</code></td>
+<td>Menu Commander: устройство левой панели</td>
+<td>SHELL/MNU</td>
+<td></td>
+<td></td>
+<td>1996-06-27</td>
+<td></td>
+<td>1996-06-27 ≡4.5</td>
+</tr>
+<tr>
+<td><code>mark.com</code></td>
+<td>отметка файлов по маске</td>
+<td>UTIL</td>
+<td>1993-04-19</td>
+<td>1993-04-19 ≡3.2</td>
+<td>1995-02-06</td>
+<td>1995-02-06 ≡4.5</td>
+<td>1995-02-06 ≡4.5</td>
+</tr>
+<tr>
+<td><code>mask.com</code></td>
+<td>маска файлов в панели, режимы печати каталога</td>
+<td>SHELL, UTIL, UTIL/УТИЛЬ</td>
+<td>1992-05-27</td>
+<td>1992-05-27 ≡3.2</td>
+<td>1996-04-08</td>
+<td>1996-04-08 ≡4.5</td>
+<td>1996-04-08 ≡4.5</td>
+</tr>
+<tr>
+<td><code>menu.com</code></td>
+<td>вертикальное меню пользователя (.mnu)</td>
+<td>SHELL, UTIL</td>
+<td>1992-12-30</td>
+<td>SHELL: 1992-12-30 ≡3.2<br>UTIL: 1992-12-30 ≡3.2</td>
+<td>1995-06-20</td>
+<td>1992-12-30 ≡3.2</td>
+<td>1992-12-30 ≡3.2</td>
+</tr>
+<tr>
+<td><code>nmi.com</code></td>
+<td>загрузка NMI-файлов (снимков памяти TR-DOS)</td>
+<td>SHELL</td>
+<td></td>
+<td></td>
+<td></td>
+<td>2000-03-07</td>
+<td>1998-08-18</td>
+</tr>
+<tr>
+<td><code>pan.com</code></td>
+<td>операции с панелями оболочки</td>
+<td>SHELL</td>
+<td></td>
+<td></td>
+<td>1994-12-23</td>
+<td>1994-12-23 ≡4.5</td>
+<td>1994-12-23 ≡4.5</td>
+</tr>
+<tr>
+<td><code>path.com</code></td>
+<td>пути поиска запускаемых файлов</td>
+<td>UTIL, UTIL/УТИЛЬ</td>
+<td>1992-05-04</td>
+<td>1993-11-08</td>
+<td>1993-11-08 ≡B1</td>
+<td>1993-11-08 ≡B1</td>
+<td></td>
+</tr>
+<tr>
+<td><code>pause.com</code></td>
+<td>пауза в .bat</td>
+<td>SHELL/GARBAGE</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1995-08-15</td>
+<td></td>
+</tr>
+<tr>
+<td><code>renam.com</code></td>
+<td>Menu Commander: переименование</td>
+<td>SHELL/MNU, UTIL</td>
+<td></td>
+<td>1994-07-29</td>
+<td>1994-10-01</td>
+<td></td>
+<td>1994-10-01</td>
+</tr>
+<tr>
+<td><code>rtdev.com</code></td>
+<td>Menu Commander: устройство правой панели</td>
+<td>SHELL/MNU</td>
+<td></td>
+<td></td>
+<td>1996-06-27</td>
+<td></td>
+<td>1996-06-27 ≡4.5</td>
+</tr>
+<tr>
+<td><code>run.com</code></td>
+<td>простейшая логика в .bat</td>
+<td>UTIL</td>
+<td></td>
+<td></td>
+<td>1994-10-01</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sort.com</code></td>
+<td>сортировка каталога</td>
+<td>UTIL</td>
+<td>1993-09-06</td>
+<td>1994-04-07</td>
+<td>1996-03-03</td>
+<td>1996-03-03 ≡4.5</td>
+<td>1996-03-03 ≡4.5</td>
+</tr>
+<tr>
+<td><code>subst.com</code></td>
+<td>подстановка (SUBSTITUTE) — назначение не выяснено</td>
+<td>SHELL</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1998-05-29</td>
+<td></td>
+</tr>
+<tr>
+<td><code>tree.com</code></td>
+<td>быстрый переход по дереву каталогов</td>
+<td>UTIL</td>
+<td>1993-05-02</td>
+<td>1993-05-02 ≡3.2</td>
+<td>1996-02-14</td>
+<td>1997-01-25</td>
+<td>1997-01-25 ≡CL</td>
+</tr>
+<tr>
+<td><code>treecat.com</code></td>
+<td>дерево каталогов диска</td>
+<td>UTIL, UTIL/УТИЛЬ</td>
+<td>1992-12-16</td>
+<td>1994-03-23</td>
+<td>1996-02-28</td>
+<td>1996-02-28 ≡4.5</td>
+<td>1996-02-28</td>
+</tr>
+<tr>
+<td><code>treefile.com</code></td>
+<td>дерево файлов диска</td>
+<td>UTIL, UTIL/УТИЛЬ</td>
+<td>1992-12-16</td>
+<td>1992-12-16 ≡3.2</td>
+<td>1992-12-16 ≡3.2</td>
+<td>1992-12-16 ≡3.2</td>
+<td>1992-12-16 ≡3.2</td>
+</tr>
+<tr>
+<td><code>tv.com</code></td>
+<td>просмотр текстовых файлов (iS-DOS VIEWER)</td>
+<td>SHELL</td>
+<td>1993-06-10; <strong>VIEWER 1.0 [с]</strong></td>
+<td>1994-03-23</td>
+<td>1996-02-11; <strong>VIEWER 5.3 [с]</strong></td>
+<td>1999-09-21; <strong>VIEWER 5.3 [с]</strong></td>
+<td>1999-06-11; <strong>VIEWER 5.3 [с]</strong></td>
+</tr>
+<tr>
+<td><code>viewtune.com</code></td>
+<td>настройка программы просмотра tv</td>
+<td>SHELL</td>
+<td>1993-06-07</td>
+<td>1993-06-07 ≡3.2</td>
+<td>1996-01-05</td>
+<td>1996-01-05 ≡4.5</td>
+<td>1996-01-05 ≡4.5</td>
+</tr>
+<tr>
+<td><code>wait_ent.com</code></td>
+<td>пауза в .bat до нажатия ENTER</td>
+<td>UTIL</td>
+<td></td>
+<td></td>
+<td>1992-07-14</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="file"></a></p>
+<h2 id="файлы-и-каталоги">Файлы и каталоги</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cmp.com</code></td>
+<td>сравнение двух файлов</td>
+<td>UTIL</td>
+<td></td>
+<td></td>
+<td>1995-10-28</td>
+<td>1998-03-22</td>
+<td></td>
+</tr>
+<tr>
+<td><code>coca.com</code></td>
+<td>копирование каталога с подкаталогами</td>
+<td>SHELL, UTIL</td>
+<td>1993-04-23</td>
+<td>1993-12-20</td>
+<td>1996-06-19</td>
+<td>2000-05-02</td>
+<td>SHELL: 2005-12-22<br>UTIL: 2005-12-22</td>
+</tr>
+<tr>
+<td><code>coca_seg.com</code></td>
+<td>вариант coca для сегментированных каталогов</td>
+<td>SHELL</td>
+<td></td>
+<td></td>
+<td></td>
+<td>2000-12-08</td>
+<td></td>
+</tr>
+<tr>
+<td><code>copy.com</code></td>
+<td>копирование и пересылка файлов (транзитная)</td>
+<td>SHELL, UTIL</td>
+<td>1993-09-27</td>
+<td>1993-09-27</td>
+<td>1995-12-12</td>
+<td>1999-07-24</td>
+<td>SHELL: 1995-12-12<br>UTIL: 1995-12-12</td>
+</tr>
+<tr>
+<td><code>copy25.com</code></td>
+<td>copy.com с адресом загрузки 25000</td>
+<td>SHELL, UTIL</td>
+<td>1993-09-27</td>
+<td>1993-09-27</td>
+<td>1995-12-12</td>
+<td>1999-07-24</td>
+<td>SHELL: 1995-12-12<br>UTIL: 1995-12-12</td>
+</tr>
+<tr>
+<td><code>copytune.com</code></td>
+<td>настройка копировщиков (copy, filecopy, from_trd…)</td>
+<td>SHELL, UTIL</td>
+<td>1993-05-19</td>
+<td>1993-05-19 ≡3.2</td>
+<td>1995-12-27</td>
+<td>SHELL: 1995-12-27 ≡4.5<br>UTIL: 1995-12-27 ≡4.5</td>
+<td>SHELL: 1995-12-27 ≡4.5<br>UTIL: 1995-12-27 ≡4.5</td>
+</tr>
+<tr>
+<td><code>delete.com</code></td>
+<td>удаление файлов и каталогов</td>
+<td>SHELL, UTIL</td>
+<td>1993-09-24</td>
+<td>1993-12-23</td>
+<td>1996-02-26</td>
+<td>1998-10-29</td>
+<td>1998-10-29 ≡CL</td>
+</tr>
+<tr>
+<td><code>dump.com</code></td>
+<td>шестнадцатеричный дамп файла в текст</td>
+<td>RES, RES/RARE, UPGRADE/SERVICE</td>
+<td></td>
+<td>1994-09-04</td>
+<td>1994-10-19</td>
+<td>1994-10-19 ≡4.5</td>
+<td>1994-10-19 ≡4.5</td>
+</tr>
+<tr>
+<td><code>eradicat.com</code></td>
+<td>быстрое удаление каталогов</td>
+<td>UTIL</td>
+<td></td>
+<td></td>
+<td>1996-04-07</td>
+<td>1997-01-10</td>
+<td></td>
+</tr>
+<tr>
+<td><code>filecopy.com</code></td>
+<td>копирование отмеченных файлов из оболочки</td>
+<td>SHELL, UTIL</td>
+<td>1993-08-26</td>
+<td>1993-08-26 ≡3.2</td>
+<td>1995-12-28</td>
+<td>1999-10-15</td>
+<td>1999-05-21</td>
+</tr>
+<tr>
+<td><code>find.com</code></td>
+<td>поиск файлов на диске</td>
+<td>UPGRADE/UTIL, UTIL, UTIL/УТИЛЬ</td>
+<td>1993-07-17</td>
+<td>UPGRADE/UTIL: 1995-05-14<br>UTIL: 1993-07-17 ≡3.2</td>
+<td>1995-11-10</td>
+<td>2000-05-04</td>
+<td>1999-08-15</td>
+</tr>
+<tr>
+<td><code>findtext.com</code></td>
+<td>поиск текста в файлах</td>
+<td>SERVICE, UPGRADE/UTIL</td>
+<td></td>
+<td>1994-06-05</td>
+<td></td>
+<td></td>
+<td>1994-06-05</td>
+</tr>
+<tr>
+<td><code>get.com</code></td>
+<td>вырезка куска из файла в новый файл</td>
+<td>SHELL</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1994-11-02</td>
+<td></td>
+</tr>
+<tr>
+<td><code>kit-kat.com</code></td>
+<td>минимизация (уплотнение) каталогов</td>
+<td>UTIL</td>
+<td></td>
+<td></td>
+<td>1996-07-02</td>
+<td>1996-07-02 ≡4.5</td>
+<td>1996-07-02 ≡4.5</td>
+</tr>
+<tr>
+<td><code>mkdir.com</code></td>
+<td>создание подкаталога (транзитная)</td>
+<td>SHELL, UPGRADE/MKDIR</td>
+<td>1993-09-28</td>
+<td>SHELL: 1993-09-28 ≡3.2<br>UPGRADE/MKDIR: 1995-04-06</td>
+<td>1996-04-03</td>
+<td>2000-03-06</td>
+<td>1996-12-31</td>
+</tr>
+<tr>
+<td><code>move.com</code></td>
+<td>перемещение файлов между каталогами</td>
+<td>SHELL</td>
+<td>1993-09-27</td>
+<td>1994-05-03</td>
+<td>1995-10-18</td>
+<td>1998-04-27</td>
+<td>1998-04-27 ≡CL</td>
+</tr>
+<tr>
+<td><code>netto.com</code></td>
+<td>объём содержимого каталога</td>
+<td>UTIL</td>
+<td></td>
+<td></td>
+<td>1996-03-27</td>
+<td>2000-04-30</td>
+<td></td>
+</tr>
+<tr>
+<td><code>put.com</code></td>
+<td>запись одного файла в другой</td>
+<td>SHELL</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1994-10-27</td>
+<td></td>
+</tr>
+<tr>
+<td><code>qu.com</code></td>
+<td>восстановление стёртых файлов (Quick Unerase)</td>
+<td>SHELL, UTIL</td>
+<td>1993-06-17</td>
+<td>1994-04-26</td>
+<td>1996-03-31</td>
+<td>1996-03-31 ≡4.5</td>
+<td>1996-03-31 ≡4.5</td>
+</tr>
+<tr>
+<td><code>remote.com</code></td>
+<td>удаление каталогов с файлами</td>
+<td>SHELL</td>
+<td>1993-06-14</td>
+<td>1993-06-14 ≡3.2</td>
+<td>1993-06-14 ≡3.2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>remove.com</code></td>
+<td>удаление ломаного файла или каталога</td>
+<td>SHELL</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1993-06-14</td>
+<td>1993-06-14 ≡CL</td>
+</tr>
+<tr>
+<td><code>rename.com</code></td>
+<td>имя, расширение и атрибуты файла или каталога</td>
+<td>SHELL, UTIL</td>
+<td>1993-06-17</td>
+<td>1993-06-17 ≡3.2</td>
+<td>1996-03-06</td>
+<td>1999-10-11</td>
+<td>1998-10-28</td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="disk"></a></p>
+<h2 id="обслуживание-дисков-и-устройств">Обслуживание дисков и устройств</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>abc.com</code></td>
+<td>копирование диска в диск</td>
+<td>SHELL, UTIL</td>
+<td></td>
+<td></td>
+<td>1996-04-25</td>
+<td>1999-08-27</td>
+<td>1999-08-10</td>
+</tr>
+<tr>
+<td><code>arzt.com</code></td>
+<td>«Айболит» der Arzt: проверка и лечение файловой системы</td>
+<td>SERVICE, UTIL</td>
+<td>1993-10-07</td>
+<td>1994-04-25</td>
+<td><code>arzt+.com</code> 1996-01-03</td>
+<td><code>arzt+.com</code> 1999-10-14</td>
+<td><code>arzt+.com</code> 1999-05-29</td>
+</tr>
+<tr>
+<td><code>bad.com</code></td>
+<td>сбор плохих блоков устройства в файл</td>
+<td>SERVICE, SHELL</td>
+<td>1993-03-22</td>
+<td>1993-08-31</td>
+<td>1996-05-15</td>
+<td>2000-03-05</td>
+<td>1998-03-31</td>
+</tr>
+<tr>
+<td><code>blk_tune.com</code></td>
+<td>настройка параметров блочных устройств</td>
+<td>SERVICE, SERVICE/ANALECTA, UTIL</td>
+<td>1993-03-16</td>
+<td>1993-11-30</td>
+<td>1993-11-30 ≡B1</td>
+<td>1993-11-30 ≡B1</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cache.com</code></td>
+<td>размер кэш-памяти (электронного диска)</td>
+<td>SHELL</td>
+<td></td>
+<td></td>
+<td>1995-03-22</td>
+<td>1999-06-04</td>
+<td>1999-06-04 ≡CL</td>
+</tr>
+<tr>
+<td><code>channel.com</code></td>
+<td>размер области каналов</td>
+<td>RES, UTIL</td>
+<td></td>
+<td></td>
+<td>1995-11-01</td>
+<td>1995-11-01</td>
+<td>1995-11-01 ≡CL</td>
+</tr>
+<tr>
+<td><code>copy_all.com</code></td>
+<td>поблочное копирование диска на одном дисководе</td>
+<td>UTIL</td>
+<td></td>
+<td></td>
+<td>1993-11-30</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>create.com</code></td>
+<td>создание (разметка) устройства iS-DOS</td>
+<td>SERVICE</td>
+<td>1993-08-31</td>
+<td>1993-08-31</td>
+<td>1996-07-28</td>
+<td>2000-03-06</td>
+<td>1999-06-30</td>
+</tr>
+<tr>
+<td><code>demon.com</code></td>
+<td>просмотр, поиск и правка блоков устройства</td>
+<td>SERVICE</td>
+<td></td>
+<td></td>
+<td>1994-12-10; <strong>V 2.1 [п]</strong></td>
+<td>1994-12-10 ≡4.5; <strong>V 2.1 [п]</strong></td>
+<td>1994-12-10 ≡4.5; <strong>V 2.1 [п]</strong></td>
+</tr>
+<tr>
+<td><code>dev.com</code></td>
+<td>подключение устройств к блочному драйверу</td>
+<td>UPGRADE/UTIL, UTIL</td>
+<td>1993-05-22</td>
+<td>UPGRADE/UTIL: 1995-05-26<br>UTIL: 1993-05-22 ≡3.2</td>
+<td>1995-05-26 ≡B1</td>
+<td>1995-05-26 ≡B1</td>
+<td>1995-05-26 ≡B1</td>
+</tr>
+<tr>
+<td><code>diskname.com</code></td>
+<td>смена имени устройства</td>
+<td>UTIL</td>
+<td>1992-05-05</td>
+<td>1992-05-05 ≡3.2</td>
+<td>1994-11-18</td>
+<td>2004-01-01</td>
+<td>2005-10-18</td>
+</tr>
+<tr>
+<td><code>diskview.com</code></td>
+<td>просмотр блоков диска</td>
+<td>SERVICE</td>
+<td>1993-07-08</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>doctor.com</code></td>
+<td>iS-DOS Disk Doctor: проверка и восстановление диска (зашифрован)</td>
+<td>SERVICE, SERVICE/ANALECTA/DOCTOR</td>
+<td>1993-10-08</td>
+<td>1994-10-17</td>
+<td>1996-03-18</td>
+<td>2000-03-04</td>
+<td></td>
+</tr>
+<tr>
+<td><code>doctor_2.com</code></td>
+<td>Doctor для TR-DOS-дисков в формате iS-DOS (зашифрован)</td>
+<td>SERVICE</td>
+<td>1993-10-08</td>
+<td>1994-10-17</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>exhumer.com</code></td>
+<td>восстановление файлов с испорченного диска</td>
+<td>SERVICE, UTIL</td>
+<td>1993-06-15</td>
+<td></td>
+<td>1993-11-01</td>
+<td>1993-11-01 ≡4.5</td>
+<td>1993-11-01 ≡4.5</td>
+</tr>
+<tr>
+<td><code>fdi2disk.com</code></td>
+<td>образ .fdi → дискета</td>
+<td>SERVICE/ANALECTA</td>
+<td></td>
+<td></td>
+<td></td>
+<td>2012-04-16</td>
+<td></td>
+</tr>
+<tr>
+<td><code>fdir.com</code></td>
+<td>первая помощь при повреждённом каталоге</td>
+<td>UTIL, UTIL/УТИЛЬ</td>
+<td>1993-06-16</td>
+<td>1993-06-16 ≡3.2</td>
+<td>1995-01-30</td>
+<td>1995-01-30 ≡4.5</td>
+<td>1995-01-30 ≡4.5</td>
+</tr>
+<tr>
+<td><code>fileshow.com</code></td>
+<td>карта занятых и свободных областей устройства</td>
+<td>UTIL</td>
+<td></td>
+<td></td>
+<td>1996-03-30</td>
+<td>1999-06-13</td>
+<td>1999-06-13 ≡CL</td>
+</tr>
+<tr>
+<td><code>flush.com</code></td>
+<td>управление кэшем текущего устройства</td>
+<td>SHELL, SHELL/GARBAGE</td>
+<td>1993-07-03</td>
+<td></td>
+<td>1993-07-03 ≡3.2</td>
+<td>1996-12-31</td>
+<td></td>
+</tr>
+<tr>
+<td><code>format.com</code></td>
+<td>форматирование дискет iS-DOS, проверка читаемости</td>
+<td>SERVICE, SERVICE/ANALECTA/DOCTOR</td>
+<td></td>
+<td>1993-12-08</td>
+<td>1996-03-18; <strong>Disk Formatter 1996 [п]</strong></td>
+<td>2000-03-04; <strong>Disk Formatter 2000 [п] (справка: 1999)</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><code>format1.com</code></td>
+<td>форматирование (вариант)</td>
+<td>SERVICE</td>
+<td></td>
+<td>1993-11-15</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>freen.com</code></td>
+<td>вариант freenew</td>
+<td>UPGRADE/SPEED</td>
+<td></td>
+<td>1994-10-15</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>freenew.com</code></td>
+<td>занятое и свободное место устройства</td>
+<td>UPGRADE/SPEED, UTIL</td>
+<td></td>
+<td>1994-06-05</td>
+<td></td>
+<td></td>
+<td>1994-06-05 ≡B1</td>
+</tr>
+<tr>
+<td><code>image.com</code></td>
+<td>запись образа устройства из файла</td>
+<td>SERVICE</td>
+<td></td>
+<td>1994-04-25</td>
+<td>1995-08-09</td>
+<td>1999-08-27</td>
+<td>1999-06-27</td>
+</tr>
+<tr>
+<td><code>is_tune.com</code></td>
+<td>настройка параметров системы/дисководов</td>
+<td>SERVICE</td>
+<td>1992-11-04</td>
+<td>1992-11-04 ≡3.2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>makefdi.com</code></td>
+<td>дискета → образ .fdi</td>
+<td>SERVICE/ANALECTA</td>
+<td></td>
+<td></td>
+<td></td>
+<td>2012-04-16</td>
+<td></td>
+</tr>
+<tr>
+<td><code>new_cats.com</code></td>
+<td>перевод каталогов на «новый стандарт» 24.12.96 (уровень в +23)</td>
+<td>SERVICE, SHELL</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1999-10-14; <strong>ядро ≥ 24.12.96</strong></td>
+<td>1997-11-29; <strong>ядро ≥ 24.12.96</strong></td>
+</tr>
+<tr>
+<td><code>qbackup.com</code></td>
+<td>быстрое резервное копирование (RAM_COPY)</td>
+<td>SERVICE/RAM_COPY</td>
+<td></td>
+<td>1993-08-06</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ram_copy.com</code></td>
+<td>копирование диска через ОЗУ</td>
+<td>SERVICE/RAM_COPY</td>
+<td></td>
+<td>1993-10-11; <strong>V 1.01 [п]</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ram_load.com</code></td>
+<td>загрузка RAM-диска из файла ram.dat</td>
+<td>UPGRADE/RAM</td>
+<td></td>
+<td>1995-02-21; <strong>RAM loader v2.02 [п]</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ram_save.com</code></td>
+<td>сохранение RAM-диска в файл ram.dat</td>
+<td>UPGRADE/RAM</td>
+<td></td>
+<td>1995-02-21; <strong>RAM saver v2.02 [п]</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rcache.com</code></td>
+<td>восстановление кэш-памяти</td>
+<td>UTIL</td>
+<td></td>
+<td>1994-01-25</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>space.com</code></td>
+<td>карта занятости блоков устройства</td>
+<td>UPGRADE/SPACE</td>
+<td></td>
+<td>1995-04-03; <strong>3.1 [с]</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>speed.com</code></td>
+<td>сведения об устройстве / скорость</td>
+<td>UPGRADE/SPEED</td>
+<td></td>
+<td>1994-10-24</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sv-track.com</code></td>
+<td>Save Tracker: перенос дорожки диска</td>
+<td>UPGRADE/UTIL</td>
+<td></td>
+<td>1994-11-08; <strong>v1.0 beta [п]</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>sv_head.com</code></td>
+<td>сохранение заголовка (блока 0) устройства</td>
+<td>SERVICE, SERVICE/ANALECTA</td>
+<td></td>
+<td></td>
+<td>1996-04-28</td>
+<td>1999-07-01</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sv_image.com</code></td>
+<td>сохранение образа устройства в файл</td>
+<td>SERVICE</td>
+<td></td>
+<td></td>
+<td>1995-08-09</td>
+<td>1999-09-22</td>
+<td>1998-05-13</td>
+</tr>
+<tr>
+<td><code>trdoctor.com</code></td>
+<td>новое имя doctor_2: проверка дисков</td>
+<td>SERVICE, SERVICE/ANALECTA/DOCTOR</td>
+<td></td>
+<td></td>
+<td>1996-05-16</td>
+<td>1999-09-20</td>
+<td></td>
+</tr>
+<tr>
+<td><code>uns_head.com</code></td>
+<td>восстановление заголовка устройства</td>
+<td>SERVICE, SERVICE/ANALECTA</td>
+<td></td>
+<td></td>
+<td>1995-01-30</td>
+<td>1999-06-30</td>
+<td></td>
+</tr>
+<tr>
+<td><code>wait.com</code></td>
+<td>режим ожидания ENTER для блочных устройств</td>
+<td>SHELL, SHELL/GARBAGE</td>
+<td>1992-03-22</td>
+<td>1992-03-22 ≡3.2</td>
+<td>1992-03-22 ≡3.2</td>
+<td>1992-03-22 ≡3.2</td>
+<td></td>
+</tr>
+<tr>
+<td><code>wfds_s.com</code></td>
+<td>затирание свободного места диска (Wipe Free Disk Space)</td>
+<td>SERVICE</td>
+<td></td>
+<td>1994-03-30</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="xchg"></a></p>
+<h2 id="обмен-с-tr-dos-и-ms-dos">Обмен с TR-DOS и MS-DOS</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dehobeta.com</code></td>
+<td>снятие заголовка Hobeta</td>
+<td>MY_PROGS/FIDOSOFT, UPGRADE/FIDOSOFT</td>
+<td></td>
+<td>1997-10-24</td>
+<td></td>
+<td></td>
+<td>1997-10-24 ≡B1</td>
+</tr>
+<tr>
+<td><code>formms.com</code></td>
+<td>форматирование дискет MS-DOS 720 Кб</td>
+<td>UTIL</td>
+<td></td>
+<td>1993-12-08</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>from_msd.com</code></td>
+<td>копирование с дисков MS-DOS</td>
+<td>MSDOS, UTIL, UTIL/DSKUTILS, UTIL/УТИЛЬ</td>
+<td>1993-08-26</td>
+<td>1993-08-26</td>
+<td>1995-12-29</td>
+<td>1999-10-15</td>
+<td>1999-05-25</td>
+</tr>
+<tr>
+<td><code>from_trd.com</code></td>
+<td>копирование с дисков TR-DOS</td>
+<td>UTIL, UTIL/DSKUTILS</td>
+<td>1993-08-26</td>
+<td>1993-11-23</td>
+<td>1996-04-24</td>
+<td>1999-11-14</td>
+<td>1999-07-24</td>
+</tr>
+<tr>
+<td><code>hobeta.com</code></td>
+<td>распаковка файлов Hobeta</td>
+<td>MY_PROGS/FIDOSOFT, UPGRADE/FIDOSOFT</td>
+<td></td>
+<td>1998-01-25</td>
+<td></td>
+<td></td>
+<td>1998-01-25</td>
+</tr>
+<tr>
+<td><code>msd_form.com</code></td>
+<td>форматирование дискет MS-DOS</td>
+<td>MSDOS, SERVICE/ANALECTA/DOCTOR</td>
+<td></td>
+<td></td>
+<td>1996-03-21; <strong>Formatter 1996 [п]</strong></td>
+<td>1999-09-20; <strong>Formatter 1996 [п]</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><code>msdos.com</code></td>
+<td>работа с дисками MS-DOS: каталоги, копирование</td>
+<td>MSDOS, UTIL, UTIL/УТИЛЬ</td>
+<td>1993-05-06; <strong>MSDOS 1.0 [п]</strong></td>
+<td>1993-05-06 ≡3.2; <strong>MSDOS 1.0 [п]</strong></td>
+<td>1996-02-06; <strong>v2.2 [п]</strong></td>
+<td>1996-02-06 ≡4.5; <strong>v2.2 [п]</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><code>msdos_cl.com</code></td>
+<td>msdos.com для Chic</td>
+<td>UTIL/DSKUTILS</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2006-01-17; <strong>v3.2 [п]</strong></td>
+</tr>
+<tr>
+<td><code>ram_trd.com</code></td>
+<td>сохранение диска TR-DOS из RAM в файл</td>
+<td>SERVICE/ANALECTA</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1999-06-07</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sv_trd.com</code></td>
+<td>сохранение диска TR-DOS в файл-образ</td>
+<td>SERVICE/ANALECTA</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1999-09-22</td>
+<td></td>
+</tr>
+<tr>
+<td><code>to_msdos.com</code></td>
+<td>копирование на диски MS-DOS</td>
+<td>HDD_DRV/KAY/HELP, MSDOS, UTIL, UTIL/DSKUTILS, UTIL/УТИЛЬ</td>
+<td>1993-08-26</td>
+<td>1993-08-26</td>
+<td>HDD_DRV/KAY/HELP: 1995-12-30<br>MSDOS: 1995-12-30</td>
+<td>1999-07-24</td>
+<td>1999-07-24</td>
+</tr>
+<tr>
+<td><code>to_trdos.com</code></td>
+<td>копирование на диски TR-DOS</td>
+<td>UTIL, UTIL/DSKUTILS, UTIL/УТИЛЬ</td>
+<td>1993-08-26</td>
+<td>1993-08-26</td>
+<td>1995-12-28</td>
+<td>1999-07-24</td>
+<td>1999-07-24</td>
+</tr>
+<tr>
+<td><code>trd_ram.com</code></td>
+<td>образ TR-DOS в RAM-диск, запуск TR-DOS</td>
+<td>SERVICE/ANALECTA</td>
+<td></td>
+<td></td>
+<td></td>
+<td>2000-03-07</td>
+<td></td>
+</tr>
+<tr>
+<td><code>trd_tst.com</code></td>
+<td>проверка TR-DOS (назначение не выяснено)</td>
+<td>SERVICE</td>
+<td>1993-08-23</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>uns_trd.com</code></td>
+<td>запись образа на диск TR-DOS</td>
+<td>SERVICE/ANALECTA</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1998-04-24</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="edit"></a></p>
+<h2 id="текстовый-редактор-is-edit-и-обработка-текстов">Текстовый редактор iS-EDIT и обработка текстов</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coder.com</code></td>
+<td>перекодировка текстов IBM ↔ iS-DOS</td>
+<td>EDIT</td>
+<td>1993-01-05</td>
+<td>1993-01-05 ≡3.2</td>
+<td>1993-01-05 ≡3.2</td>
+<td>1993-01-05 ≡3.2</td>
+<td></td>
+</tr>
+<tr>
+<td><code>coder.res</code></td>
+<td>резидентная версия coder</td>
+<td>EDIT, RES</td>
+<td>EDIT: 1993-01-05<br>RES: 1992-10-12</td>
+<td>EDIT: 1993-01-05 ≡3.2<br>RES: 1993-01-05 ≡3.2</td>
+<td>1993-01-05 ≡3.2</td>
+<td></td>
+<td>1993-01-05 ≡3.2</td>
+</tr>
+<tr>
+<td><code>cut.com</code></td>
+<td>разрезка длинных строк (&gt;255) текста</td>
+<td>EDIT</td>
+<td>1993-06-13</td>
+<td>1994-10-15</td>
+<td>1994-10-15 ≡B1</td>
+<td>1994-10-15 ≡B1</td>
+<td>1994-10-15 ≡B1</td>
+</tr>
+<tr>
+<td><code>cypher.res</code></td>
+<td>пакет KRYPTON: шифрование</td>
+<td>EDIT/KRYPTON</td>
+<td></td>
+<td></td>
+<td>1994-01-16</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>dry.com</code></td>
+<td>служебный файл редактора и перекодировщика</td>
+<td>EDIT</td>
+<td>1992-09-22</td>
+<td>1994-10-13</td>
+<td>1994-10-13 ≡B1</td>
+<td>1994-10-13 ≡B1</td>
+<td>1994-10-13 ≡B1</td>
+</tr>
+<tr>
+<td><code>ed.res</code></td>
+<td>резидент редактора iS-EDIT</td>
+<td>EDIT</td>
+<td>1993-09-12; <strong>iS-EDIT v1.1 [с]</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ed0.ovr</code></td>
+<td>оверлей редактора: блочные операции</td>
+<td>EDIT</td>
+<td>1993-08-25; <strong>v1.01 [с]</strong></td>
+<td><code>ed0+.ovr</code> 1995-05-31; <strong>v1.01 [с]</strong></td>
+<td><code>ed0+.ovr</code> 1996-07-04; <strong>v1.01 [с]</strong></td>
+<td><code>ed0+.ovr</code> 1999-07-04; <strong>v1.01 [с]</strong></td>
+<td><code>ed0+.ovr</code> 1999-07-04 ≡CL; <strong>v1.01 [с]</strong></td>
+</tr>
+<tr>
+<td><code>ed1.ovr</code></td>
+<td>оверлей редактора: поиск с заменой</td>
+<td>EDIT</td>
+<td>1993-06-08; <strong>v1.01 [с]</strong></td>
+<td><code>ed1+.ovr</code> 1995-05-31; <strong>v2.12 [с]</strong></td>
+<td><code>ed1+.ovr</code> 1995-09-01; <strong>v2.12 [с]</strong></td>
+<td><code>ed1+.ovr</code> 1999-10-15; <strong>v2.12 [с]</strong></td>
+<td><code>ed1+.ovr</code> 1998-04-29; <strong>v2.12 [с]</strong></td>
+</tr>
+<tr>
+<td><code>ed2.ovr</code></td>
+<td>оверлей редактора: печать/запись</td>
+<td>EDIT</td>
+<td>1993-05-14</td>
+<td><code>ed2+.ovr</code> 1995-05-05</td>
+<td><code>ed2+.ovr</code> 1995-11-06</td>
+<td><code>ed2+.ovr</code> 1995-11-06 ≡4.5</td>
+<td><code>ed2+.ovr</code> 1995-11-06 ≡4.5</td>
+</tr>
+<tr>
+<td><code>ed3.ovr</code></td>
+<td>оверлей редактора: форматирование</td>
+<td>EDIT</td>
+<td>1993-06-11; <strong>v1.01 [с]</strong></td>
+<td><code>ed3+.ovr</code> 1995-05-13; <strong>v1.01 [с]</strong></td>
+<td><code>ed3+.ovr</code> 1996-08-09; <strong>v1.01 [с]</strong></td>
+<td><code>ed3+.ovr</code> 1999-06-04; <strong>v1.01 [с]</strong></td>
+<td><code>ed3+.ovr</code> 1999-06-04 ≡CL; <strong>v1.01 [с]</strong></td>
+</tr>
+<tr>
+<td><code>ed4+.ovr</code></td>
+<td>оверлей макросов с индикацией ed_mac.txt</td>
+<td>EDIT</td>
+<td></td>
+<td></td>
+<td><code>ed4++.ovr</code> 1996-06-10</td>
+<td><code>ed4++.ovr</code> 1996-06-10 ≡4.5</td>
+<td><code>ed4++.ovr</code> 1996-06-10 ≡4.5</td>
+</tr>
+<tr>
+<td><code>ed4.ovr</code></td>
+<td>оверлей редактора: макросы</td>
+<td>EDIT</td>
+<td>1993-03-29; <strong>v1.01 [с]</strong></td>
+<td><code>ed4+.ovr</code> 1995-05-05; <strong>v1.01 [с]</strong></td>
+<td><code>ed4+.ovr</code> 1996-07-01; <strong>v1.01 [с]</strong></td>
+<td><code>ed4+.ovr</code> 1996-07-01 ≡4.5; <strong>v1.01 [с]</strong></td>
+<td><code>ed4+.ovr</code> 1996-07-01 ≡4.5; <strong>v1.01 [с]</strong></td>
+</tr>
+<tr>
+<td><code>ed5.ovr</code></td>
+<td>оверлей редактора: калькулятор</td>
+<td>EDIT</td>
+<td>1993-04-13; <strong>v1.01 [с]</strong></td>
+<td><code>ed5+.ovr</code> 1995-05-05; <strong>v3.04..3.11 [с]</strong></td>
+<td><code>ed5+.ovr</code> 1996-04-07; <strong>v3.04..3.11 [с]</strong></td>
+<td><code>ed5+.ovr</code> 1999-10-17; <strong>v3.04..3.11 [с]</strong></td>
+<td><code>ed5+.ovr</code> 1996-04-07 ≡4.5; <strong>v3.04..3.11 [с]</strong></td>
+</tr>
+<tr>
+<td><code>ed6.ovr</code></td>
+<td>оверлей редактора: три функции</td>
+<td>EDIT</td>
+<td></td>
+<td><code>ed6+.ovr</code> 1995-05-05</td>
+<td><code>ed6+.ovr</code> 1996-07-22</td>
+<td><code>ed6+.ovr</code> 1999-06-04</td>
+<td><code>ed6+.ovr</code> 1999-06-04 ≡CL</td>
+</tr>
+<tr>
+<td><code>ed7.ovr</code></td>
+<td>оверлей редактора: таблицы и рамки псевдографикой</td>
+<td>EDIT</td>
+<td></td>
+<td><code>ed7+.ovr</code> 1995-05-31</td>
+<td><code>ed7+.ovr</code> 1995-05-31 ≡B1</td>
+<td><code>ed7+.ovr</code> 1999-08-06</td>
+<td><code>ed7+.ovr</code> 1999-08-06 ≡CL</td>
+</tr>
+<tr>
+<td><code>ed_copy.com</code></td>
+<td>служебная программа редактора</td>
+<td>EDIT</td>
+<td>—</td>
+<td>1994-03-31 ≡3.2</td>
+<td>1994-03-31 ≡3.2</td>
+<td>1994-03-31 ≡3.2</td>
+<td></td>
+</tr>
+<tr>
+<td><code>edit.com</code></td>
+<td>текстовый редактор (EDIT+)</td>
+<td>EDIT</td>
+<td>1993-09-13; <strong>iS-EDIT 1.1 [с]</strong></td>
+<td><code>edit+.com</code> 1995-05-31; <strong>iS-EDIT 4.2 [с]</strong></td>
+<td><code>edit+.com</code> 1996-06-05; <strong>iS-EDIT 4.2 [с]</strong></td>
+<td><code>edit+.com</code> 1999-06-11; <strong>iS-EDIT 4.2 [с]</strong></td>
+<td><code>edit+.com</code> 1999-06-11; <strong>iS-EDIT 4.2 [с]</strong></td>
+</tr>
+<tr>
+<td><code>editor.com</code></td>
+<td>загрузчик редактора</td>
+<td>EDIT</td>
+<td>1993-09-23</td>
+<td>1995-01-22</td>
+<td>1995-01-22 ≡B1</td>
+<td>1995-01-22</td>
+<td>1995-01-22 ≡CL</td>
+</tr>
+<tr>
+<td><code>krypton.res</code></td>
+<td>пакет KRYPTON: правка зашифрованных текстов</td>
+<td>EDIT/KRYPTON</td>
+<td></td>
+<td></td>
+<td>1994-01-18</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>saw.com</code></td>
+<td>разрезка текстового файла на части</td>
+<td>RES/TRANS, UTIL</td>
+<td></td>
+<td></td>
+<td>1995-12-23</td>
+<td>1995-12-23 ≡4.5</td>
+<td>1995-12-23 ≡4.5</td>
+</tr>
+<tr>
+<td><code>segm80.res</code></td>
+<td>работа редактора с большими файлами (&gt;100 блоков)</td>
+<td>EDIT, RES/RARE</td>
+<td></td>
+<td>1995-04-14</td>
+<td>1995-04-14 ≡B1</td>
+<td>1995-04-14 ≡B1</td>
+<td></td>
+</tr>
+<tr>
+<td><code>tab.com</code></td>
+<td>служебный файл перекодировщика</td>
+<td>EDIT</td>
+<td>1993-01-05</td>
+<td>1993-12-29</td>
+<td>1993-12-29 ≡B1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>wet.com</code></td>
+<td>служебный файл редактора и перекодировщика</td>
+<td>EDIT</td>
+<td>1993-09-23</td>
+<td>1995-02-02</td>
+<td>1995-02-02 ≡B1</td>
+<td>1998-02-07</td>
+<td>1998-02-07 ≡CL</td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="trans"></a></p>
+<h2 id="перекодировщики-и-таблицы-restrans">Перекодировщики и таблицы (RES/TRANS)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bas_is.com</code></td>
+<td>ZX BASIC-48 → текст iS-DOS</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td>1993-09-20</td>
+<td></td>
+<td>1993-09-20 ≡4.5</td>
+</tr>
+<tr>
+<td><code>bas_is.res</code></td>
+<td>резидентная версия bas_is</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td>1993-09-20</td>
+<td></td>
+<td>1993-09-20 ≡4.5</td>
+</tr>
+<tr>
+<td><code>bulg_alt.cod</code></td>
+<td>таблица перекодировки (болгарская → alt)</td>
+<td>RES/TRANS/TABL</td>
+<td></td>
+<td></td>
+<td>1993-09-04</td>
+<td></td>
+<td>1993-09-04 ≡4.5</td>
+</tr>
+<tr>
+<td><code>cc_is.com</code></td>
+<td>исходные тексты C → iS-DOS</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td>1993-10-22</td>
+<td></td>
+<td>1993-10-22 ≡4.5</td>
+</tr>
+<tr>
+<td><code>convert.com</code></td>
+<td>CONVERT: tran.res + IBM_iS</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td>1994-11-22</td>
+<td></td>
+<td>1994-11-22 ≡4.5</td>
+</tr>
+<tr>
+<td><code>convert.res</code></td>
+<td>резидентная версия convert</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td>1994-11-22</td>
+<td></td>
+<td>1994-11-22 ≡4.5</td>
+</tr>
+<tr>
+<td><code>cv.com</code></td>
+<td>перекодировщик CV</td>
+<td>RES/TRANS/TAB</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1994-11-22</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cv.res</code></td>
+<td>резидентная версия cv</td>
+<td>RES/TRANS/TAB</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1994-11-22</td>
+<td></td>
+</tr>
+<tr>
+<td><code>from_tlw.com</code></td>
+<td>перекодировка из формата TLW</td>
+<td>EDIT, RES/TRANS, UTIL</td>
+<td>1992-12-11</td>
+<td>EDIT: 1992-12-11 ≡3.2<br>UTIL: 1992-12-11 ≡3.2</td>
+<td>1992-12-11 ≡3.2</td>
+<td></td>
+<td>1992-12-11 ≡3.2</td>
+</tr>
+<tr>
+<td><code>gens_is.com</code></td>
+<td>GENS → iS-DOS</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td><code>gens_is+.com</code> 1995-10-25</td>
+<td>1995-08-30</td>
+<td><code>gens_is+.com</code> 1995-10-25 ≡4.5</td>
+</tr>
+<tr>
+<td><code>gens_is.res</code></td>
+<td>резидентная версия gens_is</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td><code>gens_is+.res</code> 1995-10-25</td>
+<td>1995-08-30</td>
+<td><code>gens_is+.res</code> 1995-10-25 ≡4.5</td>
+</tr>
+<tr>
+<td><code>ibm_is.com</code></td>
+<td>Multi-Edit (IBM PC) → iS-DOS</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td><code>ibm_is+.com</code> 1995-10-24</td>
+<td><code>ibm_is+.com</code> 2000-01-15</td>
+<td><code>ibm_is+.com</code> 1995-10-24 ≡4.5</td>
+</tr>
+<tr>
+<td><code>ibm_is.res</code></td>
+<td>резидентная версия ibm_is</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td><code>ibm_is+.res</code> 1995-10-24</td>
+<td><code>ibm_is+.res</code> 2000-01-15</td>
+<td><code>ibm_is+.res</code> 1995-10-24 ≡4.5</td>
+</tr>
+<tr>
+<td><code>inv.com</code></td>
+<td>инвертирование таблиц перекодировки</td>
+<td>RES/TRANS, RES/TRANS/TAB</td>
+<td></td>
+<td></td>
+<td>1993-09-03</td>
+<td>1996-12-24</td>
+<td>1993-09-03 ≡4.5</td>
+</tr>
+<tr>
+<td><code>is_cc.com</code></td>
+<td>iS-DOS → C</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td>1993-10-22</td>
+<td></td>
+<td>1993-10-22 ≡4.5</td>
+</tr>
+<tr>
+<td><code>is_gens.com</code></td>
+<td>iS-DOS → GENS</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td><code>is_gens+.com</code> 1995-10-25</td>
+<td>1995-08-30</td>
+<td><code>is_gens+.com</code> 1995-10-25 ≡4.5</td>
+</tr>
+<tr>
+<td><code>is_gens.res</code></td>
+<td>резидентная версия is_gens</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td><code>is_gens+.res</code> 1995-10-25</td>
+<td>1995-08-30</td>
+<td><code>is_gens+.res</code> 1995-10-25 ≡4.5</td>
+</tr>
+<tr>
+<td><code>is_ibm.com</code></td>
+<td>iS-DOS → Multi-Edit (IBM PC)</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td><code>is_ibm+.com</code> 1995-10-25</td>
+<td><code>is_ibm+.com</code> 2000-01-15</td>
+<td><code>is_ibm+.com</code> 1995-10-25 ≡4.5</td>
+</tr>
+<tr>
+<td><code>is_ibm.res</code></td>
+<td>резидентная версия is_ibm</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td><code>is_ibm+.res</code> 1995-10-25</td>
+<td><code>is_ibm+.res</code> 2000-01-15</td>
+<td><code>is_ibm+.res</code> 1995-10-25 ≡4.5</td>
+</tr>
+<tr>
+<td><code>is_pas.com</code></td>
+<td>iS-DOS → Pascal</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td>1993-10-30</td>
+<td></td>
+<td>1993-10-30 ≡4.5</td>
+</tr>
+<tr>
+<td><code>junc.com</code></td>
+<td>подключение таблицы перекодировки к файлу</td>
+<td>RES, RES/TRANS/TAB</td>
+<td>1992-05-17</td>
+<td>1992-05-17 ≡3.2</td>
+<td>1992-05-17 ≡3.2</td>
+<td>RES: 1996-12-24<br>RES/TRANS/TAB: 1996-12-24</td>
+<td>1996-12-24 ≡CL</td>
+</tr>
+<tr>
+<td><code>koi8_alt.cod</code></td>
+<td>таблица перекодировки КОИ-8 → alt</td>
+<td>RES/TRANS/TABL</td>
+<td></td>
+<td></td>
+<td>1993-09-04</td>
+<td></td>
+<td>1993-09-04 ≡4.5</td>
+</tr>
+<tr>
+<td><code>main_alt.cod</code></td>
+<td>таблица перекодировки main → alt</td>
+<td>RES/TRANS/TABL</td>
+<td></td>
+<td></td>
+<td>1993-09-04</td>
+<td></td>
+<td>1993-09-04 ≡4.5</td>
+</tr>
+<tr>
+<td><code>pas_is.com</code></td>
+<td>Pascal → iS-DOS</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td>1993-10-23</td>
+<td></td>
+<td>1993-10-23 ≡4.5</td>
+</tr>
+<tr>
+<td><code>tasw.com</code></td>
+<td>Tasword → iS-DOS</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td>1993-09-12</td>
+<td></td>
+<td>1993-09-12 ≡4.5</td>
+</tr>
+<tr>
+<td><code>tasw.res</code></td>
+<td>резидентная версия tasw</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td>1993-09-12</td>
+<td></td>
+<td>1993-09-12 ≡4.5</td>
+</tr>
+<tr>
+<td><code>tasw_alt.cod</code></td>
+<td>таблица перекодировки Tasword → alt</td>
+<td>RES/TRANS/TABL</td>
+<td></td>
+<td></td>
+<td>1993-09-04</td>
+<td></td>
+<td>1993-09-04 ≡4.5</td>
+</tr>
+<tr>
+<td><code>tasword.com</code></td>
+<td>iS-DOS → Tasword</td>
+<td>RES/TRANS</td>
+<td></td>
+<td></td>
+<td>1993-09-12</td>
+<td></td>
+<td>1993-09-12 ≡4.5</td>
+</tr>
+<tr>
+<td><code>tlw2ms.cod</code></td>
+<td>таблица перекодировки TLW → MS</td>
+<td>RES/TRANS/TABL</td>
+<td></td>
+<td></td>
+<td>1993-11-02</td>
+<td></td>
+<td>1993-11-02 ≡4.5</td>
+</tr>
+<tr>
+<td><code>tran.res</code></td>
+<td>перекодировка текущего файла по таблице</td>
+<td>RES, RES/TRANS, RES/TRANS/TAB</td>
+<td>1992-02-01</td>
+<td></td>
+<td>1993-08-31</td>
+<td>1997-09-11</td>
+<td>1993-08-31 ≡4.5</td>
+</tr>
+<tr>
+<td><code>voca_alt.cod</code></td>
+<td>таблица перекодировки Vocabulary → alt</td>
+<td>RES/TRANS/TABL</td>
+<td></td>
+<td></td>
+<td>1993-09-04</td>
+<td></td>
+<td>1993-09-04 ≡4.5</td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="pack"></a></p>
+<h2 id="упаковщики-архиваторы-uue">Упаковщики, архиваторы, UUE</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>atom.com</code></td>
+<td>назначение не выяснено (SERVICE)</td>
+<td>SERVICE</td>
+<td>1993-10-11</td>
+<td>1993-10-11 ≡3.2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cdpacker.com</code></td>
+<td>упаковка кодовых файлов (.cod)</td>
+<td>SERVICE/ARC</td>
+<td>1992-08-05</td>
+<td>1992-08-05 ≡3.2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>exepac.com</code></td>
+<td>распаковщик/запуск файлов cdpacker и nmipack</td>
+<td>SHELL, SHELL/GARBAGE</td>
+<td>1992-08-20</td>
+<td>1994-04-17</td>
+<td>1994-03-31</td>
+<td>1994-03-31 ≡4.5</td>
+<td>1994-03-31 ≡4.5</td>
+</tr>
+<tr>
+<td><code>ispack.com</code></td>
+<td>iS-DOS Packer: архиватор .ipc (Hrust)</td>
+<td>SHELL</td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-12-03; <strong>v1.13 [п]</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><code>isunzjr.com</code></td>
+<td>распаковщик ZIP (PKZIP) для iS-DOS</td>
+<td>SHELL, UPGRADE/FIDOSOFT</td>
+<td></td>
+<td>1998-01-25; <strong>Ver. 1.2 [п]</strong></td>
+<td></td>
+<td>1998-01-02; <strong>Ver. 1.2 [п]</strong></td>
+<td>1998-01-02; <strong>Ver. 1.2 [п]</strong></td>
+</tr>
+<tr>
+<td><code>join.com</code></td>
+<td>склейка частей файла</td>
+<td>MY_PROGS/FIDOSOFT, UPGRADE/FIDOSOFT</td>
+<td></td>
+<td>1998-01-25</td>
+<td></td>
+<td></td>
+<td>1998-01-25 ≡B1</td>
+</tr>
+<tr>
+<td><code>nmipack.com</code></td>
+<td>упаковка снимков памяти (.nmi)</td>
+<td>SERVICE/ARC</td>
+<td>1992-08-05</td>
+<td>1992-08-05 ≡3.2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>spacker.com</code></td>
+<td>упаковка экранов (.scr)</td>
+<td>SERVICE/ARC</td>
+<td>1992-08-05</td>
+<td>1992-08-05 ≡3.2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unispack.com</code></td>
+<td>Unispack: распаковщик архивов .ipc</td>
+<td>SHELL</td>
+<td></td>
+<td></td>
+<td></td>
+<td>2012-03-25; <strong>v1.27 [п]</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><code>uudc.com</code></td>
+<td>декодирование UUE</td>
+<td>MY_PROGS/FIDOSOFT, UPGRADE/FIDOSOFT</td>
+<td></td>
+<td>1999-10-27</td>
+<td></td>
+<td></td>
+<td>1999-10-27 ≡B1</td>
+</tr>
+<tr>
+<td><code>uuencode.com</code></td>
+<td>iS-UUE: кодирование в UUE</td>
+<td>MY_PROGS/FIDOSOFT, UPGRADE/FIDOSOFT</td>
+<td></td>
+<td>1997-10-24; <strong>iS-UUE 1.00 [п]</strong></td>
+<td></td>
+<td></td>
+<td>1997-10-24 ≡B1; <strong>iS-UUE 1.00 [п]</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="res"></a></p>
+<h2 id="резидентные-программы">Резидентные программы</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bas.res</code></td>
+<td>работа iS-DOS с Бейсиком-48</td>
+<td>RES, RES/BASIC</td>
+<td>1992-05-25</td>
+<td>1993-11-10</td>
+<td>1993-11-10 ≡B1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>bat.res</code></td>
+<td>интерпретатор командных файлов (@bat)</td>
+<td>RES</td>
+<td>1992-06-06</td>
+<td>1992-06-06 ≡3.2</td>
+<td>1992-06-06 ≡3.2</td>
+<td>1992-06-06 ≡3.2</td>
+<td>1992-06-06 ≡3.2</td>
+</tr>
+<tr>
+<td><code>calc.res</code></td>
+<td>контрольная сумма открытого файла</td>
+<td>RES</td>
+<td>1992-10-18</td>
+<td>1992-10-18 ≡3.2</td>
+<td>1996-01-02</td>
+<td>1996-01-02 ≡4.5</td>
+<td>1996-01-02 ≡4.5</td>
+</tr>
+<tr>
+<td><code>ch.com</code></td>
+<td>проверка контрольных сумм (замена ch.res)</td>
+<td>RES, SHELL</td>
+<td></td>
+<td></td>
+<td>1995-08-30</td>
+<td>RES: <code>ch+2.com</code> 2000-05-02<br>RES: 1998-05-04</td>
+<td><code>ch+2.com</code> 1999-06-24</td>
+</tr>
+<tr>
+<td><code>ch.res</code></td>
+<td>проверка контрольных сумм файлов</td>
+<td>RES</td>
+<td>1993-06-17</td>
+<td>1993-06-17 ≡3.2</td>
+<td>RES: <code>ch+.res</code> 1995-10-07<br>RES: 1993-06-17 ≡3.2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>clock.com</code></td>
+<td>часы и будильник</td>
+<td>UPGRADE/UTIL</td>
+<td></td>
+<td>1994-10-10</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>clock.res</code></td>
+<td>часы на экране</td>
+<td>RES, UPGRADE/UTIL</td>
+<td></td>
+<td>1994-10-10</td>
+<td>1994-10-11</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>clockset.com</code></td>
+<td>часы и будильник: установка</td>
+<td>RES</td>
+<td></td>
+<td></td>
+<td>1994-10-11</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>cod.cod</code></td>
+<td>кодовый блок для bas.res</td>
+<td>RES, RES/BASIC</td>
+<td></td>
+<td></td>
+<td>RES/BASIC: 1993-11-01<br>RES: 1996-09-03</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>contig.res</code></td>
+<td>перевод файлов в непрерывные (с univ и scan)</td>
+<td>RES</td>
+<td></td>
+<td></td>
+<td>1994-10-25</td>
+<td>1999-11-14</td>
+<td></td>
+</tr>
+<tr>
+<td><code>cpfil.res</code></td>
+<td>резидентное копирование файла</td>
+<td>RES</td>
+<td></td>
+<td></td>
+<td>1993-01-01</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>date+.res</code></td>
+<td>вариант date.res</td>
+<td>RES</td>
+<td><code>date++.res</code> 1993-09-21</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>date.res</code></td>
+<td>дополнительная индикация панели (дата)</td>
+<td>RES</td>
+<td>RES: <code>date+.res</code> 1993-01-30<br>RES: <code>date+3.res</code> 1993-09-22<br>RES: 1992-12-27</td>
+<td>1994-05-04</td>
+<td><code>date+3.res</code> 1996-03-05</td>
+<td><code>date+3.res</code> 1996-03-05 ≡4.5</td>
+<td></td>
+</tr>
+<tr>
+<td><code>del.res</code></td>
+<td>удаление файлов и каталогов</td>
+<td>RES, RES/RARE</td>
+<td>1993-03-20</td>
+<td>1993-11-10</td>
+<td>1993-11-10 ≡B1</td>
+<td>1993-11-10 ≡B1</td>
+<td></td>
+</tr>
+<tr>
+<td><code>dump.res</code></td>
+<td>резидентная версия dump</td>
+<td>RES, RES/RARE</td>
+<td></td>
+<td></td>
+<td>1994-10-19</td>
+<td>1994-10-19 ≡4.5</td>
+<td>1994-10-19 ≡4.5</td>
+</tr>
+<tr>
+<td><code>err_hlp.com</code></td>
+<td>толкователь кодов ошибок (запуск)</td>
+<td>RES, RES/RARE</td>
+<td></td>
+<td></td>
+<td>1995-10-18</td>
+<td>1995-10-18 ≡4.5</td>
+<td></td>
+</tr>
+<tr>
+<td><code>err_hlp.res</code></td>
+<td>резидентный толкователь кодов ошибок</td>
+<td>RES, RES/RARE</td>
+<td></td>
+<td></td>
+<td>1995-10-18</td>
+<td>1995-10-18 ≡4.5</td>
+<td></td>
+</tr>
+<tr>
+<td><code>gmen.res</code></td>
+<td>меню устройств (ставится по умолчанию)</td>
+<td>RES, RES/RARE</td>
+<td></td>
+<td>1994-05-24</td>
+<td>1996-04-03</td>
+<td>1997-11-24</td>
+<td>1997-11-24 ≡CL</td>
+</tr>
+<tr>
+<td><code>indi.res</code></td>
+<td>дополнительная индикация строкового редактора</td>
+<td>RES</td>
+<td>1992-12-27</td>
+<td>RES: <code>indi+.res</code> 1993-11-10<br>RES: 1992-12-27 ≡3.2</td>
+<td>1992-12-27 ≡3.2</td>
+<td>1992-12-27 ≡3.2</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mkdir.res</code></td>
+<td>создание подкаталога (ставится по умолчанию)</td>
+<td>RES, RES/RARE, UPGRADE/MKDIR</td>
+<td></td>
+<td>RES: 1993-09-26<br>UPGRADE/MKDIR: 1995-04-07</td>
+<td>1996-04-03</td>
+<td>1996-12-31</td>
+<td>1996-12-31 ≡CL</td>
+</tr>
+<tr>
+<td><code>mon.res</code></td>
+<td>резидентный монитор командных строк</td>
+<td>RES</td>
+<td>1993-10-05</td>
+<td>1994-03-29</td>
+<td><code>mon+.res</code> 1996-01-24</td>
+<td>RES: <code>mon+.res</code> 1996-01-24 ≡4.5<br>RES: 1995-10-20</td>
+<td>RES: <code>mon+.res</code> 1996-01-24 ≡4.5<br>RES: 1995-10-20 ≡CL</td>
+</tr>
+<tr>
+<td><code>ren.res</code></td>
+<td>переименование и атрибуты</td>
+<td>RES</td>
+<td>1993-10-06</td>
+<td>1993-11-16</td>
+<td>1996-06-18</td>
+<td>1996-06-18 ≡4.5</td>
+<td>1996-06-18 ≡4.5</td>
+</tr>
+<tr>
+<td><code>rw_indi.res</code></td>
+<td>индикатор чтения/записи</td>
+<td>RES</td>
+<td></td>
+<td></td>
+<td>1995-10-07</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>scan.res</code></td>
+<td>обслуживание резидентных задач (как univ)</td>
+<td>RES</td>
+<td>1993-05-05</td>
+<td>1994-04-26</td>
+<td>1995-10-28</td>
+<td>2000-05-06</td>
+<td>1997-02-25</td>
+</tr>
+<tr>
+<td><code>scrcopy.com</code></td>
+<td>копирование экрана (для Бейсика)</td>
+<td>RES/BASIC</td>
+<td></td>
+<td></td>
+<td>1994-05-05</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>segment.res</code></td>
+<td>резидент (назначение не выяснено)</td>
+<td>RES/RARE</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1999-08-08</td>
+<td></td>
+</tr>
+<tr>
+<td><code>set.com</code></td>
+<td>установка уровней, драйверов и резидентов</td>
+<td>RES</td>
+<td>1993-10-04</td>
+<td>1993-10-04 ≡3.2</td>
+<td>1995-10-21</td>
+<td>1997-11-30</td>
+<td>1997-11-30 ≡CL</td>
+</tr>
+<tr>
+<td><code>st_4.com</code></td>
+<td>запуск st_4.res</td>
+<td>RES/RARE</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1998-05-26</td>
+<td></td>
+</tr>
+<tr>
+<td><code>st_4.res</code></td>
+<td>резидент (назначение не выяснено)</td>
+<td>RES/RARE</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1998-05-26</td>
+<td></td>
+</tr>
+<tr>
+<td><code>star.res</code></td>
+<td>хранитель экрана «звёздное небо»</td>
+<td>RES/STAR</td>
+<td></td>
+<td></td>
+<td>1997-10-23</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>starnew.res</code></td>
+<td>хранитель экрана «звёздное небо» (новый)</td>
+<td>UPGRADE/RES/STAR</td>
+<td></td>
+<td>1994-10-07</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>svres.com</code></td>
+<td>сохранение установленного резидента или драйвера в файл</td>
+<td>RES, RES/RARE</td>
+<td>1993-09-29</td>
+<td>1993-09-29 ≡3.2</td>
+<td>1993-09-29 ≡3.2</td>
+<td>1993-09-29 ≡3.2</td>
+<td>1993-09-29 ≡3.2</td>
+</tr>
+<tr>
+<td><code>univ.res</code></td>
+<td>универсальная программа обслуживания резидентов</td>
+<td>RES</td>
+<td>1993-10-05</td>
+<td>1993-10-05 ≡3.2</td>
+<td>1996-06-18</td>
+<td>1997-02-25</td>
+<td>1997-02-25 ≡CL</td>
+</tr>
+<tr>
+<td><code>vir.res</code></td>
+<td>анимация на экране по таймеру IM2</td>
+<td>RES, RES/RARE</td>
+<td>1993-09-30</td>
+<td></td>
+<td></td>
+<td>1994-04-05</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="prog"></a></p>
+<h2 id="мониторы-отладчики-калькуляторы">Мониторы, отладчики, калькуляторы</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>calc.com</code></td>
+<td>калькулятор (MegaProduct Calculator) / запуск calc</td>
+<td>RES, UTIL</td>
+<td></td>
+<td></td>
+<td>RES: 1995-08-30<br>UTIL: <code>calc+.com</code> 1996-02-28; <strong>MegaProduct Calculator v2.02 [п]</strong></td>
+<td>1998-05-04</td>
+<td>1998-05-04 ≡CL</td>
+</tr>
+<tr>
+<td><code>calculat.com</code></td>
+<td>калькулятор</td>
+<td>SERVICE/ANALECTA, UTIL</td>
+<td>1993-04-14</td>
+<td>1993-12-20</td>
+<td></td>
+<td>1999-10-17</td>
+<td></td>
+</tr>
+<tr>
+<td><code>fdm.com</code></td>
+<td>монитор-отладчик FDM</td>
+<td>SERVICE</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2004-03-24</td>
+</tr>
+<tr>
+<td><code>mon.com</code></td>
+<td>монитор командных строк</td>
+<td>UTIL</td>
+<td>1993-05-02</td>
+<td>1993-05-02 ≡3.2</td>
+<td>1993-05-02 ≡3.2</td>
+<td>1993-05-02 ≡3.2</td>
+<td></td>
+</tr>
+<tr>
+<td><code>mon_ins.com</code></td>
+<td>установка монитора (назначение не выяснено)</td>
+<td>UTIL</td>
+<td>1992-09-23</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="sys"></a></p>
+<h2 id="сведения-о-системе-и-настройка">Сведения о системе и настройка</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>atomiz.com</code></td>
+<td>цвета оболочки; проверяет дату версии ядра</td>
+<td>SERVICE, SERVICE/ANALECTA/ATOMIZER</td>
+<td></td>
+<td></td>
+<td><code>atomiz+4.com</code> 1996-07-16; <strong>ядро 21.06–16.07.96</strong></td>
+<td><code>atomiz+4.com</code> 1999-09-21; <strong>ядро 21.06.96–21.09.99</strong></td>
+<td><code>atomiz+4.com</code> 1998-04-30; <strong>ядро 21.06.96–30.04.98</strong></td>
+</tr>
+<tr>
+<td><code>check.com</code></td>
+<td>автопроверка контрольной суммы при запуске .com; требует ядро ≥ 28.12.94</td>
+<td>SERVICE, SHELL/GARBAGE</td>
+<td></td>
+<td></td>
+<td>1994-12-28; <strong>ядро ≥ 28.12.94</strong></td>
+<td>1994-12-28 ≡4.5; <strong>ядро ≥ 28.12.94</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><code>date.com</code></td>
+<td>установка текущей даты</td>
+<td>UTIL, UTIL/УТИЛЬ</td>
+<td>1992-12-27</td>
+<td>1992-12-27</td>
+<td>1995-03-30</td>
+<td>2000-03-04</td>
+<td>1995-03-30</td>
+</tr>
+<tr>
+<td><code>ktest.com</code></td>
+<td>коды текущего драйвера клавиатуры</td>
+<td>RES, RES/KEY, SERVICE/KEY</td>
+<td></td>
+<td>1993-12-26</td>
+<td>1993-12-26 ≡B1</td>
+<td>1993-12-26 ≡B1</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ktest_2.com</code></td>
+<td>проверка портов клавиатуры</td>
+<td>SERVICE, SERVICE/ANALECTA, SERVICE/KEY</td>
+<td></td>
+<td></td>
+<td></td>
+<td>SERVICE/ANALECTA: 1998-04-22<br>SERVICE/KEY: 1998-04-22</td>
+<td>1998-04-22 ≡CL</td>
+</tr>
+<tr>
+<td><code>palitra.com</code></td>
+<td>палитра основных цветов (ATM)</td>
+<td>SHELL</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-02-21</td>
+</tr>
+<tr>
+<td><code>rezimo.com</code></td>
+<td>режимы оболочки; проверяет дату версии ядра</td>
+<td>SERVICE, SERVICE/ANALECTA/ATOMIZER</td>
+<td></td>
+<td></td>
+<td><code>rezimo+4.com</code> 1996-07-16; <strong>ядро 21.06–16.07.96</strong></td>
+<td><code>rezimo+4.com</code> 1999-09-21; <strong>ядро 21.06.96–21.09.99</strong></td>
+<td><code>rezimo+4.com</code> 1998-04-30; <strong>ядро 21.06.96–30.04.98</strong></td>
+</tr>
+<tr>
+<td><code>set_cl.com</code></td>
+<td>установка часов ATM Turbo 2+ (i8031)</td>
+<td>UTIL</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-03-09</td>
+</tr>
+<tr>
+<td><code>sheltune.com</code></td>
+<td>цвета оболочки</td>
+<td>SERVICE</td>
+<td>1993-05-08</td>
+<td>1993-05-08 ≡3.2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>show.com</code></td>
+<td>конфигурация системы; дата версии ядра, Classic/Chic, машина</td>
+<td>UTIL</td>
+<td></td>
+<td></td>
+<td>1995-11-10</td>
+<td>1999-06-07</td>
+<td>1999-06-07 ≡CL</td>
+</tr>
+<tr>
+<td><code>sysinfo.com</code></td>
+<td>сведения о системе (прежнее имя show)</td>
+<td>UTIL</td>
+<td>1992-12-16</td>
+<td>1992-12-16 ≡3.2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tst_kbd.com</code></td>
+<td>проверка клавиатуры</td>
+<td>UTIL</td>
+<td>1993-03-08</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>unicolor.com</code></td>
+<td>цвета программ (блок UnCo)</td>
+<td>UTIL, UTIL/УТИЛЬ</td>
+<td>1993-04-05</td>
+<td></td>
+<td>1996-01-26</td>
+<td>1999-10-15</td>
+<td>1999-05-22</td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="blk"></a></p>
+<h2 id="драйверы-блочных-устройств-blk">Драйверы блочных устройств (.blk)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>atm2.blk</code></td>
+<td>электронный диск ATM 2</td>
+<td>SERVICE/BLK</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1996-04-12</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ch_ram.blk</code></td>
+<td>RAM-диск Chic</td>
+<td>RES/BLK</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-02-25</td>
+</tr>
+<tr>
+<td><code>chi2_hdd.blk</code></td>
+<td>винчестер Chic, вариант для страниц памяти</td>
+<td>RES/BLK/HDDPAGES</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-10-22</td>
+</tr>
+<tr>
+<td><code>chi3_hdd.blk</code></td>
+<td>винчестер Chic, вариант для страниц памяти</td>
+<td>RES/BLK/HDDPAGES</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-10-22</td>
+</tr>
+<tr>
+<td><code>chi4_hdd.blk</code></td>
+<td>винчестер Chic, вариант для страниц памяти</td>
+<td>RES/BLK/HDDPAGES</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-10-22</td>
+</tr>
+<tr>
+<td><code>chic_hdd.blk</code></td>
+<td>винчестер ATM Turbo 2+ (Chic)</td>
+<td>RES/BLK</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-10-22</td>
+</tr>
+<tr>
+<td><code>ed128-.blk</code></td>
+<td>электронный диск 128К</td>
+<td>SERVICE/BLK</td>
+<td></td>
+<td></td>
+<td>1995-04-24</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ed128-b.blk</code></td>
+<td>электронный диск 128К</td>
+<td>SERVICE/BLK</td>
+<td></td>
+<td></td>
+<td>1996-08-02</td>
+<td>1996-08-02 ≡4.5</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ed128ram.blk</code></td>
+<td>электронный диск 128К</td>
+<td>SERVICE/BLK</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1996-03-04</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ed16.blk</code></td>
+<td>электронный диск</td>
+<td>RES</td>
+<td></td>
+<td>1993-06-27</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ed_128.blk</code></td>
+<td>электронный диск 128К</td>
+<td>SERVICE/BLK</td>
+<td></td>
+<td></td>
+<td>1994-10-04</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ed_atm.blk</code></td>
+<td>электронный диск ATM</td>
+<td>RES</td>
+<td></td>
+<td>1993-11-01</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ed_ips80.blk</code></td>
+<td>электронный диск 128К и более</td>
+<td>RES</td>
+<td>1993-06-26</td>
+<td>1993-06-26 ≡3.2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ed_profi.blk</code></td>
+<td>электронный диск Profi</td>
+<td>SERVICE/BLK</td>
+<td></td>
+<td></td>
+<td>1993-11-01</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ed_scorp.blk</code></td>
+<td>электронный диск Scorpion</td>
+<td>RES</td>
+<td></td>
+<td>1993-11-01</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ed_t2.blk</code></td>
+<td>электронный диск ATM Turbo 2</td>
+<td>RES</td>
+<td></td>
+<td>1994-04-25</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>edkay-b.blk</code></td>
+<td>электронный диск KAY</td>
+<td>SERVICE/BLK</td>
+<td></td>
+<td></td>
+<td>1996-08-02</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>edprof-.blk</code></td>
+<td>электронный диск Profi</td>
+<td>SERVICE/BLK</td>
+<td></td>
+<td></td>
+<td>1995-06-20</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>edprof-b.blk</code></td>
+<td>электронный диск Profi</td>
+<td>SERVICE/BLK</td>
+<td></td>
+<td></td>
+<td>1996-08-02</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>edsco-.blk</code></td>
+<td>электронный диск Scorpion</td>
+<td>SERVICE/BLK</td>
+<td></td>
+<td></td>
+<td>1995-04-29</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>edsco-b.blk</code></td>
+<td>электронный диск Scorpion</td>
+<td>SERVICE/BLK</td>
+<td></td>
+<td></td>
+<td>1996-08-02</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>edsco.blk</code></td>
+<td>электронный диск Scorpion</td>
+<td>SERVICE/BLK</td>
+<td></td>
+<td></td>
+<td><code>edsco+.blk</code> 1994-09-02</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>flp_m.blk</code></td>
+<td>дисковод (Chic)</td>
+<td>RES/BLK</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-02-25</td>
+</tr>
+<tr>
+<td><code>flp_mart.blk</code></td>
+<td>дисковод, прямой доступ к ВГ93 без TR-DOS (Chic)</td>
+<td>RES/BLK</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-02-25</td>
+</tr>
+<tr>
+<td><code>flp_old.blk</code></td>
+<td>дисковод, старый драйвер (Chic)</td>
+<td>RES/BLK</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>1985-01-01</td>
+</tr>
+<tr>
+<td><code>idenext0.blk</code></td>
+<td>винчестер IDE (ZX-Next)</td>
+<td>UPGRADE/HARDWARE/HDD_IDE</td>
+<td></td>
+<td>1998-11-21</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lba_m.blk</code></td>
+<td>LBA-винчестер Nemo-IDE, Master</td>
+<td>BOOT/LBA/NEMO, HDD_DRV/KAY</td>
+<td></td>
+<td></td>
+<td>2011-04-20</td>
+<td>2011-04-20 ≡4.5</td>
+<td></td>
+</tr>
+<tr>
+<td><code>lba_mc.blk</code></td>
+<td>LBA-винчестер ATM, Master</td>
+<td>BOOT/LBA/ATM</td>
+<td></td>
+<td></td>
+<td></td>
+<td>2011-03-06</td>
+<td></td>
+</tr>
+<tr>
+<td><code>lba_s.blk</code></td>
+<td>LBA-винчестер Nemo-IDE, Slave</td>
+<td>BOOT/LBA/NEMO, HDD_DRV/KAY</td>
+<td></td>
+<td></td>
+<td>2011-04-02</td>
+<td>2011-04-02 ≡4.5</td>
+<td></td>
+</tr>
+<tr>
+<td><code>lba_sc.blk</code></td>
+<td>LBA-винчестер ATM, Slave</td>
+<td>BOOT/LBA/ATM</td>
+<td></td>
+<td></td>
+<td></td>
+<td>2011-03-06</td>
+<td></td>
+</tr>
+<tr>
+<td><code>pr384ips.blk</code></td>
+<td>электронный диск Profi-256/512/1024</td>
+<td>RES</td>
+<td>1993-10-11</td>
+<td>1993-10-11 ≡3.2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rhdd_.blk</code></td>
+<td>винчестер SMUC IDE (Scorpion), драйвер Rhdd</td>
+<td>HDD_DRV/SCORPION/RHDD</td>
+<td></td>
+<td></td>
+<td>1998-11-15; <strong>SMUC IDE v1.0 beta, 16.04.98 [п]</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tr-dos.blk</code></td>
+<td>эмуляция дисков TR-DOS</td>
+<td>RES/BLK, SERVICE/BLK</td>
+<td></td>
+<td></td>
+<td><code>tr-dos+.blk</code> 1995-12-07</td>
+<td></td>
+<td>RES/BLK: <code>tr-dos+.blk</code> 1997-11-27<br>RES/BLK: 1997-11-27</td>
+</tr>
+<tr>
+<td><code>tr-dos0.blk</code></td>
+<td>эмуляция дисков TR-DOS (вариант)</td>
+<td>RES/BLK, SERVICE/BLK</td>
+<td></td>
+<td></td>
+<td><code>tr-dos0+.blk</code> 1995-12-07</td>
+<td></td>
+<td>RES/BLK: <code>tr-dos0+.blk</code> 1997-11-27<br>RES/BLK: 1997-11-27</td>
+</tr>
+<tr>
+<td><code>tur2_384.blk</code></td>
+<td>электронный диск ATM Turbo 2 (384 Кб)</td>
+<td>SERVICE/BLK</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1994-10-17</td>
+<td></td>
+</tr>
+<tr>
+<td><code>unirdisk.blk</code></td>
+<td>универсальный RAM-диск 16–512 Кб</td>
+<td>UPGRADE/UTIL</td>
+<td></td>
+<td>1994-10-26</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>zhdd_.blk</code></td>
+<td>винчестер SMUC IDE (Scorpion), драйвер Zhdd</td>
+<td>HDD_DRV/SCORPION/ZHDD</td>
+<td></td>
+<td></td>
+<td>1998-03-26; <strong>SMUC IDE v1.3 alpha [п]</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="key"></a></p>
+<h2 id="драйверы-клавиатуры-key">Драйверы клавиатуры (.key)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ext_mart.key</code></td>
+<td>расширенная клавиатура (Chic, ATM)</td>
+<td>RES</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-02-25</td>
+</tr>
+<tr>
+<td><code>tt.key</code></td>
+<td>клавиатура tt</td>
+<td>SERVICE/KEY/+, SERVICE/KEY/TT</td>
+<td></td>
+<td></td>
+<td></td>
+<td>SERVICE/KEY/+: <code>tt+.key</code> 1996-04-08<br>SERVICE/KEY/TT: 1996-04-08</td>
+<td></td>
+</tr>
+<tr>
+<td><code>tt_dl.key</code></td>
+<td>клавиатура (вариант dl)</td>
+<td>RES, UPGRADE/RES/KEY</td>
+<td></td>
+<td>RES: 1993-03-29<br>UPGRADE/RES/KEY: 1993-03-29</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tt_ext.key</code></td>
+<td>расширенная клавиатура</td>
+<td>SERVICE/KEY/X</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1996-04-08</td>
+<td></td>
+</tr>
+<tr>
+<td><code>tt_ukr.key</code></td>
+<td>клавиатура с украинской раскладкой</td>
+<td>RES</td>
+<td></td>
+<td>1993-03-29</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tt_x+inv.key</code></td>
+<td>tt_x с инверсией</td>
+<td>SERVICE/KEY/X+</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1996-04-09</td>
+<td></td>
+</tr>
+<tr>
+<td><code>tt_x.key</code></td>
+<td>tt_ext по линии «+»</td>
+<td>RES/KEY, SERVICE/KEY/X+</td>
+<td></td>
+<td></td>
+<td><code>tt_x+.key</code> 1996-04-08</td>
+<td><code>tt_x+.key</code> 1996-04-08</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ttyi48mg.key</code></td>
+<td>клавиатура (48K, вариант mg)</td>
+<td>RES, UPGRADE/RES/KEY</td>
+<td></td>
+<td>RES: 1994-09-14<br>UPGRADE/RES/KEY: 1994-09-14</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ttyin.key</code></td>
+<td>стандартный драйвер клавиатуры</td>
+<td>RES, SERVICE/KEY/TTYIN, UPGRADE/RES/KEY</td>
+<td></td>
+<td>RES: 1993-05-11<br>UPGRADE/RES/KEY: 1993-05-11</td>
+<td></td>
+<td>1995-05-03</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ttyin48.key</code></td>
+<td>клавиатура (48K)</td>
+<td>RES, UPGRADE/RES/KEY</td>
+<td>1993-10-14</td>
+<td>RES: 1993-10-14<br>UPGRADE/RES/KEY: 1994-12-01</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ttyin_mh.key</code></td>
+<td>клавиатура (вариант mh)</td>
+<td>RES, UPGRADE/RES/KEY</td>
+<td></td>
+<td>RES: 1994-01-22<br>UPGRADE/RES/KEY: 1994-01-22</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="typ"></a></p>
+<h2 id="драйверы-экрана-typ">Драйверы экрана (.typ)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mtyp64.typ</code></td>
+<td>экран 64 символа (вариант m)</td>
+<td>SERVICE, SERVICE/ANALECTA</td>
+<td></td>
+<td></td>
+<td></td>
+<td>SERVICE/ANALECTA: 1995-02-13<br>SERVICE: 1995-02-13</td>
+<td></td>
+</tr>
+<tr>
+<td><code>new.typ</code></td>
+<td>экран (новый шрифт)</td>
+<td>UPGRADE/RES/TYP</td>
+<td></td>
+<td>1994-03-31</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>t42.typ</code></td>
+<td>экран 42 символа (стандартный)</td>
+<td>RES/TYP</td>
+<td></td>
+<td></td>
+<td>1995-08-01; <strong>«стандартный для IS-DOS 4.0» [с]</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>t42_rom.typ</code></td>
+<td>экран 42 символа, шрифт из is_dos.rom (Chic)</td>
+<td>RES</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-11-16</td>
+</tr>
+<tr>
+<td><code>ty42_1.typ</code></td>
+<td>экран 42 символа (шрифт 1)</td>
+<td>UPGRADE/RES/TYP</td>
+<td></td>
+<td>1993-11-26</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ty42lat.typ</code></td>
+<td>экран 42 символа, латиница</td>
+<td>UPGRADE/RES/TYP</td>
+<td></td>
+<td>1993-05-13</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ty42lit.typ</code></td>
+<td>экран 42 символа (шрифт lit)</td>
+<td>UPGRADE/RES/TYP</td>
+<td></td>
+<td>1993-05-13</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ty42rus.typ</code></td>
+<td>экран 42 символа, кириллица</td>
+<td>UPGRADE/RES/TYP</td>
+<td></td>
+<td>1993-05-13</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ty64.typ</code></td>
+<td>экран 64 символа</td>
+<td>RES, RES/TYP, UPGRADE/RES/TYP</td>
+<td>1992-12-06</td>
+<td>RES: 1992-12-06 ≡3.2<br>UPGRADE/RES/TYP: 1992-12-06 ≡3.2</td>
+<td>1995-02-13</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ty64chic.typ</code></td>
+<td>экран 64 символа, шрифт из is_dos.rom (Chic)</td>
+<td>RES</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-11-16</td>
+</tr>
+<tr>
+<td><code>ty64lat.typ</code></td>
+<td>экран 64 символа, латиница</td>
+<td>UPGRADE/RES/TYP</td>
+<td></td>
+<td>1992-12-06</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ty64lit.typ</code></td>
+<td>экран 64 символа (шрифт lit)</td>
+<td>UPGRADE/RES/TYP</td>
+<td></td>
+<td>1992-12-06</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ty64rus.typ</code></td>
+<td>экран 64 символа, кириллица</td>
+<td>UPGRADE/RES/TYP</td>
+<td></td>
+<td>1992-12-06</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>typ42_2.typ</code></td>
+<td>экран 42 символа (шрифт 2)</td>
+<td>UPGRADE/RES/TYP</td>
+<td></td>
+<td>1993-05-13</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>typ42_f.typ</code></td>
+<td>экран 42 символа, полный шрифт</td>
+<td>RES, RES/TYP, UPGRADE/RES/KEY</td>
+<td></td>
+<td>RES: 1993-05-13<br>UPGRADE/RES/KEY: 1993-05-13</td>
+<td>1993-05-13 ≡B1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="print"></a></p>
+<h2 id="печать-программы">Печать (программы)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$grafprn.com</code></td>
+<td>Luxury print: печать экранов .scr</td>
+<td>PRINT/PL</td>
+<td></td>
+<td></td>
+<td>1996-09-11; <strong>Luxury print 2.01 [п]</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>inilp.com</code></td>
+<td>программное управление принтером</td>
+<td>PRINT</td>
+<td>1992-11-07</td>
+<td>1992-11-07 ≡3.2</td>
+<td><code>inilp+.com</code> 1993-03-24</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lp_init.com</code></td>
+<td>инициализация принтера</td>
+<td>PRINT</td>
+<td>1991-12-26</td>
+<td>1991-12-26 ≡3.2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lpset.com</code></td>
+<td>установка параметров принтера</td>
+<td>PRINT</td>
+<td>1992-09-26</td>
+<td>1992-09-26 ≡3.2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lptb.com</code></td>
+<td>параметры окна рисунка на листе</td>
+<td>PRINT/PL</td>
+<td></td>
+<td></td>
+<td>1993-10-22</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>print.com</code></td>
+<td>iS-DOS PRINTER: печать текстов</td>
+<td>PRINT</td>
+<td>1993-08-14; <strong>PRINTER 1.0 [с]</strong></td>
+<td>1994-01-16; <strong>PRINTER 1.0 [с]</strong></td>
+<td>1996-04-30; <strong>PRINTER 6.2 [с]</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>printune.com</code></td>
+<td>настройка печати</td>
+<td>PRINT</td>
+<td>1993-05-03</td>
+<td>1993-05-03 ≡3.2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>prn.com</code></td>
+<td>печать .prn-файлов</td>
+<td>PRINT</td>
+<td></td>
+<td></td>
+<td>1996-01-23</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>prt.com</code></td>
+<td>модуль печати текстов</td>
+<td>PRINT</td>
+<td>1993-08-14</td>
+<td>1994-01-16</td>
+<td>1996-05-01</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>prt_menu.com</code></td>
+<td>меню режимов печати</td>
+<td>PRINT</td>
+<td>1993-08-13</td>
+<td>1994-01-16</td>
+<td>1996-06-25</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>ps.com</code></td>
+<td>печать картинок (через $Grafprn)</td>
+<td>PRINT/PL</td>
+<td></td>
+<td></td>
+<td>1996-09-11</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>s_f_tran.com</code></td>
+<td>экраны .scr → шрифт для печати графики</td>
+<td>UPGRADE/UTIL</td>
+<td></td>
+<td>1994-07-21; <strong>1.02 [п]</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="media"></a></p>
+<h2 id="графика-и-звук">Графика и звук</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>21.plr</code></td>
+<td>плеер для ay_play</td>
+<td>MY_PROGS/AY_PLAY</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-10-24</td>
+</tr>
+<tr>
+<td><code>33.plr</code></td>
+<td>плеер для ay_play</td>
+<td>MY_PROGS/AY_PLAY</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-10-24</td>
+</tr>
+<tr>
+<td><code>ay_play.com</code></td>
+<td>AY Player: проигрыватель музыки AY</td>
+<td>MY_PROGS/AY_PLAY</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-10-25</td>
+</tr>
+<tr>
+<td><code>bmp.com</code></td>
+<td>просмотр BMP 320×200, 16 цветов (ATM)</td>
+<td>SHELL/GRAFICA</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-02-20</td>
+</tr>
+<tr>
+<td><code>bmpconv.com</code></td>
+<td>преобразование BMP</td>
+<td>SHELL/GRAFICA</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-06-16</td>
+</tr>
+<tr>
+<td><code>bmpconv0.com</code></td>
+<td>преобразование BMP (вариант)</td>
+<td>SHELL/GRAFICA</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-06-01</td>
+</tr>
+<tr>
+<td><code>bmsview.com</code></td>
+<td>просмотр .bms</td>
+<td>SHELL/GRAFICA</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-12-03</td>
+</tr>
+<tr>
+<td><code>cdplayer.com</code></td>
+<td>проигрыватель аудио-CD</td>
+<td>MY_PROGS</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-09-17; <strong>v1.0 demo [п]</strong></td>
+</tr>
+<tr>
+<td><code>crscr2.com</code></td>
+<td>сохранение экрана в файл (RST #3A)</td>
+<td>SHELL/GRAFICA</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-08-04</td>
+</tr>
+<tr>
+<td><code>exescr.com</code></td>
+<td>просмотр экранов .scr</td>
+<td>SHELL, SHELL/GRAFICA</td>
+<td>1992-07-08</td>
+<td>1992-07-08 ≡3.2</td>
+<td>1992-07-08 ≡3.2</td>
+<td>1992-07-08 ≡3.2</td>
+<td>SHELL: 1992-07-08 ≡3.2<br>SHELL/GRAFICA: 1992-07-08 ≡3.2</td>
+</tr>
+<tr>
+<td><code>is-mdemo.com</code></td>
+<td>музыкальная демонстрация iS-DOS (128К)</td>
+<td>UPGRADE/MDEMO</td>
+<td></td>
+<td>1994-11-10; <strong>v1.0 [п]</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>p2.plr</code></td>
+<td>плеер Pro Sound Creator 1.20 для ay_play</td>
+<td>MY_PROGS/AY_PLAY</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-10-24; <strong>PSC 1.20 [п]</strong></td>
+</tr>
+<tr>
+<td><code>p4.plr</code></td>
+<td>плеер Pro Sound Creator 1.04 для ay_play</td>
+<td>MY_PROGS/AY_PLAY</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-10-24; <strong>PSC 1.04 [п]</strong></td>
+</tr>
+<tr>
+<td><code>pcx+view.com</code></td>
+<td>просмотр PCX (ZX-Next)</td>
+<td>UPGRADE/ZX-NEXT</td>
+<td></td>
+<td>1994-11-12</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>priwet1.spk</code></td>
+<td>звук для sdrecord</td>
+<td>UPGRADE/SDRECORD</td>
+<td></td>
+<td>1995-04-16</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>priwet2.spk</code></td>
+<td>звук для sdrecord</td>
+<td>UPGRADE/SDRECORD</td>
+<td></td>
+<td>1995-04-16</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>priwet3.spk</code></td>
+<td>звук для sdrecord</td>
+<td>UPGRADE/SDRECORD</td>
+<td></td>
+<td>1995-04-16</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>scr_bmp.com</code></td>
+<td>SCR → BMP</td>
+<td>SHELL/GRAFICA</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-06-21</td>
+</tr>
+<tr>
+<td><code>sdrecord.com</code></td>
+<td>Sound Recorder: запись и воспроизведение звука</td>
+<td>UPGRADE/SDRECORD</td>
+<td></td>
+<td>1995-04-16; <strong>v1.02 [с]</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>st.plr</code></td>
+<td>плеер Sound Tracker для ay_play</td>
+<td>MY_PROGS/AY_PLAY</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-10-24</td>
+</tr>
+<tr>
+<td><code>tp.plr</code></td>
+<td>плеер для ay_play</td>
+<td>MY_PROGS/AY_PLAY</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2005-10-24</td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="comm"></a></p>
+<h2 id="связь">Связь</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>irza0505.com</code></td>
+<td>программа пакета FIDOSOFT</td>
+<td>UPGRADE/FIDOSOFT</td>
+<td></td>
+<td>1997-10-24</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>modem_v.com</code></td>
+<td>IsDOS Terminal (VICOMM): связь по модему</td>
+<td>UPGRADE/UTIL</td>
+<td></td>
+<td>1994-09-13; <strong>v1.1, 1994 [п]</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>term1_2c.com</code></td>
+<td>терминал с XModem (вариант)</td>
+<td>UPGRADE/FIDOSOFT</td>
+<td></td>
+<td>1997-10-24</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>terminal.com</code></td>
+<td>терминал с XModem</td>
+<td>UPGRADE/FIDOSOFT</td>
+<td></td>
+<td>1997-10-24</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="game"></a></p>
+<h2 id="игры-и-обучение">Игры и обучение</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+<th>Каталог</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>airwolf2.com</code></td>
+<td>Airwolf II (адаптация, IS-Dos Game Loader)</td>
+<td>GAMES/AIRWOLF2</td>
+<td></td>
+<td>1995-02-16; <strong>Game Loader v2.01 [п]</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>der_wald.com</code></td>
+<td>«Лес» — игра А. Леонтьева</td>
+<td>GAMES/DER_WALD, MY_GAMES, SERVICE/ANALECTA</td>
+<td></td>
+<td>1995-05-21</td>
+<td></td>
+<td>1999-08-10</td>
+<td>1996-08-19</td>
+</tr>
+<tr>
+<td><code>dizzy_4r.com</code></td>
+<td>Dizzy 4 (адаптация)</td>
+<td>GAMES/DIZZY_4R</td>
+<td></td>
+<td>1994-12-08; <strong>Game Loader v1.01 [п]</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>scrusade.com</code></td>
+<td>игра (адаптация)</td>
+<td>GAMES/SCRUSADE</td>
+<td></td>
+<td>1995-04-30</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>vid_pool.com</code></td>
+<td>Video Pool (адаптация)</td>
+<td>GAMES/VID_POOL</td>
+<td></td>
+<td>1995-03-08</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>обучалка.com</code></td>
+<td>клавиатурный тренажёр</td>
+<td>GAMES/ОБУЧАЛКА, MY_GAMES</td>
+<td></td>
+<td>1994-03-17</td>
+<td></td>
+<td></td>
+<td>1994-03-17 ≡B1</td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="lpr"></a></p>
+<h2 id="драйверы-принтеров-lpr">Драйверы принтеров (.lpr)</h2>
+<p>Драйверы различаются интерфейсом (подключением принтера) и способом перекодировки — префиксом имени: <code>e</code> alt без перекодировки (EPSON, СМ 6337), <code>s</code> alt без псевдографики (МС 6312), <code>K8</code>/<code>k8</code> КОИ-8 полная/без псевдографики, <code>K7</code>/<code>k7</code> КОИ-7 с переключением Esc &quot;R&quot; или #0E/#0F, <code>M</code>/<code>m</code>/<code>m+</code> основная кодировка ГОСТ, <code>d</code> D-100M (подробно — <a href="Classic_3.2_1993/docs/03-rukovodstvo-polzovatelya.html">Classic_3.2_1993/docs/03</a>). В ячейке — число драйверов и годы файлов; ≡ — все драйверы совпадают с драйверами того же интерфейса на диске слева.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Интерфейс</th>
+<th>3.2</th>
+<th>B1</th>
+<th>4.5</th>
+<th>CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AY38910</td>
+<td>9 (1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B_M</td>
+<td>9 (1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Centronics (<code>ecentr.lpr</code>)</td>
+<td>1 (1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>COMPAC</td>
+<td>9 (1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CONT_I</td>
+<td>5 (1992–1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CONTACT</td>
+<td>10 (1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DCM</td>
+<td>6 (1992–1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FANNY</td>
+<td>10 (1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FBL-7</td>
+<td>6 (1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>FBR-0</td>
+<td>6 (1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>HOBBIT</td>
+<td>7 (1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>INF</td>
+<td>4 (1992–1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>IR23_ATM</td>
+<td>10 (1993)</td>
+<td>1 (1993) ≡3.2</td>
+<td>10 (1996)</td>
+<td></td>
+<td>10 (1996) ≡4.5</td>
+</tr>
+<tr>
+<td>ISKRASOT</td>
+<td>5 (1992–1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>KAY</td>
+<td></td>
+<td>10 (1995)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>LEMZ</td>
+<td>6 (1992–1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>LP3S</td>
+<td>10 (1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>MILOS</td>
+<td>6 (1992–1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PENTAGON</td>
+<td>9 (1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>PROFI</td>
+<td>7 (1992–1993)</td>
+<td></td>
+<td>10 (1996)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>RASNOE</td>
+<td>2 (1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ROBOTRON</td>
+<td>3 (1992–1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>SCORPION</td>
+<td>10 (1993)</td>
+<td></td>
+<td>10 (1996)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>STI</td>
+<td>8 (1992–1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>UIP2</td>
+<td>10 (1993)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>в окно на экране (<code>window+.lpr</code>)</td>
+<td></td>
+<td></td>
+<td>1 (1995)</td>
+<td>1 (1995)</td>
+<td></td>
+</tr>
+<tr>
+<td>в файл-дамп (<code>dump.lpr</code>)</td>
+<td></td>
+<td></td>
+<td>1 (1995)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p>Таблица собрана автоматически по извлечённым файлам; назначения программ сокращены по описаниям из <code>docs/08-katalog-diska.md</code> каждого проекта. «Назначение не выяснено» — у программы нет справки и описания.</p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

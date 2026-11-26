@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Формат диска и файловая система — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">OS TASiS 5.40</a> / 1. Формат диска и файловая система</span></header>
+<div class="wrap">
+<nav class="side"><h2>OS TASiS 5.40 · 2007</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a class="cur" href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «tasis540.fdi»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#11-%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%B9%D0%BD%D0%B5%D1%80-%D0%B8-%D1%84%D0%B8%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9-%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82">1.1. Контейнер и физический формат</a></li><li class="l2"><a href="#12-%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B1%D0%BB%D0%BE%D0%BA%D0%BE%D0%B2">1.2. Распределение блоков</a></li><li class="l2"><a href="#13-%D0%B1%D0%BB%D0%BE%D0%BA-0--%D0%B4%D0%B5%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D1%80-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0">1.3. Блок 0 — дескриптор устройства</a></li><li class="l2"><a href="#14-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B8">1.4. Каталоги</a></li><li class="l3"><a href="#%D1%83%D1%81%D1%82%D0%B0%D1%80%D0%B5%D0%B2%D1%88%D0%B0%D1%8F-%D0%B4%D0%BB%D0%B8%D0%BD%D0%B0-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0-%D0%B2-%D1%80%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D0%B9-%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8">Устаревшая длина каталога в родительской записи</a></li><li class="l2"><a href="#15-%D1%84%D0%B0%D0%B9%D0%BB%D1%8B">1.5. Файлы</a></li><li class="l2"><a href="#16-%D1%83%D0%B4%D0%B0%D0%BB%D1%91%D0%BD%D0%BD%D1%8B%D0%B5-%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8-%D0%B8-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BD%D1%8B%D0%B5-%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%84%D0%B0%D0%B9%D0%BB%D1%8B">1.6. Удалённые записи и системные псевдофайлы</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="1-формат-диска-и-файловая-система">1. Формат диска и файловая система</h1>
+<p>Формат тот же, что у всех дисков iS-DOS (подробно — в документации соседних проектов, например
+<code>../Chic_5.01_ATM_1999/docs/01-format-diska.md</code>). Ниже — значения этого диска и то, чем он отличается.
+Все числа — <strong>[Д]</strong> (чтение образа инструментами <code>tools/fdi.py</code>, <code>tools/isdos_extract.py</code>,
+<code>tools/fs_check.py</code>), если не указано иное.</p>
+<h2 id="11-контейнер-и-физический-формат">1.1. Контейнер и физический формат</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Файл</td>
+<td><code>tasis540.fdi</code>, 825 993 байта; тот же файл лежит в <code>TASiS.ver.5.40 D1.04.Russian.rar</code> (побайтно, md5 <code>ce38ecfd…</code>)</td>
+</tr>
+<tr>
+<td>Контейнер</td>
+<td>FDI (UKV): заголовок <code>FDI</code>, 80 цилиндров, 2 стороны</td>
+</tr>
+<tr>
+<td>Текстовое поле FDI</td>
+<td><code>TASiS v5.40  set key driver EXT_mART.key special for Users</code></td>
+</tr>
+<tr>
+<td>Дорожка</td>
+<td>5 секторов по 1024 байта (N = 3), номера <strong>1, 2, 3, 4, 9</strong></td>
+</tr>
+<tr>
+<td>Ошибки</td>
+<td>нет: у всех 800 секторов флаг #08, номера C/H в заголовках совпадают с дорожкой</td>
+</tr>
+<tr>
+<td>Логический порядок</td>
+<td>цилиндр → сторона → секторы по возрастанию номера; блок N = байты N·256 линейного образа</td>
+</tr>
+</tbody>
+</table></div>
+<p>Пятый сектор с номером 9 — особенность iS-DOS: TR-DOS при автостарте читает сектор 9 дорожки 0, и в нём
+лежит загрузчик <code>boot.sys</code> (раздел 2.2). Поэтому образ нельзя перевести в TRD/SCL без потери разметки.</p>
+<p>Размер образа совпадает с размером в дескрипторе (80 цилиндров × 2 × 5 КБ = 800 КБ = 3200 блоков).</p>
+<h2 id="12-распределение-блоков">1.2. Распределение блоков</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Блоки</th>
+<th>Содержимое</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>дескриптор устройства (раздел 1.3)</td>
+</tr>
+<tr>
+<td>1–2</td>
+<td>битовая карта (с байта #100 блока 0 до #28F; 400 байт = 3200 бит)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>дескриптор сегментов корневого каталога</td>
+</tr>
+<tr>
+<td>4–5</td>
+<td>корневой каталог</td>
+</tr>
+<tr>
+<td>16–19</td>
+<td><code>boot.sys</code> (= сектор 9 дорожки 0, физически 1024 байта)</td>
+</tr>
+<tr>
+<td>остальное</td>
+<td>каталоги и файлы</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Диск заполнен полностью</strong>: заняты все 3200 блоков. Битовая карта (1 бит на блок, старший бит первым,
+1 = занят) в точности равна объединению блоков всех файлов и каталогов; ни один блок не принадлежит двум
+живым файлам (<code>make extract</code> → <code>fs_check.py</code>: <code>problems: 0</code>).</p>
+<h2 id="13-блок-0--дескриптор-устройства">1.3. Блок 0 — дескриптор устройства</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Смещение</th>
+<th>Поле</th>
+<th>Значение на этом диске</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+0</td>
+<td><code>JR</code> на загрузочный код</td>
+<td><code>18 5E</code> → +#60</td>
+</tr>
+<tr>
+<td>+2</td>
+<td>имя тома (11 байт)</td>
+<td><code>TASiS v5.40</code></td>
+</tr>
+<tr>
+<td>+13</td>
+<td>сигнатура</td>
+<td><code>DSK</code> (новый формат с 22.01.1997)</td>
+</tr>
+<tr>
+<td>+18</td>
+<td>размер в блоках</td>
+<td>3200</td>
+</tr>
+<tr>
+<td>+20</td>
+<td>первый блок корня</td>
+<td>4</td>
+</tr>
+<tr>
+<td>+22</td>
+<td>цилиндры</td>
+<td>80 (#50)</td>
+</tr>
+<tr>
+<td>+23</td>
+<td>тип</td>
+<td>3: 80 дорожек, 2 стороны</td>
+</tr>
+<tr>
+<td>+24</td>
+<td>размер сектора</td>
+<td>4 → 1024 байта</td>
+</tr>
+<tr>
+<td>+25</td>
+<td>секторов на дорожке</td>
+<td>5</td>
+</tr>
+<tr>
+<td>+27</td>
+<td>контрольная сумма дескриптора ядра</td>
+<td>#5D</td>
+</tr>
+<tr>
+<td>+28</td>
+<td>слово «cnfg−8»</td>
+<td>0</td>
+</tr>
+<tr>
+<td>+30</td>
+<td>дата устройства</td>
+<td>#3626 = <strong>06.01.2007</strong></td>
+</tr>
+<tr>
+<td>+32</td>
+<td>дескриптор ядра (32 байта, как запись каталога)</td>
+<td><code>is_dos.sys</code>, атрибут #41, адрес #D900, длина #2700, блок 509 (<code>BOOT/FLOPPY/is_dos.sys</code>), +#33 = #FEA3 (<code>$ANLZ</code>), <strong>+#36 = 0 (регистр I)</strong>, дата 04.11.2005</td>
+</tr>
+<tr>
+<td>+64</td>
+<td>таблица номеров секторов</td>
+<td>0, 1, 2, 3, 8 (номера 1, 2, 3, 4, 9)</td>
+</tr>
+<tr>
+<td>+#60</td>
+<td>позиционно-независимый загрузочный код</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Регистр I = 0 в дескрипторе ядра — признак TASiS: у Chic 5.01 там 6 (раздел 2.7).</p>
+<p>Дескриптор и загрузчик дискеты пишут <code>con.com</code> и <code>t_boot.com</code> (раздел 10).</p>
+<h2 id="14-каталоги">1.4. Каталоги</h2>
+<ul>
+<li>Запись — 32 байта; запись 0 — внутренний заголовок каталога (родитель, длина, число записей,
+уровень вложенности в +23 — «новый стандарт» каталогов).</li>
+<li>47 каталогов, вложенность не больше 3 уровней (<code>MY_PROGS/AY_PLAY/HELP</code> и т. п.). Каталог
+<code>MY_DOCS/ЯРЛЫКИ</code> назван по-русски (CP866).</li>
+<li>16 каталогов сегментированы (корень, <code>SHELL</code>, <code>SHELL/MNU</code>, <code>RES</code>, <code>RES/BLK</code>, <code>UTIL/DSKUTILS</code>, <code>SERVICE</code>,
+<code>BOOT/HDD</code>, <code>BOOT/FLOPPY</code> и др.): они росли по мере добавления файлов в новых версиях дистрибутива.
+Например, <code>SHELL</code> = блоки 8–12 + 1241.</li>
+<li>Корень: заголовок с атрибутом #A1 (каталог, сегментированный, защищён от удаления), дескриптор сегментов
+в блоке 3, 15 живых записей из 16.</li>
+</ul>
+<h3 id="устаревшая-длина-каталога-в-родительской-записи">Устаревшая длина каталога в родительской записи</h3>
+<p>Особенность этого диска, которой не было на соседних. У <strong>16 непрерывных каталогов</strong> длина во внешней
+записи (в родителе) — 3 блока, а в собственном заголовке — 1 или 2 блока. Пример: <code>BOOT/HELP</code> — родитель
+говорит 3 блока (69–71), заголовок — 1 блок; блоки 70–71 заняты файлом <code>RES/HELP/svres.hlp</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Каталог</th>
+<th>В родителе</th>
+<th>В заголовке</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SERVICE/HELP</code>, <code>RES/BLK/HELP</code>, <code>RES/TRANS/HELP</code>, <code>MY_PROGS/AY_PLAY</code></td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>BOOT/HELP</code>, <code>RES/PRINT/HELP</code>, <code>MY_PROGS/HELP</code>, <code>MY_PROGS/VTRDOS</code>, <code>MY_PROGS/VTRDOS/HELP</code>, <code>MY_PROGS/AY_PLAY/HELP</code>, <code>MY_PROGS/FIDOSOFT</code>, <code>MY_PROGS/FIDOSOFT/HELP</code>, <code>MY_DOCS/PICTURES</code>, <code>MY_DOCS/MUSIC</code>, <code>MY_DOCS/TEXTS</code>, <code>MY_DOCS/SOURCES</code></td>
+<td>3</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Битовая карта сходится именно с длинами из заголовков. Значит, каталоги были <strong>ужаты</strong> после создания,
+освободившиеся блоки ушли файлам, а внешние записи не обновили. Чем ужимали, не установлено (<strong>вывод</strong>:
+сервисной утилитой при подготовке дистрибутива; кандидат — <code>SERVICE/new_cats.com</code> или «кастрирование
+хвостов каталогов», клавиша <code>&gt;</code> в <code>HELP/hot_key.txt</code> <strong>[Ф]</strong>). Система берёт длину из заголовка
+(описание рестартов: «внешняя запись служит только для поиска по имени» <strong>[РС]</strong>), поэтому на работу это не влияет.
+Извлекатель исправлен так же: длина непрерывного каталога берётся из его заголовка и выводится
+предупреждение <code>stale dir length</code>.</p>
+<h2 id="15-файлы">1.5. Файлы</h2>
+<ul>
+<li>485 живых файлов, 718 738 байт. 48 файлов сегментированы (дескриптор сегментов: число, затем тройки
+«блок, число блоков»), остальные непрерывные (бит 6 атрибута).</li>
+<li>Даты файлов — от 1992 (старые утилиты iS-DOS) до 14.05.2007 (<code>extkey.txt</code>, <code>ispack.com</code>, <code>unispack.com</code>,
+<code>cr_boot.com</code>, <code>scl2img.com</code>, <code>start.mnu</code>, <code>extent.txt</code>, <code>autoexec.bat</code> — это и есть изменения
+дистрибутива v1.04 по <code>history.txt</code> <strong>[Ф]</strong>).</li>
+<li>Имена — CP866; у файла <code>.tag</code> (ярлык) байт +19 «Special» = 8 — признак ярлыка, оболочка TASiS
+выводит вместо имени первую строку файла (<code>HELP/os_tasis.txt</code> <strong>[Ф]</strong>, раздел 3.7).</li>
+</ul>
+<h2 id="16-удалённые-записи-и-системные-псевдофайлы">1.6. Удалённые записи и системные псевдофайлы</h2>
+<ul>
+<li>35 удалённых записей (бит 0 атрибута = 0). Все они — следы обновления дистрибутива: старые версии
+<code>copy.com</code>, <code>coca.com</code>, <code>cdplayer.com</code>, справка редактора, позже упакованная в <code>EDIT/HELP/edithelp.ipc</code>
+(по <code>history.txt</code> — «для экономии места» <strong>[Ф]</strong>), музыка и картинка. Данные ни одной из них не
+восстанавливаются: блоки заняты другими файлами (полный список — в конце <a href="08-katalog-diska.html">раздела 8</a>).</li>
+<li><code>device.sys</code> (атрибут #FF, блоки 0–2) и <code>boot.sys</code> (атрибут #FF, блоки 16–19) — псевдофайлы, покрывающие
+системную область. Их исходники: <code>src/device.sys.asm</code>, <code>src/boot.sys.asm</code>.</li>
+</ul>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

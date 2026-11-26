@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Руководство пользователя — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Chic 5.0</a> / 3. Руководство пользователя</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Chic 5.0 · 1999</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы: два ядра, загрузка, память</a></li><li><a class="cur" href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «ISDOS50.FDI»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#31-%D0%BF%D0%BE%D1%81%D0%BB%D0%B5-%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8">3.1. После загрузки</a></li><li class="l2"><a href="#32-%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D1%88%D0%B8-%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B8">3.2. Клавиши оболочки</a></li><li class="l2"><a href="#33-%D0%BC%D0%B5%D0%BD%D1%8E-%D0%BF%D1%80%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80-%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D1%8C-%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA-%D0%BF%D0%BE-%D1%82%D0%B8%D0%BF%D1%83">3.3. Меню, просмотр, печать, запуск по типу</a></li><li class="l2"><a href="#34-%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2-%D0%B4%D0%B8%D1%81%D0%BA%D0%B5%D1%82%D1%8B-%D0%BF%D0%BE-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0%D0%BC">3.4. Состав дискеты по каталогам</a></li><li class="l2"><a href="#35-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D1%8B%D0%B5-%D1%84%D0%B0%D0%B9%D0%BB%D1%8B">3.5. Командные файлы</a></li><li class="l2"><a href="#36-%D1%87%D0%B5%D0%B3%D0%BE-%D0%BD%D0%B5%D1%82-%D0%BD%D0%B0-%D0%B4%D0%B8%D1%81%D0%BA%D0%B5%D1%82%D0%B5">3.6. Чего нет на дискете</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="3-руководство-пользователя">3. Руководство пользователя</h1>
+<p>Раздел описывает систему так, как она настроена на этой дискете. Источник — файлы настройки и справки диска
+<strong>[Ф]</strong>; где поведение проверено по коду, стоит <strong>[Д]</strong>. Описание каждой программы есть в
+<a href="08-katalog-diska.html">разделе 8</a>, справки — в <code>*/HELP/*.hlp</code> (просмотр — клавиша <code>3</code> на файле).</p>
+<h2 id="31-после-загрузки">3.1. После загрузки</h2>
+<p>Дискета загружает iS-DOS Classic (раздел 2.5); на экране — двухпанельная оболочка. В обоих сохранённых ядрах
+левая и правая панели смотрят в <code>A:BOOT\</code> и <code>A:BOOT\CLASSIC\</code>. Системные устройства <code>T:</code>, <code>Q:</code>, <code>S:</code>
+назначаются на дисковод загрузки, поэтому все пути вида <code>Q:SHELL\…</code> в файлах настройки указывают на эту
+дискету <strong>[Д]</strong>. Файла <code>autoexec.bat</code> на диске нет; если он нужен, его создают в корне (справка
+<code>HELP/autoexec.hlp</code>).</p>
+<p><strong>Работайте с копией дискеты</strong> <strong>[Ф readme.txt]</strong>.</p>
+<h2 id="32-клавиши-оболочки">3.2. Клавиши оболочки</h2>
+<p>Зарезервированные клавиши <strong>[Ф HELP/shelhelp.hlp — справка «Shell for iSDOS-1.01», 1992–1993]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Клавиша</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A</code> / <code>Q</code></td>
+<td>курсор вниз / вверх</td>
+</tr>
+<tr>
+<td><code>CS+A</code> / <code>CS+Q</code></td>
+<td>в конец / в начало списка</td>
+</tr>
+<tr>
+<td><code>O</code> / <code>P</code></td>
+<td>на левую / правую панель</td>
+</tr>
+<tr>
+<td><code>CS+O</code> / <code>CS+P</code></td>
+<td>корень устройства левой / правой панели</td>
+</tr>
+<tr>
+<td><code>CS+1</code> / <code>CS+2</code></td>
+<td>выбор устройства для левой / правой панели (меню «Choose Drive», <code>O</code>/<code>P</code>, <code>Enter</code>; отказ — <code>SS+A</code> или <code>Space</code>)</td>
+</tr>
+<tr>
+<td><code>Enter</code></td>
+<td>войти в каталог или запустить файл по <code>extent.txt</code></td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>просмотр файла по <code>SHELL/extview.txt</code></td>
+</tr>
+<tr>
+<td><code>7</code></td>
+<td>создать каталог</td>
+</tr>
+<tr>
+<td><code>9</code></td>
+<td>меню пользователя (<code>SHELL/menu.txt</code>)</td>
+</tr>
+<tr>
+<td><code>SS+клавиша</code></td>
+<td>подсказка по клавише; <code>1</code> — подсказки по программам оболочки</td>
+</tr>
+</tbody>
+</table></div>
+<p>Остальные клавиши назначает файл <code>SHELL/extkey.txt</code>: «клавиша путь параметры». Код вида <code>'39</code> — символ
+с десятичным кодом 39 <strong>[РС]</strong>. На этом диске <strong>[Ф]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Клавиша</th>
+<th>Команда</th>
+<th>Клавиша</th>
+<th>Команда</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5</code></td>
+<td><code>UTIL\filecopy /c</code> — копирование</td>
+<td><code>!</code></td>
+<td><code>filecopy /m/c</code> — копирование помеченных</td>
+</tr>
+<tr>
+<td><code>6</code></td>
+<td><code>UTIL\rename</code></td>
+<td><code>8</code></td>
+<td><code>UTIL\delete</code></td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td><code>UTIL\menu</code></td>
+<td><code>4</code></td>
+<td><code>EDIT\editor</code></td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td><code>UTIL\УТИЛЬ\mask</code> — маска панели</td>
+<td><code>(</code></td>
+<td><code>UTIL\qu</code></td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td><code>UTIL\tree</code></td>
+<td><code>d</code></td>
+<td><code>UTIL\УТИЛЬ\date</code> — дата</td>
+</tr>
+<tr>
+<td><code>S</code> / <code>s</code></td>
+<td><code>UTIL\sort /e /d</code> / <code>UTIL\sort</code></td>
+<td><code>f</code></td>
+<td><code>UTIL\from_trd</code> — с диска TR-DOS</td>
+</tr>
+<tr>
+<td><code>t</code></td>
+<td><code>UTIL\УТИЛЬ\to_trdos</code></td>
+<td><code>F</code> / <code>T</code></td>
+<td><code>from_msd</code> / <code>to_msdos</code> — диски MS-DOS</td>
+</tr>
+<tr>
+<td><code>m</code> / <code>M</code></td>
+<td><code>@mon</code> (резидент) / <code>UTIL\mon</code></td>
+<td><code>|</code></td>
+<td><code>UTIL\show</code> — информация о системе</td>
+</tr>
+<tr>
+<td><code>E</code></td>
+<td><code>UTIL\eliminat</code></td>
+<td><code>u</code></td>
+<td><code>UTIL\УТИЛЬ\unicolor</code> — цвета программ</td>
+</tr>
+<tr>
+<td><code>j</code>, <code>J</code>, <code>-</code>, <code>?</code></td>
+<td><code>UTIL\cd+</code> с разными ключами</td>
+<td><code>.</code></td>
+<td><code>UTIL\mark</code> — пометка по маске</td>
+</tr>
+<tr>
+<td><code>r</code></td>
+<td><code>SHELL\remove</code></td>
+<td><code>_</code></td>
+<td><code>exebat RES\calc.bat</code></td>
+</tr>
+<tr>
+<td><code>)</code></td>
+<td><code>SHELL\gmen</code></td>
+<td><code>'39</code></td>
+<td><code>SHELL\mkdir /s3 /c</code></td>
+</tr>
+<tr>
+<td><code>\</code></td>
+<td><code>SERVICE\demon</code></td>
+<td><code>e</code></td>
+<td><code>exebat S:SERVICE\C_image.bat</code></td>
+</tr>
+<tr>
+<td><code>y</code>, <code>Y</code>, <code>[</code></td>
+<td><code>exebat SHELL\cpOD.bat</code> / <code>CPod.bat</code> / <code>CPodM.bat</code></td>
+<td><code>C</code></td>
+<td><code>SERVICE\ANALECTA\calculat</code></td>
+</tr>
+<tr>
+<td><code>L</code></td>
+<td><code>SERVICE\arzt+</code> — проверка и «лечение» диска</td>
+<td><code>'16</code>, <code>'17</code>, <code>'18</code></td>
+<td><code>SHELL\pan</code> с разными цветами</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td><code>exebat RES\both.bat</code></td>
+<td><code>{</code></td>
+<td><code>UTIL\УТИЛЬ\find</code> — поиск файлов</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td><code>UTIL\fileshow</code></td>
+<td><code>v</code></td>
+<td><code>SHELL\move</code> — перенос</td>
+</tr>
+<tr>
+<td><code>'12</code></td>
+<td><code>RES\calc</code></td>
+<td><code>k</code></td>
+<td><code>SHELL\coca</code> — копирование каталогов</td>
+</tr>
+<tr>
+<td><code>'4</code></td>
+<td><code>SHELL\tv</code> — просмотр текста</td>
+<td><code>n</code></td>
+<td><code>UTIL\netto</code> — подсчёт места</td>
+</tr>
+<tr>
+<td><code>K</code></td>
+<td><code>UTIL\kit-kat</code></td>
+<td><code>'20</code></td>
+<td><code>UTIL\eradicat</code></td>
+</tr>
+<tr>
+<td><code>H</code></td>
+<td><code>SHELL\help</code></td>
+<td><code>x</code>, <code>D</code></td>
+<td><code>UTIL\УТИЛЬ\vicom</code>, <code>SERVICE\sIniDbg</code> — <strong>нет на диске</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="33-меню-просмотр-печать-запуск-по-типу">3.3. Меню, просмотр, печать, запуск по типу</h2>
+<ul>
+<li><strong><code>SHELL/menu.txt</code></strong> (клавиша <code>9</code>): пары строк «<code>A</code> заголовок» / «<code>C</code>/<code>T</code> команда». Здесь 14 пунктов:
+Compact ASM, контрольная сумма (<code>ch+2</code>), CUTTER-80, SET MENU (<code>UTIL\menu SHELL\set.mnu</code>), Save iSDOS disk
+IMAGE (<code>sv_image</code>), TR-DOS boot, Save TR-DOS disk, MS-DOS v2.2, перекодировщики iS↔IBM, UNIX→iS,
+GENS→iS <strong>[Ф]</strong>. Пункты TR-DOS boot и Save TR-DOS disk вызывают <code>trd_ram</code>/<code>sv_trd</code> — на диске они только
+удалённые записи.</li>
+<li><strong><code>SHELL/set.mnu</code></strong> — меню установки резидентов-перекодировщиков (<code>is_ibm+</code>, <code>ibm_is+</code>, <code>gens_is</code>,
+<code>is_gens</code>, <code>ren</code>, <code>contig</code>).</li>
+<li><strong><code>SHELL/extview.txt</code></strong> (клавиша <code>3</code>): <code>scr</code> → <code>exescr /w</code>, тексты (<code>txt</code>, <code>hlp</code>, <code>bat</code>, <code>asm</code>, <code>mnu</code>,
+<code>sgf</code> …) → <code>SHELL\tv</code>.</li>
+<li><strong><code>SHELL/extprint.txt</code></strong>: тексты → <code>PRINT\print</code>, <code>scr</code> → <code>PRINT\PL\ps</code> (нет на диске).</li>
+<li><strong><code>extent.txt</code></strong> (корень, <code>Enter</code> на файле): <code>com</code> — запуск; <code>bat</code> → <code>exebat</code>; тексты → <code>tv</code>; <code>typ</code>, <code>blk</code>,
+<code>res</code>, <code>lpr</code>, <code>sys</code> → <code>RES\set</code> (установка драйвера или резидента); <code>img</code> → <code>SERVICE\image</code>; <code>ink</code> →
+<code>unicolor</code>; <code>scr</code> → <code>exescr /w</code>; <code>zip</code> → <code>isunzjr</code>; <code>mnu</code> → <code>UTIL\menu</code>; <code>nmi</code> → <code>SHELL\nmi</code>. Строки для
+<code>asm</code>/<code>obj</code> (ассемблер <code>Q:AS</code>), игры го (<code>Q:GO</code>), <code>trd</code>, <code>shw</code> ссылаются на программы, которых на дискете
+нет.</li>
+</ul>
+<h2 id="34-состав-дискеты-по-каталогам">3.4. Состав дискеты по каталогам</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Каталог</th>
+<th>Что там</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SHELL</code></td>
+<td>внешние команды оболочки: <code>exebat</code> (командные файлы), <code>copy</code>/<code>copy25</code>/<code>coca</code>/<code>move</code> (копирование), <code>tv</code> (просмотр), <code>abc</code> (копирование устройств), <code>mkdir</code>, <code>remove</code>, <code>flush</code>, <code>cache</code>, <code>gmen</code>, <code>nmi</code>, <code>subst</code>, <code>isunzjr</code> (распаковка zip), <code>bad</code>, <code>check</code>, <code>pan</code>, <code>put</code>/<code>get</code></td>
+</tr>
+<tr>
+<td><code>UTIL</code></td>
+<td><code>filecopy</code>, <code>delete</code>, <code>rename</code>, <code>sort</code>, <code>mark</code>, <code>tree</code>, <code>cd+</code>, <code>cmp</code>, <code>show</code>, <code>fileshow</code>, <code>dev</code> (подключение устройств к драйверам), <code>copytune</code>, <code>eliminat</code>/<code>eradicat</code>, <code>kit-kat</code>, <code>qu</code>, <code>netto</code>, <code>menu</code>, <code>mon</code>, <code>from_trd</code></td>
+</tr>
+<tr>
+<td><code>UTIL/УТИЛЬ</code></td>
+<td><code>date</code>, <code>path</code>, <code>mask</code>, <code>find</code>, <code>fdir</code>, <code>treecat</code>, <code>treefile</code>, <code>unicolor</code>, обмен с MS-DOS (<code>msdos</code>, <code>from_msd</code>, <code>to_msdos</code>) и TR-DOS (<code>to_trdos</code>)</td>
+</tr>
+<tr>
+<td><code>BOOT</code></td>
+<td>ядра и загрузка (раздел 2.3, 10)</td>
+</tr>
+<tr>
+<td><code>EDIT</code></td>
+<td>редактор <code>edit+</code> с оверлеями <code>ed0+</code>…<code>ed7+</code>, <code>ed4++</code>; старый <code>editor</code>, <code>cut</code>, <code>dry</code>, <code>wet</code>; макросы <code>ed_mac.txt</code></td>
+</tr>
+<tr>
+<td><code>SERVICE</code></td>
+<td><code>create</code> (создание устройства), <code>image</code>/<code>sv_image</code> (образы дисков), <code>arzt+</code> (проверка диска), <code>demon</code>; <code>BLK</code> — драйверы электронных дисков и TR-DOS-устройств; <code>KEY</code> — таблицы клавиатуры; <code>ANALECTA</code> — <code>format</code>, <code>doctor</code>, <code>trdoctor</code>, <code>msd_form</code>, <code>atomiz</code>, <code>calculat</code>, <code>der_Wald</code>, <code>antipod</code> и др.</td>
+</tr>
+<tr>
+<td><code>PRINT</code></td>
+<td><code>print</code>, <code>prt</code>, <code>prt_menu</code>, <code>prn</code>; <code>LPR</code> — драйверы принтеров</td>
+</tr>
+<tr>
+<td><code>RES</code></td>
+<td>резиденты (<code>mon</code>, <code>calc</code>, <code>scan</code>, <code>univ</code>, <code>bat</code>, <code>indi</code>, <code>date+3</code>, <code>ren</code>, <code>contig</code>), <code>set.com</code> (установка), <code>channel.com</code> (размер области каналов), <code>ch</code>/<code>ch+2</code> (контрольные суммы); <code>TRANS</code> — перекодировщики; <code>RARE</code> — редко нужное (<code>err_hlp</code>, <code>gmen</code>, <code>mkdir</code>, <code>st_4</code>, <code>svres</code>)</td>
+</tr>
+<tr>
+<td><code>HELP</code></td>
+<td>справки по <code>autoexec.bat</code>, <code>extent.txt</code>, оболочке</td>
+</tr>
+<tr>
+<td><code>=NEW=</code></td>
+<td><code>iSnews97/98/99.txt</code> — списки изменений программ, <code>is_FAQ.txt</code> — ответы на вопросы, прайсы, реклама, <code>ide_inst.txt</code> — установка IDE-винчестера, <code>Chic-ZS.txt</code> — подписка на Chic для Scorpion</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="35-командные-файлы">3.5. Командные файлы</h2>
+<p><code>.bat</code> выполняет <code>SHELL\exebat.com</code> (он грузится в буфер принтера #5B00) построчно: строка — команда с
+параметрами, <code>@имя</code> — вызов резидента <strong>[РС, Д]</strong>; строки с <code>;</code> в начале в файлах диска служат
+комментариями <strong>[Ф kay-256.bat]</strong>. Резидент <code>RES/bat.res</code> (<code>@bat файл</code> или <code>@ файл</code>) выполняет то же и
+добавляет внутренние команды <code>*L+</code>/<code>*L-</code> (эхо команд) и <code>*E</code> (выход из вложенного командного файла)
+<strong>[Ф RES/HELP/bat.hlp]</strong>. Примеры на диске:</p>
+<ul>
+<li><code>BOOT/kay-256.bat</code>, <code>kay-1024.bat</code> — настройка <code>is_dos.rom</code> под машину (<code>put</code> + <code>calc</code>);</li>
+<li><code>BOOT/boot_kay.bat</code> — установка Chic на дискету;</li>
+<li><code>RES/calc.bat</code>, <code>contig.bat</code>, <code>ren.bat</code>, <code>both.bat</code>, <code>RES/TRANS/*.bat</code> — установка резидентов;</li>
+<li><code>SHELL/CPod.bat</code>, <code>cpOD.bat</code>, <code>CPodM.bat</code> — копирование;</li>
+<li><code>SERVICE/ed256.bat</code> — создание на электронном диске C: устройства <code>EDISK320</code> (<code>create /-C/d832/s4</code>),
+каталогов и копирование туда оболочки и утилит;</li>
+<li><code>SERVICE/C_image.bat</code> — загрузка образа <code>AZZURO.img</code> (самого образа на диске нет).</li>
+</ul>
+<h2 id="36-чего-нет-на-дискете">3.6. Чего нет на дискете</h2>
+<p>Ссылки из файлов настройки на отсутствующие программы (<code>make check</code>) <strong>[Д]</strong>: <code>autoexec.bat</code>, <code>Q:AS\as</code>,
+<code>Q:AS\link</code>, <code>Q:AS\rst</code> (ассемблер), <code>Q:GO\*</code> (го), <code>Q:SHOW\exeshow</code>, <code>Q:PRINT\PL\ps</code>, <code>UTIL\УТИЛЬ\vicom</code>,
+<code>SERVICE\sIniDbg</code>, <code>SHELL\menu.mnu</code>, <code>RES\TRANS\is_ibm+.bat</code>, <code>ibm_is+.bat</code>, <code>RES\TRANS\tran.res</code>,
+<code>RES\ch+.res</code>, <code>SERVICE\ANALECTA\trd_ram</code> (удалён), <code>Q:UTIL\calc</code> (<code>calc.com</code> лежит в <code>RES</code>). Справки
+без программ: <code>BOOT/HELP/uni_con.hlp</code>, <code>ide_tune.hlp</code>, <code>SERVICE/HELP/trd_ram.hlp</code> (удалена) и др.
+В <code>=NEW=/iSnews99.txt</code> упомянуты <code>ide+5.blk</code>, <code>ide+5sby</code>, <code>segment.res</code>, <code>idenext8.blk</code> — их здесь тоже нет.</p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

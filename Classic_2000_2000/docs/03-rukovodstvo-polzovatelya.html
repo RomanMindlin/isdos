@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Руководство пользователя — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Classic, рабочий диск</a> / 3. Руководство пользователя</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Classic, рабочий диск · 2000</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы</a></li><li><a class="cur" href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста iS-DOS</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок iS-DOS</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «isdos-classic»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке</a></li><li><a href="11-otlichiya-ot-classic45.html">11. Отличия от диска «IS-DOS v4_5 Base» (CLASSIC 4.5)</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#31-%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2-%D0%B4%D0%B8%D1%81%D0%BA%D0%B0">3.1. Состав диска</a></li><li class="l2"><a href="#32-%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0">3.2. Загрузка</a></li><li class="l2"><a href="#33-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0-%D0%B8-%D0%BF%D1%83%D1%82%D0%B8">3.3. Устройства и пути</a></li><li class="l2"><a href="#34-%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B0">3.4. Файловая оболочка</a></li><li class="l3"><a href="#%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D1%88%D0%B8-%D0%B2%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5-%D0%B2-%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D1%83">Клавиши, встроенные в оболочку</a></li><li class="l3"><a href="#%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D1%88%D0%B8-%D0%BD%D0%B0%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5-%D0%B2-shellextkeytxt">Клавиши, назначенные в SHELL/extkey.txt</a></li><li class="l2"><a href="#35-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D0%B0%D1%8F-%D1%81%D1%82%D1%80%D0%BE%D0%BA%D0%B0-%D0%B8-%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC">3.5. Командная строка и запуск программ</a></li><li class="l2"><a href="#36-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D1%8B%D0%B5-%D1%84%D0%B0%D0%B9%D0%BB%D1%8B-bat">3.6. Командные файлы (.bat)</a></li><li class="l2"><a href="#37-%D1%84%D0%B0%D0%B9%D0%BB%D1%8B-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8">3.7. Файлы настройки</a></li><li class="l3"><a href="#extenttxt--%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B5-%D0%BF%D0%BE-%D1%82%D0%B8%D0%BF%D1%83-%D1%84%D0%B0%D0%B9%D0%BB%D0%B0-enter">extent.txt — действие по типу файла (ENTER)</a></li><li class="l3"><a href="#shellextviewtxt-%D0%B8-shellextprinttxt">SHELL/extview.txt и SHELL/extprint.txt</a></li><li class="l2"><a href="#38-%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B5-%D0%BC%D0%B5%D0%BD%D1%8E">3.8. Пользовательские меню</a></li><li class="l2"><a href="#39-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0-%D1%81-%D0%B4%D0%B8%D1%81%D0%BA%D0%B0%D0%BC%D0%B8">3.9. Работа с дисками</a></li><li class="l2"><a href="#310-ram-%D0%B4%D0%B8%D1%81%D0%BA">3.10. RAM-диск</a></li><li class="l2"><a href="#311-%D0%BE%D0%B1%D0%BC%D0%B5%D0%BD-%D1%81-tr-dos-%D0%B8-ms-dos">3.11. Обмен с TR-DOS и MS-DOS</a></li><li class="l2"><a href="#312-%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B8-%D0%BD%D0%B0-%D0%BE%D1%82%D1%81%D1%83%D1%82%D1%81%D1%82%D0%B2%D1%83%D1%8E%D1%89%D0%B8%D0%B5-%D1%84%D0%B0%D0%B9%D0%BB%D1%8B">3.12. Ссылки на отсутствующие файлы</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="3-руководство-пользователя">3. Руководство пользователя</h1>
+<p>Раздел описывает систему так, как она настроена на этом диске. Источники — справочные файлы диска
+<strong>[Ф]</strong> (в скобках — какой), файлы настройки и дизассемблированный код <strong>[Д]</strong>. Проверить работу в эмуляторе
+при подготовке документации не удалось; то, что не проверено, помечено как <strong>вывод</strong>.</p>
+<h2 id="31-состав-диска">3.1. Состав диска</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Каталог</th>
+<th>Что там</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BOOT</code></td>
+<td>ядро <code>is_dos.sys</code>, заглушка <code>is_dos.rom</code>, <code>sv.com</code> (сохранение системы), <code>con.com</code> (присоединение ядра к диску), <code>boot.com</code> (запись загрузчика); подкаталог <code>LBA</code> — загрузка с LBA-винчестера для KAY/Nemo (<code>NEMO</code>) и ATM (<code>ATM</code>)</td>
+</tr>
+<tr>
+<td><code>SHELL</code></td>
+<td>программы оболочки: просмотр <code>tv</code>, копирование <code>copy</code>/<code>copy25</code>/<code>coca</code>, <code>mkdir</code>, <code>move</code>, <code>gmen</code>, упаковщики <code>ispack</code>/<code>unispack</code>, распаковщик ZIP <code>isunzjr</code>, файлы настройки <code>extkey.txt</code>, <code>extview.txt</code>, <code>extprint.txt</code>, меню <code>menu.txt</code>, <code>*.mnu</code>; <code>GARBAGE</code> — старые мелкие программы</td>
+</tr>
+<tr>
+<td><code>UTIL</code></td>
+<td>утилиты: <code>filecopy</code>, <code>delete</code>, <code>rename</code>, <code>qu</code>, <code>sort</code>, <code>tree</code>, <code>cd+</code>, <code>eliminat</code>, <code>from_trd</code>, <code>menu</code>…; <code>УТИЛЬ</code> — <code>date</code>, <code>path</code>, <code>find</code>, <code>mask</code>, обмен с MS-DOS и TR-DOS, <code>unicolor</code></td>
+</tr>
+<tr>
+<td><code>RES</code></td>
+<td>резиденты, <code>set.com</code> (установка), перекодировщики <code>TRANS</code>, редкие резиденты <code>RARE</code></td>
+</tr>
+<tr>
+<td><code>SERVICE</code></td>
+<td><code>create</code>, <code>demon</code>, <code>arzt+</code>, <code>image</code>/<code>sv_image</code>; <code>BLK</code> — RAM-диски; <code>KEY</code> — драйверы клавиатуры с таблицами и исходниками; <code>ANALECTA</code> — <code>format</code>, <code>doctor</code>, образы TR-DOS, <code>makefdi</code>/<code>fdi2disk</code></td>
+</tr>
+<tr>
+<td><code>EDIT</code></td>
+<td>редактор <code>edit+</code> с оверлеями <code>ed0+</code>…<code>ed7+</code>, <code>editor</code>, <code>dry</code>/<code>wet</code>, <code>cut</code>, <code>coder</code></td>
+</tr>
+<tr>
+<td><code>HELP</code></td>
+<td>общие справки: оболочка, <code>autoexec</code>, <code>extent</code>, системное меню, создание каталога</td>
+</tr>
+</tbody>
+</table></div>
+<p>Полный список — раздел <a href="08-katalog-diska.html">8</a>.</p>
+<h2 id="32-загрузка">3.2. Загрузка</h2>
+<ol>
+<li>Загрузчик читает ядро и запускает его; все драйверы и резиденты уже в памяти: дисковод A/B
+(<code>sys_driv</code>), экран 42 символа (<code>t42</code>), второй драйвер вывода <code>mtyp64</code>, клавиатура <code>tt</code>, резиденты
+<code>gmen</code>, <code>mkdir</code>, <code>date+3</code>, <code>indi</code>, <code>calc</code>, <code>mon</code> <strong>[Д]</strong> (раздел 2.4).</li>
+<li>Ядро запускает <code>Q:SHELL\exebat Q:autoexec.bat</code>. На диске файл называется <code>autoexe.bat</code>, поэтому
+автозапуск не выполнится (раздел 2.3). Если переименовать его в <code>autoexec.bat</code>, при загрузке будут
+выполнены очистка экрана, запрос даты (<code>UTIL\УТИЛЬ\date</code>) и установка путей поиска из
+<code>UTIL/УТИЛЬ/path.txt</code> (<code>Q:</code>, <code>Q:EDIT</code>, <code>Q:RES</code>, <code>Q:SERVICE</code>, <code>Q:SERVICE\ANALECTA</code>, <code>Q:SHELL</code>, <code>Q:UTIL</code>,
+<code>Q:UTIL\УТИЛЬ</code>) <strong>[Ф]</strong>.</li>
+<li>Появляется двухпанельная оболочка. В снимке панели открыты на <code>A:BOOT\</code> и <code>A:</code> <strong>[Д]</strong>. Без
+выполненного <code>path</code> действует список путей из снимка: <code>Q:</code>, <code>Q:SHELL</code>, <code>Q:UTIL</code>, <code>Q:AS</code>, <code>Q:RES</code> (канал
+#19) <strong>[Д]</strong>; программы из <code>SERVICE</code> и <code>UTIL\УТИЛЬ</code>, вызванные без пути, при этом не найдутся
+(<strong>вывод</strong>). В файлах настройки этого диска почти все команды записаны с полным путём.</li>
+</ol>
+<p>Стартового меню (как <code>main.mnu</code> на диске CLASSIC 4.5) на этом диске нет.</p>
+<h2 id="33-устройства-и-пути">3.3. Устройства и пути</h2>
+<p>Путь: <code>[устройство:][каталог\…]файл</code>. Устройства <code>A:</code>…<code>H:</code>, <code>S:</code> (системное), <code>T:</code> (текущее), <code>Q:</code> (быстрое)
+(раздел 1.8). Назначить S/Q/T можно меню <code>gmen</code> (клавиша <code>)</code>): пункты System, qUick, Current, Exit; цифры
+<code>1</code>–<code>6</code> назначают устройство A–F всеми тремя сразу <strong>[Ф]</strong> (<code>HELP/sysmenu.hlp</code>).</p>
+<h2 id="34-файловая-оболочка">3.4. Файловая оболочка</h2>
+<p>Оболочка — компонент ядра SHELL.SYS. Её справка — <code>HELP/shelhelp.hlp</code> («Welcome to Shell for iSDOS-1.01,
+Copyright by iskraSOFT 1992», тот же файл, что на диске CLASSIC 4.5) <strong>[Ф]</strong>.</p>
+<h3 id="клавиши-встроенные-в-оболочку">Клавиши, встроенные в оболочку</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Клавиша</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A</code> / <code>Q</code></td>
+<td>курсор вниз / вверх</td>
+</tr>
+<tr>
+<td>CS+A / CS+Q</td>
+<td>в конец / в начало панели</td>
+</tr>
+<tr>
+<td><code>O</code> / <code>P</code></td>
+<td>на левую / правую панель</td>
+</tr>
+<tr>
+<td>CS+O / CS+P</td>
+<td>в главный каталог левой / правой панели</td>
+</tr>
+<tr>
+<td>CS+1 / CS+2</td>
+<td>выбор устройства для левой / правой панели (окно «Choose Drive»)</td>
+</tr>
+<tr>
+<td>ENTER</td>
+<td>войти в каталог; на файле — действие по <code>extent.txt</code></td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>просмотр файла (VIEW, по <code>SHELL/extview.txt</code>)</td>
+</tr>
+<tr>
+<td><code>7</code></td>
+<td>создать каталог (crDIR)</td>
+</tr>
+<tr>
+<td><code>9</code></td>
+<td>меню (MENU)</td>
+</tr>
+<tr>
+<td>SS+клавиша</td>
+<td>подсказка по клавише</td>
+</tr>
+<tr>
+<td>SPACE</td>
+<td>пометить файл (<code>UTIL/HELP/filecopy.hlp</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Справки <code>HELP/sysmenu.hlp</code> и <code>HELP/crDIR.hlp</code> называют для меню и создания каталога клавиши <code>8</code> и <code>5</code>; это
+справки от другой (старой) раскладки клавиш <strong>[Ф]</strong>; по <code>shelhelp.hlp</code> — <code>9</code> и <code>7</code>.</p>
+<h3 id="клавиши-назначенные-в-shellextkeytxt">Клавиши, назначенные в <code>SHELL/extkey.txt</code></h3>
+<p>Формат строки: клавиша (символ или <code>'код</code>), пробел, команда <strong>[Ф]</strong>. Назначения этого диска:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Клавиша</th>
+<th>Команда</th>
+<th>Назначение (по справке программы)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td><code>Q:UTIL\fileshow</code></td>
+<td>карта занятости устройства и расположение файла</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td><code>Q:UTIL\menu</code></td>
+<td>пользовательское меню (основное — <code>SHELL/menu.txt</code>, раздел 3.9)</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td><code>Q:EDIT\editor</code></td>
+<td>редактор</td>
+</tr>
+<tr>
+<td><code>5</code></td>
+<td><code>Q:UTIL\filecopy /c</code></td>
+<td>копирование файлов</td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td><code>Q:UTIL\filecopy /m/c</code></td>
+<td>перенос файлов</td>
+</tr>
+<tr>
+<td><code>6</code></td>
+<td><code>Q:UTIL\rename</code></td>
+<td>переименование, атрибуты файла или каталога</td>
+</tr>
+<tr>
+<td><code>8</code></td>
+<td><code>Q:UTIL\delete</code></td>
+<td>удаление файлов и каталогов</td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td><code>Q:UTIL\УТИЛЬ\mask</code></td>
+<td>маска файлов на панели</td>
+</tr>
+<tr>
+<td><code>(</code></td>
+<td><code>Q:UTIL\qu</code></td>
+<td>Quick Unerase — восстановление стёртых файлов</td>
+</tr>
+<tr>
+<td><code>)</code></td>
+<td><code>Q:SHELL\gmen</code></td>
+<td>меню устройств S:/Q:/T:</td>
+</tr>
+<tr>
+<td><code>'39</code> (<code>'</code>)</td>
+<td><code>Q:SHELL\mkdir /s3 /c</code></td>
+<td>создать каталог</td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td><code>Q:UTIL\tree</code></td>
+<td>переход в подкаталог по <code>treecat.txt</code></td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td><code>Q:UTIL\УТИЛЬ\date</code></td>
+<td>дата</td>
+</tr>
+<tr>
+<td><code>S</code> / <code>s</code></td>
+<td><code>Q:UTIL\sort /e /d</code>, <code>Q:UTIL\sort</code></td>
+<td>сортировка каталога</td>
+</tr>
+<tr>
+<td><code>f</code></td>
+<td><code>Q:UTIL\from_trd</code></td>
+<td>чтение файлов с дисков TR-DOS</td>
+</tr>
+<tr>
+<td><code>t</code></td>
+<td><code>Q:UTIL\УТИЛЬ\to_trdos</code></td>
+<td>запись на диск TR-DOS</td>
+</tr>
+<tr>
+<td><code>F</code> / <code>T</code></td>
+<td><code>Q:UTIL\УТИЛЬ\from_msd</code>, <code>to_msdos</code></td>
+<td>чтение с MS-DOS / запись на MS-DOS</td>
+</tr>
+<tr>
+<td><code>m</code> / <code>M</code></td>
+<td><code>@mon</code>, <code>Q:UTIL\mon</code></td>
+<td>монитор командной строки (резидент / программа)</td>
+</tr>
+<tr>
+<td><code>|</code></td>
+<td><code>Q:UTIL\show</code></td>
+<td>текущая конфигурация системы</td>
+</tr>
+<tr>
+<td><code>E</code></td>
+<td><code>Q:UTIL\eliminat</code></td>
+<td>удаление резидентов и драйверов из памяти</td>
+</tr>
+<tr>
+<td><code>u</code></td>
+<td><code>Q:UTIL\УТИЛЬ\unicolor</code></td>
+<td>настройка цветов программ</td>
+</tr>
+<tr>
+<td><code>j</code>, <code>J</code>, <code>-</code>, <code>+</code>, <code>?</code></td>
+<td><code>Q:UTIL\cd+</code> с ключами</td>
+<td>сравнение каталогов двух панелей и пометка файлов</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td><code>Q:UTIL\mark</code></td>
+<td>пометка файлов по маске</td>
+</tr>
+<tr>
+<td><code>r</code></td>
+<td><code>Q:SHELL\remove</code></td>
+<td>удаление «ломаного» файла или каталога (ошибки 85, 86)</td>
+</tr>
+<tr>
+<td><code>_</code></td>
+<td><code>exebat Q:RES\calc.bat</code></td>
+<td>установить резиденты <code>scan</code>, <code>calc</code>, <code>mon</code>, <code>ch+</code></td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td><code>exebat Q:RES\both.bat</code></td>
+<td>установить и запустить <code>indi</code> и <code>date+3</code></td>
+</tr>
+<tr>
+<td><code>'12</code></td>
+<td><code>Q:RES\calc</code></td>
+<td>калькулятор</td>
+</tr>
+<tr>
+<td><code>\</code></td>
+<td><code>Q:SERVICE\demon</code></td>
+<td>просмотр и правка дисков iS-DOS, TR-DOS, MS-DOS</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td><code>exebat S:SERVICE\C_image.bat</code></td>
+<td>загрузить образ <code>AZZURO.img</code> (файла нет, см. 3.12)</td>
+</tr>
+<tr>
+<td><code>y</code>, <code>Y</code>, <code>[</code></td>
+<td><code>exebat Q:SHELL\cpOD.bat</code>, <code>CPod.bat</code>, <code>CPodM.bat</code></td>
+<td>синхронизация каталога с другой панелью</td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td><code>Q:SERVICE\ANALECTA\calculat</code></td>
+<td>калькулятор</td>
+</tr>
+<tr>
+<td><code>L</code></td>
+<td><code>Q:SERVICE\arzt+</code></td>
+<td>«Arzt+» — проверка и оптимизация диска</td>
+</tr>
+<tr>
+<td><code>'16</code>, <code>'17</code>, <code>'18</code></td>
+<td><code>Q:SHELL\pan /#4F</code>, <code>/4</code>, <code>/#0F</code></td>
+<td>операции с панелями</td>
+</tr>
+<tr>
+<td><code>{</code></td>
+<td><code>Q:UTIL\УТИЛЬ\find</code></td>
+<td>поиск файла</td>
+</tr>
+<tr>
+<td><code>v</code></td>
+<td><code>Q:SHELL\move</code></td>
+<td>перенос файлов в другой каталог того же устройства</td>
+</tr>
+<tr>
+<td><code>k</code></td>
+<td><code>Q:SHELL\coca</code></td>
+<td>копирование каталога с подкаталогами</td>
+</tr>
+<tr>
+<td><code>'4</code></td>
+<td><code>Q:SHELL\tv</code></td>
+<td>просмотр текста</td>
+</tr>
+<tr>
+<td><code>n</code></td>
+<td><code>Q:UTIL\netto</code></td>
+<td>объём содержимого каталога</td>
+</tr>
+<tr>
+<td><code>K</code></td>
+<td><code>Q:UTIL\kit-kat</code></td>
+<td>минимизация (сжатие) каталогов</td>
+</tr>
+<tr>
+<td><code>'20</code></td>
+<td><code>Q:UTIL\eradicat</code></td>
+<td>удаление каталога со всем содержимым</td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td><code>Q:UTIL\УТИЛЬ\vicom</code></td>
+<td><strong>нет на диске</strong></td>
+</tr>
+<tr>
+<td><code>D</code></td>
+<td><code>Q:SERVICE\sIniDbg</code></td>
+<td><strong>нет на диске</strong></td>
+</tr>
+<tr>
+<td><code>H</code></td>
+<td><code>Q:SHELL\help</code></td>
+<td><strong>нет по этому пути</strong>: <code>help.com</code> лежит в <code>SHELL/GARBAGE</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Резервная копия <code>SHELL/extkey.bak</code> (16.12.2011) — более поздний вариант того же файла (на 31 байт длиннее);
+отличия не разбирались.</p>
+<h2 id="35-командная-строка-и-запуск-программ">3.5. Командная строка и запуск программ</h2>
+<p>Программа запускается ENTER на файле <code>.com</code> или из командного файла/меню строкой
+<code>[путь\]имя [параметры]</code>; ключи — <code>/буква[значение]</code>. Резидент вызывается <code>@имя [параметры]</code> <strong>[РП]</strong>.
+Программы ищутся в текущем каталоге и по путям <code>path</code> (<code>UTIL/УТИЛЬ/path.com</code> читает список из текстового
+файла, как в <code>autoexe.bat</code>) <strong>[Ф]</strong>.</p>
+<h2 id="36-командные-файлы-bat">3.6. Командные файлы (.bat)</h2>
+<p>Выполняются программой <code>SHELL/exebat.com</code> (ENTER на <code>.bat</code> по <code>extent.txt</code>, или <code>exebat файл.bat</code>). Каждая
+строка — команда. Примеры этого диска <strong>[Ф]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RES/both.bat</code></td>
+<td><code>set indi.res</code>, <code>@indi</code>, <code>set date+3.res</code>, <code>@date+3</code></td>
+</tr>
+<tr>
+<td><code>RES/calc.bat</code></td>
+<td>ставит <code>scan.res</code>, <code>calc.res</code>, <code>mon.res</code>, <code>ch+.res</code> (последнего на диске нет)</td>
+</tr>
+<tr>
+<td><code>RES/contig.bat</code>, <code>RES/ren.bat</code></td>
+<td>ставят <code>contig.res</code>+<code>scan.res</code>, <code>ren.res</code>+<code>univ.res</code></td>
+</tr>
+<tr>
+<td><code>SERVICE/KEY/*/*.bat</code></td>
+<td>смена драйвера клавиатуры: <code>set старый.key /e</code> … <code>set новый.key /r</code></td>
+</tr>
+<tr>
+<td><code>SHELL/CPod.bat</code></td>
+<td>синхронизация каталога: <code>cache</code>, <code>cd+</code>, <code>pan</code>, <code>delete</code>, <code>filecopy</code>, <code>cache /29</code></td>
+</tr>
+<tr>
+<td><code>RES/TRANS/*.bat</code></td>
+<td>установка перекодировщика и <code>univ.res</code> (обработка помеченных файлов)</td>
+</tr>
+<tr>
+<td><code>RES/RARE/=30sec=.bat</code></td>
+<td><code>st_4 /t1500</code> — хранитель экрана через 30 секунд</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="37-файлы-настройки">3.7. Файлы настройки</h2>
+<h3 id="extenttxt--действие-по-типу-файла-enter">extent.txt — действие по типу файла (ENTER)</h3>
+<p>Строка <code>тип:команда</code> <strong>[Ф]</strong> (<code>HELP/extent.hlp</code>). На этом диске: <code>com:</code> — запуск; <code>bat</code> → <code>exebat</code>;
+<code>txt</code>, <code>doc</code>, <code>let</code>, <code>wet</code>, <code>bak</code>, <code>hlp</code> → <code>tv</code>; драйверы и резиденты (<code>typ</code>, <code>blk</code>, <code>res</code>, <code>lpr</code>, <code>sys</code>) →
+<code>Q:RES\set</code>; <code>img</code> → <code>SERVICE\image</code>; <code>ink</code> → <code>unicolor</code>; <code>trd</code> → <code>SERVICE\ANALECTA\trd_ram</code>; <code>scr</code> →
+<code>exescr /w</code>; <code>nmi</code> → <code>SHELL\nmi</code>; <code>zip</code> → <code>SHELL\isunzjr</code>; <code>mnu</code> → <code>UTIL\menu</code>. Строки для <code>asm</code>, <code>obj</code>
+(<code>Q:AS\…</code>), игры го (<code>go</code>, <code>sgf</code>, <code>Q:GO\…</code>) и <code>shw</code> (<code>Q:SHOW\exeshow</code>) ссылаются на отсутствующие программы.</p>
+<h3 id="shellextviewtxt-и-shellextprinttxt">SHELL/extview.txt и SHELL/extprint.txt</h3>
+<p>Просмотр (<code>3</code>): <code>scr</code> → <code>exescr /w</code>, тексты и исходники → <code>tv</code>. Печать: <code>Q:PRINT\print</code>, <code>Q:PRINT\PL\ps</code> —
+каталога <code>PRINT</code> на диске нет, печать не работает.</p>
+<h2 id="38-пользовательские-меню">3.8. Пользовательские меню</h2>
+<p><code>UTIL/menu.com</code> показывает меню из текстового файла. Строки: <code>A&lt;текст пункта&gt;</code>, следующая —
+<code>C&lt;команда&gt;</code>; первая строка <code>K/…</code> — параметры окна, <code>T&lt;команда&gt;</code> — действие при выходе <strong>[Ф]</strong> (по
+содержимому файлов, вывод о формате). Меню диска:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Пункты</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SHELL/menu.txt</code></td>
+<td>Compact ASM (<code>is_gens /s</code>), HDD MENU, CHECK SUM (<code>ch+2</code>), TXT Conversion MENU, SET MENU, Save iSDOS disk IMAGE (<code>sv_image</code>), TR-DOS boot (<code>trd_ram /b</code>), Save TR-DOS disk A: (<code>sv_trd</code>), MS-DOS v2.2 (<code>msdos</code>), CUTTER-80 (<code>cut /o /80</code>), STAND BY (<code>standby</code>)</td>
+</tr>
+<tr>
+<td><code>SHELL/hdd.mnu</code></td>
+<td>разделы винчестера через <code>S:BOOT\ide_tune /D=… /G=… /B=…</code> — <strong>программы <code>ide_tune</code> на диске нет</strong></td>
+</tr>
+<tr>
+<td><code>SHELL/trans.mnu</code></td>
+<td>перекодировки iS ↔ IBM, UNIX → iS, GENS → iS (<code>bas_is</code> и <code>to_fido.bat</code> отсутствуют)</td>
+</tr>
+<tr>
+<td><code>SHELL/set.mnu</code></td>
+<td>установка <code>IS_IBM+</code>, <code>IBM_IS+</code> (их <code>.bat</code> нет), <code>GENS_IS</code>, <code>IS_GENS</code>, <code>REN</code>, <code>CONTIG</code></td>
+</tr>
+<tr>
+<td><code>SHELL/trd.mnu</code></td>
+<td>RAM-диск TR-DOS (<code>trd_ram</code>), образ диска</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="39-работа-с-дисками">3.9. Работа с дисками</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Задача</th>
+<th>Программа</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>форматирование</td>
+<td><code>SERVICE/ANALECTA/DOCTOR/format.com</code> (раздел 10.9)</td>
+</tr>
+<tr>
+<td>создание устройства</td>
+<td><code>SERVICE/create.com</code></td>
+</tr>
+<tr>
+<td>проверка и восстановление</td>
+<td><code>SERVICE/ANALECTA/DOCTOR/doctor.com</code>, <code>trdoctor.com</code> (TR-DOS), <code>SHELL/bad.com</code></td>
+</tr>
+<tr>
+<td>оптимизация</td>
+<td><code>SERVICE/arzt+.com</code></td>
+</tr>
+<tr>
+<td>просмотр и правка секторов</td>
+<td><code>SERVICE/demon.com</code></td>
+</tr>
+<tr>
+<td>копирование диска</td>
+<td><code>SHELL/abc.com</code> («Копирует диск в диск»)</td>
+</tr>
+<tr>
+<td>образ устройства в файл / из файла</td>
+<td><code>SERVICE/sv_image.com</code> / <code>SERVICE/image.com</code></td>
+</tr>
+<tr>
+<td>образ дискеты в .fdi / обратно</td>
+<td><code>SERVICE/ANALECTA/makefdi.com</code> / <code>fdi2disk.com</code> (2012)</td>
+</tr>
+<tr>
+<td>новый стандарт каталогов</td>
+<td><code>SHELL/new_cats.com</code> (раздел 1.5)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="310-ram-диск">3.10. RAM-диск</h2>
+<p>Драйверы в <code>SERVICE/BLK</code> (<code>ed128ram.blk</code>, <code>ed128-b.blk</code>, <code>atm2.blk</code>, <code>tur2_384.blk</code>); справка
+<code>SERVICE/HELP/ed_blk.hlp</code>, <code>ed128rom.hlp</code> <strong>[Ф]</strong>. Устанавливаются <code>set</code> (ENTER на <code>.blk</code>), устройство
+создаётся <code>create.com</code>.</p>
+<h2 id="311-обмен-с-tr-dos-и-ms-dos">3.11. Обмен с TR-DOS и MS-DOS</h2>
+<p>TR-DOS: <code>UTIL/from_trd.com</code>, <code>UTIL/УТИЛЬ/to_trdos.com</code>, образы <code>SERVICE/ANALECTA/trd_ram.com</code>, <code>sv_trd.com</code>,
+<code>uns_trd.com</code>, загрузка TR-DOS из меню (<code>trd_ram /b</code>). MS-DOS: <code>UTIL/УТИЛЬ/from_msd.com</code>, <code>to_msdos.com</code>,
+<code>msdos.com</code>, форматирование <code>SERVICE/ANALECTA/DOCTOR/msd_form.com</code>. Перекодировка текстов — <code>RES/TRANS</code>
+(таблицы <code>TAB/*.tab</code>: alt, koi, ansi, fido, mai, tasword…).</p>
+<h2 id="312-ссылки-на-отсутствующие-файлы">3.12. Ссылки на отсутствующие файлы</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Где</th>
+<th>Ссылка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ядро (<code>com_line</code>)</td>
+<td><code>Q:autoexec.bat</code> — на диске <code>autoexe.bat</code></td>
+</tr>
+<tr>
+<td>ядро (пути, канал #19)</td>
+<td><code>Q:AS</code></td>
+</tr>
+<tr>
+<td><code>extent.txt</code></td>
+<td><code>Q:AS\as</code>, <code>Q:AS\link</code>, <code>Q:AS\rst</code>, <code>Q:GO\sgf</code>, <code>sgf_9</code>, <code>sgf_13</code>, <code>go_11</code>, <code>Q:SHOW\exeshow</code></td>
+</tr>
+<tr>
+<td><code>SHELL/extkey.txt</code></td>
+<td><code>Q:UTIL\УТИЛЬ\vicom</code>, <code>Q:SERVICE\sIniDbg</code>, <code>Q:SHELL\help</code> (есть в <code>SHELL/GARBAGE</code>)</td>
+</tr>
+<tr>
+<td><code>SHELL/extprint.txt</code></td>
+<td><code>Q:PRINT\print</code>, <code>Q:PRINT\PL\ps</code></td>
+</tr>
+<tr>
+<td><code>SHELL/hdd.mnu</code></td>
+<td><code>S:BOOT\ide_tune</code></td>
+</tr>
+<tr>
+<td><code>SHELL/set.mnu</code>, <code>trans.mnu</code></td>
+<td><code>RES\TRANS\is_ibm+.bat</code>, <code>ibm_is+.bat</code>, <code>bas_is</code>, <code>S:RES\TRANS\to_fido.bat</code></td>
+</tr>
+<tr>
+<td><code>RES/calc.bat</code></td>
+<td><code>S:RES\ch+.res</code></td>
+</tr>
+<tr>
+<td><code>RES/TRANS/unix_is.bat</code></td>
+<td><code>S:RES\TRANS\tran.res</code>, <code>junc</code>, <code>a_d.tab</code> — эти файлы есть, но в <code>RES/TRANS/TAB</code></td>
+</tr>
+<tr>
+<td><code>SERVICE/C_image.bat</code></td>
+<td><code>Q:SERVICE\AZZURO.img</code></td>
+</tr>
+<tr>
+<td>свободная часть каналов ядра</td>
+<td>драйверы <code>ide+5</code>, <code>edkay1mb</code> (раздел 2.4)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Найдено по всем текстовым файлам настройки, меню и <code>.bat</code> диска <strong>[Д]</strong>.</p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

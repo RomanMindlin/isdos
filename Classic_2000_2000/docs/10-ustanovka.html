@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Руководство по установке — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Classic, рабочий диск</a> / 10. Руководство по установке</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Classic, рабочий диск · 2000</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста iS-DOS</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок iS-DOS</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «isdos-classic»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a class="cur" href="10-ustanovka.html">10. Руководство по установке</a></li><li><a href="11-otlichiya-ot-classic45.html">11. Отличия от диска «IS-DOS v4_5 Base» (CLASSIC 4.5)</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#101-%D0%B8%D0%B7-%D1%87%D0%B5%D0%B3%D0%BE-%D1%81%D0%BE%D1%81%D1%82%D0%BE%D0%B8%D1%82-%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0">10.1. Из чего состоит установленная система</a></li><li class="l2"><a href="#102-%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B">10.2. Версии системы</a></li><li class="l2"><a href="#103-%D1%82%D1%80%D0%B5%D0%B1%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F">10.3. Требования</a></li><li class="l2"><a href="#104-%D0%BE%D0%B1%D1%80%D0%B0%D0%B7-%D0%B4%D0%B8%D1%81%D0%BA%D0%B0">10.4. Образ диска</a></li><li class="l2"><a href="#105-%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA-%D0%B2-%D1%8D%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%D0%B5">10.5. Запуск в эмуляторе</a></li><li class="l2"><a href="#106-%D0%BF%D0%B5%D1%80%D0%B2%D0%B0%D1%8F-%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0">10.6. Первая загрузка</a></li><li class="l2"><a href="#107-%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B0%D1%8F-%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%BD%D0%BE%D0%B3%D0%BE-%D0%B4%D0%B8%D1%81%D0%BA%D0%B0">10.7. Рабочая копия системного диска</a></li><li class="l3"><a href="#%D1%81%D0%BF%D0%BE%D1%81%D0%BE%D0%B1-1-%D0%BF%D0%BE%D0%B1%D0%BB%D0%BE%D1%87%D0%BD%D0%BE%D0%B5-%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5">Способ 1. Поблочное копирование</a></li><li class="l3"><a href="#%D1%81%D0%BF%D0%BE%D1%81%D0%BE%D0%B1-2-%D0%B2%D1%80%D1%83%D1%87%D0%BD%D1%83%D1%8E">Способ 2. Вручную</a></li><li class="l2"><a href="#108-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-%D0%B8-%D1%81%D0%BE%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BA%D0%BE%D0%BD%D1%84%D0%B8%D0%B3%D1%83%D1%80%D0%B0%D1%86%D0%B8%D0%B8">10.8. Настройка и сохранение конфигурации</a></li><li class="l3"><a href="#%D1%87%D1%82%D0%BE-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%B0%D0%B8%D0%B2%D0%B0%D1%82%D1%8C-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B-%D1%8D%D1%82%D0%BE%D0%B3%D0%BE-%D0%B4%D0%B8%D1%81%D0%BA%D0%B0">Что настраивать (программы этого диска)</a></li><li class="l2"><a href="#109-%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0-formatcom-%D0%B8-createcom">10.9. Создание устройства: format.com и create.com</a></li><li class="l2"><a href="#1010-%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%BD%D0%B0-lba-%D0%B2%D0%B8%D0%BD%D1%87%D0%B5%D1%81%D1%82%D0%B5%D1%80-kay--nemo-ide-atm">10.10. Установка на LBA-винчестер (KAY / Nemo-IDE, ATM)</a></li><li class="l2"><a href="#1011-%D1%83%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BD%D0%B5%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D0%B5%D0%B9">10.11. Устранение неисправностей</a></li><li class="l2"><a href="#1012-%D0%B8%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B8">10.12. Источники</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="10-руководство-по-установке">10. Руководство по установке</h1>
+<p>Как запустить систему с этого диска, сделать рабочий загрузочный диск, настроить и сохранить
+конфигурацию, установить систему на LBA-винчестер.</p>
+<p>Источники:</p>
+<ul>
+<li><strong>[Ф]</strong> — файлы этого диска (справка, меню, командные файлы); <strong>[Д]</strong> — дизассемблирование;</li>
+<li><strong>[РП]</strong> — «Руководство программиста IS-DOS» (Искра Софт/Слот, 1994);</li>
+<li><strong>[ZXF1]</strong>, <strong>[ZXF6]</strong>, <strong>[ZXF8]</strong>, <strong>[IZH]</strong>, <strong>[FAQ]</strong>, <strong>[W]</strong> — внешние источники, собранные при
+исследовании дисков ISDBASE1 и «IS-DOS v4_5 Base» (ссылки — в разделе 10.12). Новых сведений именно об
+этом образе поиск в сети не дал (раздел 10.12). Каждый шаг сверен с составом этого диска.</li>
+</ul>
+<p>Выводы, не подтверждённые источниками и не проверенные запуском, помечены словом <strong>«вывод»</strong>.</p>
+<h2 id="101-из-чего-состоит-установленная-система">10.1. Из чего состоит установленная система</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Где</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>device.sys</code></td>
+<td>блоки 0–2</td>
+<td>дескриптор устройства, загрузочный код, битовая карта</td>
+</tr>
+<tr>
+<td><code>boot.sys</code></td>
+<td>блоки 16–19 (физический сектор 9 дорожки 0)</td>
+<td>загрузчик</td>
+</tr>
+<tr>
+<td><code>????_dos.sys</code></td>
+<td>здесь <code>BOOT/is_dos.sys</code></td>
+<td>снимок памяти системы (ядро, драйверы, резиденты)</td>
+</tr>
+<tr>
+<td><code>autoexec.bat</code>, <code>extent.txt</code></td>
+<td>корень</td>
+<td>автозапуск (на этом диске — <code>autoexe.bat</code>, см. 10.6), действия по типам файлов</td>
+</tr>
+<tr>
+<td><code>SHELL/extkey.txt</code>, <code>extview.txt</code>, <code>extprint.txt</code></td>
+<td></td>
+<td>клавиши оболочки, просмотр, печать</td>
+</tr>
+<tr>
+<td><code>SHELL</code>, <code>UTIL</code>, <code>RES</code>, <code>SERVICE</code>, <code>EDIT</code></td>
+<td></td>
+<td>программы</td>
+</tr>
+</tbody>
+</table></div>
+<p>Диск становится <strong>загрузочным</strong>, когда <strong>[Ф], [Д]</strong>:</p>
+<ol>
+<li>на нём создано устройство iS-DOS с местом под загрузчик (<code>format.com</code> или <code>create.com</code>, <code>Boot: Classic</code> —
+4 блока, 16–19);</li>
+<li>в блок 0 записан дескриптор <strong>непрерывного</strong> файла ядра (<code>BOOT/con.com</code>);</li>
+<li>в <code>boot.sys</code> записан загрузчик (<code>BOOT/boot.com</code>: содержит образ загрузчика — 1020 из 1024 байт совпадают с
+<code>boot.sys</code> этого диска — и записывает его функцией <code>wpart</code> #2A) <strong>[Д]</strong>.</li>
+</ol>
+<p>На этом диске нет командных файлов <code>connect.bat</code> и <code>format.bat</code> и меню Menu Commander, которые делают это
+одной командой на диске CLASSIC 4.5; шаги выполняются вручную (10.7).</p>
+<h2 id="102-версии-системы">10.2. Версии системы</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Версия</th>
+<th>Особенности</th>
+<th>Машины</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>iS-DOS Classic</strong></td>
+<td>ядро в обычной памяти (здесь с #9D00), работает с ПЗУ Бейсик-48 и TR-DOS</td>
+<td>ZX Spectrum 48/128 и клоны с Beta Disk</td>
+</tr>
+<tr>
+<td><strong>iS-DOS Chic</strong></td>
+<td>для машин с ОЗУ по адресу 0; под загрузчик 8 блоков <strong>[Ф]</strong> (<code>format.hlp</code>)</td>
+<td>KAY, Scorpion, Profi <strong>[W]</strong></td>
+</tr>
+<tr>
+<td><strong>TASiS</strong></td>
+<td>развитие для ATM Turbo 2+ (NedoPC, 2006) <strong>[W]</strong></td>
+<td>ATM Turbo 2+</td>
+</tr>
+</tbody>
+</table></div>
+<p>На этом диске — <strong>Classic</strong>: заглушка <code>BOOT/is_dos.rom</code> с адресом #0000 означает для LBA-загрузчика именно
+Classic <strong>[Ф], [Д]</strong>. <strong>Номера версии нет ни в ядре, ни в метке тома</strong> (<code>iS-DOS</code> — имя по умолчанию
+<code>format.com</code>). Что известно о редакции <strong>[Д]</strong>:</p>
+<ul>
+<li><strong>дата версии ядра — 21.09.1999</strong> (слово #C5DA; как её читать — раздел 4.16, <code>make version</code>);</li>
+<li>ядро поддерживает «новый стандарт каталогов» от 24.12.1996 (раздел 1.5) — то есть оно новее ядра на диске
+«IS-DOS v4_5 Base» (снимок от 16.07.1996, старый стандарт);</li>
+<li>снимок сохранён при системной дате 24.06.2000;</li>
+<li>программы диска датированы до 2000 г. (основная масса), комплект LBA и <code>makefdi</code>/<code>fdi2disk</code> — 2010–2012.</li>
+</ul>
+<p>Название «iS-DOS'99 Classic» встречается во внешнем источнике <strong>[W: archiveos]</strong>, но связать его с этим
+диском нечем.</p>
+<h2 id="103-требования">10.3. Требования</h2>
+<ul>
+<li>ZX Spectrum 48/128 или совместимый с Beta Disk и ПЗУ TR-DOS; тип ПЗУ TR-DOS проверяется при загрузке
+(ошибка 226) <strong>[Д]</strong>.</li>
+<li>Двусторонний 80-дорожечный дисковод (5 секторов по 1024 байта).</li>
+<li>Для RAM-дисков — дополнительная память (драйверы в <code>SERVICE/BLK</code>) <strong>[Ф]</strong>.</li>
+<li>Для винчестера — IDE-контроллер Nemo/KAY или ATM и драйверы из <code>BOOT/LBA</code> (10.10).</li>
+</ul>
+<h2 id="104-образ-диска">10.4. Образ диска</h2>
+<p>Диск iS-DOS хранится только в форматах с произвольной разметкой: <strong>FDI</strong> (этот образ), <strong>UDI</strong>, <strong>TD0</strong>;
+TRD и SCL не подходят (<strong>вывод</strong> из формата секторов). Образ <code>isdos-classic.fdi</code> полный: 83 цилиндра, ни
+одной ошибки CRC; устройство iS-DOS занимает первые 80 цилиндров <strong>[Д]</strong>. Эмулятор, который не принимает
+83-цилиндровые FDI, можно попробовать с образом, урезанным до 80 цилиндров: данных на цилиндрах 80–82 нет
+(<strong>вывод</strong>).</p>
+<h2 id="105-запуск-в-эмуляторе">10.5. Запуск в эмуляторе</h2>
+<ol>
+<li>Эмулятор с Beta Disk и поддержкой FDI (например, Unreal Speccy), модель Pentagon 128 или Scorpion <strong>[W]</strong>.</li>
+<li>Вставить образ в дисковод A.</li>
+<li>Включить TR-DOS (пункт TR-DOS меню 128К или <code>RANDOMIZE USR 15616</code>) <strong>[FAQ]</strong> и обратиться к диску
+(например, <code>RUN</code> или <code>CAT</code>). Любая операция TR-DOS с диском читает сектор 9 дорожки 0; на диске iS-DOS
+этот сектор подменяет адрес вывода канала K, и сообщение «Disc Error» запускает загрузчик (автостарт,
+раздел 2.5) <strong>[РС]</strong>, <strong>[Д]</strong>.</li>
+</ol>
+<p>Если загрузка не идёт, FAQ советует загрузить систему с реального диска и дальше работать со снимком
+эмулятора <strong>[FAQ]</strong>.</p>
+<h2 id="106-первая-загрузка">10.6. Первая загрузка</h2>
+<ol>
+<li>Загрузчик читает ядро (99 блоков с блока 2830) по адресу #9D00 и запускает его <strong>[Д]</strong>.</li>
+<li>В ядре уже установлены <code>sys_driv</code> (A, B), <code>t42</code>, <code>mtyp64</code>, <code>tt</code>, резиденты <code>gmen</code>, <code>mkdir</code>, <code>date+3</code>,
+<code>indi</code>, <code>calc</code>, <code>mon</code> <strong>[Д]</strong>.</li>
+<li>Ядро пытается выполнить <code>Q:autoexec.bat</code>. На диске его нет (есть <code>autoexe.bat</code>) <strong>[Д]</strong>. Чтобы включить
+запрос даты и пути поиска при загрузке, переименуйте <code>autoexe.bat</code> в <code>autoexec.bat</code> (клавиша <code>6</code>).
+Что именно показывает <code>exebat</code>, не найдя файла, не проверялось (<strong>вывод</strong>: сообщение об ошибке, после
+которого работает оболочка).</li>
+<li>Системная дата после загрузки — 24.06.2000 (из снимка), пока её не изменят (<code>d</code> — <code>UTIL\УТИЛЬ\date</code>).</li>
+<li>Если в снимке использовалась функция уровня 7, её таблицы не будет (раздел 2.2); на работу оболочки это,
+судя по коду, не влияет (<strong>вывод</strong>).</li>
+</ol>
+<p>Сообщения при загрузке:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Сообщение / код</th>
+<th>Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>222</td>
+<td>незагрузочный диск: контрольная сумма дескриптора ядра (блок 0, +27) или контрольное слово +28 не совпадают</td>
+</tr>
+<tr>
+<td>226</td>
+<td>неизвестная версия TR-DOS</td>
+</tr>
+<tr>
+<td>9</td>
+<td>не iS-DOS-диск</td>
+</tr>
+<tr>
+<td>10</td>
+<td>несоответствие диска и дисковода</td>
+</tr>
+<tr>
+<td>223</td>
+<td>каталог в старом формате и старое ядро — или наоборот (<code>new_cats.hlp</code>)</td>
+</tr>
+<tr>
+<td><code>INSERT DEVICE</code>, <code>No Disk !</code></td>
+<td>нет диска в дисководе</td>
+</tr>
+</tbody>
+</table></div>
+<p>Контрольное слово +28 блока 0 должно совпадать со словом в <code>boot.sys</code> (здесь #0000) <strong>[Д]</strong>. Не смешивайте
+<code>boot.sys</code> этого диска с блоком 0 дисков CLASSIC 4.5 (#0398) и ISDBASE1 (#0384) (<strong>вывод</strong> из кода загрузчика).</p>
+<h2 id="107-рабочая-копия-системного-диска">10.7. Рабочая копия системного диска</h2>
+<p>Работайте с копией, оригинал храните защищённым от записи.</p>
+<h3 id="способ-1-поблочное-копирование">Способ 1. Поблочное копирование</h3>
+<ol>
+<li>Отформатируйте чистый диск: <code>SERVICE/ANALECTA/DOCTOR/format.com</code> (Start 0, Quan 160; при форматировании с
+дорожки 0 программа сама создаёт устройство) <strong>[Ф]</strong> (<code>SERVICE/HELP/format.hlp</code>).</li>
+<li>Скопируйте диск целиком: <code>SHELL/abc.com</code> («Копирует диск в диск (уже отформатированный, если флоппи)»)
+<strong>[Ф]</strong> (<code>SHELL/HELP/abc.hlp</code>).</li>
+</ol>
+<p>Копия точная; присоединять систему заново не нужно.</p>
+<h3 id="способ-2-вручную">Способ 2. Вручную</h3>
+<ol>
+<li>
+<p><code>format.com</code> → Configur: имя, <code>Contiguous</code> или <code>Segmented</code>, <strong><code>Boot: Classic</code></strong>, размер каталога; затем
+Format с дорожки 0 <strong>[Ф]</strong>.</p>
+</li>
+<li>
+<p>Создайте каталоги (клавиша <code>7</code> или <code>'</code>) и скопируйте файлы: <code>5</code> (<code>filecopy</code>), <code>k</code> (<code>coca</code> — каталог с
+подкаталогами). Ядро копируйте <strong>первым</strong>, на пустой диск, чтобы оно было непрерывным.</p>
+</li>
+<li>
+<p>Присоедините систему (на новом диске T:):</p>
+<pre><code>S:BOOT\con T:BOOT\is_dos.sys     ; дескриптор ядра → блок 0 диска T:  (BOOT/HELP/con.hlp)
+S:BOOT\boot                      ; записать boot.sys на диск T:
+</code></pre>
+<p>Устройство, на которое пишет <code>boot.com</code>, — текущее (<code>opcat</code>/<code>open</code> по командной строке) <strong>[Д]</strong>;
+точный синтаксис параметров <code>boot.com</code> по справке не установлен (справки к нему нет) — <strong>вывод</strong>:
+запускайте его, сделав новый диск текущим (T:).</p>
+</li>
+<li>
+<p>Загрузитесь с нового диска.</p>
+</li>
+</ol>
+<p>Файл ядра должен быть <strong>непрерывным</strong> <strong>[Д]</strong>. Если места подряд нет, оптимизируйте диск <code>SERVICE/arzt+.com</code>
+(клавиша <code>L</code>).</p>
+<h2 id="108-настройка-и-сохранение-конфигурации">10.8. Настройка и сохранение конфигурации</h2>
+<p>Конфигурация — это состояние памяти; сохранение — снимок памяти в файл <code>*_dos.sys</code> <strong>[Д], [ZXF6]</strong>:</p>
+<ol>
+<li>Загрузитесь и установите нужные драйверы и резиденты (ENTER на <code>.res</code>/<code>.blk</code>/<code>.key</code>/<code>.typ</code> → <code>set</code>).</li>
+<li>Удалите временные резиденты (<code>E</code> — <code>eliminat</code>). В снимок попадает всё, включая состояние панелей,
+кэш и остатки памяти (раздел 2.4).</li>
+<li>Запустите <code>BOOT/sv.com</code> — он удаляет старый <code>*_dos.sys</code>, создаёт новый файл в текущем каталоге и записывает
+в него память <strong>[Д]</strong>.</li>
+<li>Присоедините файл к диску: <code>BOOT/con.com</code> (и <code>BOOT/boot.com</code>, если загрузчик ещё не записан).</li>
+</ol>
+<h3 id="что-настраивать-программы-этого-диска">Что настраивать (программы этого диска)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Что</th>
+<th>Как</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Раскладка клавиатуры</td>
+<td><code>SERVICE/KEY/*/*.bat</code> (<code>tt.bat</code>, <code>ttyin.bat</code>, <code>tt_x+.bat</code>, <code>tt_ext.bat</code>, <code>tt+.bat</code>), таблицы <code>.tab</code> — <code>junc</code> (<code>RES/junc.com</code>); справки <code>SERVICE/KEY/HELP/*.hlp</code></td>
+</tr>
+<tr>
+<td>Дисководы</td>
+<td><code>UTIL/dev.com</code>; параметры <code>sys_driv</code> — <code>SERVICE/ANALECTA/blk_tune.com</code></td>
+</tr>
+<tr>
+<td>RAM-диск</td>
+<td>драйверы <code>SERVICE/BLK/*.blk</code> + <code>SERVICE/create.com</code></td>
+</tr>
+<tr>
+<td>Резиденты</td>
+<td><code>RES/set.com</code>, наборы <code>RES/calc.bat</code>, <code>both.bat</code>, <code>contig.bat</code>, <code>ren.bat</code>; удалить — <code>UTIL/eliminat.com</code></td>
+</tr>
+<tr>
+<td>Кэш</td>
+<td><code>SHELL/cache.com</code> (в снимке 29 блоков)</td>
+</tr>
+<tr>
+<td>Область каналов</td>
+<td><code>RES/channel.com</code></td>
+</tr>
+<tr>
+<td>Цвета</td>
+<td><code>UTIL/УТИЛЬ/unicolor.com</code>, <code>.ink</code>-файлы (<code>SERVICE/ANALECTA/ATOMIZER</code>), <code>SHELL/copytune.com</code></td>
+</tr>
+<tr>
+<td>Клавиши оболочки</td>
+<td><code>SHELL/extkey.txt</code> (раздел 3.4)</td>
+</tr>
+<tr>
+<td>Каталоги старого формата</td>
+<td><code>SHELL/new_cats.com</code></td>
+</tr>
+<tr>
+<td>Автозагрузка</td>
+<td><code>autoexec.bat</code> (переименовать <code>autoexe.bat</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Текущую конфигурацию показывает <code>UTIL/show.com</code> (клавиша <code>|</code>).</p>
+<h2 id="109-создание-устройства-formatcom-и-createcom">10.9. Создание устройства: format.com и create.com</h2>
+<p><strong>format.com</strong> (<code>SERVICE/ANALECTA/DOCTOR</code>, «iS-DOS Disk Formatter», А. Леонтьев, 1999) <strong>[Ф]</strong>: Drive A/B,
+Double/Single, Verify, Format, Configur, Save, Exist; правое окно Start, Quan (160), Retry. Configur: Name
+(по умолчанию <code> iS-DOS DSK</code>), Contiguous/Segmented (непрерывный каталог на 1 блок меньше, но не растёт —
+ошибка 105), Boot: Classic (4 блока) / Chic (8) / No boot, Directory (блоков). До 170 дорожек, стандарт —
+160; размер устройства: 80 дорожек → 3200 блоков, 83 → 3320, 85 → 3400; размер можно поправить
+<code>demon.com</code> (блок 0, смещение #12). Плохие блоки собираются в <code>file0.bad</code>; плохой блок в 0–23 —
+<code>DISK CRASH</code>.</p>
+<p><strong>create.com</strong> (<code>SERVICE</code>) — создание устройства на отформатированной дискете или RAM-диске <strong>[Ф]</strong>
+(<code>SERVICE/HELP/create.hlp</code>).</p>
+<h2 id="1010-установка-на-lba-винчестер-kay--nemo-ide-atm">10.10. Установка на LBA-винчестер (KAY / Nemo-IDE, ATM)</h2>
+<p>Пакет Сергея Багана (Минск, 2011), основан на программах Юрия Корсунина; загрузка iS-DOS Classic и Chic с
+LBA-винчестера на KAY-256 и KAY-2014, совместимо со встроенным загрузчиком ПЗУ KAY <strong>[Ф]</strong>
+(<code>BOOT/LBA/NEMO/HELP/LBAboot.hlp</code>, <code>boot.hlp</code>, <code>set_boot.hlp</code>). На диске два комплекта:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Каталог</th>
+<th>Состав</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BOOT/LBA/NEMO</code></td>
+<td><code>bootuni.sys</code> (переименовывается в <code>boot.sys</code>), <code>set_boot.com</code>, <code>turbocon.com</code>, драйверы <code>lba_m.blk</code> / <code>lba_s.blk</code>, справки</td>
+</tr>
+<tr>
+<td><code>BOOT/LBA/ATM</code></td>
+<td><code>boot.sys</code>, <code>set_boot.com</code>, <code>turbocon.com</code>, драйверы <code>lba_mc.blk</code> / <code>lba_sc.blk</code> («на основе LBA-драйверов для АТМ Юрия Корсунина»), справки</td>
+</tr>
+<tr>
+<td><code>BOOT/LBA</code></td>
+<td><code>lba_scan.com</code> (поиск устройств iS-DOS на диске; тот же файл, что на диске CLASSIC 4.5), <code>lba_tune.com</code> (настройка драйвера: Master/Slave, сообщение <code>Not IDE-driver</code>), <code>loader.com</code> (назначение не установлено)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Порядок <strong>[Ф]</strong>:</p>
+<ol>
+<li>Установите драйвер <code>lba_m.blk</code> (master) или <code>lba_s.blk</code> (slave); адресация до 8 Гб (3-байтный номер сектора).</li>
+<li>На загрузочном устройстве создайте каталог (имя любое) и поместите туда <code>boot.sys</code>, <code>turbocon.com</code>,
+<code>set_boot.com</code>, <code>is_dos.rom</code>.</li>
+<li>Для <strong>Classic</strong> <code>is_dos.rom</code> — любой файл с этим именем и стартовым адресом не #FFFF; на этом диске
+готовая заглушка <code>BOOT/is_dos.rom</code>. Для <strong>Chic</strong> нужен настоящий <code>is_dos.rom</code> с адресом #FFFF.</li>
+<li>Назначьте быстрый, системный и текущий диски на букву загрузочного устройства (<code>gmen</code>).</li>
+<li>Сохраните систему в этот каталог (<code>sv.com</code>).</li>
+<li>Запустите <code>turbocon.com</code>, затем <code>set_boot.com</code>. <code>set_boot</code> записывает загрузчик в 3-й логический сектор
+винчестера, а в 0-й — данные, эмулирующие блок 0 устройства iS-DOS. Красный бордюр — ошибка чтения,
+зелёный — ошибка записи.</li>
+<li>После <code>turbocon.com</code> файл <code>boot.sys</code> защищён от чтения и удаления (ошибка 171), чтобы его не передвинули
+оптимизаторы (<code>arzt</code>). Заранее сделайте его копию.</li>
+</ol>
+<p>Следы именно такой установки видны в снимке ядра: в старых каналах — путь <code>C:BOOT\CLASSIC\</code> и блочный драйвер
+<code>ide+5</code> (раздел 2.4) <strong>[Д]</strong>; сам драйвер <code>ide+5.blk</code> и программа <code>ide_tune</code> (меню <code>SHELL/hdd.mnu</code>) на диск не
+попали.</p>
+<p>Общее ограничение: размер одного устройства — до 16 Мб (65 528 блоков), номер блока двухбайтный <strong>[ZXF8], [W]</strong>.</p>
+<h2 id="1011-устранение-неисправностей">10.11. Устранение неисправностей</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Признак</th>
+<th>Что делать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ошибка 222 при загрузке</td>
+<td>присоединить систему заново (<code>con</code> + <code>boot</code>); проверить, что ядро на месте и непрерывно</td>
+</tr>
+<tr>
+<td>ошибка 226</td>
+<td>ПЗУ TR-DOS не распознано загрузчиком; попробовать другую модель/ПЗУ в эмуляторе</td>
+</tr>
+<tr>
+<td>ошибка 223</td>
+<td>каталоги в другом формате (до/после 24.12.96): <code>SHELL/new_cats.com</code></td>
+</tr>
+<tr>
+<td>не выполняется autoexec</td>
+<td>переименовать <code>autoexe.bat</code> → <code>autoexec.bat</code></td>
+</tr>
+<tr>
+<td>ядро не непрерывно</td>
+<td>скопировать на свежий диск или оптимизировать <code>arzt+</code></td>
+</tr>
+<tr>
+<td>ошибки чтения</td>
+<td><code>doctor.com</code>, <code>trdoctor.com</code> (TR-DOS), <code>SHELL/bad.com</code></td>
+</tr>
+<tr>
+<td>ошибка 105 при копировании в корень</td>
+<td>корневой каталог непрерывный и заполнен (<code>demon.com</code> умеет сделать его сегментированным <strong>[Ф]</strong>)</td>
+</tr>
+<tr>
+<td>мало памяти (ошибка 130)</td>
+<td>удалить резиденты (<code>eliminat</code>), уменьшить кэш (<code>cache</code>) и область каналов (<code>channel</code>), пересохранить систему</td>
+</tr>
+<tr>
+<td>пункт меню или клавиша не работает</td>
+<td>сводка отсутствующих программ — раздел 3.12</td>
+</tr>
+<tr>
+<td>печать</td>
+<td>каталога <code>PRINT</code> нет; драйверы принтера и <code>print.com</code> нужно взять с другого диска</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1012-источники">10.12. Источники</h2>
+<ul>
+<li>«Программирование в среде IS-DOS. Руководство программиста», гл. 6 и 8:
+<a href="https://zxpress.ru/ru/books/chapter/1736">https://zxpress.ru/ru/books/chapter/1736</a>, <a href="https://zxpress.ru/ru/books/chapter/1738">https://zxpress.ru/ru/books/chapter/1738</a>.</li>
+<li>ZX Format №1, №6, №8; IzhNews #0D — ссылки в <code>../Classic_4.5_Base_1996/docs/10-ustanovka.md</code> (раздел 10.12).</li>
+<li>FAQ v.1 (TR-DOS, эмуляторы, iS-DOS в эмуляторах): <a href="https://zx-spectrum.narod.ru/faq001.htm">https://zx-spectrum.narod.ru/faq001.htm</a>.</li>
+<li>Википедия: IS-DOS — <a href="https://en.wikipedia.org/wiki/IS-DOS">https://en.wikipedia.org/wiki/IS-DOS</a> (версия Classic 4.5, 1996; Chic; TASiS).</li>
+<li>archiveos.org, IS-DOS: <a href="https://archiveos.org/?p=13603">https://archiveos.org/?p=13603</a> (упоминание «iS-DOS'99 Classic», Chic для KAY).</li>
+<li>Поиск 23.11.2026 по названию образа, комплекту LBA и С. Багану (zxbyte.ru) сведений об этом конкретном
+образе не дал.</li>
+</ul>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iS-DOS Chic v5.01 для ATM-Turbo 2+ (дистрибутив 2005–2006) — техническая документация — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Chic 5.01 для ATM</a> / iS-DOS Chic v5.01 для ATM-Turbo 2+ (дистрибутив 2005–2006) — техническая документация</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Chic 5.01 для ATM · 1999</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a class="cur" href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «chic_501.fdi»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#%D1%81%D0%BE%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D0%BD%D0%B8%D0%B5">Содержание</a></li><li class="l2"><a href="#%D0%BE%D0%B1%D0%BE%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D1%8F">Обозначения</a></li><li class="l2"><a href="#%D0%BA%D1%80%D0%B0%D1%82%D0%BA%D0%BE-%D0%BE-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B5">Кратко о системе</a></li><li class="l2"><a href="#%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%B5-%D1%87%D1%82%D0%BE-%D0%B2%D1%8B%D1%8F%D1%81%D0%BD%D0%B5%D0%BD%D0%BE-%D0%BF%D0%BE-%D1%8D%D1%82%D0%BE%D0%BC%D1%83-%D0%B4%D0%B8%D1%81%D0%BA%D1%83">Главное, что выяснено по этому диску</a></li><li class="l2"><a href="#%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F-%D0%B8-%D0%B4%D0%B0%D1%82%D1%8B-%D0%BE%D1%82%D0%BA%D1%83%D0%B4%D0%B0-%D0%BA%D0%B0%D0%BA%D0%B8%D0%B5-%D1%87%D0%B8%D1%81%D0%BB%D0%B0">Версия и даты: откуда какие числа</a></li><li class="l2"><a href="#%D1%87%D1%82%D0%BE-%D0%BE%D1%81%D1%82%D0%B0%D0%BB%D0%BE%D1%81%D1%8C-%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8B%D0%BC">Что осталось открытым</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="is-dos-chic-v501-для-atm-turbo-2-дистрибутив-20052006--техническая-документация">iS-DOS Chic v5.01 для ATM-Turbo 2+ (дистрибутив 2005–2006) — техническая документация</h1>
+<p>Документация составлена по результатам исследования образа дискеты <code>chic_501.fdi</code> — дистрибутива
+<strong>iS-DOS Chic v5.01</strong> («Distributive v1.00» по стартовому меню) для компьютера <strong>ATM-Turbo 2+</strong> (NedoPC).
+Источники: извлечённые файлы (<code>CHIC/files/</code>), дизассемблированные тексты программ, обеих частей ядра и
+загрузчика (<code>src/</code>, 190 файлов, все собираются побайтно идентично), текстовые и справочные файлы диска.
+Использованы инструменты и результаты соседних проектов (<code>../Classic_3.2_1993</code>, <code>../Classic_4.0_1995</code>,
+<code>../Classic_2000_2000</code>, <code>../Classic_4.5_Base_1996</code>) — там подробно описана классическая iS-DOS.</p>
+<h2 id="содержание">Содержание</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>№</th>
+<th>Раздел</th>
+<th>Для кого</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="01-format-diska.html">Формат диска и файловая система</a></td>
+<td>все</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="02-struktura-os.html">Структура операционной системы</a></td>
+<td>все</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="03-rukovodstvo-polzovatelya.html">Руководство пользователя</a></td>
+<td>пользователь</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="04-rukovodstvo-programmista.html">Руководство программиста</a></td>
+<td>программист</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="05-sistemnye-vyzovy.html">Справочник системных функций RST #10</a></td>
+<td>программист</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="06-sistemnye-struktury.html">Системные векторы и структуры данных</a></td>
+<td>программист</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="07-kody-oshibok.html">Коды ошибок</a></td>
+<td>все</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="08-katalog-diska.html">Каталог диска</a></td>
+<td>все</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="09-instrumenty.html">Инструменты: извлечение, дизассемблирование, сборка</a></td>
+<td>исследователь</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="10-ustanovka.html">Руководство по установке</a></td>
+<td>пользователь</td>
+</tr>
+</tbody>
+</table></div>
+<p>Разделы 5 и 8 генерируются: <code>make docs</code>.</p>
+<h2 id="обозначения">Обозначения</h2>
+<p><code>#</code> — шестнадцатеричное число. <strong>[Д]</strong> — установлено дизассемблированием или анализом диска; <strong>[РП]</strong> —
+«Руководство программиста IS-DOS» (Искра Софт/Слот, 1994; по документации соседних проектов); <strong>[Ф]</strong> —
+справочные и текстовые файлы этого диска; <strong>[В]</strong> — внешние источники (ссылки в разделе 10);
+<strong>вывод</strong> — предположение, не подтверждённое напрямую.</p>
+<h2 id="кратко-о-системе">Кратко о системе</h2>
+<p><strong>iS-DOS</strong> — дисковая ОС для ZX Spectrum-совместимых компьютеров (IskraSOFT, Ленинград/Санкт-Петербург):
+иерархическая файловая система с блоками по 256 байт, ядро из пяти уровней (DOS, DUD, COM, WIND, SHELL) с
+функциями <code>RST #10</code>, перемещаемые драйверы и резиденты, двухпанельная оболочка.</p>
+<p><strong>Chic</strong> — вариант iS-DOS, в котором <strong>код ядра вынесен из основной памяти</strong> в страницу ОЗУ, подставляемую
+на место ПЗУ Бейсика-128 (#0000–#3FFF). Пользователю остаётся почти вся память; ядро в верхней памяти
+занимает только #D700–#FFFF (10,25 Кб) — таблицы, каналы, драйверы, переменные. Этот дистрибутив —
+версия Chic для ATM-Turbo 2+ (Корсунин Ю.А., 2004–2005; Тимонин М.А. aka Максагор/NedoPC, 2005–2006)
+<strong>[Ф HELP/chic.txt, HELP/install.txt]</strong>. Внешние источники связывают Chic с компьютером Nemo KAY, а TASiS —
+с её доработкой NedoPC для ATM-Turbo 2+ 2006 года <strong>[В]</strong>.</p>
+<h2 id="главное-что-выяснено-по-этому-диску">Главное, что выяснено по этому диску</h2>
+<ul>
+<li><strong>Ядро — два файла</strong> <strong>[Д]</strong>: <code>BOOT/FLOPPY/is_dos.rom</code> (16 Кб, код уровней ОС, ассемблируется с #0000)
+и <code>BOOT/FLOPPY/is_dos.sys</code> (снимок памяти #D700–#FFFF). Таблицы функций (<code>APWR</code> = #FE74) лежат в ОЗУ;
+124 из 137 записей указывают в ПЗУ-часть, 13 — в ОЗУ (раздел 2.3, 5).</li>
+<li><code>RST #10</code> в ПЗУ-части (#0010: <code>EXX / PUSH HL / CALL #FEA3</code>) ведёт в <code>$ANLZ</code> в ОЗУ, оттуда в диспетчер
+#314B в ПЗУ-части; формат векторов g_key/g_typ/g_blk/g_cnfg — как у классической iS-DOS (раздел 2.4).</li>
+<li><strong>Загрузка с дискеты</strong> <strong>[Д]</strong>: <code>boot.sys</code> = <code>BOOT/FLOPPY/boot_t.sys</code>, в который <code>t_boot.com</code> вписал
+номер первого блока <code>is_dos.rom</code> (2086). Загрузчик сам работает с ВГ93 (порты #1F–#7F, #FF), читает
+<code>is_dos.rom</code> в #C000, через порт ATM #3FF7 (= #62) подключает страницу ОЗУ на место ПЗУ и копирует
+туда образ, затем грузит <code>is_dos.sys</code> в #D700, ставит I = 6 и переходит на #D700 (раздел 2.2).</li>
+<li><strong>Прерывания IM2</strong> <strong>[Д]</strong>: I = 6, страница ПЗУ-части #0601–#06FF заполнена #FF, вектор #FFFF; в #FFFF
+лежит <code>JR</code>, а его смещение — первый байт ПЗУ-части (#F3), поэтому переход идёт на обработчик #FFF4.</li>
+<li>В ПЗУ-части два шрифта <strong>[Д]</strong>: 64-символьный (#0201–#0600, по 4 бита на символ) и 42-символьный
+(#3800–#3FFF); ими пользуются драйверы <code>ty64chic.typ</code> и <code>t42_rom.typ</code>.</li>
+<li>В снимке ядра 8 модулей (#E034–#F367): <code>FLP_mART</code>, <code>EXT_mART</code>, <code>mkdir</code>, <code>gmen</code>, <code>calc</code>, <code>ty64chic</code>,
+<code>mon</code>, <code>t42_rom</code>; каждый совпадает с файлом на диске после перемещения, кроме рабочих областей (раздел 2.5).</li>
+<li>Диск заполнен полностью: занято 3200 из 3200 блоков, битовая карта сходится с файлами, удалённых
+записей нет; каталоги «нового стандарта» (уровень вложенности в байте +23 заголовка) (раздел 1).</li>
+</ul>
+<h2 id="версия-и-даты-откуда-какие-числа">Версия и даты: откуда какие числа</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Число</th>
+<th>Источник</th>
+<th>Что означает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«OS iS-DOS Chic v5.01», «Distributive v1.00»</td>
+<td><code>start.mnu</code> <strong>[Ф]</strong></td>
+<td>название и версия дистрибутива</td>
+</tr>
+<tr>
+<td>«OS iS-DOS chic v5.01»</td>
+<td><code>HELP/chic.txt</code> <strong>[Ф]</strong></td>
+<td>версия по инструкции; номера версии в коде ядра нет <strong>[Д]</strong></td>
+</tr>
+<tr>
+<td>#249E = 30.04.1998</td>
+<td><strong>дата версии ядра</strong>: слово #F393 = вектор оболочки (<code>gmpan</code> #87, BC′) − 9 <strong>[Д]</strong></td>
+<td>постоянная метка редакции кода; совпадает с датой файла <code>is_dos.rom</code> (раздел 4.9, <code>make version</code>)</td>
+</tr>
+<tr>
+<td><code>Chic 2005</code></td>
+<td>метка тома, блок 0 <strong>[Д]</strong></td>
+<td>имя диска</td>
+</tr>
+<tr>
+<td>«TASiS v5.40 set key driver EXT_mART.key special for Users»</td>
+<td>текстовое поле заголовка FDI <strong>[Д]</strong></td>
+<td>комментарий автора образа</td>
+</tr>
+<tr>
+<td>22.02.2006</td>
+<td>системная дата в снимке (#FAF0), дата файла <code>is_dos.sys</code>, дата <code>boot.sys</code>/<code>device.sys</code> <strong>[Д]</strong></td>
+<td>сохранение системы и запись загрузчика, <strong>не дата сборки кода</strong></td>
+</tr>
+<tr>
+<td>30.04.1998</td>
+<td>дата файла <code>is_dos.rom</code> <strong>[Д]</strong></td>
+<td>дата в каталоге; равна дате версии ядра, то есть это дата редакции кода (<strong>вывод</strong>)</td>
+</tr>
+<tr>
+<td>22.05.2006</td>
+<td>дата устройства, блок 0 +30 <strong>[Д]</strong></td>
+<td>последнее изменение дескриптора диска (совпадает с датой файла образа)</td>
+</tr>
+<tr>
+<td>июль 2004 – февраль 2006</td>
+<td>подписи в <code>HELP/*.txt</code> <strong>[Ф]</strong></td>
+<td>время работы над версией для ATM-Turbo 2+</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="что-осталось-открытым">Что осталось открытым</h2>
+<ul>
+<li>Кто и как загружает <code>boot.sys</code> (блоки 16–19 = сектор 9 дорожки 0) в #5D25 на ATM-Turbo 2+ — по
+тексту <code>hddboot.hlp</code> это делает меню прошивки или CP/M-утилита <strong>[Ф]</strong>; для дискеты не проверено.</li>
+<li>Из какого файла попала в кэш таблица записей <code>FIDAY</code>, <code>CRPRM</code>, <code>TPSYS</code>… (#D7D9 снимка — остаток
+содержимого кэша, раздел 2.6).</li>
+<li>Внутренние подпрограммы ПЗУ-части названы не все (именованы 137 точек входа функций, диспетчер,
+<code>RST</code>, шрифты); часть кода утилит, достижимая только косвенно, оставлена в <code>DB</code> (на сборку не влияет).</li>
+<li>Загрузка образа в эмуляторе не проверялась.</li>
+</ul>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

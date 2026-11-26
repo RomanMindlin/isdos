@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OS TASiS v5.40 для ATM-Turbo 2+ (дистрибутив v1.04, 2007) — техническая документация — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">OS TASiS 5.40</a> / OS TASiS v5.40 для ATM-Turbo 2+ (дистрибутив v1.04, 2007) — техническая документация</span></header>
+<div class="wrap">
+<nav class="side"><h2>OS TASiS 5.40 · 2007</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a class="cur" href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «tasis540.fdi»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#%D1%81%D0%BE%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D0%BD%D0%B8%D0%B5">Содержание</a></li><li class="l2"><a href="#%D0%BE%D0%B1%D0%BE%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D1%8F">Обозначения</a></li><li class="l2"><a href="#%D0%BA%D1%80%D0%B0%D1%82%D0%BA%D0%BE-%D0%BE-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B5">Кратко о системе</a></li><li class="l2"><a href="#%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%B5-%D1%87%D1%82%D0%BE-%D0%B2%D1%8B%D1%8F%D1%81%D0%BD%D0%B5%D0%BD%D0%BE-%D0%BF%D0%BE-%D1%8D%D1%82%D0%BE%D0%BC%D1%83-%D0%B4%D0%B8%D1%81%D0%BA%D1%83">Главное, что выяснено по этому диску</a></li><li class="l2"><a href="#%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F-%D0%B8-%D0%B4%D0%B0%D1%82%D1%8B-%D0%BE%D1%82%D0%BA%D1%83%D0%B4%D0%B0-%D0%BA%D0%B0%D0%BA%D0%B8%D0%B5-%D1%87%D0%B8%D1%81%D0%BB%D0%B0">Версия и даты: откуда какие числа</a></li><li class="l2"><a href="#%D1%87%D1%82%D0%BE-%D0%BE%D1%81%D1%82%D0%B0%D0%BB%D0%BE%D1%81%D1%8C-%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8B%D0%BC">Что осталось открытым</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="os-tasis-v540-для-atm-turbo-2-дистрибутив-v104-2007--техническая-документация">OS TASiS v5.40 для ATM-Turbo 2+ (дистрибутив v1.04, 2007) — техническая документация</h1>
+<p>Документация составлена по результатам исследования образа дискеты <code>tasis540.fdi</code> — дистрибутива
+<strong>OS TASiS v5.40</strong>, «Distributive v1.04» (релиз 19.05.2007), для компьютера <strong>ATM-Turbo 2+</strong>. Источники:
+извлечённые файлы (<code>TASIS/files/</code>), дизассемблированные тексты программ, обеих частей ядра и загрузчиков
+(<code>src/</code>, 216 файлов, все собираются побайтно идентично), текстовые и справочные файлы диска, файлы
+<code>history.txt</code> и <code>tasis540.inf</code> из архива. Использованы инструменты и результаты соседних проектов —
+прежде всего <code>../Chic_5.01_ATM_1999</code> (iS-DOS Chic 5.01 для ATM, ближайший родственник) и <code>../Chic_5.0_1999</code>,
+а также описание рестартов iS-DOS (2004).</p>
+<h2 id="содержание">Содержание</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>№</th>
+<th>Раздел</th>
+<th>Для кого</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="01-format-diska.html">Формат диска и файловая система</a></td>
+<td>все</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="02-struktura-os.html">Структура операционной системы</a></td>
+<td>все</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="03-rukovodstvo-polzovatelya.html">Руководство пользователя</a></td>
+<td>пользователь</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="04-rukovodstvo-programmista.html">Руководство программиста</a></td>
+<td>программист</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="05-sistemnye-vyzovy.html">Справочник системных функций RST #10</a></td>
+<td>программист</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="06-sistemnye-struktury.html">Системные векторы и структуры данных</a></td>
+<td>программист</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="07-kody-oshibok.html">Коды ошибок</a></td>
+<td>все</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="08-katalog-diska.html">Каталог диска</a></td>
+<td>все</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="09-instrumenty.html">Инструменты: извлечение, дизассемблирование, сборка</a></td>
+<td>исследователь</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="10-ustanovka.html">Руководство по установке</a></td>
+<td>пользователь</td>
+</tr>
+</tbody>
+</table></div>
+<p>Разделы 5 и 8 генерируются: <code>make docs</code>.</p>
+<h2 id="обозначения">Обозначения</h2>
+<p><code>#</code> — шестнадцатеричное число. <strong>[Д]</strong> — установлено дизассемблированием или анализом диска; <strong>[Ф]</strong> —
+текстовые и справочные файлы этого диска и архива (<code>HELP/os_tasis.txt</code>, <code>install.txt</code>, <code>adapt.txt</code>,
+<code>history.txt</code>, <code>tasis540.inf</code>…); <strong>[РП]</strong> — «Руководство программиста IS-DOS» (1994), <strong>[РС]</strong> — описание рестартов iS-DOS
+(2004), оба по документации соседних проектов; <strong>[В]</strong> — внешние источники (раздел 10.9); <strong>вывод</strong> —
+предположение, не подтверждённое напрямую.</p>
+<h2 id="кратко-о-системе">Кратко о системе</h2>
+<p><strong>iS-DOS</strong> — дисковая ОС для ZX Spectrum-совместимых компьютеров (IskraSOFT): иерархическая файловая
+система с блоками по 256 байт, ядро из пяти уровней (DOS, DUD, COM, WIND, SHELL) с функциями <code>RST #10</code>,
+перемещаемые драйверы и резиденты, двухпанельная оболочка. <strong>Chic</strong> — её вариант, в котором код ядра
+перенесён в страницу ОЗУ на месте ПЗУ.</p>
+<p><strong>TASiS</strong> («Text Alternative Screen iS-DOS») — развитие Chic 5.0 для ATM-Turbo 2+: ядро переписано под
+<strong>текстовый экран ATM 80×25</strong>, убрана графика Спектрума, добавлены функции для палитры, страниц памяти,
+экрана и файлового ввода-вывода мимо кэша; совместимость с программами iS-DOS «сверху вниз» сохранена.
+Ядро — Ю. Корсунин (2004–2005), дистрибутив — М. Тимонин aka Максагор, NedoPC group; распространяется
+бесплатно <strong>[Ф tasis540.inf, os_tasis.txt]</strong>.</p>
+<h2 id="главное-что-выяснено-по-этому-диску">Главное, что выяснено по этому диску</h2>
+<ul>
+<li><strong>Ядро — два файла</strong> <strong>[Д]</strong>: <code>BOOT/FLOPPY/is_dos.rom</code> (16 Кб, код уровней, с #0000) и
+<code>BOOT/FLOPPY/is_dos.sys</code> (снимок #D900–#FFFF от 04.11.2005). Раскладка векторов, диспетчер (#314B),
+таблицы <code>APWR</code> (#FE74), стартовый код и загрузчик дискеты — те же, что в Chic 5.01; 130 из 137 записей
+функций ведут в ПЗУ-часть, 7 — в ОЗУ (раздел 2).</li>
+<li><strong>9 новых функций</strong> в свободных номерах <strong>[Д][Ф]</strong>: <code>wiri</code> #22, <code>wrp</code> #3A (файл мимо кэша), <code>line_at</code> #6F,
+<code>get_ch</code> #74, <code>get_at</code> #75, <code>line_chr</code> #78 (экран), <code>pal</code> #79, <code>page</code> #7A, <code>set_pg</code> #7B (палитра и страницы,
+обработчики в ОЗУ); новая ошибка <strong>97</strong>; <code>box</code> #62 не реализована. Ещё у 20 записей обработчики отличаются
+от Chic 5.01 (окна под текстовый экран, перенос <code>rpart</code>/<code>wpart</code>/<code>rifle</code>/<code>wifle</code>/<code>swrun</code> в ПЗУ-часть)
+(разделы 2.4, 5).</li>
+<li><strong>Вектор переменных TASiS</strong> #F7F4 (палитра, страницы, часы, процедуры панели <code>callnk</code>/<code>callpk</code>, тип экрана
+<code>sysscr</code>/<code>usescr</code>) — его адрес возвращает <code>pal</code> (раздел 4.4).</li>
+<li>В ПЗУ-части нет шрифтов Chic: на их месте нули (#0200–#08AF), новый код (обработчик ошибок устройств
+<code>ERDEV</code> #08B0, <code>wrp</code>/<code>wiri</code>), процедуры текстового экрана и драйвер вывода (#3830–#3F7F), таблица страниц
+(#3800), стандартная палитра (#3820), перекодировка CP866 → знакогенератор ATM (#3F80) (раздел 6.6).</li>
+<li><strong>I = 0</strong> вместо 6: вектор IM2 берётся из #00FF/#0100 ПЗУ-части (раздел 2.7).</li>
+<li>В снимке 10 модулей: <code>calc</code>, <code>TASi_FLP</code>, <code>real_cl</code>, <code>EXT_mART</code>, <code>esc</code>, <code>mkdir</code>, <code>gmen</code>, <code>tag</code>, <code>bat</code>,
+<code>mon</code>; все, кроме <code>mon</code>, совпадают с файлами диска с точностью до рабочих переменных (раздел 2.6).</li>
+<li>Загрузчик винчестера <code>BOOT/HDD/boot.sys</code> (= <code>bootlba.sys</code>) грузит ПЗУ-часть при адресе #FFFF, ядро и при
+I ≠ 0 восстанавливает переменные Бейсика — один загрузчик для TASiS, Chic и Classic (раздел 2.3).</li>
+<li>Диск заполнен полностью (3200/3200 блоков), битовая карта сходится с файлами; <strong>у 16 каталогов длина во
+внешней записи устарела</strong> (каталоги ужаты, освободившиеся блоки отданы файлам) — извлекатель доработан
+(раздел 1.4).</li>
+</ul>
+<h2 id="версия-и-даты-откуда-какие-числа">Версия и даты: откуда какие числа</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Число</th>
+<th>Источник</th>
+<th>Что означает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«OS TASiS v5.40», «Distributive v1.04»</td>
+<td><code>start.mnu</code>, <code>history.txt</code> <strong>[Ф]</strong></td>
+<td>версия системы и дистрибутива</td>
+</tr>
+<tr>
+<td><code>TASiS v5.40</code></td>
+<td>метка тома (блок 0 +2) и текстовое поле FDI <strong>[Д]</strong></td>
+<td>имя диска</td>
+</tr>
+<tr>
+<td>«Дистрибутив ver.1.03»</td>
+<td><code>tasis540.inf</code> <strong>[Ф]</strong></td>
+<td>устарело: inf не обновлён для v1.04</td>
+</tr>
+<tr>
+<td>19.05.2007</td>
+<td><code>history.txt</code> <strong>[Ф]</strong>, даты файлов в RAR</td>
+<td>релиз дистрибутива v1.04</td>
+</tr>
+<tr>
+<td>#249E = 30.04.1998</td>
+<td>слово #F393 = вектор оболочки − 9 <strong>[Д]</strong></td>
+<td>дата версии кода iS-DOS Chic; <strong>номера версии TASiS в ядре нет</strong></td>
+</tr>
+<tr>
+<td>04.11.2005</td>
+<td>системная дата снимка (#FAF0), дата <code>is_dos.sys</code> <strong>[Д]</strong></td>
+<td>сохранение ядра <code>sv.com</code>, не дата сборки кода</td>
+</tr>
+<tr>
+<td>06.12.2005</td>
+<td>дата <code>is_dos.rom</code> <strong>[Д]</strong></td>
+<td>последняя правка ПЗУ-части (v1.02: «ускорена печать на экран» <strong>[Ф history.txt]</strong>)</td>
+</tr>
+<tr>
+<td>06.01.2007</td>
+<td>дата устройства, блок 0 +30 <strong>[Д]</strong></td>
+<td>последнее изменение дескриптора диска; той же датой подписан <code>install.txt</code></td>
+</tr>
+<tr>
+<td>14.05.2007</td>
+<td>самые новые файлы <strong>[Д]</strong></td>
+<td>подготовка v1.04</td>
+</tr>
+<tr>
+<td>июль 2004 – июнь 2005</td>
+<td>подписи в <code>os_tasis.txt</code> <strong>[Ф]</strong></td>
+<td>версии ядра 5.00 (пилотная) … 5.40</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="что-осталось-открытым">Что осталось открытым</h2>
+<ul>
+<li>Смысл бита 7 в <code>sysscr</code> (#AE в снимке против #2E по описанию) и значений по портам ATM #xx77 — по
+документации ATM не проверялось.</li>
+<li>Чем были ужаты каталоги (раздел 1.4).</li>
+<li>Что лежало по адресу уровня 7 (#7E36) при сохранении снимка.</li>
+<li>Резидент <code>mon</code> в снимке — другая сборка, чем <code>RES/mon.res</code>; файла этой сборки на диске нет.</li>
+<li>Внутренние подпрограммы ПЗУ-части названы не все (именованы 130 точек входа функций, диспетчер,
+<code>RST</code>, обработчик ошибок, драйвер вывода, таблицы); часть кода, достижимая косвенно, оставлена в <code>DB</code>.</li>
+<li>Загрузка образа в эмуляторе и на реальном ATM-Turbo 2+ не проверялась.</li>
+</ul>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

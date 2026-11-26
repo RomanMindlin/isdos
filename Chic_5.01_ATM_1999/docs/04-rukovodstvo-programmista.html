@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Руководство программиста — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Chic 5.01 для ATM</a> / 4. Руководство программиста</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Chic 5.01 для ATM · 1999</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a class="cur" href="04-rukovodstvo-programmista.html">4. Руководство программиста</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «chic_501.fdi»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#41-%D0%BA%D1%80%D0%B0%D1%82%D0%BA%D0%BE-%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%88%D0%B5%D0%BD%D0%B8%D1%8F-is-dos">4.1. Кратко: соглашения iS-DOS</a></li><li class="l2"><a href="#42-%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B-%D0%B2-chic">4.2. Память программы в Chic</a></li><li class="l2"><a href="#43-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0-%D1%81%D0%BE-%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0%D0%BC%D0%B8-%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8">4.3. Работа со страницами памяти</a></li><li class="l2"><a href="#44-%D0%BA%D0%B0%D0%BA-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0-%D1%83%D0%B7%D0%BD%D0%B0%D1%91%D1%82-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%83">4.4. Как программа узнаёт систему</a></li><li class="l2"><a href="#45-%D0%BF%D1%80%D0%B5%D1%80%D1%8B%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F">4.5. Прерывания</a></li><li class="l2"><a href="#46-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%D1%8B">4.6. Драйверы</a></li><li class="l2"><a href="#47-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80-%D0%B2%D1%8B%D0%B7%D0%BE%D0%B2%D1%8B-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B9-%D0%B8%D0%B7-bootfloppyt_bootcom">4.7. Пример: вызовы функций (из BOOT/FLOPPY/t_boot.com)</a></li><li class="l2"><a href="#48-%D0%B0%D0%B4%D0%B0%D0%BF%D1%82%D0%B0%D1%86%D0%B8%D1%8F-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC-%D0%BA-chic-%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9-%D1%81%D0%BF%D0%B8%D1%81%D0%BE%D0%BA">4.8. Адаптация программ к Chic (контрольный список)</a></li><li class="l2"><a href="#49-%D0%BE%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B">4.9. Определение версии системы</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="4-руководство-программиста">4. Руководство программиста</h1>
+<p>Общие правила iS-DOS — формат <code>.com</code>, соглашение о вызове <code>RST #10</code>, перемещаемые модули (<code>.res</code>, <code>.blk</code>,
+<code>.key</code>, <code>.typ</code>, <code>.lpr</code>), коды выхода в оболочку — описаны в документации соседних проектов
+(<a href="../../Classic_3.2_1993/docs/04-rukovodstvo-programmista.html">../../Classic_3.2_1993/docs/04-rukovodstvo-programmista.md</a>)
+и для Chic не меняются: функции и их номера те же (<a href="05-sistemnye-vyzovy.html">раздел 5</a>), векторы g_key /
+g_typ / g_blk / g_cnfg имеют тот же формат (<a href="06-sistemnye-struktury.html">раздел 6</a>). Ниже — то, что
+отличает Chic, и примеры из программ этого диска.</p>
+<h2 id="41-кратко-соглашения-is-dos">4.1. Кратко: соглашения iS-DOS</h2>
+<ul>
+<li>Вызов: <code>LD C,функция : RST #10</code>; ошибка — CY = 1, код в A (<a href="07-kody-oshibok.html">раздел 7</a>); результаты
+со штрихом (HL' и т. п.) — в альтернативном наборе, после вызова нужен <code>EXX</code> <strong>[РП]</strong>.</li>
+<li>Программа <code>.com</code> загружается по адресу из каталога (на диске чаще всего #5DC0, реже #61A8, #6000) и
+запускается с этого адреса <strong>[Д]</strong>. Выход в систему — <code>RET</code>: CY = 1 и A = код ошибки, либо CY = 0 и в A
+команда оболочке (например, <code>XOR A : LD A,#F4 : RET</code> в <code>t_boot.com</code>, <code>cr_boot.com</code>) <strong>[Д]</strong>.</li>
+<li>Перемещаемые модули: код, затем #FFFF и список адресов команд с абсолютными операндами (слово по
+адресу e+1); у драйверов первый элемент — <code>org−1</code> (вектор +0) <strong>[Д]</strong> (раздел 2.5, <code>tools/modcmp.py</code>).</li>
+</ul>
+<h2 id="42-память-программы-в-chic">4.2. Память программы в Chic</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Область</th>
+<th>Доступность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#0000–#3FFF</td>
+<td>ПЗУ-часть ядра (страница ОЗУ). Запись туда разрушит систему; программа читает её только через функции</td>
+</tr>
+<tr>
+<td>#4000–#5BFF</td>
+<td>экран, буфер принтера</td>
+</tr>
+<tr>
+<td>#5C00–#5D3A</td>
+<td>системные переменные; область TR-DOS (23552–23866) свободна, так как Chic не использует TR-DOS <strong>[Ф chic.txt]</strong></td>
+</tr>
+<tr>
+<td>#5D3B–#61A7</td>
+<td>программы (<code>.com</code> с #5DC0)</td>
+</tr>
+<tr>
+<td>#61A8–#658A</td>
+<td>резидентная часть загрузчика: переменные и драйвер чтения; не затирать (<strong>вывод</strong>: ядро читает #61AA, #61AB, #61B1, #61B3)</td>
+</tr>
+<tr>
+<td>до <code>ADCAT</code> (#CE3C в снимке)</td>
+<td>свободная память пользователя</td>
+</tr>
+<tr>
+<td>#CE3C–#FFFF</td>
+<td>кэш, каналы, модули, таблицы, переменные ядра</td>
+</tr>
+</tbody>
+</table></div>
+<p>По сравнению с классической iS-DOS (ядро с #A500 у <code>ISDOS.TD0</code>) программе доступно около 17 Кб больше (<code>ADCAT</code> #CE3C против #8937).
+Точная верхняя граница зависит от числа загруженных модулей и размера кэша: её даёт вектор конфигурации
+(<code>ADCAT</code>, <code>Stop</code> — функция #10 <code>g_cnfg</code>).</p>
+<h2 id="43-работа-со-страницами-памяти">4.3. Работа со страницами памяти</h2>
+<ul>
+<li><strong>Порт #7FFD: бит 4 должен оставаться 0.</strong> В Chic <code>#7FFD</code> = #00…#07 — окно #0000 занято ядром; бит 4 = 1
+включает ПЗУ-48 (Бейсик-48 / TR-DOS) <strong>[Ф chic.txt, adapt.txt]</strong>. Загрузчик ставит #10 только на время
+инициализации, а перед стартом ядра — 0 <strong>[Д]</strong>.</li>
+<li>Если программе нужен TR-DOS: включить ПЗУ-48 (бит 4 = 1), восстановить системные переменные TR-DOS,
+после работы вернуть бит 4 = 0 <strong>[Ф chic.txt]</strong>. Так делают <code>BOOT/testuniv.com</code> и <code>SHELL/exenew.com</code>
+(<code>OUT (#7FFD),#10</code>, затем вызовы через <code>JP #3D2F</code> с адресом возврата в TR-DOS #2A53) <strong>[Д]</strong>.</li>
+<li>Порты ATM-Turbo 2+, встречающиеся в коде диска <strong>[Д]</strong>: #3FF7 (диспетчер памяти окна #0000; загрузчик
+пишет #62, чтобы подставить страницу ОЗУ с ядром), #0FF7 (<code>RES/BLK/CH_RAM.blk</code> — RAM-диск подключает
+свои страницы, значение = инверсный номер страницы | #40), #FF77 и #FD77 (системный порт ATM; значения
+#AB, #23 перед обращениями к TR-DOS). Расшифровка битов этих портов в коде не комментируется — по
+документации ATM (<strong>вывод</strong>, не сверялось).</li>
+<li>Копировщики под Chic держат таблицу из 5 страниц с обнулённым битом 4 (<code>filecopy.com</code>) <strong>[Ф adapt.txt]</strong>.</li>
+<li>В ПЗУ-части есть подпрограмма копирования между страницами (#0040, <code>page_ldir</code>: пишет порт через <code>OUT (C)</code> и
+тот же порт с B = #1F, выполняет <code>LDIR</code>, восстанавливает значения) <strong>[Д]</strong>; вызовов её в программах диска не найдено.</li>
+</ul>
+<h2 id="44-как-программа-узнаёт-систему">4.4. Как программа узнаёт систему</h2>
+<p><code>LD A,I</code>: 6 — Chic, 0 — TASiS <strong>[Ф adapt.txt]</strong>; значение I берётся из дескриптора ядра в блоке 0 (+54) и
+ставится загрузчиком <strong>[Д]</strong>. Classic определяется пробной записью в #0000–#3FFF <strong>[Ф]</strong>. Пример — начало
+<code>SHELL/exenew.com</code>: пробует изменить байт #0044; если запись прошла (окно #0000 — ОЗУ, т. е. Chic/TASiS),
+сбрасывает бит 4 в своём значении для порта #7FFD и вписывает #62 для порта #3FF7 <strong>[Д]</strong>. Дата версии ядра
+и тип машины Chic — в разделе 4.9.</p>
+<h2 id="45-прерывания">4.5. Прерывания</h2>
+<p>Система работает в IM2 с I = 6, вектор #FFFF → <code>JR</code> → #FFF4 (раздел 2.7). Программе, которая ставит свой
+IM2, нужно перед выходом вернуть <code>I</code> = 6 и <code>IM 2</code>. Фоновые процедуры подключаются функцией #1E <code>ltm2</code>
+<strong>[РП]</strong>. Программы, запрещающие прерывания надолго, останавливают часы и таймеры системы (<strong>вывод</strong>).</p>
+<h2 id="46-драйверы">4.6. Драйверы</h2>
+<p>Форматы драйверов те же, что в классической системе: слово +0 и три вектора (+2/+4/+6), затем тело,
+затем список перемещения <strong>[Д]</strong>. Особенности дистрибутива:</p>
+<ul>
+<li><code>RES/BLK/FLP_mART.blk</code> / <code>FLP_m.blk</code> (отличаются 1 байтом) — драйвер дисковода через порты ВГ93
+(#1F, #3F, #5F, #7F, #FF), в теле — таблицы параметров дисководов и буфер сектора 1024 байта;
+<code>FLP_old.blk</code> (#E4B8) — старый вариант <strong>[Д]</strong>.</li>
+<li><code>RES/BLK/chic_HDD.blk</code>, <code>HDDPAGES/chi2..4_HDD.blk</code> — драйвер винчестера, по 8 разделов A:–H:, копии
+для групп разделов <strong>[Ф install.txt]</strong>; настройка — <code>hdd_tune.com</code> / <code>hdH_tune.com</code>.</li>
+<li>Драйверы экрана <code>t42_rom.typ</code> (42 колонки, 189 байт) и <code>ty64chic.typ</code> (64 колонки, 192 байта): только код,
+шрифты в ПЗУ-части ядра (#3800 и #0201) <strong>[Д]</strong>. Они не будут работать в Classic, где шрифтов по этим
+адресам нет (<strong>вывод</strong>).</li>
+<li><code>RES/BLK/tr-dos*.blk</code> — блочный драйвер для дисков TR-DOS <strong>[Ф tr-dos.hlp]</strong>.</li>
+</ul>
+<h2 id="47-пример-вызовы-функций-из-bootfloppyt_bootcom">4.7. Пример: вызовы функций (из <code>BOOT/FLOPPY/t_boot.com</code>)</h2>
+<pre><code>        ld hl,boot_t_name       ; &quot;boot_t  sys&quot;
+        ld c,#34                ; find: найти файл в текущем каталоге
+        rst #10
+        ret c
+        ld hl,buffer
+        ld de,0                 ; с блока 0 файла
+        ld bc,#042B             ; B = 4 блока, C = #2B rifle
+        rst #10                 ; прочитать файл
+        ret c
+        ld hl,is_dos_rom_name
+        ld c,#34
+        rst #10                 ; найти is_dos.rom
+        ret c
+        exx                     ; HL' = дескриптор найденного файла
+        ld bc,#11
+        add hl,bc
+        ld e,(hl) : inc hl : ld d,(hl)   ; первый блок файла
+        ld (buffer+#28),de      ; вписать в загрузчик
+        ...                     ; #1C swblk, #20 open, #34 find &quot;boot    sys&quot;,
+        ...                     ; #35 bkfcb: сбросить биты 2,3 атрибутов, #2C wifle: записать 4 блока
+        xor a
+        ld a,#F4                ; выход в оболочку
+        ret
+</code></pre>
+<h2 id="48-адаптация-программ-к-chic-контрольный-список">4.8. Адаптация программ к Chic (контрольный список)</h2>
+<ol>
+<li>Найти все <code>OUT (#7FFD)</code> / <code>OUT (C)</code> с BC = #7FFD и сбросить в значениях бит 4 <strong>[Ф adapt.txt]</strong>.</li>
+<li>Обращения к TR-DOS — только через ПЗУ-48 с восстановлением системных переменных и возвратом бита 4 = 0.</li>
+<li>Не писать в #0000–#3FFF и #61A8–#658A.</li>
+<li>Для отказа использовать Esc (#1B) — так принято в адаптированных утилитах <strong>[Ф adapt.txt]</strong>.</li>
+<li>Не рассчитывать на шрифт ПЗУ-48: вывод — через функции #0A/#6C или текущий драйвер экрана.</li>
+</ol>
+<h2 id="49-определение-версии-системы">4.9. Определение версии системы</h2>
+<p><strong>Дата версии ядра.</strong> Номера версии в ядре нет, но есть <strong>дата версии</strong>: постоянное слово в формате MS-DOS
+за 9 байт до вектора оболочки. Адрес вектора оболочки возвращает функция #87 <code>gmpan</code> в BC′ <strong>[Д]</strong>.
+Код ядра это слово не меняет. Этим оно отличается от системной даты (раздел 6.6, #FAF0), которая меняется
+при загрузке и программой <code>date</code>. В этом ядре функция <code>gmpan</code> находится в ПЗУ-части (#15B5) и возвращает BC′ = #F39C. Дата версии лежит в ОЗУ-части, по адресу #F393 = #249E = 30.04.1998, и совпадает с датой файла <code>is_dos.rom</code>.</p>
+<pre><code>        ld c,#87
+        rst #10             ; gmpan: BC' = вектор оболочки
+        exx
+        ld hl,-9
+        add hl,bc
+        ld e,(hl)
+        inc hl
+        ld d,(hl)           ; DE = дата версии (биты 15–9: год − 1980, 8–5: месяц, 4–0: день)
+        exx
+</code></pre>
+<p>Сравнивают так же, как <code>SERVICE/check.com</code>: <code>LD HL,граница : AND A : SBC HL,DE</code>, CY = 1 — ядро новее
+границы. <code>gmpan</code> — функция уровня SHELL, поэтому способ работает, когда загружен SHELL.SYS (так во всех
+снимках ядер этого собрания).</p>
+<p>Даты версий ядер на дисках этого собрания <strong>[Д]</strong> (<code>make version</code>, <code>tools/kernel_version.py</code>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Диск</th>
+<th>Ядро</th>
+<th>Вектор оболочки</th>
+<th>Дата версии</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISDOS.TD0 («V.3.2 от 7.10.93»)</td>
+<td>Classic, #A500</td>
+<td>#C5EC</td>
+<td>#1B47 = 07.10.1993</td>
+</tr>
+<tr>
+<td>ISDBASE1.FDI</td>
+<td>Classic, #A200</td>
+<td>#C61B</td>
+<td>#1C98 = 24.04.1994</td>
+</tr>
+<tr>
+<td>IS-DOS v4_5 Base.fdi (CLASSIC 4.5)</td>
+<td>Classic, #A500</td>
+<td>#C5CB</td>
+<td>#20F0 = 16.07.1996</td>
+</tr>
+<tr>
+<td>chic_501.fdi (Chic v5.01)</td>
+<td>Chic, #D700 + <code>is_dos.rom</code></td>
+<td>#F39C</td>
+<td>#249E = 30.04.1998</td>
+</tr>
+<tr>
+<td>isdos-classic.fdi</td>
+<td>Classic, #9D00</td>
+<td>#C5E3</td>
+<td>#2735 = 21.09.1999</td>
+</tr>
+</tbody>
+</table></div>
+<p>Этим же способом версию проверяют сами программы системы <strong>[Д]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Условие</th>
+<th>Сообщение при отказе</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SERVICE/check.com</code></td>
+<td>дата &gt; 27.12.94</td>
+<td>«Система старше 28.12.94 !»</td>
+</tr>
+<tr>
+<td><code>new_cats.com</code></td>
+<td>дата &gt; 23.12.96 (новый стандарт каталогов)</td>
+<td>«Советуем сперва приобрести новую версию системы (24.12.96)»</td>
+</tr>
+<tr>
+<td><code>atomiz+4.com</code>, <code>rezimo+4.com</code></td>
+<td>дата от 21.06.96 до даты своей редакции: 16.07.96 (диск 4.5), 30.04.98 (Chic), 21.09.99 (isdos-classic); программы правят внутренние данные оболочки</td>
+<td>«Система старше 21.6.96 !», «Система новее … !»</td>
+</tr>
+<tr>
+<td><code>UTIL/sysinfo.com</code>, <code>UTIL/show.com</code></td>
+<td>выводят дату версии в строке <code>DATE:</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Classic или Chic.</strong> Так проверяют <code>UTIL/show.com</code> и <code>trd_ram.com</code>. Chic ставит ОЗУ в окно #0000–#3FFF,
+и байт #0044 там можно изменить <strong>[Д]</strong>:</p>
+<pre><code>        di
+        ld hl,#0044
+        ld a,(hl)
+        ld e,a
+        dec (hl)
+        dec a
+        xor (hl)            ; Z — запись прошла (ОЗУ): Chic; NZ — ПЗУ: Classic
+        ld (hl),e
+        ei
+</code></pre>
+<p>В Chic по адресам #00FA–#00FE ПЗУ-части (<code>is_dos.rom</code>) лежит описание машины. По нему <code>show.com</code>
+определяет машину <strong>[Д]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#00FE (старший байт порта, слово #00FD)</th>
+<th>#00FA</th>
+<th>Машина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#7F (#7FFD)</td>
+<td>#00</td>
+<td>128К / ATM (диск chic_501)</td>
+</tr>
+<tr>
+<td>#DF (#DFFD)</td>
+<td>—</td>
+<td>Profi</td>
+</tr>
+<tr>
+<td>#1F (#1FFD)</td>
+<td>#10</td>
+<td>KAY (<code>HDD_DRV/KAY/is_dos.rom</code> на диске 4.5)</td>
+</tr>
+<tr>
+<td>#1F (#1FFD)</td>
+<td>#15</td>
+<td>Scorpion ZS</td>
+</tr>
+</tbody>
+</table></div>
+<p>Если байт #00FD = #FF, <code>trd_ram.com</code> сообщает «Неизвестная или старая версия Chic». Chic и TASiS
+различаются значением регистра I (6 и 0) <strong>[Ф adapt.txt]</strong>, раздел 4.4.</p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

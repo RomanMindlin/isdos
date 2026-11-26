@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. Инструменты: извлечение, дизассемблирование, сборка — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Chic 5.0</a> / 9. Инструменты: извлечение, дизассемблирование, сборка</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Chic 5.0 · 1999</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы: два ядра, загрузка, память</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «ISDOS50.FDI»</a></li><li><a class="cur" href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#91-%D0%BA%D0%BE%D0%BD%D0%B2%D0%B5%D0%B9%D0%B5%D1%80">9.1. Конвейер</a></li><li class="l2"><a href="#92-%D1%86%D0%B5%D0%BB%D0%B8-makefile">9.2. Цели Makefile</a></li><li class="l2"><a href="#93-%D1%84%D0%B0%D0%B9%D0%BB%D1%8B-tools">9.3. Файлы tools/</a></li><li class="l2"><a href="#94-%D0%BF%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B7%D0%BA%D0%B8-toolshintspy">9.4. Подсказки (tools/hints.py)</a></li><li class="l2"><a href="#95-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D1%8B">9.5. Результаты</a></li><li class="l2"><a href="#96-%D0%B7%D0%B0%D0%BC%D0%B5%D1%87%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BE-%D1%8F%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%D0%B4%D0%B8%D1%81%D0%BA%D0%B5">9.6. Замечание о Яндекс.Диске</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="9-инструменты-извлечение-дизассемблирование-сборка">9. Инструменты: извлечение, дизассемблирование, сборка</h1>
+<p>Инструменты взяты из <code>../Chic_5.01_ATM_1999/tools</code>
+и доработаны для этого диска; таблицы функций (<code>isdos_calls*.py</code>) — из <code>../Classic_2000_2000/tools</code>.</p>
+<h2 id="91-конвейер">9.1. Конвейер</h2>
+<pre><code>ISDOS50.FDI ──isdos_extract.py──► ISDOS50/files/…  catalog.txt  manifest.json
+                                   │      fs_check.py: битовая карта = блоки файлов
+                                   ▼
+                 gen_sources.py + hints.py + isdis.py + z80dis.py
+                                   ▼
+                       src/**/*.asm, src/coverage.txt
+                                   ▼
+             build_verify.sh: sjasmplus → build/, cmp с ISDOS50/files
+</code></pre>
+<h2 id="92-цели-makefile">9.2. Цели Makefile</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Цель</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make</code> / <code>make verify</code></td>
+<td>собрать все <code>src/**/*.asm</code> и сравнить с файлами диска: <strong>183/183 идентичны</strong></td>
+</tr>
+<tr>
+<td><code>make extract</code></td>
+<td>извлечь файлы, <code>catalog.txt</code>, <code>manifest.json</code>; проверка файловой системы (<code>problems: 0</code>)</td>
+</tr>
+<tr>
+<td><code>make sources</code></td>
+<td>извлечь и заново сгенерировать <code>src/</code> (<strong>перезаписывает</strong> <code>src/</code>)</td>
+</tr>
+<tr>
+<td><code>make selftest</code></td>
+<td>проверка декодера Z80 против sjasmplus</td>
+</tr>
+<tr>
+<td><code>make strings</code></td>
+<td><code>strings.txt</code>: 1724 строки из 137 двоичных файлов (байты кода и шрифты пропущены)</td>
+</tr>
+<tr>
+<td><code>make docs</code></td>
+<td>разделы 5 и 8 документации</td>
+</tr>
+<tr>
+<td><code>make check</code></td>
+<td>ссылки в файлах настройки на отсутствующие программы; ссылки в документации</td>
+</tr>
+<tr>
+<td><code>make version</code></td>
+<td>дата версии ядер (обе — 30.04.1998) и машина Chic (KAY)</td>
+</tr>
+<tr>
+<td><code>make clean</code></td>
+<td>удалить <code>build/</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="93-файлы-tools">9.3. Файлы <code>tools/</code></h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fdi.py</code>, <code>td0.py</code></td>
+<td>чтение контейнеров FDI и TD0</td>
+</tr>
+<tr>
+<td><code>isdos_extract.py</code></td>
+<td>файловая система iS-DOS: дерево, удалённые записи, перенесённые файлы</td>
+</tr>
+<tr>
+<td><code>fs_check.py</code></td>
+<td>сверка битовой карты с блоками файлов</td>
+</tr>
+<tr>
+<td><code>z80dis.py</code>, <code>selftest_z80dis.py</code></td>
+<td>декодер Z80 (включая недокументированные команды) и его проверка</td>
+</tr>
+<tr>
+<td><code>isdis.py</code></td>
+<td>анализатор: трассировка, таблицы, фазы <code>DISP</code>, таблицы перемещения, вывод для sjasmplus</td>
+</tr>
+<tr>
+<td><code>gen_sources.py</code></td>
+<td>генератор: план по типу файла, разворот таблиц функций (<code>expand_dispatch</code>) и каналов (<code>expand_channels</code>)</td>
+</tr>
+<tr>
+<td><code>hints.py</code></td>
+<td>подсказки для отдельных файлов (раздел 9.4)</td>
+</tr>
+<tr>
+<td><code>isdos_calls.py</code>, <code>isdos_calls_ru.py</code></td>
+<td>имена и описания функций RST #10 (англ. — комментарии в исходниках, рус. — раздел 5)</td>
+</tr>
+<tr>
+<td><code>gen_docs.py</code></td>
+<td>разделы 5 и 8</td>
+</tr>
+<tr>
+<td><code>extract_strings.py</code></td>
+<td>строки из двоичных файлов без байтов кода</td>
+</tr>
+<tr>
+<td><code>modcmp.py</code></td>
+<td>сравнение модуля в снимке ядра с файлом (с перемещением по его таблице)</td>
+</tr>
+<tr>
+<td><code>kernel_version.py</code></td>
+<td>дата версии ядра (вектор оболочки − 9) и машина Chic</td>
+</tr>
+<tr>
+<td><code>kmap.py</code>, <code>pagemap.py</code></td>
+<td>вспомогательные: сравнение ядер, карта памяти</td>
+</tr>
+<tr>
+<td><code>check_refs.py</code>, <code>check_links.py</code></td>
+<td>проверки для <code>make check</code></td>
+</tr>
+<tr>
+<td><code>doc2txt.py</code>, <code>decrypt.py</code></td>
+<td>из соседних проектов (Word 97 → текст; расшифровка doctor.com в ISDOS.TD0), здесь не нужны</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="94-подсказки-toolshintspy">9.4. Подсказки (<code>tools/hints.py</code>)</h2>
+<p>Сгенерированные <code>.asm</code> руками не правятся: всё знание о файле лежит в подсказках, потом исходники
+генерируются заново. Для этого диска подсказки устроены так:</p>
+<ul>
+<li><strong>Ядра</strong> описывает функция <code>kernel_hints()</code>. Она сама находит <code>$ANLZ</code> (<code>CALL nn : INC SP ×4 : RET</code>) и от
+него g_cnfg, g_key, g_typ, g_blk, APWR, заглушку и стартовый код, остаток кэша, каналы, модули (по их
+каналам, с точками входа). Ручные дополнения — вектор оболочки, дата, буфер команд, IM 2. Привязка
+модулей к файлам — словарь <code>MODULE_FILES</code> (проверено <code>modcmp.py</code>).</li>
+<li><strong>ПЗУ-часть Chic</strong> берёт подсказки <code>BOOT/FLOPPY/is_dos.rom</code> из <code>../Chic_5.01_ATM_1999/tools/hints.py</code> (код тот
+же) и заменяет имена адресов ОЗУ на имена этого снимка.</li>
+<li><strong><code>boot.sys</code>, <code>BOOT/CLASSIC/boot.com</code>, <code>con.com</code></strong> — подсказки из <code>../Classic_2000_2000/tools/hints.py</code>
+(файлы совпадают). <code>boot.sys</code> здесь 2048 байт, поэтому фаза <code>DISP #61A8</code> продлена на второй килобайт.
+Иначе его байты получили бы те же адреса, что тело загрузчика.</li>
+<li><strong><code>boot_kay.com</code></strong> — фаза <code>DISP #5D25</code> для префикса загрузчика, входы тела и таблицы устройства.</li>
+<li><strong>Заплатки <code>*.rom</code></strong> — адреса #003B/#0069/#00FA и данные.</li>
+</ul>
+<p>Если соседних проектов нет рядом, подсказки ПЗУ-части и загрузчика Classic не подключатся. Исходники всё
+равно соберутся побайтно, но будут беднее.</p>
+<h2 id="95-результаты">9.5. Результаты</h2>
+<ul>
+<li>400 файлов, 33 каталога, 37 удалённых записей; файловая система без противоречий.</li>
+<li>183 исходных текста (все файлы с кодом по расширению: <code>com res blk key typ lpr ovr sys rom</code>), все
+собираются в точности в исходные байты. Доля кода — 66 % (<code>src/coverage.txt</code>). У ядер: Classic 67 %,
+ПЗУ-часть Chic 69 %, ОЗУ-часть Chic 44 % (там много данных: остаток кэша, каналы, рабочие области).
+Это тот же уровень, что в соседних проектах.</li>
+<li>137 обработчиков функций названы <code>fnNN_имя</code> в обоих ядрах.</li>
+</ul>
+<h2 id="96-замечание-о-яндексдиске">9.6. Замечание о Яндекс.Диске</h2>
+<p>Каталог проекта лежит в синхронизируемой папке (<code>~/yd</code>). При быстрой перезаписи многих файлов (<code>make sources</code>) клиент синхронизации создавал копии <code>имя (2).asm</code> и однажды вернул старые версии файлов.
+Если после генерации <code>make verify</code> даёт неожиданные ошибки, проверьте <code>find . -name '* (2)*'</code>. Удалите
+лишние копии и сгенерируйте исходники ещё раз. Удалять каталог <code>src/</code> перед генерацией не нужно.</p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

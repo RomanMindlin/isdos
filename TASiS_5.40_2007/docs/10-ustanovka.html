@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Руководство по установке — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">OS TASiS 5.40</a> / 10. Руководство по установке</span></header>
+<div class="wrap">
+<nav class="side"><h2>OS TASiS 5.40 · 2007</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «tasis540.fdi»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a class="cur" href="10-ustanovka.html">10. Руководство по установке</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#101-%D0%B8%D0%B7-%D1%87%D0%B5%D0%B3%D0%BE-%D1%81%D0%BE%D1%81%D1%82%D0%BE%D0%B8%D1%82-%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0">10.1. Из чего состоит установленная система</a></li><li class="l2"><a href="#102-%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8">10.2. Версии</a></li><li class="l2"><a href="#103-%D1%82%D1%80%D0%B5%D0%B1%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F">10.3. Требования</a></li><li class="l2"><a href="#104-%D0%BE%D0%B1%D1%80%D0%B0%D0%B7-%D0%B8-%D1%8D%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80">10.4. Образ и эмулятор</a></li><li class="l2"><a href="#105-%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%BD%D0%B0-%D0%B4%D0%B8%D1%81%D0%BA%D0%B5%D1%82%D1%83">10.5. Установка на дискету</a></li><li class="l2"><a href="#106-%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%BD%D0%B0-%D0%B2%D0%B8%D0%BD%D1%87%D0%B5%D1%81%D1%82%D0%B5%D1%80">10.6. Установка на винчестер</a></li><li class="l2"><a href="#107-%D0%BF%D0%B5%D1%80%D0%B5%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%B8-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0">10.7. Переустановка и настройка</a></li><li class="l2"><a href="#108-%D0%BD%D0%B5%D0%BF%D0%BE%D0%BB%D0%B0%D0%B4%D0%BA%D0%B8">10.8. Неполадки</a></li><li class="l2"><a href="#109-%D0%B8%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B8">10.9. Источники</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="10-руководство-по-установке">10. Руководство по установке</h1>
+<p>Основа — <code>HELP/install.txt</code> (М. Тимонин, 06.01.2007), <code>BOOT/HELP/hddboot.hlp</code>, <code>BOOT/HDD/HELP/*.hlp</code>,
+<code>history.txt</code>, <code>tasis540.inf</code> <strong>[Ф]</strong>; шаги сверены с файлами и кодом диска <strong>[Д]</strong>; внешние сведения —
+<strong>[В]</strong> (источники в 10.9).</p>
+<h2 id="101-из-чего-состоит-установленная-система">10.1. Из чего состоит установленная система</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Где</th>
+<th>Файл</th>
+<th>Роль</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>дискета: блоки 16–19 (сектор 9 дорожки 0)</td>
+<td><code>boot.sys</code> (системный)</td>
+<td>загрузчик = <code>boot_t.sys</code> + номер первого блока <code>is_dos.rom</code> в +40</td>
+</tr>
+<tr>
+<td>винчестер: сектор 3 дорожки 0 (и 2 — для прошивки GLUK)</td>
+<td>загрузочная запись</td>
+<td>пишет <code>set_boot.com</code>; читает <code>boot.sys</code> раздела <strong>[Ф]</strong></td>
+</tr>
+<tr>
+<td>винчестер: каталог системы</td>
+<td><code>boot.sys</code> (= <code>bootlba.sys</code>, #6100)</td>
+<td>загрузчик ядра с раздела</td>
+</tr>
+<tr>
+<td>блок 0 +32 / +64</td>
+<td>дескрипторы <code>is_dos.sys</code> / <code>is_dos.rom</code></td>
+<td>пишут <code>con.com</code> (дискета) или <code>turbocon.com</code> (винчестер)</td>
+</tr>
+<tr>
+<td>каталог системы</td>
+<td><code>is_dos.rom</code></td>
+<td>ПЗУ-часть, <strong>непрерывный</strong> файл, <strong>адрес в каталоге #FFFF</strong></td>
+</tr>
+<tr>
+<td>каталог системы</td>
+<td><code>is_dos.sys</code></td>
+<td>ОЗУ-часть, снимок, создаёт <code>sv.com</code></td>
+</tr>
+<tr>
+<td>корень Q:</td>
+<td><code>extent.txt</code>, <code>autoexec.bat</code>, <code>start.mnu</code></td>
+<td>без <code>extent.txt</code> система не запускает файлы <strong>[Ф]</strong></td>
+</tr>
+<tr>
+<td>Q:</td>
+<td><code>SHELL</code>, <code>UTIL</code>, <code>RES</code>, <code>EDIT</code>, <code>HELP</code>…</td>
+<td>утилиты, на которые ссылаются файлы настройки</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="102-версии">10.2. Версии</h2>
+<ul>
+<li><strong>OS TASiS v5.40</strong>, дистрибутив <strong>v1.04</strong> (релиз 19.05.2007) — этот диск <strong>[Ф history.txt]</strong>. История
+дистрибутива: v1.00 — 04.11.2005, v1.01 — 27.11.2005, v1.02 — 31.12.2005, v1.03 — 22.05.2006, v1.04 —
+19.05.2007. Версии ядра по <code>os_tasis.txt</code>: пилотная (июль 2004), 5.10 (декабрь 2004), 5.20 (февраль
+2005), 5.30 beta (март 2005), 5.40 (июнь–июль 2005) <strong>[Ф]</strong>.</li>
+<li>Файл <code>tasis540.inf</code> в архиве говорит «Дистрибутив ver.1.03», а <code>history.txt</code> и <code>start.mnu</code> — v1.04: inf
+не обновили <strong>[Ф]</strong>.</li>
+<li>NedoPC выпускала и <strong>TASiS 5.41</strong> (страница загрузки на atmturbo.nedopc.com) <strong>[В]</strong>; на этом диске её нет.</li>
+<li>На том же компьютере работают <strong>iS-DOS Chic 5.01</strong> (I = 6, ядро — <code>../Chic_5.01_ATM_1999</code>) и <strong>Classic</strong>;
+<code>start.mnu</code> предусматривает переключение между ними через <code>bootsys*.com</code> <strong>[Ф]</strong>.</li>
+</ul>
+<h2 id="103-требования">10.3. Требования</h2>
+<p>По <code>tasis540.inf</code> <strong>[Ф]</strong>:</p>
+<ul>
+<li>минимально: <strong>ATM-Turbo 2</strong> (v6.40), 512 Кб ОЗУ, BIOS 1.07.12, один дисковод;</li>
+<li>оптимально: <strong>ATM-Turbo 2+</strong> (v7.xx), 1024 Кб, eXtra BIOS 1.32XT, винчестер и дисковод.</li>
+</ul>
+<p>Дополнительно по коду и справке: текстовый режим ATM 80×25 и палитра (порты #xx77, #xxF7, палитра),
+дисковод 80 дорожек × 2 стороны; часы <code>real_cl.res</code> и драйверы <code>TASi.key</code>/<code>TASiS.key</code> требуют контроллера
+клавиатуры с прошивкой К. Каримова (1.0.0 / 2.1.0) <strong>[Ф]</strong>. На других клонах ядро работать не будет
+(<strong>вывод</strong>: порты ATM в загрузчике и в ядре).</p>
+<h2 id="104-образ-и-эмулятор">10.4. Образ и эмулятор</h2>
+<ul>
+<li><code>tasis540.fdi</code> хранит секторы по 1024 байта с номером 9 — разметку сохраняют FDI, UDI, TD0; TRD и SCL не
+подходят.</li>
+<li>Нужен эмулятор с ATM-Turbo 2+ и текстовым режимом (например, Unreal Speccy — <strong>вывод</strong>, не проверялось).
+Справка <code>real_cl.hlp</code> прямо говорит, что в эмуляторе часы не работают; <code>os_tasis.txt</code> упоминает, что
+на диске <code>cr_tag.com</code> для «эмуля» повешен на клавишу <code>b</code> <strong>[Ф]</strong>. Загрузка образа в эмуляторе не
+проверялась.</li>
+</ul>
+<h2 id="105-установка-на-дискету">10.5. Установка на дискету</h2>
+<p>По <code>install.txt</code> 3.1 <strong>[Ф]</strong>, все файлы есть в <code>BOOT/FLOPPY</code> <strong>[Д]</strong>:</p>
+<ol>
+<li>Дискета, размеченная iS-DOS (<code>SERVICE/create.com</code> или <code>UTIL/DSKUTILS/format.com</code>).</li>
+<li>В отдельном каталоге (здесь <code>BOOT\FLOPPY</code>): <code>sv.com</code>, <code>con.com</code>, <code>boot_t.sys</code>, <code>t_boot.com</code>, <code>is_dos.rom</code>
+(<strong>адрес в каталоге #FFFF</strong>; менять — <code>rename.com</code>, клавиша 6, затем SS+Space).</li>
+<li>Установить драйверы (<code>RES\*.bat</code>, <code>Q:RES\set …</code>), войти в каталог на целевом диске.</li>
+<li><code>sv.com</code> без параметров — создаётся <code>is_dos.sys</code> (снимок от адреса ядра до #FFFF; в командную строку
+снимка пишется <code>Q:SHELL\exebat Q:autoexec.bat</code>) <strong>[Д]</strong>.</li>
+<li><code>con is_dos.sys</code> — дескриптор ядра в блок 0.</li>
+<li><code>t_boot.com</code> без параметров, <strong>диск в A:</strong> — <code>boot_t.sys</code> копируется в системный <code>boot.sys</code> с номером
+первого блока <code>is_dos.rom</code> в +40 <strong>[Ф][Д]</strong>.</li>
+</ol>
+<p><code>is_dos.rom</code> должен быть непрерывным: загрузчик читает его 64 блока подряд с первого блока <strong>[Д]</strong>. Если
+файл перемещён или перезаписан — снова <code>t_boot.com</code>.</p>
+<h2 id="106-установка-на-винчестер">10.6. Установка на винчестер</h2>
+<p>По <code>install.txt</code> 1, 4 и справке <code>BOOT/HDD/HELP</code> <strong>[Ф]</strong>:</p>
+<ol>
+<li>Драйвер винчестера: <code>RES/BLK/mchs_tas.blk</code> / <code>schs_tas.blk</code> (CHS, master/slave) или <code>mlba_tas.blk</code> /
+<code>slba_tas.blk</code> (LBA); настройка — <code>chs_tune.com</code> / <code>lba_tune.com</code> (головки, секторы, начальные цилиндры
+разделов A–H; разделы с цилиндра ≥ 1, не больше 65 360 блоков ≈ 16 Мб). <strong>Не смешивать</strong> CHS и LBA на
+одном винчестере (CP/M работает только в CHS).</li>
+<li>Загрузить драйвер, присоединить к устройствам <code>dev.com</code>, разметить разделы <code>create.com</code> (BOOT — «No
+boot»).</li>
+<li>В каталоге системы (здесь <code>BOOT\HDD</code>): <code>sv.com</code>, <code>turbocon.com</code>, <code>boot.sys</code> (= <code>bootlba.sys</code>),
+<code>set_boot.com</code>, <code>is_dos.rom</code> (#FFFF).</li>
+<li>Назначить S/Q/T (клавиша 9) на раздел загрузки; <code>sv.com</code>; <code>turbocon.com</code>; <code>set_boot.com</code>.</li>
+<li>Если загрузчик обновляется: сначала заменить <code>boot.sys</code> и снова <code>turbocon.com</code>, только потом
+<code>set_boot.com</code> — новый загрузчик длиннее, и старый <code>boot.sys</code> портит его стеком <strong>[Ф set_boot.hlp]</strong>.</li>
+</ol>
+<p>Загрузка с винчестера на ATM-Turbo 2+ изначально шла из CP/M (<code>bootsys.com</code>), позже — из меню новых
+прошивок; ПЗУ грузит только с master <strong>[Ф hddboot.hlp, bootlba.hlp]</strong>. Несколько систем на одном винчестере
+— <code>cr_boot.com</code> создаёт <code>bootsys&lt;раздел&gt;.com</code> для каждой (<code>install.txt</code>, гл. 5).</p>
+<h2 id="107-переустановка-и-настройка">10.7. Переустановка и настройка</h2>
+<ul>
+<li>Переустановка: удалить старые <code>is_dos.sys</code> (и <code>is_dos.rom</code>, если он меняется), повторить шаги 10.5
+(2–5). Смена TASiS/Chic ↔ Classic = установка с нуля <strong>[Ф]</strong>.</li>
+<li>Обновление с v1.03 до v1.04 без переустановки — список заменяемых файлов в <code>history.txt</code> <strong>[Ф]</strong>.</li>
+<li>Настройка: <code>extent.txt</code>, <code>SHELL\extkey.txt</code>, <code>extprint.txt</code>, <code>extview.txt</code>, <code>EDIT\ed_ext.txt</code>,
+<code>autoexec.bat</code>, меню <code>*.mnu</code>; цвета — <code>SERVICE\atomiz+4.com</code>, <code>rezimo+4.com</code>, <code>UTIL\unicolor.com</code>;
+палитра — <code>SHELL\palitra.com</code> <strong>[Ф install.txt]</strong>. Справку редактора распаковать <code>unispack</code> из
+<code>EDIT\HELP\edithelp.ipc</code> при установке с нуля <strong>[Ф history.txt]</strong>.</li>
+</ul>
+<h2 id="108-неполадки">10.8. Неполадки</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Симптом</th>
+<th>Причина и что делать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ошибка 9 при загрузке</td>
+<td>нет <code>DSK</code> в +13 блока 0 <strong>[Д]</strong></td>
+</tr>
+<tr>
+<td>ошибка 10</td>
+<td>тип диска не совпадает с дисководом <strong>[Д]</strong></td>
+</tr>
+<tr>
+<td>система не стартует после копирования <code>is_dos.rom</code></td>
+<td>файл стал сегментированным или переехал — <code>t_boot.com</code> / <code>set_boot.com</code> заново <strong>[Д]</strong></td>
+</tr>
+<tr>
+<td><code>set_boot.com</code> считает систему Classic</td>
+<td>адрес <code>is_dos.rom</code> в каталоге не #FFFF <strong>[Ф install.txt]</strong></td>
+</tr>
+<tr>
+<td>программа портит экран или «теряет» систему</td>
+<td>бит 4 порта #7FFD = 1 или бит 3 = 0; программа не адаптирована к TASiS <strong>[Ф adapt.txt]</strong></td>
+</tr>
+<tr>
+<td>окно «пока не поддержано в OS TASiS»</td>
+<td>формат обрабатывается только в Classic (<code>SHELL/notadapt.mnu</code>) <strong>[Ф]</strong></td>
+</tr>
+<tr>
+<td>Enter на <code>.asm</code> ничего не делает</td>
+<td>iS-ассемблера в дистрибутиве нет по лицензии <strong>[Ф tasis540.inf]</strong></td>
+</tr>
+<tr>
+<td>нет часов</td>
+<td>нужен контроллер клавиатуры с прошивкой 2.1.0; в эмуляторе не работает <strong>[Ф]</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="109-источники">10.9. Источники</h2>
+<ul>
+<li>Файлы диска и архива: <code>HELP/install.txt</code>, <code>HELP/os_tasis.txt</code>, <code>HELP/adapt.txt</code>, <code>HELP/hot_key.txt</code>,
+<code>BOOT/HELP/hddboot.hlp</code>, <code>BOOT/HDD/HELP/set_boot.hlp</code>, <code>bootlba.hlp</code>, <code>RES/HELP/tasis.hlp</code>,
+<code>real_cl.hlp</code>, <code>history.txt</code>, <code>tasis540.inf</code>.</li>
+<li><a href="https://en.wikipedia.org/wiki/IS-DOS">IS-DOS — Wikipedia</a> <strong>[В]</strong>: iS-DOS работает в ОЗУ и уменьшает
+память для программ; TASiS — современная версия на основе iS-DOS Chic, NedoPC, 2006, для ATM Turbo 2+,
+с расширенным текстовым режимом и большей памятью; распространяется бесплатно. (Год 2006 в статье
+расходится с подписями 2004–2005 в файлах диска.)</li>
+<li><a href="https://kaweah.freedombox.rocks/kiwix/wikipedia_en_all_maxi_2023-10/TASiS">TASiS — Wikipedia (зеркало)</a>
+<strong>[В]</strong>: то же; ссылка на страницу NedoPC «OS TASiS ver.5.41»
+(<code>http://atmturbo.nedopc.com/download/isdos/os/tasis/tasis541.htm</code>, не открывалась).</li>
+<li><a href="https://www.popuw.com/atmturbo.html">ATM Turbo — popuw.com</a> <strong>[В]</strong>: NedoPC (Москва) в 2004–2006 выпустила
+около 50 доработанных плат ATM Turbo 2+ и одновременно развивала ОС и утилиты.</li>
+</ul>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

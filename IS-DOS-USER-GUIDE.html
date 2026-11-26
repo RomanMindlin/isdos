@@ -1,0 +1,2413 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Руководство пользователя: утилиты iS-DOS — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="index.html">iS-DOS: исследование дисков</a><span class="crumbs">Руководство пользователя: утилиты iS-DOS</span></header>
+<div class="wrap">
+<nav class="side"><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#%D1%81%D0%BE%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D0%BD%D0%B8%D0%B5">Содержание</a></li><li class="l2"><a href="#1-%D0%BA%D0%B0%D0%BA-%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C-%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE">1. Как читать руководство</a></li><li class="l3"><a href="#%D0%B4%D0%B8%D1%81%D1%82%D1%80%D0%B8%D0%B1%D1%83%D1%82%D0%B8%D0%B2%D1%8B">Дистрибутивы</a></li><li class="l3"><a href="#%D0%BE%D0%B1%D0%BE%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D1%8F-%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D1%88">Обозначения клавиш</a></li><li class="l3"><a href="#%D0%BC%D0%B5%D1%82%D0%BA%D0%B8-%D0%B2-%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%B5">Метки в тексте</a></li><li class="l2"><a href="#2-%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%B5-%D1%88%D0%B0%D0%B3%D0%B8-%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B0-%D0%B8-%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC">2. Первые шаги: оболочка и запуск программ</a></li><li class="l3"><a href="#21-%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F-%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B0">2.1. Файловая оболочка</a></li><li class="l3"><a href="#22-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0-%D0%B8-%D0%BF%D1%83%D1%82%D0%B8">2.2. Устройства и пути</a></li><li class="l3"><a href="#23-%D0%BA%D0%B0%D0%BA-%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D1%82%D0%B8%D1%82%D1%8C-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%83">2.3. Как запустить программу</a></li><li class="l3"><a href="#24-%D0%BE%D0%B1%D1%89%D0%B8%D0%B5-%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0-%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F-%D0%B2-%D1%83%D1%82%D0%B8%D0%BB%D0%B8%D1%82%D0%B0%D1%85">2.4. Общие правила управления в утилитах</a></li><li class="l3"><a href="#25-%D1%84%D0%B0%D0%B9%D0%BB%D1%8B-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B8">2.5. Файлы настройки</a></li><li class="l2"><a href="#3-%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B0-%D0%BF%D1%80%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80-%D0%B8-%D0%BC%D0%B5%D0%BD%D1%8E">3. Оболочка, просмотр и меню</a></li><li class="l3"><a href="#31-help--%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0">3.1. help — справка</a></li><li class="l3"><a href="#32-tv--%D0%BF%D1%80%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80-%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%BE%D0%B2-viewtune--%D0%B5%D0%B3%D0%BE-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0">3.2. tv — просмотр текстов, viewtune — его настройка</a></li><li class="l3"><a href="#33-menu--%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D0%B5-%D0%BC%D0%B5%D0%BD%D1%8E">3.3. menu — пользовательское меню</a></li><li class="l3"><a href="#34-menu-commander-45-ch">3.4. Menu Commander (4.5, CH)</a></li><li class="l3"><a href="#35-gmen--%D0%BC%D0%B5%D0%BD%D1%8E-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2-s-q-t">3.5. gmen — меню устройств S:, Q:, T:</a></li><li class="l3"><a href="#36-mask--%D0%BC%D0%B0%D1%81%D0%BA%D0%B0-%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D0%B8">3.6. mask — маска панели</a></li><li class="l3"><a href="#37-mark--%D0%BE%D1%82%D0%BC%D0%B5%D1%82%D0%BA%D0%B0-%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2-%D0%BF%D0%BE-%D0%BC%D0%B0%D1%81%D0%BA%D0%B5">3.7. mark — отметка файлов по маске</a></li><li class="l3"><a href="#38-sort--%D1%81%D0%BE%D1%80%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0">3.8. sort — сортировка каталога</a></li><li class="l3"><a href="#39-cd--%D1%81%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%BE%D0%B2-%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D0%B5%D0%B9">3.9. cd — сравнение каталогов панелей</a></li><li class="l3"><a href="#310-tree-treecat-treefile--%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BE-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%BE%D0%B2">3.10. tree, treecat, treefile — дерево каталогов</a></li><li class="l3"><a href="#311-pan--%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D0%B8-%D1%81-%D0%BF%D0%B0%D0%BD%D0%B5%D0%BB%D1%8F%D0%BC%D0%B8">3.11. pan — операции с панелями</a></li><li class="l3"><a href="#312-path--%D0%BF%D1%83%D1%82%D0%B8-%D0%BF%D0%BE%D0%B8%D1%81%D0%BA%D0%B0-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC">3.12. path — пути поиска программ</a></li><li class="l3"><a href="#313-nmi--%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA-%D1%81%D0%BD%D0%B8%D0%BC%D0%BA%D0%BE%D0%B2-%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8-tr-dos">3.13. nmi — запуск снимков памяти TR-DOS</a></li><li class="l3"><a href="#314-exenew-ch">3.14. exenew (CH)</a></li><li class="l2"><a href="#4-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D0%B0%D1%8F-%D1%81%D1%82%D1%80%D0%BE%D0%BA%D0%B0-%D0%B8-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D1%8B%D0%B5-%D1%84%D0%B0%D0%B9%D0%BB%D1%8B">4. Командная строка и командные файлы</a></li><li class="l3"><a href="#41-mon--%D0%BC%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D0%BE%D0%B9-%D1%81%D1%82%D1%80%D0%BE%D0%BA%D0%B8">4.1. mon — монитор командной строки</a></li><li class="l3"><a href="#42-exebat-%D0%B8-batres--%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D1%8B%D0%B5-%D1%84%D0%B0%D0%B9%D0%BB%D1%8B">4.2. exebat и bat.res — командные файлы</a></li><li class="l3"><a href="#43-%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%BD%D0%B8%D0%BA%D0%B8-%D0%B4%D0%BB%D1%8F-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D1%8B%D1%85-%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2">4.3. Помощники для командных файлов</a></li><li class="l3"><a href="#44-eliminat--%D0%B2%D1%8B%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0-%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%BE%D0%B2-%D0%B8-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%D0%BE%D0%B2">4.4. eliminat — выгрузка резидентов и драйверов</a></li><li class="l2"><a href="#5-%D1%84%D0%B0%D0%B9%D0%BB%D1%8B-%D0%B8-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B8">5. Файлы и каталоги</a></li><li class="l3"><a href="#51-filecopy--%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B8%D0%B7-%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B8">5.1. filecopy — копирование из оболочки</a></li><li class="l3"><a href="#52-copy-%D0%B8-copy25--%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B8%D0%B7-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D0%BE%D0%B9-%D1%81%D1%82%D1%80%D0%BE%D0%BA%D0%B8">5.2. copy и copy25 — копирование из командной строки</a></li><li class="l3"><a href="#53-copytune--%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D1%89%D0%B8%D0%BA%D0%BE%D0%B2">5.3. copytune — настройка копировщиков</a></li><li class="l3"><a href="#54-move--%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81-%D0%B2-%D0%B4%D1%80%D1%83%D0%B3%D0%BE%D0%B9-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3-%D1%82%D0%BE%D0%B3%D0%BE-%D0%B6%D0%B5-%D0%B4%D0%B8%D1%81%D0%BA%D0%B0">5.4. move — перенос в другой каталог того же диска</a></li><li class="l3"><a href="#55-coca--%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0-%D1%81-%D0%BF%D0%BE%D0%B4%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0%D0%BC%D0%B8">5.5. coca — копирование каталога с подкаталогами</a></li><li class="l3"><a href="#56-mkdir-%D0%B8-crdir--%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0">5.6. mkdir и crDIR — создание каталога</a></li><li class="l3"><a href="#57-delete--%D1%83%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5">5.7. delete — удаление</a></li><li class="l3"><a href="#58-eradicat-remote-remove--%D1%83%D0%B4%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%BE%D0%B2-%D0%B8-%D0%BB%D0%BE%D0%BC%D0%B0%D0%BD%D1%8B%D1%85-%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2">5.8. eradicat, remote, remove — удаление каталогов и «ломаных» файлов</a></li><li class="l3"><a href="#59-rename--%D0%B8%D0%BC%D1%8F-%D0%B8-%D0%B0%D1%82%D1%80%D0%B8%D0%B1%D1%83%D1%82%D1%8B">5.9. rename — имя и атрибуты</a></li><li class="l3"><a href="#510-qu--%D0%B2%D0%BE%D1%81%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D1%83%D0%B4%D0%B0%D0%BB%D1%91%D0%BD%D0%BD%D1%8B%D1%85-%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2">5.10. qu — восстановление удалённых файлов</a></li><li class="l3"><a href="#511-find--%D0%BF%D0%BE%D0%B8%D1%81%D0%BA-%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2">5.11. find — поиск файлов</a></li><li class="l3"><a href="#512-findtext--%D0%BF%D0%BE%D0%B8%D1%81%D0%BA-%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%B0-%D0%B2-%D1%84%D0%B0%D0%B9%D0%BB%D0%B0%D1%85">5.12. findtext — поиск текста в файлах</a></li><li class="l3"><a href="#513-cmp--%D1%81%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D0%B2%D1%83%D1%85-%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2">5.13. cmp — сравнение двух файлов</a></li><li class="l3"><a href="#514-get-%D0%B8-put--%D0%B2%D1%8B%D1%80%D0%B5%D0%B7%D0%B0%D1%82%D1%8C-%D0%B8-%D0%B2%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D1%82%D1%8C-%D0%BA%D1%83%D1%81%D0%BE%D0%BA-%D1%84%D0%B0%D0%B9%D0%BB%D0%B0">5.14. get и put — вырезать и вставить кусок файла</a></li><li class="l3"><a href="#515-netto--%D0%BE%D0%B1%D1%8A%D1%91%D0%BC-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0">5.15. netto — объём каталога</a></li><li class="l3"><a href="#516-kit-kat--%D1%83%D0%BF%D0%BB%D0%BE%D1%82%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0">5.16. kit-kat — уплотнение каталога</a></li><li class="l3"><a href="#517-dump--%D1%88%D0%B5%D1%81%D1%82%D0%BD%D0%B0%D0%B4%D1%86%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D1%87%D0%BD%D1%8B%D0%B9-%D0%B4%D0%B0%D0%BC%D0%BF">5.17. dump — шестнадцатеричный дамп</a></li><li class="l2"><a href="#6-%D0%B4%D0%B8%D1%81%D0%BA%D0%B8-%D0%B8-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0">6. Диски и устройства</a></li><li class="l3"><a href="#61-format--%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B4%D0%B8%D1%81%D0%BA%D0%B5%D1%82">6.1. format — форматирование дискет</a></li><li class="l3"><a href="#62-create--%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0-is-dos">6.2. create — создание устройства iS-DOS</a></li><li class="l3"><a href="#63-diskname--%D0%B8%D0%BC%D1%8F-%D1%82%D0%BE%D0%BC%D0%B0">6.3. diskname — имя тома</a></li><li class="l3"><a href="#64-doctor-trdoctor-doctor_2--%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D0%B8-%D0%B2%D0%BE%D1%81%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D0%B8%D1%81%D0%BA%D0%B5%D1%82">6.4. doctor, trdoctor, doctor_2 — проверка и восстановление дискет</a></li><li class="l3"><a href="#65-bad--%D1%81%D0%B1%D0%BE%D1%80-%D0%BF%D0%BB%D0%BE%D1%85%D0%B8%D1%85-%D0%B1%D0%BB%D0%BE%D0%BA%D0%BE%D0%B2">6.5. bad — сбор плохих блоков</a></li><li class="l3"><a href="#66-arzt--%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D0%B8-%D1%83%D0%BF%D0%BB%D0%BE%D1%82%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D0%B8%D1%81%D0%BA%D0%B0">6.6. arzt — проверка и уплотнение диска</a></li><li class="l3"><a href="#67-exhumer-%D0%B8-fdir--%D1%81%D0%BF%D0%B0%D1%81%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85-%D1%81-%D0%BF%D0%BE%D0%B2%D1%80%D0%B5%D0%B6%D0%B4%D1%91%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE-%D0%B4%D0%B8%D1%81%D0%BA%D0%B0">6.7. exhumer и fdir — спасение данных с повреждённого диска</a></li><li class="l3"><a href="#68-demon--%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9-%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%82%D0%BE%D1%80">6.8. demon — дисковый редактор</a></li><li class="l3"><a href="#69-%D0%BA%D0%B0%D1%80%D1%82%D0%B0-%D0%B4%D0%B8%D1%81%D0%BA%D0%B0-fileshow-freenew-space">6.9. Карта диска: fileshow, freenew, space</a></li><li class="l3"><a href="#610-%D0%BF%D0%BE%D0%B1%D0%BB%D0%BE%D1%87%D0%BD%D0%BE%D0%B5-%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-abc-copy_all-ram_copy-qbackup">6.10. Поблочное копирование: abc, copy_all, ram_copy, qbackup</a></li><li class="l3"><a href="#611-%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D1%8B-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2-sv_image-image-sv_head-uns_head">6.11. Образы устройств: sv_image, image, sv_head, uns_head</a></li><li class="l3"><a href="#612-new_cats--%D0%BF%D0%B5%D1%80%D0%B5%D1%85%D0%BE%D0%B4-%D0%BD%D0%B0-%D0%BD%D0%BE%D0%B2%D1%8B%D0%B9-%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%BE%D0%B2">6.12. new_cats — переход на новый стандарт каталогов</a></li><li class="l3"><a href="#613-blk_tune-%D0%B8-dev--%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-%D0%B1%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D1%85-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%D0%BE%D0%B2">6.13. blk_tune и dev — настройка блочных драйверов</a></li><li class="l3"><a href="#614-cache-flush-rcache--%D0%BA%D1%8D%D1%88-%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9-%D0%B4%D0%B8%D1%81%D0%BA-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B">6.14. cache, flush, rcache — кэш (электронный диск системы)</a></li><li class="l3"><a href="#615-channel--%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D0%B8-%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D0%BE%D0%B2">6.15. channel — размер области каналов</a></li><li class="l3"><a href="#616-wait--%D0%BF%D0%B0%D1%83%D0%B7%D0%B0-%D0%BF%D1%80%D0%B8-%D1%81%D0%BC%D0%B5%D0%BD%D0%B5-%D0%B4%D0%B8%D1%81%D0%BA%D0%B5%D1%82">6.16. wait — пауза при смене дискет</a></li><li class="l3"><a href="#617-%D0%BF%D1%80%D0%BE%D1%87%D0%B5%D0%B5">6.17. Прочее</a></li><li class="l2"><a href="#7-%D0%BE%D0%B1%D0%BC%D0%B5%D0%BD-%D1%81-tr-dos-%D0%B8-ms-dos">7. Обмен с TR-DOS и MS-DOS</a></li><li class="l3"><a href="#71-from_trd--%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D1%81-%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2-tr-dos">7.1. from_trd — копирование с дисков TR-DOS</a></li><li class="l3"><a href="#72-to_trdos--%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%BD%D0%B0-%D0%B4%D0%B8%D1%81%D0%BA%D0%B8-tr-dos">7.2. to_trdos — копирование на диски TR-DOS</a></li><li class="l3"><a href="#73-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%D1%8B-tr-dosblk--%D0%B4%D0%B8%D1%81%D0%BA-tr-dos-%D0%BA%D0%B0%D0%BA-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%BE-is-dos">7.3. Драйверы tr-dos.blk — диск TR-DOS как устройство iS-DOS</a></li><li class="l3"><a href="#74-%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D1%8B-%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D0%B2-tr-dos-sv_trd-uns_trd-trd_ram-ram_trd">7.4. Образы дисков TR-DOS: sv_trd, uns_trd, trd_ram, ram_trd</a></li><li class="l3"><a href="#75-msdos--%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0-%D1%81-%D0%B4%D0%B8%D1%81%D0%BA%D0%B5%D1%82%D0%B0%D0%BC%D0%B8-ms-dos">7.5. msdos — работа с дискетами MS-DOS</a></li><li class="l3"><a href="#76-from_msd-%D0%B8-to_msdos--%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D1%81-ms-dos-%D0%B8-%D0%BD%D0%B0-ms-dos">7.6. from_msd и to_msdos — копирование с MS-DOS и на MS-DOS</a></li><li class="l3"><a href="#77-msd_form-formms--%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B4%D0%B8%D1%81%D0%BA%D0%B5%D1%82-ms-dos">7.7. msd_form, formms — форматирование дискет MS-DOS</a></li><li class="l3"><a href="#78-hobeta-dehobeta-b1-ch">7.8. hobeta, dehobeta (B1, CH)</a></li><li class="l2"><a href="#8-%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%BE%D0%B2%D1%8B%D0%B9-%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%82%D0%BE%D1%80-is-edit">8. Текстовый редактор iS-EDIT</a></li><li class="l3"><a href="#81-%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA">8.1. Запуск</a></li><li class="l3"><a href="#82-%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5-%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D1%88%D0%B8">8.2. Основные клавиши</a></li><li class="l3"><a href="#83-%D0%BF%D1%80%D0%B5%D1%84%D0%B8%D0%BA%D1%81%D1%8B">8.3. Префиксы</a></li><li class="l3"><a href="#84-%D0%BF%D0%BE%D0%B8%D1%81%D0%BA-%D0%B8-%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D0%B0-ed1">8.4. Поиск и замена (ed1)</a></li><li class="l3"><a href="#85-%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-ed3-%D0%B8-%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B-ed2">8.5. Форматирование (ed3) и параметры (ed2)</a></li><li class="l3"><a href="#86-%D0%BA%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80-ed5-%D0%BF%D0%B5%D1%80%D0%B5%D1%85%D0%BE%D0%B4-%D0%B8-%D1%81%D0%B8%D0%BC%D0%B2%D0%BE%D0%BB%D1%8B-ed6-%D1%80%D0%B0%D0%BC%D0%BA%D0%B8-ed7">8.6. Калькулятор (ed5), переход и символы (ed6), рамки (ed7)</a></li><li class="l3"><a href="#87-%D1%81%D0%BB%D1%83%D0%B6%D0%B5%D0%B1%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B-%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%82%D0%BE%D1%80%D0%B0">8.7. Служебные программы редактора</a></li><li class="l3"><a href="#88-krypton--%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%BE%D0%B2-45">8.8. KRYPTON — шифрование текстов (4.5)</a></li><li class="l2"><a href="#9-%D0%BF%D0%B5%D1%80%D0%B5%D0%BA%D0%BE%D0%B4%D0%B8%D1%80%D0%BE%D0%B2%D1%89%D0%B8%D0%BA%D0%B8-%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%BE%D0%B2">9. Перекодировщики текстов</a></li><li class="l3"><a href="#91-tran-junc-inv--%D0%BF%D0%B5%D1%80%D0%B5%D0%BA%D0%BE%D0%B4%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0-%D0%BF%D0%BE-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B5">9.1. tran, junc, inv — перекодировка по таблице</a></li><li class="l3"><a href="#92-%D0%BF%D0%B5%D1%80%D0%B5%D0%BA%D0%BE%D0%B4%D0%B8%D1%80%D0%BE%D0%B2%D1%89%D0%B8%D0%BA%D0%B8-%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%BE%D0%B2">9.2. Перекодировщики форматов</a></li><li class="l3"><a href="#93-saw--%D1%80%D0%B0%D0%B7%D1%80%D0%B5%D0%B7%D0%BA%D0%B0-%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B8%D1%85-%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%BE%D0%B2">9.3. saw — разрезка больших текстов</a></li><li class="l2"><a href="#10-%D1%83%D0%BF%D0%B0%D0%BA%D0%BE%D0%B2%D1%89%D0%B8%D0%BA%D0%B8-%D0%B8-%D0%B0%D1%80%D1%85%D0%B8%D0%B2%D0%B0%D1%82%D0%BE%D1%80%D1%8B">10. Упаковщики и архиваторы</a></li><li class="l3"><a href="#101-cdpacker-nmipack-spacker-%D0%B8-exepac-32-b1">10.1. cdpacker, nmipack, spacker и exepac (3.2, B1)</a></li><li class="l3"><a href="#102-ispack-%D0%B8-unispack--%D0%B0%D1%80%D1%85%D0%B8%D0%B2%D1%8B-ipc-cl">10.2. ispack и unispack — архивы .ipc (CL)</a></li><li class="l3"><a href="#103-isunzjr--zip-%D0%B4%D0%BB%D1%8F-is-dos-b1-cl-ch">10.3. isunzjr — ZIP для iS-DOS (B1, CL, CH)</a></li><li class="l3"><a href="#104-uuencode-uudc-join-b1-ch">10.4. uuencode, uudc, join (B1, CH)</a></li><li class="l2"><a href="#11-%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B">11. Резидентные программы</a></li><li class="l3"><a href="#111-set-%D0%B8-svres--%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%B8-%D1%81%D0%BE%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%BE%D0%B2-%D0%B8-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%D0%BE%D0%B2">11.1. set и svres — установка и сохранение резидентов и драйверов</a></li><li class="l3"><a href="#112-univ-%D0%B8-scan--%D0%BF%D0%BE%D0%B4%D0%B0%D1%87%D0%B0-%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2-%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%B0%D0%BC">11.2. univ и scan — подача файлов резидентам</a></li><li class="l3"><a href="#113-calc-ch--%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5-%D1%81%D1%83%D0%BC%D0%BC%D1%8B">11.3. calc, ch — контрольные суммы</a></li><li class="l3"><a href="#114-ren-del-contig--%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%BE%D0%B2%D1%8B%D0%B5-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D0%B8">11.4. ren, del, contig — групповые операции</a></li><li class="l3"><a href="#115-%D0%B8%D0%BD%D0%B4%D0%B8%D0%BA%D0%B0%D1%82%D0%BE%D1%80%D1%8B-%D0%B8-%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%BD%D0%B8%D0%BA%D0%B8">11.5. Индикаторы и помощники</a></li><li class="l3"><a href="#116-monres-gmenres-mkdirres--%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B1%D0%BE%D1%80">11.6. mon.res, gmen.res, mkdir.res — стандартный набор</a></li><li class="l3"><a href="#117-%D1%87%D0%B0%D1%81%D1%8B-%D1%85%D1%80%D0%B0%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C-%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0-%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D1%86%D0%B8%D1%8F">11.7. Часы, хранитель экрана, анимация</a></li><li class="l3"><a href="#118-bas--%D0%B1%D0%B5%D0%B9%D1%81%D0%B8%D0%BA-48-%D0%B2-is-dos">11.8. bas — Бейсик-48 в iS-DOS</a></li><li class="l2"><a href="#12-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-%D0%B8-%D1%81%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F-%D0%BE-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B5">12. Настройка и сведения о системе</a></li><li class="l3"><a href="#121-show-%D0%B8-sysinfo--%D0%BA%D0%BE%D0%BD%D1%84%D0%B8%D0%B3%D1%83%D1%80%D0%B0%D1%86%D0%B8%D1%8F-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B">12.1. show и sysinfo — конфигурация системы</a></li><li class="l3"><a href="#122-date--%D0%B4%D0%B0%D1%82%D0%B0-%D0%B8-%D0%B2%D1%80%D0%B5%D0%BC%D1%8F">12.2. date — дата и время</a></li><li class="l3"><a href="#123-unicolor--%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-%D1%86%D0%B2%D0%B5%D1%82%D0%BE%D0%B2">12.3. unicolor — универсальная настройка цветов</a></li><li class="l3"><a href="#124-atomiz-rezimo-sheltune--%D1%86%D0%B2%D0%B5%D1%82%D0%B0-%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B8">12.4. atomiz, rezimo, sheltune — цвета оболочки</a></li><li class="l3"><a href="#125-%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D0%B0-ktest-ktest_2-tst_kbd">12.5. Клавиатура: ktest, ktest_2, tst_kbd</a></li><li class="l3"><a href="#126-atm-turbo-2-ch-palitra-set_cl">12.6. ATM Turbo 2+ (CH): palitra, set_cl</a></li><li class="l2"><a href="#13-%D1%8F%D0%B4%D1%80%D0%BE-%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0-%D0%B8-%D1%81%D0%BE%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B">13. Ядро, загрузка и сохранение системы</a></li><li class="l3"><a href="#131-sv-con-boot--%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C-%D0%B4%D0%B8%D1%81%D0%BA-%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BE%D1%87%D0%BD%D1%8B%D0%BC">13.1. sv, con, boot — сделать диск загрузочным</a></li><li class="l3"><a href="#132-isrld--%D0%B1%D1%8B%D1%81%D1%82%D1%80%D0%B0%D1%8F-%D0%BF%D0%B5%D1%80%D0%B5%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0-%D0%B4%D1%80%D1%83%D0%B3%D0%BE%D0%B9-%D0%BA%D0%BE%D0%BD%D1%84%D0%B8%D0%B3%D1%83%D1%80%D0%B0%D1%86%D0%B8%D0%B8">13.2. isrld — быстрая перезагрузка другой конфигурации</a></li><li class="l3"><a href="#133-%D0%BF%D1%80%D0%BE%D1%87%D0%B5%D0%B5">13.3. Прочее</a></li><li class="l2"><a href="#14-%D0%B2%D0%B8%D0%BD%D1%87%D0%B5%D1%81%D1%82%D0%B5%D1%80">14. Винчестер</a></li><li class="l3"><a href="#141-%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0-%D1%81-lba-%D0%B2%D0%B8%D0%BD%D1%87%D0%B5%D1%81%D1%82%D0%B5%D1%80%D0%B0-45-cl-ch">14.1. Загрузка с LBA-винчестера (4.5, CL, CH)</a></li><li class="l3"><a href="#142-%D0%B2%D0%B8%D0%BD%D1%87%D0%B5%D1%81%D1%82%D0%B5%D1%80-atm-turbo-2-ch">14.2. Винчестер ATM Turbo 2+ (CH)</a></li><li class="l3"><a href="#143-smuc-ide-%D0%B4%D0%BB%D1%8F-scorpion-45">14.3. SMUC IDE для Scorpion (4.5)</a></li><li class="l2"><a href="#15-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%D1%8B">15. Драйверы</a></li><li class="l3"><a href="#151-%D0%BA%D0%B0%D0%BA-%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D1%8C-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80">15.1. Как установить драйвер</a></li><li class="l3"><a href="#152-%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D0%B0%D1%82%D1%83%D1%80%D0%B0-key">15.2. Клавиатура (.key)</a></li><li class="l3"><a href="#153-%D1%8D%D0%BA%D1%80%D0%B0%D0%BD-typ">15.3. Экран (.typ)</a></li><li class="l3"><a href="#154-%D0%B1%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D0%B5-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0-blk">15.4. Блочные устройства (.blk)</a></li><li class="l3"><a href="#155-%D0%BF%D1%80%D0%B8%D0%BD%D1%82%D0%B5%D1%80-lpr">15.5. Принтер (.lpr)</a></li><li class="l2"><a href="#16-%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D1%8C">16. Печать</a></li><li class="l3"><a href="#161-print--%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D1%8C-%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%BE%D0%B2-is-dos-printer">16.1. print — печать текстов (iS-DOS PRINTER)</a></li><li class="l3"><a href="#162-%D0%B4%D1%80%D1%83%D0%B3%D0%B8%D0%B5-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B-%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D0%B8">16.2. Другие программы печати</a></li><li class="l3"><a href="#163-%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D1%8C-%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B8-45-b1">16.3. Печать графики (4.5, B1)</a></li><li class="l2"><a href="#17-%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0-%D0%B8-%D0%B7%D0%B2%D1%83%D0%BA">17. Графика и звук</a></li><li class="l3"><a href="#171-exescr--%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7-%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%BE%D0%B2">17.1. exescr — показ экранов</a></li><li class="l3"><a href="#172-%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0-atm-ch">17.2. Графика ATM (CH)</a></li><li class="l3"><a href="#173-%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0-%D0%B8-%D0%B7%D0%B2%D1%83%D0%BA">17.3. Музыка и звук</a></li><li class="l2"><a href="#18-%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%BA%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%D1%8B-%D0%BE%D1%82%D0%BB%D0%B0%D0%B4%D1%87%D0%B8%D0%BA%D0%B8">18. Связь, калькуляторы, отладчики</a></li><li class="l3"><a href="#181-%D0%BC%D0%BE%D0%B4%D0%B5%D0%BC-%D0%B8-%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D1%8B-b1">18.1. Модем и терминалы (B1)</a></li><li class="l3"><a href="#182-%D0%BA%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%D1%8B">18.2. Калькуляторы</a></li><li class="l3"><a href="#183-fdm--%D0%BC%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80-%D0%BE%D1%82%D0%BB%D0%B0%D0%B4%D1%87%D0%B8%D0%BA-ch">18.3. fdm — монитор-отладчик (CH)</a></li></ul><h2>Общие справочники</h2><ul><li><a class="cur" href="IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="руководство-пользователя-утилиты-is-dos">Руководство пользователя: утилиты iS-DOS</h1>
+<p>Справочник по системным программам iS-DOS — тем, что лежат на пяти исследованных дисках
+(iS-DOS 3.2, базовый диск ISDBASE1, CLASSIC 4.5, рабочий диск Classic 1999–2000 и Chic 5.01).
+Для каждой программы указано, на каких дистрибутивах она есть, что делает, какими клавишами
+управляется и как её вызвать из командной строки. Сведения взяты из справочных файлов (<code>*.hlp</code>)
+самих дисков, меню и файлов настройки; где справки нет, описание восстановлено по программе.</p>
+<p>Полный перечень файлов с датами и номерами версий — в таблице <a href="IS-DOS-TOOLS.html">IS-DOS-TOOLS.md</a>.</p>
+<h2 id="содержание">Содержание</h2>
+<ol>
+<li><a href="#1-%D0%BA%D0%B0%D0%BA-%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C-%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE">Как читать руководство</a></li>
+<li><a href="#2-%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%B5-%D1%88%D0%B0%D0%B3%D0%B8-%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B0-%D0%B8-%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC">Первые шаги: оболочка и запуск программ</a></li>
+<li><a href="#3-%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B0-%D0%BF%D1%80%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80-%D0%B8-%D0%BC%D0%B5%D0%BD%D1%8E">Оболочка, просмотр и меню</a></li>
+<li><a href="#4-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D0%B0%D1%8F-%D1%81%D1%82%D1%80%D0%BE%D0%BA%D0%B0-%D0%B8-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D1%8B%D0%B5-%D1%84%D0%B0%D0%B9%D0%BB%D1%8B">Командная строка и командные файлы</a></li>
+<li><a href="#5-%D1%84%D0%B0%D0%B9%D0%BB%D1%8B-%D0%B8-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B8">Файлы и каталоги</a></li>
+<li><a href="#6-%D0%B4%D0%B8%D1%81%D0%BA%D0%B8-%D0%B8-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0">Диски и устройства</a></li>
+<li><a href="#7-%D0%BE%D0%B1%D0%BC%D0%B5%D0%BD-%D1%81-tr-dos-%D0%B8-ms-dos">Обмен с TR-DOS и MS-DOS</a></li>
+<li><a href="#8-%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%BE%D0%B2%D1%8B%D0%B9-%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%82%D0%BE%D1%80-is-edit">Текстовый редактор iS-EDIT</a></li>
+<li><a href="#9-%D0%BF%D0%B5%D1%80%D0%B5%D0%BA%D0%BE%D0%B4%D0%B8%D1%80%D0%BE%D0%B2%D1%89%D0%B8%D0%BA%D0%B8-%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%BE%D0%B2">Перекодировщики текстов</a></li>
+<li><a href="#10-%D1%83%D0%BF%D0%B0%D0%BA%D0%BE%D0%B2%D1%89%D0%B8%D0%BA%D0%B8-%D0%B8-%D0%B0%D1%80%D1%85%D0%B8%D0%B2%D0%B0%D1%82%D0%BE%D1%80%D1%8B">Упаковщики и архиваторы</a></li>
+<li><a href="#11-%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B">Резидентные программы</a></li>
+<li><a href="#12-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-%D0%B8-%D1%81%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F-%D0%BE-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B5">Настройка и сведения о системе</a></li>
+<li><a href="#13-%D1%8F%D0%B4%D1%80%D0%BE-%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B0-%D0%B8-%D1%81%D0%BE%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B">Ядро, загрузка и сохранение системы</a></li>
+<li><a href="#14-%D0%B2%D0%B8%D0%BD%D1%87%D0%B5%D1%81%D1%82%D0%B5%D1%80">Винчестер</a></li>
+<li><a href="#15-%D0%B4%D1%80%D0%B0%D0%B9%D0%B2%D0%B5%D1%80%D1%8B">Драйверы</a></li>
+<li><a href="#16-%D0%BF%D0%B5%D1%87%D0%B0%D1%82%D1%8C">Печать</a></li>
+<li><a href="#17-%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0-%D0%B8-%D0%B7%D0%B2%D1%83%D0%BA">Графика и звук</a></li>
+<li><a href="#18-%D1%81%D0%B2%D1%8F%D0%B7%D1%8C-%D0%BA%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80%D1%8B-%D0%BE%D1%82%D0%BB%D0%B0%D0%B4%D1%87%D0%B8%D0%BA%D0%B8">Связь, калькуляторы, отладчики</a></li>
+</ol>
+<hr />
+<h2 id="1-как-читать-руководство">1. Как читать руководство</h2>
+<h3 id="дистрибутивы">Дистрибутивы</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Метка</th>
+<th>Диск</th>
+<th>Что это</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>3.2</strong></td>
+<td>ISDOS.TD0</td>
+<td>iS-DOS «V.3.2 от 7.10.93», ядро 07.10.1993</td>
+</tr>
+<tr>
+<td><strong>B1</strong></td>
+<td>ISDBASE1.FDI</td>
+<td>базовый диск Слот + каталог <code>UPGRADE</code> с программами 1994–1995 гг., ядро 24.04.1994</td>
+</tr>
+<tr>
+<td><strong>4.5</strong></td>
+<td>IS-DOS v4_5 Base.fdi</td>
+<td>«Is-Dos CLASSIC 4.5» (Искра Софт), ядро 16.07.1996</td>
+</tr>
+<tr>
+<td><strong>CL</strong></td>
+<td>isdos-classic.fdi</td>
+<td>рабочий диск Classic, ядро 21.09.1999, дополнения до 2012 г.</td>
+</tr>
+<tr>
+<td><strong>CH</strong></td>
+<td>chic_501.fdi</td>
+<td>«iS-DOS Chic v5.01» для ATM Turbo 2+, ядро 30.04.1998, дистрибутив 2006 г.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Строка <strong>«Есть в»</strong> под заголовком программы перечисляет дистрибутивы, где программа найдена, и
+каталоги, где она лежит. Если на каком-то диске файл называется иначе (например, <code>calc+.com</code>), имя
+указано в скобках. Программы с одинаковым именем на разных дисках часто — разные редакции; даты и
+номера версий см. в <a href="IS-DOS-TOOLS.html">IS-DOS-TOOLS.md</a>.</p>
+<h3 id="обозначения-клавиш">Обозначения клавиш</h3>
+<p>У ZX Spectrum два «шифта», поэтому в справках iS-DOS клавиши записываются так:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Запись</th>
+<th>Что нажимать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CS/X</code></td>
+<td>Caps Shift + X</td>
+</tr>
+<tr>
+<td><code>SS/X</code></td>
+<td>Symbol Shift + X</td>
+</tr>
+<tr>
+<td><code>Ext/X</code></td>
+<td>Caps Shift + Symbol Shift (режим Extend), затем X</td>
+</tr>
+<tr>
+<td><code>SS/A</code></td>
+<td>Symbol Shift + A — <strong>«стоп»: выход или отказ</strong> почти во всех программах</td>
+</tr>
+<tr>
+<td><code>SS/Space</code></td>
+<td>Symbol Shift + Space — обычно вызывает <strong>меню настройки</strong> программы</td>
+</tr>
+<tr>
+<td><code>CS/Space</code></td>
+<td>Break — прерывание (в драйверах дисков и печати)</td>
+</tr>
+<tr>
+<td><code>Enter</code></td>
+<td>ввод, выбор пункта меню</td>
+</tr>
+<tr>
+<td><code>Space</code></td>
+<td>отметка файла на панели; в меню — выход</td>
+</tr>
+</tbody>
+</table></div>
+<p>На клавиатурах с курсорными клавишами (Chic на ATM Turbo 2+, драйвер <code>ext_mart.key</code>) стрелки, <code>Home</code>,
+<code>End</code>, <code>Esc</code> и <code>Ctrl+1</code>/<code>Ctrl+2</code> работают вместо комбинаций со Spectrum-шифтами (раздел 15.2).</p>
+<h3 id="метки-в-тексте">Метки в тексте</h3>
+<ul>
+<li><strong>Пример</strong> — команда для командной строки или командного файла.</li>
+<li>«Клавиша <code>5</code> в оболочке» — назначение по умолчанию из файла <code>SHELL/extkey.txt</code> этого дистрибутива;
+его можно изменить (раздел 2.5).</li>
+</ul>
+<hr />
+<h2 id="2-первые-шаги-оболочка-и-запуск-программ">2. Первые шаги: оболочка и запуск программ</h2>
+<h3 id="21-файловая-оболочка">2.1. Файловая оболочка</h3>
+<p>После загрузки система выполняет <code>autoexec.bat</code> и выходит в двухпанельную файловую оболочку
+(встроенный уровень SHELL.SYS). Справка по оболочке — файл <code>HELP/shelhelp.hlp</code> («Shell for iSDOS»);
+вызвать её можно, встав на любой файл без собственной справки и нажав <code>1</code>.</p>
+<p>Клавиши, встроенные в оболочку (не переназначаются):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Клавиша</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A</code> / <code>Q</code> (стрелки вниз / вверх)</td>
+<td>курсор вниз / вверх</td>
+</tr>
+<tr>
+<td><code>CS/A</code> / <code>CS/Q</code> (<code>End</code> / <code>Home</code>)</td>
+<td>в конец / в начало панели</td>
+</tr>
+<tr>
+<td><code>O</code> / <code>P</code> (стрелки влево / вправо)</td>
+<td>перейти на левую / правую панель</td>
+</tr>
+<tr>
+<td><code>CS/O</code> / <code>CS/P</code></td>
+<td>открыть главный каталог левой / правой панели</td>
+</tr>
+<tr>
+<td><code>CS/1</code> / <code>CS/2</code> (<code>Ctrl+1</code> / <code>Ctrl+2</code> в Chic)</td>
+<td>выбрать устройство для левой / правой панели</td>
+</tr>
+<tr>
+<td><code>Enter</code></td>
+<td>войти в каталог; на файле — действие по типу файла (<code>extent.txt</code>)</td>
+</tr>
+<tr>
+<td><code>Space</code></td>
+<td>отметить файл / снять отметку</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td><strong>VIEW</strong> — просмотр файла (по <code>SHELL/extview.txt</code>)</td>
+</tr>
+<tr>
+<td><code>7</code></td>
+<td><strong>crDIR</strong> — создать подкаталог</td>
+</tr>
+<tr>
+<td><code>9</code></td>
+<td><strong>MENU</strong> — меню устройств S:/Q:/T: (<code>gmen</code>)</td>
+</tr>
+<tr>
+<td><code>SS/</code>клавиша</td>
+<td>подсказка по назначенной клавише</td>
+</tr>
+</tbody>
+</table></div>
+<p>Остальные клавиши задаются в <code>SHELL/extkey.txt</code> (раздел 2.5). Назначения по умолчанию:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Клавиша</th>
+<th>3.2 / B1 / 4.5 / CL</th>
+<th>CH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td>справка по программе под курсором (<code>help</code>)</td>
+<td>то же</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>пользовательское меню (<code>menu</code>; в 4.5 — Menu Commander)</td>
+<td>то же</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td>текстовый редактор (<code>editor</code>)</td>
+<td>то же</td>
+</tr>
+<tr>
+<td><code>5</code></td>
+<td>копирование (<code>filecopy</code>)</td>
+<td>то же; <code>%</code> — перенос <code>filecopy /M</code></td>
+</tr>
+<tr>
+<td><code>6</code></td>
+<td>переименование и атрибуты (<code>rename</code>)</td>
+<td>то же</td>
+</tr>
+<tr>
+<td><code>8</code></td>
+<td>удаление (<code>delete</code>)</td>
+<td>то же</td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>маска панели (<code>mask</code>)</td>
+<td>выход в Бейсик (<code>quit</code>); маска — <code>,</code></td>
+</tr>
+<tr>
+<td><code>D</code> / <code>d</code></td>
+<td>дисковый редактор <code>demon</code> / дата <code>date</code></td>
+<td>то же</td>
+</tr>
+<tr>
+<td><code>E</code> / <code>e</code></td>
+<td>выгрузить все / выбранные резиденты (<code>eliminat</code>)</td>
+<td>то же</td>
+</tr>
+<tr>
+<td><code>F</code> / <code>f</code></td>
+<td>копирование с MS-DOS / с TR-DOS</td>
+<td>то же</td>
+</tr>
+<tr>
+<td><code>T</code> / <code>t</code></td>
+<td>копирование на MS-DOS / на TR-DOS</td>
+<td>то же</td>
+</tr>
+<tr>
+<td><code>I</code> / <code>i</code></td>
+<td>образ устройства в файл / из файла</td>
+<td>то же</td>
+</tr>
+<tr>
+<td><code>L</code> / <code>l</code></td>
+<td>карта диска <code>fileshow</code> / свободное место <code>free</code></td>
+<td>то же</td>
+</tr>
+<tr>
+<td><code>M</code> / <code>m</code></td>
+<td>монитор командной строки (<code>mon</code> / <code>@mon</code>)</td>
+<td><code>freenew</code> / <code>@mon</code></td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>сведения о системе (<code>show</code>)</td>
+<td>то же</td>
+</tr>
+<tr>
+<td><code>u</code></td>
+<td>настройка цветов (<code>unicolor</code>)</td>
+<td>то же</td>
+</tr>
+<tr>
+<td><code>Z</code> / <code>z</code></td>
+<td>восстановление файлов <code>exhumer</code> / «доктор» <code>arzt</code></td>
+<td>то же</td>
+</tr>
+</tbody>
+</table></div>
+<p>Точный список для каждого диска — в его <code>docs/03-rukovodstvo-polzovatelya.md</code>.</p>
+<h3 id="22-устройства-и-пути">2.2. Устройства и пути</h3>
+<p>Путь записывается как <code>[устройство:][каталог\…]файл</code>, например <code>A:UTIL\HELP\tv.hlp</code>. Устройства:</p>
+<ul>
+<li><code>A:</code> … <code>H:</code> — физические и логические диски (дисководы, RAM-диск, разделы винчестера);</li>
+<li><code>S:</code> — <strong>системное</strong> устройство: с него запускается система и её команды;</li>
+<li><code>Q:</code> — <strong>быстрое</strong> устройство (обычно RAM-диск): системные программы ищутся сначала на нём;</li>
+<li><code>T:</code> — <strong>текущее</strong> устройство: «второй диск» для командных файлов и редактора.</li>
+</ul>
+<p>Назначить S:, Q:, T: можно клавишей <code>9</code> (меню <code>gmen</code>) или командами <code>L_S</code>, <code>L_Q</code>, <code>L_T</code> (раздел 4.1).</p>
+<h3 id="23-как-запустить-программу">2.3. Как запустить программу</h3>
+<ol>
+<li><strong>Enter на файле <code>.com</code></strong> — программа запускается. Для других типов действие задаёт <code>extent.txt</code>:
+<code>.bat</code> выполняется, <code>.txt</code> открывается в просмотрщике, <code>.res</code>/<code>.blk</code>/<code>.key</code>/<code>.typ</code>/<code>.lpr</code> устанавливаются в память и т. д.</li>
+<li><strong>Клавиша в оболочке</strong> — по <code>SHELL/extkey.txt</code> (<code>5</code> — копирование, <code>8</code> — удаление…).</li>
+<li><strong>Командная строка</strong> — монитор <code>@mon</code> или <code>mon</code> (клавиша <code>m</code>/<code>M</code>): набрать имя программы с ключами.</li>
+<li><strong>Командный файл <code>.bat</code></strong> — по строке на команду (раздел 4).</li>
+<li><strong>Меню</strong> — <code>menu</code> с текстовым файлом меню (раздел 3.3).</li>
+</ol>
+<p>Большинство утилит работают в двух режимах: <strong>интерактивном</strong> (без параметров — рисует окно или меню)
+и <strong>командном</strong> (все параметры заданы в строке — работает молча, удобно для <code>.bat</code>). Программа без
+пути к файлу обычно берёт файл <strong>под курсором</strong> или <strong>отмеченные</strong> файлы текущей панели; приёмник —
+каталог <strong>противоположной панели</strong>.</p>
+<h3 id="24-общие-правила-управления-в-утилитах">2.4. Общие правила управления в утилитах</h3>
+<ul>
+<li>В меню: <code>A</code> — вниз, <code>Q</code> — вверх, <code>Enter</code> — выполнить пункт, <code>SS/A</code> или <code>Space</code> — выход.
+В двухоконных меню <code>P</code> (или <code>8</code>) — в правое окно, <code>O</code> — в левое.</li>
+<li>У многих пунктов есть «горячая» клавиша — первая буква названия (<code>S</code> — Save, <code>V</code> — Verify…).</li>
+<li><code>SS/Space</code> открывает настройку параметров и цветов программы; <code>Save</code> записывает настройки прямо
+в файл программы.</li>
+<li>Цвета почти всех программ настраиваются универсальной утилитой <code>unicolor</code> (раздел 12.3).</li>
+<li><strong>Строковый редактор</strong> (ввод имён, путей, масок): <code>CS/5</code>/<code>CS/8</code> — курсор влево/вправо,
+<code>CS/0</code> — забой, <code>CS/1</code> — РУС/LAT, <code>CS/2</code> — прописные/строчные, <code>CS/3</code> — вставка/замена,
+<code>Enter</code> — ввод, <code>SS/A</code> — отказ.</li>
+<li>Ошибки выводятся окном «Error No: NN»; расшифровка кодов — <code>HELP/error.txt</code> на диске,
+резидент <code>err_hlp</code> (раздел 11) или <code>docs/07-kody-oshibok.md</code> любого проекта.</li>
+</ul>
+<h3 id="25-файлы-настройки">2.5. Файлы настройки</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Назначение</th>
+<th>Формат строки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>extent.txt</code> (корень диска)</td>
+<td>действие по <code>Enter</code> для типа файла</td>
+<td><code>тип:командная строка</code>; <code>com:</code> — запуск</td>
+</tr>
+<tr>
+<td><code>SHELL/extkey.txt</code></td>
+<td>назначение клавиш оболочки</td>
+<td><code>клавиша путь\программа [ключи]</code></td>
+</tr>
+<tr>
+<td><code>SHELL/extview.txt</code></td>
+<td>просмотр по <code>3</code></td>
+<td>как <code>extent.txt</code></td>
+</tr>
+<tr>
+<td><code>SHELL/extprint.txt</code></td>
+<td>печать</td>
+<td>как <code>extent.txt</code></td>
+</tr>
+<tr>
+<td><code>UTIL/path.txt</code></td>
+<td>пути поиска программ (<code>path</code>)</td>
+<td>по каталогу в строке</td>
+</tr>
+<tr>
+<td><code>autoexec.bat</code></td>
+<td>команды после загрузки</td>
+<td>командный файл</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Пример</strong> <code>extent.txt</code>:</p>
+<pre><code>com:
+bat:Q:SHELL\exebat
+txt:Q:SHELL\tv
+scr:Q:SHELL\exescr /w
+pac:Q:SHELL\exepac
+img:Q:SERVICE\image
+res:Q:RES\set
+</code></pre>
+<p><strong>Пример</strong> строк <code>extkey.txt</code> (клавиша, затем команда):</p>
+<pre><code>5 Q:SHELL\filecopy
+% Q:SHELL\filecopy /M
+B Q:UTIL\sort /e
+</code></pre>
+<hr />
+<h2 id="3-оболочка-просмотр-и-меню">3. Оболочка, просмотр и меню</h2>
+<h3 id="31-help--справка">3.1. <code>help</code> — справка</h3>
+<p><strong>Есть в:</strong> 3.2 · 4.5 · CL · CH — каталог <code>SHELL</code>, <code>SHELL/GARBAGE</code>, <code>UTIL</code></p>
+<p>Показывает справочный файл к программе под курсором: ищет файл с тем же именем и типом <code>.hlp</code> в
+каталоге <code>HELP</code> рядом с программой. Если справки нет — выводит справку по оболочке. Свою справку к
+программе можно написать самому: текстовый файл <code>имя.hlp</code> в каталоге <code>HELP</code>.</p>
+<p><strong>Клавиша:</strong> <code>1</code> в оболочке.</p>
+<h3 id="32-tv--просмотр-текстов-viewtune--его-настройка">3.2. <code>tv</code> — просмотр текстов, <code>viewtune</code> — его настройка</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH</p>
+<p>Просмотрщик текстовых файлов (iS-DOS VIEWER; в 3.2 — версия 1.0, в 4.5/CL/CH — 5.3). Открывает
+<code>txt</code>, <code>hlp</code>, <code>bat</code>, <code>wet</code>, <code>dpr</code> и другие типы из <code>SHELL/extview.txt</code>; умеет искать в нескольких файлах
+и показывать два файла рядом для сравнения.</p>
+<p><strong>Клавиша:</strong> <code>3</code> на файле.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Клавиши</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A</code>/<code>6</code>, <code>Q</code>/<code>7</code></td>
+<td>строка вниз / вверх</td>
+</tr>
+<tr>
+<td><code>O</code>/<code>5</code>, <code>P</code>/<code>8</code></td>
+<td>влево / вправо</td>
+</tr>
+<tr>
+<td><code>CS/A</code>, <code>CS/Q</code></td>
+<td>страница вниз / вверх</td>
+</tr>
+<tr>
+<td><code>CS/W</code>, <code>CS/S</code></td>
+<td>начало / конец файла</td>
+</tr>
+<tr>
+<td><code>CS/O</code>, <code>CS/P</code></td>
+<td>начало / конец строки</td>
+</tr>
+<tr>
+<td><code>W</code> / <code>S</code></td>
+<td>непрерывная прокрутка вниз / вверх (повторное нажатие ускоряет, 4 скорости)</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td>ввести образец для поиска (<code>SS/Space</code> при вводе — учитывать регистр или нет)</td>
+</tr>
+<tr>
+<td><code>N</code> / <code>B</code></td>
+<td>искать вперёд / назад (вперёд — с переходом по отмеченным файлам)</td>
+</tr>
+<tr>
+<td><code>CS/N</code></td>
+<td>перейти к следующему отмеченному файлу</td>
+</tr>
+<tr>
+<td><code>L</code></td>
+<td>перейти на строку по номеру</td>
+</tr>
+<tr>
+<td><code>I</code></td>
+<td>открыть панель и выбрать второй файл; <code>Z</code> — переключиться между двумя файлами</td>
+</tr>
+<tr>
+<td><code>CS/U</code>, <code>CS/D</code>, <code>CS/L</code>, <code>CS/R</code>, <code>CS/0</code></td>
+<td>окно сверху / снизу / слева / справа / прежнее — для сравнения двух файлов</td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>показывать или выполнять символы табуляции и перевода строки</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>41/62 символа в строке (если установлен драйвер <code>ty64.typ</code>)</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>режим переноса длинных строк</td>
+</tr>
+<tr>
+<td><code>9</code></td>
+<td>справка по <code>tv</code></td>
+</tr>
+<tr>
+<td><code>SS/Space</code></td>
+<td>настройщик <code>viewtune</code></td>
+</tr>
+<tr>
+<td><code>SS/A</code></td>
+<td>выход</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ключи:</strong> <code>/t</code> — не вызывать настройщик; <code>/&quot;образец&quot;</code> — сразу найти образец (ставится после <code>/t</code>).</p>
+<p><strong>Пример:</strong> <code>S:SHELL\tv S:TEXT\error.dpr /T/&quot;164 -&quot;</code> — открыть файл на строке с «164 -».</p>
+<p><strong><code>viewtune</code></strong> задаёт размер и положение окна (<code>WINDOW</code>: клавиши <code>Q</code>/<code>A</code>/<code>O</code>/<code>P</code> сдвигают границы,
+с <code>CS</code> — раздвигают), шаг горизонтальной прокрутки (<code>STEP</code>), правую границу текста (<code>R_mrgn</code>, 41–255),
+задержку прокрутки и цвета. <code>SAVE</code> записывает настройки в <code>tv.com</code>.</p>
+<h3 id="33-menu--пользовательское-меню">3.3. <code>menu</code> — пользовательское меню</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>SHELL</code>, <code>UTIL</code></p>
+<p>Строит вертикальное меню по текстовому файлу и выполняет команду выбранного пункта. Удобно для
+редко вызываемых программ (форматирование и т. п.) и быстрых переходов по каталогам. Без
+параметра ищет <code>menu.txt</code> в текущем каталоге, затем в <code>SHELL</code> — так у каждого каталога может быть своё
+меню. С параметром открывает указанный файл: <code>Q:SHELL\menu Q:main.mnu</code>.</p>
+<p><strong>Клавиша:</strong> <code>2</code> в оболочке.</p>
+<p>Первый символ строки файла меню (латинский) задаёт её смысл:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Символ</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>K</code></td>
+<td>строка ключей (цвет <code>/A</code>, координаты и размеры окна) — одна на файл</td>
+</tr>
+<tr>
+<td><code>A</code></td>
+<td>пункт меню (по нему ходит курсор)</td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td>строка текста (курсор пропускает)</td>
+</tr>
+<tr>
+<td><code>H</code></td>
+<td>подсказка к предыдущему пункту</td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td>команда пункта, выполняется по <code>Enter</code></td>
+</tr>
+<tr>
+<td><code>c</code></td>
+<td>то же, но через оболочку — для больших программ (редактор и т. п.)</td>
+</tr>
+<tr>
+<td><code>Z</code></td>
+<td>внутренняя команда (<code>CAT</code>, <code>L_S</code>, <code>L_Q</code>, <code>L_T</code>) по <code>Enter</code></td>
+</tr>
+<tr>
+<td><code>P</code></td>
+<td>внутренняя команда перед показом меню</td>
+</tr>
+<tr>
+<td><code>T</code></td>
+<td>команда при отказе (<code>SS/A</code>), например возврат в родительское меню</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>*</code> после <code>C</code>/<code>c</code>/<code>T</code> подставляет имя файла под курсором: <code>c*tv</code> превращается в <code>ctv имя_файла</code>.</p>
+<p><strong>Пример</strong> меню:</p>
+<pre><code>AУпаковать *.cod
+HУпаковщик CDPACKER
+CS:СЕРВИС\cdpacker.com
+AФорматировать диск
+CQ:SERVICE\format
+</code></pre>
+<h3 id="34-menu-commander-45-ch">3.4. Menu Commander (4.5, CH)</h3>
+<p><strong>Есть в:</strong> B1 · 4.5 · CH — <code>renam</code>; 4.5 · CH — <code>ltdev</code>, <code>rtdev</code>; 3.2 · B1 · 4.5 · CH — <code>free</code></p>
+<p>Меню в стиле Norton Commander (строка <strong>Left — Files — Commands — Options — Right</strong>) на основе
+<code>menu.com</code> и файлов <code>SHELL/MNU/*.mnu</code>; вызывается клавишей <code>2</code>. Версия 1.02 (4.5) и 1.03 (CH),
+автор Alex Wolf. Пункты меню вызывают обычные утилиты: информацию о диске (<code>free+</code>), карту диска
+(<code>fileshow</code>), дерево, сортировку, фильтр (<code>mask</code>), выбор устройства панели (<code>ltdev</code>/<code>rtdev</code>),
+копирование, удаление, форматирование, «доктора», настройку цветов, установку резидентов и др.</p>
+<p><code>free</code> печатает в верхней строке размер устройства, свободное место и наибольший свободный
+непрерывный участок: <code>All: 3200 Free: 1548 Contiguous: 1482</code>.</p>
+<h3 id="35-gmen--меню-устройств-s-q-t">3.5. <code>gmen</code> — меню устройств S:, Q:, T:</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL — <code>gmen</code>; B1 · 4.5 · CL · CH — <code>gmen.res</code></p>
+<p>Меню <strong>System / Quick / Current / Exit</strong> для назначения системного, быстрого и текущего устройств.
+<code>A</code>/<code>Q</code> — выбор строки, <code>Enter</code> — ввести букву устройства, цифры <code>1</code>…<code>8</code> — сделать устройство A…H
+сразу всеми тремя, <code>Space</code> — выход. Резидент <code>gmen.res</code> вызывается оболочкой по <code>9</code>, программу
+<code>gmen.com</code> можно повесить на клавишу.</p>
+<h3 id="36-mask--маска-панели">3.6. <code>mask</code> — маска панели</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>SHELL</code>, <code>UTIL</code>, <code>UTIL/УТИЛЬ</code></p>
+<p>Показывает на панели только файлы, подходящие под маску, и меняет вид панели. Меню:</p>
+<ul>
+<li>верхняя строка — маска: <code>*</code> — любое число символов, <code>?</code> — один символ (<code>*.bat</code>, <code>???вет.?xt</code>);</li>
+<li><code>LENGTH</code> / <code>STATUS</code> — показывать длины файлов или атрибуты (<code>p</code> — защищён, <code>c</code> — непрерывный);</li>
+<li><code>Pattern</code> / <code>Pattern+CAT</code> — скрывать или показывать подкаталоги, не подходящие под маску.</li>
+</ul>
+<p><strong>Клавиша:</strong> <code>0</code> (в CH — <code>,</code>).</p>
+<h3 id="37-mark--отметка-файлов-по-маске">3.7. <code>mark</code> — отметка файлов по маске</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>UTIL</code></p>
+<p>Меню: строка маски и операции <strong>MARK</strong> (<code>M</code> — отметить подходящие, снять с остальных), <strong>+ Plus</strong>
+(<code>K</code>, <code>+</code> — доотметить), <strong>− Minus</strong> (<code>J</code>, <code>-</code> — снять отметку). Маска понимает «модель в середине»:
+<code>*msd*.*</code> отметит <code>msdos.com</code>, <code>from_msd.com</code>, <code>to_msdos.com</code>.</p>
+<p><strong>Командный режим:</strong> <code>mark /m &lt;маска&gt;</code>, <code>mark /+ &lt;маска&gt;</code>, <code>mark /- &lt;маска&gt;</code>.</p>
+<p><strong>Пример:</strong> <code>Q:UTIL\mark /m *a*</code> — отметить все файлы с буквой «a» в имени.</p>
+<h3 id="38-sort--сортировка-каталога">3.8. <code>sort</code> — сортировка каталога</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>UTIL</code></p>
+<p>Сортирует текущий каталог, сдвигая подкаталоги в начало. По умолчанию — по именам.</p>
+<p><strong>Ключи:</strong> <code>/e</code> — по расширениям, <code>/d</code> — по датам (вместе с <code>/e</code> — по датам внутри расширения),
+<code>/c</code> — сортировать и подкаталоги, <code>/-</code> — обратный порядок.</p>
+<p><strong>Пример:</strong> <code>sort /e</code> (в 4.5 висит на <code>B</code>; <code>sort /n</code>, <code>sort /d</code> — на <code>b</code>, <code>*</code>).</p>
+<h3 id="39-cd--сравнение-каталогов-панелей">3.9. <code>cd</code> — сравнение каталогов панелей</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 (<code>cd+.com</code>) · 4.5 (<code>cd+.com</code>) · CL (<code>cd+.com</code>) · CH (<code>cd+.com</code>) — каталог <code>UTIL</code></p>
+<p>Сравнивает каталоги левой и правой панели и <strong>отмечает</strong> файлы текущей панели; отмеченное затем
+можно скопировать или удалить. Без ключей показывает меню с теми же пунктами (<code>Enter</code> — включить,
+<code>Space</code> — выполнить, <code>SS/A</code> — отказ).</p>
+<p><strong>Ключи:</strong> <code>/a</code> — отсутствующие на другой панели, <code>/d</code> — отличающиеся, <code>/e</code> — одинаковые,
+<code>/c</code> — сравнивать и контрольные суммы, <code>/l</code> — длины, <code>/n</code> — новее, <code>/o</code> — старее.</p>
+<p><strong>Пример:</strong> <code>cd+ /d/n</code> — отметить файлы, которые новее одноимённых на другой панели;
+затем <code>5</code> (filecopy) скопирует их.</p>
+<h3 id="310-tree-treecat-treefile--дерево-каталогов">3.10. <code>tree</code>, <code>treecat</code>, <code>treefile</code> — дерево каталогов</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH</p>
+<ul>
+<li><code>treecat</code> строит дерево каталогов диска в файле <code>treecat.txt</code> в корне диска;</li>
+<li><code>tree</code> читает <code>treecat.txt</code> и показывает дерево на панели: <code>A</code>/<code>Q</code> (<code>CS/A</code>/<code>CS/Q</code>) — перемещение,
+<code>Enter</code> — перейти в каталог, <code>SS/A</code> — отказ;</li>
+<li><code>treefile</code> пишет в <code>treefile.txt</code> все файлы диска с датами и длинами.</li>
+</ul>
+<p>Необязательный параметр <code>/</code> задаёт вид текстового файла.</p>
+<h3 id="311-pan--операции-с-панелями">3.11. <code>pan</code> — операции с панелями</h3>
+<p><strong>Есть в:</strong> 4.5 · CL · CH — каталог <code>SHELL</code></p>
+<p>Выполняет действия с панелями по числовому ключу 1–127 (сумма битов): печать панели, смена панели,
+открытие на другой панели того же пути. Нужна в основном в командных файлах вместе с <code>cd+</code>,
+<code>mark</code>, <code>delete</code>, <code>filecopy</code>.</p>
+<p><strong>Примеры:</strong> <code>pan /3</code> — перечитать текущую панель; <code>pan /4</code> — сменить панель (как Tab в Norton);
+<code>pan /#F</code> — сменить панель, открыть на ней тот же путь и показать её; <code>pan /#4F</code> — то же и вернуться.</p>
+<h3 id="312-path--пути-поиска-программ">3.12. <code>path</code> — пути поиска программ</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL — каталог <code>UTIL</code>, <code>UTIL/УТИЛЬ</code></p>
+<p>Задаёт список каталогов, где система ищет программу, если её нет в текущем каталоге.</p>
+<p><strong>Пример:</strong> <code>path path.txt</code> — взять список из файла (по каталогу в строке); <code>path</code> без параметра —
+отменить список. В <code>autoexec.bat</code> обычно стоит <code>Q:UTIL\path Q:UTIL\path.txt</code>.</p>
+<h3 id="313-nmi--запуск-снимков-памяти-tr-dos">3.13. <code>nmi</code> — запуск снимков памяти TR-DOS</h3>
+<p><strong>Есть в:</strong> CL · CH — каталог <code>SHELL</code></p>
+<p>Загружает игры, сохранённые в TR-DOS кнопкой «MAGIC» (файлы по 192 блока), прямо из iS-DOS —
+с дискеты или винчестера, в Classic и в Chic. Достаточно скопировать файл в iS-DOS и нажать
+<code>Enter</code>, если в <code>extent.txt</code> есть строка <code>nmi:Q:SHELL\nmi</code>. Нужно 128 Кб памяти.</p>
+<h3 id="314-exenew-ch">3.14. <code>exenew</code> (CH)</h3>
+<p><strong>Есть в:</strong> CH — каталог <code>SHELL</code></p>
+<p>Старая утилита запуска кодовых блоков с RAM-диска или винчестера (параметры загрузки берутся из
+описателя файла); адаптирована для TASiS.</p>
+<hr />
+<h2 id="4-командная-строка-и-командные-файлы">4. Командная строка и командные файлы</h2>
+<h3 id="41-mon--монитор-командной-строки">4.1. <code>mon</code> — монитор командной строки</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL — <code>mon</code>; 3.2 · B1 · 4.5 · CL · CH — <code>mon.res</code></p>
+<p>Строка для ввода команд. Команда — это:</p>
+<ul>
+<li>имя программы с путём, параметрами и ключами: <code>Q:UTIL\sort /e</code>;</li>
+<li><code>@имя</code> — запуск установленной резидентной программы: <code>@date+3</code>, <code>@star /5</code>;</li>
+<li>внутренняя команда системы:</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CAT путь</code></td>
+<td>сделать каталог текущим: <code>CAT Q:</code>, <code>CAT S:RES</code></td>
+</tr>
+<tr>
+<td><code>L_S /X</code>, <code>L_Q /X</code>, <code>L_T /X</code></td>
+<td>назначить устройство X системным, быстрым, текущим: <code>L_Q /C</code></td>
+</tr>
+<tr>
+<td><code>ERR /0</code>, <code>ERR /1</code></td>
+<td>режим обработки ошибок путей</td>
+</tr>
+</tbody>
+</table></div>
+<p>Длина строки — до 128 символов. Резидентный <code>mon.res</code> (вызов <code>@mon</code>, клавиша <code>m</code>) запоминает введённые
+строки и подставляет имя файла под курсором; <code>mon.com</code> (клавиша <code>M</code>/<code>CS/M</code>) занимает всего 92 байта
+и безопасен при установке и удалении драйверов и резидентов.</p>
+<h3 id="42-exebat-и-batres--командные-файлы">4.2. <code>exebat</code> и <code>bat.res</code> — командные файлы</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH</p>
+<p>Командный файл (<code>.bat</code>) — текст, в каждой строке одна команда; строка с <code>;</code> в начале — комментарий.
+<code>exebat.com</code> выполняет его по <code>Enter</code> (так прописано в <code>extent.txt</code>); командные файлы могут вызывать друг
+друга. Резидентный <code>bat.res</code> (вызов <code>@bat файл</code> или просто <code>@ файл</code>) понимает ещё:</p>
+<ul>
+<li><code>*L+</code> / <code>*L-</code> — показывать / не показывать выполняемые команды;</li>
+<li><code>*E команда</code> — выполнить команду и выйти из самого вложенного командного файла.</li>
+</ul>
+<blockquote>
+<p>Не удаляйте и не переустанавливайте резиденты командой <code>set</code> из файла, который выполняет
+<code>bat.res</code>: <code>set</code> сдвигает память, где лежит сам интерпретатор. Для таких файлов используйте <code>exebat</code>.</p>
+</blockquote>
+<p><strong>Пример</strong> — сделать дискету загрузочной (из <code>SHELL/MNU/format.bat</code> диска 4.5):</p>
+<pre><code>CAT Q:
+format
+cls
+copy Q:SERVICE\is_dos.sys T:
+copy Q:SERVICE\boot.com T:boot+.com
+con T:is_dos.sys
+CAT T:
+boot+.com
+delete boot+.com
+</code></pre>
+<h3 id="43-помощники-для-командных-файлов">4.3. Помощники для командных файлов</h3>
+<p><strong>Есть в:</strong> 4.5 — <code>run</code>, <code>wait_ent</code>; B1 · CH — <code>ask</code>; CL — <code>pause</code>; B1 · 4.5 · CL · CH — <code>cls</code>; B1 — <code>echo</code></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Что делает</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run программа</code></td>
+<td>спрашивает «Запускать (Y/N)» и запускает или пропускает программу</td>
+</tr>
+<tr>
+<td><code>ask файл.txt</code></td>
+<td>окно с вопросом (текст из файла): продолжить командный файл или выйти в оболочку</td>
+</tr>
+<tr>
+<td><code>wait_ent</code></td>
+<td>ждёт <code>Enter</code>, чтобы рассмотреть результат предыдущей команды</td>
+</tr>
+<tr>
+<td><code>pause</code></td>
+<td>пауза</td>
+</tr>
+<tr>
+<td><code>cls</code></td>
+<td>очистка экрана текущими цветами</td>
+</tr>
+<tr>
+<td><code>echo текст</code></td>
+<td>вывод строки на экран</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="44-eliminat--выгрузка-резидентов-и-драйверов">4.4. <code>eliminat</code> — выгрузка резидентов и драйверов</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>UTIL</code></p>
+<p>Освобождает память от резидентных программ и драйверов. Без ключей показывает список (канал, имя,
+адрес, размер): <code>Enter</code> — удалить выбранный, <code>CS/Enter</code> — удалить все, <code>CS/A</code> или <code>Space</code> — выход.
+Драйверы текущих устройств не удаляются.</p>
+<p><strong>Ключи:</strong> <code>/r</code> — все резиденты, <code>/t</code> — драйверы TYP и LPR, кроме текущего, <code>/k</code> — драйверы
+клавиатуры, кроме текущего, <code>/b</code> — блочные драйверы, кроме текущего, <code>/a</code> — всё лишнее.
+Ключи разделяются пробелами.</p>
+<p><strong>Клавиши:</strong> <code>E</code> — <code>eliminat /r</code>, <code>e</code> — меню.</p>
+<blockquote>
+<p>Осторожно с запуском из <code>@mon</code> и <code>@bat</code>: после <code>eliminat</code> резиденты могут сместиться или исчезнуть.</p>
+</blockquote>
+<hr />
+<h2 id="5-файлы-и-каталоги">5. Файлы и каталоги</h2>
+<h3 id="51-filecopy--копирование-из-оболочки">5.1. <code>filecopy</code> — копирование из оболочки</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>SHELL</code>, <code>UTIL</code></p>
+<p>Копирует файл под курсором или отмеченные файлы с текущей панели на противоположную.</p>
+<p><strong>Клавиша:</strong> <code>5</code> (в CH <code>%</code> — перенос с удалением исходного).</p>
+<ol>
+<li>Встаньте на файл или отметьте группу (<code>Space</code>), нажмите <code>5</code>.</li>
+<li>В нижнем окне мигает путь приёмника (каталог другой панели) — его можно исправить.</li>
+<li><code>Enter</code> — начать; <code>SS/A</code> — отказ; <code>SS/Space</code> — временно изменить параметры:</li>
+</ol>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CHANGE DISK Y/N</code></td>
+<td>ждать смены дискеты (копирование на одном дисководе)</td>
+</tr>
+<tr>
+<td><code>OVERWRITE Y/N</code></td>
+<td>разрешить перезапись одноимённых файлов</td>
+</tr>
+<tr>
+<td><code>ASK OVERWRITE Y/N</code></td>
+<td>спрашивать перед перезаписью</td>
+</tr>
+<tr>
+<td><code>BUFFER</code></td>
+<td>использовать дополнительную память как буфер (определяется автоматически)</td>
+</tr>
+<tr>
+<td><code>CONTINUE</code></td>
+<td>вернуться к пути приёмника</td>
+</tr>
+</tbody>
+</table></div>
+<p>Во время копирования окна показывают имена и номера файлов. При запросе <code>DESTINATION</code> смените
+дискету и нажмите <code>Enter</code>; <code>CS/Enter</code> — больше не спрашивать. Постоянные параметры задаются в
+<code>copytune</code> (раздел 5.3).</p>
+<p><strong>Ключи:</strong> <code>/M</code> — перенести (скопировать и удалить исходный), <code>/S</code> — сделать сегментированными,
+<code>/C</code> — сделать непрерывными, <code>/A</code> — не ждать <code>Enter</code>, <code>/B</code> — без буфера.</p>
+<h3 id="52-copy-и-copy25--копирование-из-командной-строки">5.2. <code>copy</code> и <code>copy25</code> — копирование из командной строки</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH</p>
+<p>Транзитная программа копирования и переноса для командной строки и <code>.bat</code>.</p>
+<p><strong>Формат:</strong> <code>copy [ключи] откуда куда</code> — «откуда» и «куда»: путь, имя или маска.</p>
+<p><strong>Ключи:</strong> <code>/M</code> — перенос, <code>/C</code> — в непрерывные, <code>/S</code> — в сегментированные, <code>/D</code> — спрашивать
+диск-источник и диск-приёмник (один дисковод), <code>/U</code> — сначала удалить одноимённый файл-приёмник,
+<code>/H</code> — копировать и невидимые файлы, <code>/Q</code> — не пересоздавать кэш. Без ключей существующие файлы
+не перезаписываются.</p>
+<p><strong>Примеры:</strong></p>
+<pre><code>copy A: B:                  ; главный каталог диска A на диск B
+copy /D A:*.com A:SHELL     ; .com-файлы в подкаталог SHELL со сменой дискет
+copy /U Q:RES\KEY\extkey.txt Q:SHELL\extkey.txt
+</code></pre>
+<p><code>copy25</code> — то же с адресом загрузки 25000 (для вызова из других программ, например <code>coca</code>); надписи
+«ИСТОЧНИК»/«ПРИЁМНИК» по-русски.</p>
+<h3 id="53-copytune--настройка-копировщиков">5.3. <code>copytune</code> — настройка копировщиков</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>SHELL</code>, <code>UTIL</code></p>
+<p>Настраивает постоянные параметры <code>filecopy</code>, <code>from_trd</code>, <code>to_trdos</code>, <code>copy</code>, <code>copy25</code>, <code>from_msd</code>,
+<code>to_msdos</code>. Ищет их в своём каталоге; верхняя строка меню — имя настраиваемой программы
+(<code>Enter</code> на ней или <code>N</code> — следующая программа).</p>
+<p>Параметры: <code>CHANGE DISK</code>, <code>OVERWRITE</code>, <code>ASK OVERWRITE</code> (как в <code>filecopy</code>), <code>AUX BUFF</code> — буфер
+OFF/+16/+80 Кб (<code>B</code>), <code>CACHE SIZE</code>, <code>FILES NUMBER</code>, <code>PORT</code> (порт дополнительной памяти),
+<code>SAVE</code>, <code>QUIT</code>.</p>
+<blockquote>
+<p>При работе с RAM-диском дополнительный буфер <strong>отключайте вручную</strong> — иначе он может испортить
+содержимое электронного диска.</p>
+</blockquote>
+<h3 id="54-move--перенос-в-другой-каталог-того-же-диска">5.4. <code>move</code> — перенос в другой каталог того же диска</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>SHELL</code></p>
+<p>Переносит файлы между каталогами <strong>одного устройства</strong> (переписывает только описатели, без
+копирования данных). Между дисками используйте <code>filecopy /M</code>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Вызов</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>move</code></td>
+<td>отмеченные файлы (или файл под курсором) — в каталог другой панели</td>
+</tr>
+<tr>
+<td><code>move файл</code></td>
+<td>указанный файл — в каталог другой панели</td>
+</tr>
+<tr>
+<td><code>move путь\</code></td>
+<td>файлы панели — по указанному пути</td>
+</tr>
+<tr>
+<td><code>move файл путь\</code></td>
+<td>указанный файл — по указанному пути</td>
+</tr>
+</tbody>
+</table></div>
+<p>Если такой файл в приёмнике уже есть — ошибка 82.</p>
+<h3 id="55-coca--копирование-каталога-с-подкаталогами">5.5. <code>coca</code> — копирование каталога с подкаталогами</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — <code>coca</code>; CL — <code>coca_seg</code></p>
+<p><code>coca [путь] [/ключ]</code> — копирует текущий каталог со всем деревом по указанному пути или на
+противоположную панель. Любой ключ — создать только структуру каталогов, без файлов. Работает через
+<code>mkdir</code> и <code>copy25</code>. Не копирует каталог внутрь самого себя. Прерывание — <code>SS/A</code>. При двух дисках
+на одном дисководе включите <code>wait</code> (раздел 6.16).</p>
+<p><strong>Клавиша:</strong> <code>k</code>.</p>
+<h3 id="56-mkdir-и-crdir--создание-каталога">5.6. <code>mkdir</code> и crDIR — создание каталога</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — <code>mkdir</code>; B1 · 4.5 · CL · CH — <code>mkdir.res</code></p>
+<p>Клавиша <code>7</code> в оболочке (резидент <code>mkdir.res</code>) открывает окно «Create Directory» — введите имя до
+8 символов. Программа <code>mkdir.com</code> — для командных файлов:</p>
+<p><code>mkdir [устройство:][путь\]имя [ключи]</code></p>
+<p><strong>Ключи:</strong> <code>/p</code> — защищённый, <code>/h</code> — невидимый, <code>/c</code> — непрерывный, <code>/s&lt;размер&gt;</code> — размер в блоках,
+<code>/f</code> — не сбрасывать кэш на выходе (ускоряет серию вызовов; в конце вызовите <code>mkdir</code> без <code>/f</code>
+или <code>flush</code>).</p>
+<p><strong>Пример:</strong> <code>mkdir S:СЕРВИС\HELP</code> — подкаталог HELP в каталоге СЕРВИС системного диска.</p>
+<h3 id="57-delete--удаление">5.7. <code>delete</code> — удаление</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>SHELL</code>, <code>UTIL</code></p>
+<p><strong>Клавиша:</strong> <code>8</code>. Меню: <strong>Quit</strong> — отказ, <strong>Ask Delete</strong> — спрашивать про каждый файл
+(<code>Y</code> — удалить, <code>N</code> — оставить, <code>SS/A</code> — прекратить), <strong>Delete</strong> — удалить, <strong>Select</strong> — число
+отмеченных. Каталог должен быть пуст («Cat not empty»); защищённый файл («Protected file»)
+удаляется только после вопроса.</p>
+<p><strong>Командный режим:</strong> <code>delete [/o] [путь\файл]</code>. Без параметров — отмеченные файлы или файл под
+курсором; с любым ключом — удалить отмеченные без подтверждения (для <code>.bat</code>).</p>
+<h3 id="58-eradicat-remote-remove--удаление-каталогов-и-ломаных-файлов">5.8. <code>eradicat</code>, <code>remote</code>, <code>remove</code> — удаление каталогов и «ломаных» файлов</h3>
+<p><strong>Есть в:</strong> 4.5 · CL — <code>eradicat</code>; 3.2 · B1 · 4.5 — <code>remote</code>; CL · CH — <code>remove</code></p>
+<ul>
+<li><strong><code>eradicat</code></strong> — удаляет каталог со всеми подкаталогами и файлами. Окно «Eradicate CAT … &lt;Y/N&gt;?»:
+<code>Y</code> — удалить, <code>N</code> — отказ; прервать — <code>SS/A</code>. Удалённое можно вернуть новой версией <code>qu</code>.
+Рекомендуемая клавиша — <code>SS/E</code>.</li>
+<li><strong><code>remote</code></strong> (3.2, B1, 4.5) и <strong><code>remove</code></strong> (CL, CH) — удаляют файл или каталог, который не
+удаляется обычным способом (ошибки 85, 86), или каталог целиком. С путём в строке — сразу;
+без — окно для файла под курсором: <code>Y</code>/<code>Enter</code> — да, <code>N</code>/<code>Space</code> — нет. После них запустите
+<code>arzt</code> (VERIFY), чтобы освободить блоки на диске; только после этого заработает <code>qu</code>.</li>
+</ul>
+<h3 id="59-rename--имя-и-атрибуты">5.9. <code>rename</code> — имя и атрибуты</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>SHELL</code>, <code>UTIL</code></p>
+<p><strong>Клавиша:</strong> <code>6</code>. Возле файла мигает курсор — исправьте имя и расширение (<code>CS/1</code>, <code>CS/2</code>, <code>CS/3</code>,
+<code>CS/5</code>, <code>CS/8</code>, <code>CS/0</code>), <code>Enter</code> — сохранить, <code>SS/A</code> — отказ. Запрещённые символы:
+<code>! @ % ' ( ) | \ { } ^ &lt; &gt; [ ] ; &quot; : ? / * , .</code></p>
+<p><code>SS/Space</code> открывает на другой панели все поля описателя файла: <code>A</code>/<code>Q</code> — выбор поля, <code>Enter</code> —
+изменить, <code>H</code> — десятичный/шестнадцатеричный вид, <code>SAVE</code> — записать. Там можно:</p>
+<ul>
+<li>сделать файл непрерывным или сегментированным (непрерывным — только односегментный);</li>
+<li>скрыть файл (<code>HIDDEN</code>) — вернуть видимость можно резидентом <code>ren</code> (раздел 11.4);</li>
+<li>защитить от удаления (<code>PROTECTED</code>), запретить чтение или запись;</li>
+<li>поправить адрес загрузки, дату и служебные байты.</li>
+</ul>
+<h3 id="510-qu--восстановление-удалённых-файлов">5.10. <code>qu</code> — восстановление удалённых файлов</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>SHELL</code>, <code>UTIL</code></p>
+<p>Quick Unerase: ищет в текущем каталоге удалённые файлы, чьё место на диске ещё свободно, и
+показывает их имя, дату и размер. Клавиши: <code>Y</code>/<code>Enter</code> — восстановить, <code>N</code>/<code>Space</code> — следующий,
+<code>CS/Enter</code> — восстановить все, <code>SS/A</code> — выход. Если первая буква имени испорчена или такое имя уже
+есть, программа попросит его исправить.</p>
+<p><strong>Клавиша:</strong> <code>*</code> (в CH — <code>q</code>).</p>
+<h3 id="511-find--поиск-файлов">5.11. <code>find</code> — поиск файлов</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>UPGRADE/UTIL</code>, <code>UTIL</code>, <code>UTIL/УТИЛЬ</code></p>
+<p>Меню на другой панели: <strong>Find file</strong> (<code>F</code>) — искать в текущем каталоге и ниже (или продолжить поиск),
+<code>CS/F</code> — искать с начала диска (можно сменить диск), строка маски (как в <code>mask</code>), <strong>Skip cat</strong> (<code>S</code>) —
+пропустить каталог, <strong>Return</strong> (<code>R</code>) — вернуться в исходный каталог, <strong>Case Sens.</strong> — учитывать
+регистр, <strong>Quit</strong> (<code>Space</code>, <code>U</code>, <code>SS/A</code>). Найденный файл показывается на панели под курсором; поиск
+прерывается <code>Space</code>.</p>
+<p><strong>Клавиша:</strong> <code>{</code>.</p>
+<h3 id="512-findtext--поиск-текста-в-файлах">5.12. <code>findtext</code> — поиск текста в файлах</h3>
+<p><strong>Есть в:</strong> B1 · CH — каталог <code>SERVICE</code>, <code>UPGRADE/UTIL</code></p>
+<p>Ищет образец текста в файлах на диске и отмечает файлы, где он найден.</p>
+<h3 id="513-cmp--сравнение-двух-файлов">5.13. <code>cmp</code> — сравнение двух файлов</h3>
+<p><strong>Есть в:</strong> 4.5 · CL — каталог <code>UTIL</code></p>
+<p>Сравнивает два отмеченных файла. При разной длине предупреждает «Lengths differ». Если файлы
+совпадают — молча завершается, иначе выводит список отличий: смещение и байты обоих файлов.
+С 1998 г. работает с файлами длиннее 255 блоков.</p>
+<h3 id="514-get-и-put--вырезать-и-вставить-кусок-файла">5.14. <code>get</code> и <code>put</code> — вырезать и вставить кусок файла</h3>
+<p><strong>Есть в:</strong> CL</p>
+<ul>
+<li><code>get /смещение /длина вход выход</code> — записать кусок файла (смещение 0–65535, длина в байтах)
+в новый файл. Проверок нет: длина должна поместиться в память под кэшем.</li>
+<li><code>put файл1 файл2</code> — записать файл1 внутрь файла2 со смещением, равным адресу загрузки файла1.</li>
+</ul>
+<h3 id="515-netto--объём-каталога">5.15. <code>netto</code> — объём каталога</h3>
+<p><strong>Есть в:</strong> 4.5 · CL — каталог <code>UTIL</code></p>
+<p>Считает в текущем каталоге и всех подкаталогах число каталогов (<code>Cats</code>), файлов (<code>Files</code>) и занятых
+блоков (<code>Blox</code>). Рекомендуемая клавиша — <code>N</code>.</p>
+<h3 id="516-kit-kat--уплотнение-каталога">5.16. <code>kit-kat</code> — уплотнение каталога</h3>
+<p><strong>Есть в:</strong> 4.5 · CL · CH — каталог <code>UTIL</code></p>
+<p>Каталог при удалении файлов не уменьшается сам. <code>kit-kat</code> показывает три числа — размер каталога в
+записях, число записей вместе с удалёнными, число файлов — и спрашивает «&lt;Y/S/N&gt;?»: <code>Y</code> — обрезать
+каталог, <code>S</code> (или ключ <code>/s</code>) — только сократить счётчик записей (ускоряет работу с каталогом),
+<code>N</code> — отказ. Перед этим полезно отсортировать каталог. После уплотнения восстановить удалённые
+файлы трудно.</p>
+<h3 id="517-dump--шестнадцатеричный-дамп">5.17. <code>dump</code> — шестнадцатеричный дамп</h3>
+<p><strong>Есть в:</strong> B1 · 4.5 · CL · CH — <code>dump</code>; 4.5 · CL · CH — <code>dump.res</code></p>
+<p><code>dump.com</code> создаёт текстовый файл с шестнадцатеричным дампом файла под курсором (до 255 блоков;
+результат примерно в 3,3 раза больше). <code>dump.res</code> делает то же для файлов, которые подаёт резидент
+<code>univ</code> или <code>scan</code>.</p>
+<hr />
+<h2 id="6-диски-и-устройства">6. Диски и устройства</h2>
+<h3 id="61-format--форматирование-дискет">6.1. <code>format</code> — форматирование дискет</h3>
+<p><strong>Есть в:</strong> B1 · 4.5 · CL — <code>format</code>; B1 — <code>format1</code></p>
+<p>Форматирует дискету в формате iS-DOS и проверяет её читаемость. Работает только с дисководами через
+TR-DOS (не с RAM-диском и винчестером).</p>
+<p>Левое окно: <strong>Drive</strong> — A/B, <strong>Double/Single</strong> — две или одна сторона, <strong>Verify</strong> (<code>V</code>) — проверка,
+<strong>Format</strong> — форматирование, <strong>Configur</strong> — параметры тома, <strong>Save</strong> (<code>S</code>) — запомнить настройки в
+<code>format.com</code>, <strong>Exist Y/N</strong> — проверять, нет ли уже на дискете тома iS-DOS. Правое окно (<code>P</code>):
+начальная дорожка, число дорожек (до 170), число попыток чтения, проверки и форматирования.</p>
+<p><strong>Configur:</strong> имя тома, непрерывный или сегментированный главный каталог, размер каталога и место
+под загрузчик: <strong>Classic</strong> (4 блока), <strong>Chic</strong> (8 блоков) или без загрузчика.</p>
+<p>Как сделать отформатированную дискету загрузочной — раздел 13.1.</p>
+<h3 id="62-create--создание-устройства-is-dos">6.2. <code>create</code> — создание устройства iS-DOS</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>SERVICE</code></p>
+<p>Создаёт том iS-DOS на уже отформатированной дискете или на RAM-диске.</p>
+<p>Левое окно: <strong>Drive</strong> (A…F), <strong>Retry</strong> (1–9), <strong>Check Y/N</strong> — проверить блоки перед созданием
+(плохие собираются в <code>file0.bad</code>), <strong>Parameters</strong> (<code>P</code>, <code>8</code>) — правое окно, <strong>Create</strong>, <strong>Save</strong> (<code>S</code>),
+<strong>Exit</strong> (<code>Space</code>, <code>SS/A</code>).</p>
+<p>Правое окно: <strong>Name</strong> (до 8 символов), <strong>Double/Single</strong>, <strong>Tracks</strong> 40/80, <strong>Sec Size</strong> 1024 (дискеты,
+отформатированные <code>format</code>) или 256 (TR-DOS — только незагрузочный том), <strong>Boot</strong> Classic/Chic/No boot,
+<strong>Dev Size</strong> — размер в блоках, <strong>Dir Size</strong>, <strong>Contiguous/Segmented</strong>, <strong>Current Params</strong> (<code>0</code>) — взять
+параметры текущего устройства; <code>1</code> — взять размер с IDE-винчестера.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Носитель</th>
+<th>Dev Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1024 байт, 80 дорожек, 2 стороны</td>
+<td>3200</td>
+</tr>
+<tr>
+<td>1024, 80, 1 сторона / 1024, 40, 2 стороны</td>
+<td>1600</td>
+</tr>
+<tr>
+<td>256, 80, 2 стороны (диск TR-DOS)</td>
+<td>2560</td>
+</tr>
+<tr>
+<td>RAM-диск 1 банк (<code>ed16.blk</code>) / 5 банков / 8 банков</td>
+<td>64 / 320 / 512</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Командный режим:</strong> <code>create [ИМЯ] [/ключи]</code>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ключ</th>
+<th>Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/-X</code></td>
+<td>создать на устройстве X</td>
+</tr>
+<tr>
+<td><code>/d&lt;размер&gt;</code></td>
+<td>размер устройства в блоках (округляется до кратного 8)</td>
+</tr>
+<tr>
+<td><code>/c0</code> / <code>/c1</code></td>
+<td>сегментированный / непрерывный корневой каталог</td>
+</tr>
+<tr>
+<td><code>/s&lt;размер&gt;</code></td>
+<td>размер корневого каталога в блоках</td>
+</tr>
+<tr>
+<td><code>/v0</code> / <code>/v1</code></td>
+<td>не проверять / проверять читаемость перед созданием</td>
+</tr>
+<tr>
+<td><code>/b0</code> / <code>/b1</code> / <code>/b2</code></td>
+<td>загрузчик Classic (4 блока) / Chic (8 блоков) / без загрузчика (в ранних версиях: TR-DOS / MAGIC-BOX / без загрузчика)</td>
+</tr>
+<tr>
+<td><code>/n</code> / <code>/r</code></td>
+<td>не пересоздавать существующий том без вопроса / пересоздавать без вопроса</td>
+</tr>
+<tr>
+<td><code>/m</code></td>
+<td>ручной режим</td>
+</tr>
+</tbody>
+</table></div>
+<p>С 1999 г. программа переспрашивает, если размер необычен для носителя (дискета 3200–3320 блоков,
+RAM-диск до 3840, винчестер от 4000; ответ — слово «да» или «yes»), и перед пересозданием
+системного устройства.</p>
+<p><strong>Пример:</strong> <code>create SYSTEM /-T/d3200/s6</code> — том SYSTEM на текущем устройстве, 3200 блоков, каталог 6 блоков.</p>
+<p><strong>Пример</strong> — RAM-диск на Spectrum 128 (из <code>SERVICE/BLK/ram128.bat</code> диска 4.5):</p>
+<pre><code>Q:RES\set S:SERVICE\BLK\ed128-.blk
+Q:SERVICE\create RAM_DISK /-C /d320 /c0 /s2 /b2 /v0
+CAT C:
+</code></pre>
+<h3 id="63-diskname--имя-тома">6.3. <code>diskname</code> — имя тома</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>UTIL</code></p>
+<p><code>diskname</code> без параметров рисует окно «Label:» с текущим именем — введите новое. Из командной строки:
+<code>A:UTIL\diskname T:DISK-128</code>. <code>SS/Space</code> — цвета окна. В CH (2005) работает со всеми 11 символами имени.</p>
+<h3 id="64-doctor-trdoctor-doctor_2--проверка-и-восстановление-дискет">6.4. <code>doctor</code>, <code>trdoctor</code>, <code>doctor_2</code> — проверка и восстановление дискет</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL — <code>doctor</code>; 4.5 · CL — <code>trdoctor</code>; 3.2 · B1 — <code>doctor_2</code></p>
+<p><strong><code>doctor</code></strong> («iS-DOS Disk Doctor») проверяет читаемость дискеты iS-DOS и <strong>переформатирует её
+с сохранением всех данных</strong> — помогает при плохой совместимости дисководов. Меню: <strong>Drive</strong>,
+<strong>Double/Single</strong> (определяется сам), <strong>Verify</strong>, <strong>Restore</strong> — переформатировать с сохранением,
+<strong>Bad</strong> — собрать плохие блоки в файлы <code>.bad</code>, <strong>Save</strong>, <strong>Exit</strong>. Правое окно — дорожки и число
+попыток. Только для дискет через TR-DOS.</p>
+<p><strong><code>trdoctor</code></strong> (новое имя <code>doctor_2</code>) — то же для дисков 640 Кб с сектором 256 байт: незагрузочных
+iS-DOS и TR-DOS. В левом окне показывает тип текущего диска.</p>
+<blockquote>
+<p><code>doctor.com</code> и <code>doctor_2.com</code> на дисках 3.2 и B1 зашифрованы и привязаны к своему системному
+диску (см. документацию ISDOS.TD0).</p>
+</blockquote>
+<h3 id="65-bad--сбор-плохих-блоков">6.5. <code>bad</code> — сбор плохих блоков</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>SERVICE</code>, <code>SHELL</code></p>
+<p>Собирает плохо читаемые блоки устройства любого типа (дискета, винчестер) в файлы <code>.bad</code>, после чего
+остальной диск можно спокойно использовать. Безопасна: устройство не пересоздаётся. Окно показывает
+<code>Pass</code>/<code>Good</code>/<code>Bad</code>; прервать — <code>Break</code>, затем <code>Y</code>. «DISK CRASH» — плохие блоки в начале диска,
+диском пользоваться нельзя.</p>
+<h3 id="66-arzt--проверка-и-уплотнение-диска">6.6. <code>arzt</code> — проверка и уплотнение диска</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 (<code>arzt+.com</code>) · CL (<code>arzt+.com</code>) · CH (<code>arzt+.com</code>) — каталог <code>SERVICE</code>, <code>UTIL</code></p>
+<p>«Arzt+» (нем. «лекарь») проверяет файловую структуру и <strong>уплотняет</strong> диск. Меню: <strong>DISKNAME</strong>,
+<strong>Device</strong>, <strong>VERIFY</strong> — только проверка (около 40 с), <strong>Repeat</strong>, <strong>Write BM</strong> — записать битовую карту,
+<strong>SQUEEZE</strong> — уплотнение (до 9 минут на дискете): все данные сдвигаются к началу, свободное место
+становится непрерывным; во время работы показывается карта диска.</p>
+<p>Перед уплотнением:</p>
+<ol>
+<li>сделайте копию диска (<code>abc</code>, <code>copy_all</code>, <code>coca</code>, <code>filecopy</code>);</li>
+<li>посчитайте контрольные суммы (<code>calc</code>, <code>ch+2</code>) и проверьте их после;</li>
+<li>уберите сбойные места (<code>bad</code>, <code>doctor</code>);</li>
+<li>оставьте программе память: кэш не ниже адреса 33000.</li>
+</ol>
+<p>Сегментированные файлы остаются сегментированными. Загрузочный <code>is_dos.sys</code> программа переподключает
+сама — диск остаётся загрузочным (для Chic — с мая 1997 г.).</p>
+<p><strong>Клавиша:</strong> <code>z</code> (в 4.5 — <code>:</code> для <code>arzt+</code>).</p>
+<h3 id="67-exhumer-и-fdir--спасение-данных-с-повреждённого-диска">6.7. <code>exhumer</code> и <code>fdir</code> — спасение данных с повреждённого диска</h3>
+<p><strong>Есть в:</strong> 3.2 · 4.5 · CL · CH — <code>exhumer</code>; 3.2 · B1 · 4.5 · CL · CH — <code>fdir</code></p>
+<ul>
+<li><strong><code>exhumer</code></strong> («гробокопатель») — когда каталоги разрушены, вытаскивает куски текстовых файлов из
+диапазона блоков. Меню: <strong>Device</strong>, <strong>From</strong>, <strong>Till</strong> (номера блоков), <strong>Start</strong>.</li>
+<li><strong><code>fdir</code></strong> находит подкаталоги, даже если главный каталог и описатель диска убиты. Меню:
+<strong>FIND</strong> (<code>F</code>), <strong>MASK</strong> (<code>M</code>), <strong>DEVICE</strong> (<code>D</code>), <strong>TOP</strong> (<code>T</code>) и <strong>BOTTOM</strong> (<code>B</code>) — диапазон блоков,
+<strong>DEV SIZE</strong> (<code>S</code>), <strong>SAVE</strong>, <strong>EXIT</strong> (<code>E</code>, <code>SS/A</code>). Найденный каталог показывается на панели:
+<code>F</code> — искать дальше, <code>W</code> — войти в каталог и скопировать файлы на исправный диск, <code>Q</code> — назад в меню.</li>
+</ul>
+<p><strong>Клавиши:</strong> <code>Z</code> — <code>exhumer</code>, <code>R</code> (в CH <code>&lt;</code>) — <code>fdir</code>.</p>
+<h3 id="68-demon--дисковый-редактор">6.8. <code>demon</code> — дисковый редактор</h3>
+<p><strong>Есть в:</strong> 4.5 · CL · CH — каталог <code>SERVICE</code></p>
+<p>Просмотр, поиск и правка блоков дисков iS-DOS, TR-DOS и MS-DOS. Два режима: «по файлу» (номер
+блока в файле и на диске, дизассемблированная команда Z80 по адресу загрузки) и «по устройству».</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Клавиша</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>стрелки, <code>O</code>/<code>P</code>/<code>Q</code>/<code>A</code></td>
+<td>перемещение</td>
+</tr>
+<tr>
+<td><code>F</code> / <code>M</code></td>
+<td>поиск по образцу / ввод образца (<code>Space</code> — прервать поиск)</td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td>переключить окна HEX и ASCII</td>
+</tr>
+<tr>
+<td><code>CS/C</code></td>
+<td>режим «файл» / «устройство»</td>
+</tr>
+<tr>
+<td><code>I</code></td>
+<td>панель iS-DOS: <code>P</code> — выбрать файл, <code>D</code> — режим устройства</td>
+</tr>
+<tr>
+<td><code>L</code> / <code>S</code></td>
+<td>загрузить блок / записать блок на диск</td>
+</tr>
+<tr>
+<td><code>N</code></td>
+<td>следующая команда</td>
+</tr>
+<tr>
+<td><code>Enter</code></td>
+<td>режим правки (HEX: <code>0</code>–<code>9</code>, <code>A</code>–<code>F</code>; ASCII: обычный ввод, <code>CS/1</code>, <code>CS/2</code>, <code>CS/9</code>)</td>
+</tr>
+<tr>
+<td><code>CS/0</code></td>
+<td>вернуть исходный символ</td>
+</tr>
+<tr>
+<td><code>SS/A</code></td>
+<td>выход</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Клавиша:</strong> <code>D</code>.</p>
+<h3 id="69-карта-диска-fileshow-freenew-space">6.9. Карта диска: <code>fileshow</code>, <code>freenew</code>, <code>space</code></h3>
+<p><strong>Есть в:</strong> 4.5 · CL · CH — <code>fileshow</code>; B1 · CH — <code>freenew</code>; B1 — <code>freen</code>, <code>space</code></p>
+<p>Показывают свободные и занятые области устройства картой во весь экран: <code>∙</code> — пусто, <code>X</code> — частично
+занято, сплошной символ — занято, <code>#</code> — файл под курсором (или отмеченные файлы). Сверху — размер
+устройства, свободное место, наибольший непрерывный участок, число сегментов файла и масштаб
+(блоков на знакоместо).</p>
+<ul>
+<li><strong><code>fileshow</code></strong> (клавиша <code>L</code>) — карта и положение файлов, работает на устройствах до 65520 блоков.</li>
+<li><strong><code>freenew</code></strong> (B1, CH) — то же; <code>F</code> — выбрать файл, курсором и <code>Enter</code> — посмотреть участок по
+одному блоку, там <code>F</code> — какой файл занимает блок, <code>T</code> — путь к нему, <code>Enter</code> — содержимое блока.</li>
+<li><strong><code>space</code></strong> (B1, Double Star Software, 1995) — карта для устройств до 3360 блоков.</li>
+</ul>
+<h3 id="610-поблочное-копирование-abc-copy_all-ram_copy-qbackup">6.10. Поблочное копирование: <code>abc</code>, <code>copy_all</code>, <code>ram_copy</code>, <code>qbackup</code></h3>
+<p><strong>Есть в:</strong> 4.5 · CL · CH — <code>abc</code>; 4.5 — <code>copy_all</code>; B1 — <code>ram_copy</code>, <code>qbackup</code></p>
+<ul>
+<li><strong><code>abc</code></strong> — копирует устройство в устройство (дискету — на отформатированную). Источник — текущее
+устройство, приёмник — буква в окне «Copy all from C to D» (по умолчанию устройство другой панели).
+<code>Enter</code> — начать, <code>SS/A</code> — выход. Дополнительную память не трогает — безопасно для RAM-диска.
+С 1999 г. предупреждает, если на приёмнике уже есть том. Клавиша <code>w</code>.</li>
+<li><strong><code>copy_all</code></strong> (4.5) — копирует диск на <strong>одном дисководе</strong>: «SOURCE» — вставьте исходный диск,
+«DESTINATION» — приёмник, и так до конца. Запускайте через <code>copy_all.bat</code>, чтобы освободить память.
+Клавиша <code>W</code>.</li>
+<li><strong><code>ram_copy</code></strong>, <strong><code>qbackup</code></strong> (B1) — копирование диска через ОЗУ.</li>
+</ul>
+<h3 id="611-образы-устройств-sv_image-image-sv_head-uns_head">6.11. Образы устройств: <code>sv_image</code>, <code>image</code>, <code>sv_head</code>, <code>uns_head</code></h3>
+<p><strong>Есть в:</strong> 4.5 · CL · CH — <code>sv_image</code>; B1 · 4.5 · CL · CH — <code>image</code>; 4.5 · CL — <code>sv_head</code>, <code>uns_head</code></p>
+<ul>
+<li><strong><code>sv_image</code></strong> сохраняет образ устройства (все занятые блоки и свободные между ними) в файл
+<code>имя_тома.img</code>. Откройте на текущей панели устройство-приёмник файла, на другой — копируемое
+устройство. <code>Y</code>/<code>Enter</code> — начать, <code>SS/A</code>/<code>Space</code>/<code>N</code> — отказ. Командный режим: <code>sv_image /C</code>.
+Клавиша <code>I</code>.</li>
+<li><strong><code>image</code></strong> записывает образ из файла на устройство: <code>image work.sys /-C</code> (без параметра ищет
+<code>image.sys</code>). Предупреждает, если на приёмнике уже есть том («Exists ! Copy &lt;Y/N&gt;?»). Без
+устройства в строке спрашивает его и после каждой копии ждёт <code>Enter</code> — удобно тиражировать
+дискеты. Клавиша <code>i</code>; по <code>Enter</code> на <code>.img</code>-файле.</li>
+<li><strong><code>sv_head</code></strong> сохраняет заголовок и главный каталог устройства в файл <code>.dsk</code>;
+<strong><code>uns_head</code></strong> пишет его обратно: <code>uns_head is-dos.dsk B:</code> (без параметров — файл под курсором
+на текущее устройство, с подтверждением).</li>
+</ul>
+<h3 id="612-new_cats--переход-на-новый-стандарт-каталогов">6.12. <code>new_cats</code> — переход на новый стандарт каталогов</h3>
+<p><strong>Есть в:</strong> CL · CH — каталог <code>SERVICE</code>, <code>SHELL</code></p>
+<p>С 24.12.96 уровень вложенности каталога хранится в байте +23 описателя вместо +16. Новые ядра
+открывают старые каталоги, а ядра 1995–1996 гг. отказываются открывать новые (ошибка 223); ядра
+до 22.12.95 на новых каталогах зависают. <code>new_cats</code> обходит всё дерево каталогов диска и
+переставляет байт. Работает только с ядром от 24.12.96 и новее.</p>
+<h3 id="613-blk_tune-и-dev--настройка-блочных-драйверов">6.13. <code>blk_tune</code> и <code>dev</code> — настройка блочных драйверов</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL — <code>blk_tune</code>; 3.2 · B1 · 4.5 · CL · CH — <code>dev</code></p>
+<ul>
+<li><strong><code>blk_tune</code></strong> настраивает установленный драйвер дисковода <code>sys_driv</code>: тип TR-DOS, число повторов
+при ошибке, маску номера дисковода (позволяет переключить устройство B на дисковод A — работа с
+двумя устройствами на одном дисководе), число сторон и дорожек дисководов (<code>9</code>/<code>0</code>).</li>
+<li><strong><code>dev</code></strong> подключает свободные буквы устройств к драйверу или отключает их — например, перед
+установкой драйвера винчестера на несколько устройств. Левое окно — драйвер, правое (<code>P</code>,
+<code>Enter</code>) — буквы: <code>+</code> — подключено к этому драйверу, <code>-</code> — занято другим, <code>*</code> — текущее.</li>
+</ul>
+<p><strong>Пример:</strong> <code>dev ed_scor-.blk /-c /+f</code> — отключить C и подключить F к драйверу <code>ed_scor-</code>.</p>
+<h3 id="614-cache-flush-rcache--кэш-электронный-диск-системы">6.14. <code>cache</code>, <code>flush</code>, <code>rcache</code> — кэш (электронный диск системы)</h3>
+<p><strong>Есть в:</strong> 4.5 · CL · CH — <code>cache</code>; 3.2 · 4.5 · CL — <code>flush</code>; B1 — <code>rcache</code></p>
+<ul>
+<li><strong><code>cache /c10</code></strong> — изменить размер кэша (не меньше 6 блоков); <code>cache</code> без ключа — пересоздать кэш
+с тем же размером. Полезно в командных файлах при смене дискет: система «забывает» старый диск.</li>
+<li><strong><code>flush</code></strong> — показать режим автосброса на текущем устройстве (с 1996 г. — ещё и сбросить кэш);
+<code>flush /1</code> — сбрасывать при каждой записи (для быстрых устройств), <code>flush /0</code> — только при
+переполнении (по умолчанию для дискет).</li>
+<li><strong><code>rcache</code></strong> (B1) — восстановление кэш-памяти.</li>
+</ul>
+<h3 id="615-channel--размер-области-каналов">6.15. <code>channel</code> — размер области каналов</h3>
+<p><strong>Есть в:</strong> 4.5 · CL · CH — каталог <code>RES</code>, <code>UTIL</code></p>
+<p><code>channel /1000</code> — задать размер области каналов (в ней живут драйверы, резиденты и открытые файлы).
+«You can't make it so small!» — каналы уже занимают больше; «ADCAT below UTOP!» — не хватает памяти:
+уменьшите кэш, выгрузите резиденты (<code>eliminat</code>) или уровни (<code>set /l</code>).</p>
+<h3 id="616-wait--пауза-при-смене-дискет">6.16. <code>wait</code> — пауза при смене дискет</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL — каталог <code>SHELL</code>, <code>SHELL/GARBAGE</code></p>
+<p>Переводит указанные блочные устройства в режим ожидания <code>Enter</code> при переключении между ними — для
+работы с несколькими логическими дисками на одном дисководе. <code>wait /s/b/T/d</code> — устройства
+S, B, T, D; <code>wait</code> без ключей — отменить режим.</p>
+<h3 id="617-прочее">6.17. Прочее</h3>
+<p><strong>Есть в:</strong> B1 — <code>sv-track</code>, <code>ram_load</code>, <code>ram_save</code>, <code>wfds_s</code>; CL — <code>makefdi</code>, <code>fdi2disk</code></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sv-track</code> (B1)</td>
+<td>Save Tracker: скопировать дорожку диска на другую дорожку: <code>sv-track /-A /F0 /T160 /A</code> (ключи: устройство, откуда, куда, без вопроса). Только для загрузочных дисков</td>
+</tr>
+<tr>
+<td><code>makefdi</code>, <code>fdi2disk</code> (CL, 2012)</td>
+<td>дискета → образ <code>.fdi</code> и обратно</td>
+</tr>
+<tr>
+<td><code>ram_save</code>, <code>ram_load</code> (B1)</td>
+<td>сохранить RAM-диск в <code>ram.dat</code> и загрузить обратно</td>
+</tr>
+<tr>
+<td><code>wfds_s</code> (B1)</td>
+<td>затирание свободного места диска (Wipe Free Disk Space)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="7-обмен-с-tr-dos-и-ms-dos">7. Обмен с TR-DOS и MS-DOS</h2>
+<h3 id="71-from_trd--копирование-с-дисков-tr-dos">7.1. <code>from_trd</code> — копирование с дисков TR-DOS</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>UTIL</code>, <code>UTIL/DSKUTILS</code></p>
+<p><strong>Клавиша:</strong> <code>f</code>. В окне «FROM TRDOS: A» укажите дисковод и нажмите <code>Enter</code> — на текущей панели
+появится каталог диска TR-DOS. С 1999 г. можно читать и TR-DOS-том на RAM-диске.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Клавиша</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A</code>/<code>Q</code>, <code>CS/A</code>/<code>CS/Q</code></td>
+<td>перемещение</td>
+</tr>
+<tr>
+<td><code>Space</code></td>
+<td>отметить файл</td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>маска (<code>!abc</code> соответствует <code>*abc*</code>)</td>
+</tr>
+<tr>
+<td><code>2</code> / <code>CS/2</code> / <code>8</code></td>
+<td>только запускаемые / только незапускаемые / удалённые файлы</td>
+</tr>
+<tr>
+<td><code>1</code> или <code>Enter</code></td>
+<td>копировать отмеченные (или файл под курсором)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Дальше — окно, как у <code>filecopy</code>: путь приёмника, <code>Enter</code> — начать, <code>SS/Space</code> — параметры.
+Файл с недопустимыми в iS-DOS символами (<code>? * !</code>) программа попросит переименовать
+(«WRONG NAME»). Если файл уже есть — «Over / Skip / Quit / Ren» (<code>O</code>, <code>S</code>, <code>Q</code>, <code>R</code>; с <code>CS</code> —
+применить ко всем).</p>
+<h3 id="72-to_trdos--копирование-на-диски-tr-dos">7.2. <code>to_trdos</code> — копирование на диски TR-DOS</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>UTIL</code>, <code>UTIL/DSKUTILS</code>, <code>UTIL/УТИЛЬ</code></p>
+<p><strong>Клавиша:</strong> <code>t</code>. Отметьте файлы, нажмите <code>t</code>, введите букву дисковода (A…H, S, Q, T), <code>Enter</code>.
+<code>SS/Space</code> — параметры (<code>OVERWRITE</code>, <code>ASK OVERWRITE</code>), <code>SS/A</code> — отказ. «Not TR-DOS disk!» — вставьте
+диск TR-DOS и нажмите <code>Enter</code>.</p>
+<h3 id="73-драйверы-tr-dosblk--диск-tr-dos-как-устройство-is-dos">7.3. Драйверы <code>tr-dos.blk</code> — диск TR-DOS как устройство iS-DOS</h3>
+<p><strong>Есть в:</strong> 4.5 · CH</p>
+<p>Подключают дискету TR-DOS как обычное устройство iS-DOS <strong>только для чтения</strong>: каталог показывается
+на панели, файлы можно смотреть <code>tv</code> и копировать <code>filecopy</code>/<code>copy</code>. Чётные устройства (A, C, E, G)
+обращаются к дисководу A, нечётные — к B. <code>tr-dos.blk</code> перекодирует имена с точкой, <code>tr-dos0.blk</code> —
+нет; варианты с <code>+</code> показывают занятость диска в <code>fileshow</code>. Поддерживаются диски до 176 дорожек.
+Требуется стандартный драйвер <code>sys_driv.blk</code>.</p>
+<p><strong>Установка:</strong> <code>set tr-dos.blk</code> (раздел 15.1).</p>
+<h3 id="74-образы-дисков-tr-dos-sv_trd-uns_trd-trd_ram-ram_trd">7.4. Образы дисков TR-DOS: <code>sv_trd</code>, <code>uns_trd</code>, <code>trd_ram</code>, <code>ram_trd</code></h3>
+<p><strong>Есть в:</strong> CL</p>
+<ul>
+<li><strong><code>sv_trd</code></strong> — сохранить диск TR-DOS в файл <code>image.trd</code> текущего каталога (читаются только занятые
+блоки). Окно «Save TRDOS-disk A» — можно заменить букву дисковода.</li>
+<li><strong><code>uns_trd [файл.trd]</code></strong> — записать образ обратно на дискету TR-DOS (без форматирования).</li>
+<li><strong><code>trd_ram [файл.trd]</code></strong> — загрузить образ в RAM-диск TR-DOS (KAY-1024 с прошивкой RAM-диска и
+винчестером) и запустить его. Меню: <strong>LOAD RAM</strong>, <strong>boot &lt;B&gt;</strong> — запустить без загрузки,
+<strong>TRDOS</strong> — версия прошивки (рекомендуется AUTO), <strong>Auto BOOT</strong>, <strong>Stand by</strong> — остановить
+винчестер (<code>standby.com</code>), <strong>RAM DISK</strong> — номер диска, <strong>Save options</strong>. Удобно прописать в
+<code>extent.txt</code>: <code>trd:G:TR-DOS\trd_ram</code>.</li>
+<li><strong><code>ram_trd</code></strong> — сохранить RAM-диск TR-DOS обратно в файл.</li>
+</ul>
+<h3 id="75-msdos--работа-с-дискетами-ms-dos">7.5. <code>msdos</code> — работа с дискетами MS-DOS</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL — <code>msdos</code>; CH — <code>msdos_cl</code></p>
+<p>Каталоги дискет MS-DOS 360 и 720 Кб: просмотр, переименование, создание и удаление файлов и
+каталогов. В окне «MSDOS: A» укажите дисковод.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Клавиша</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A</code> / <code>Q</code></td>
+<td>курсор</td>
+</tr>
+<tr>
+<td><code>O</code> / <code>P</code></td>
+<td>листы каталога (по 128 файлов)</td>
+</tr>
+<tr>
+<td><code>Enter</code></td>
+<td>открыть / закрыть каталог</td>
+</tr>
+<tr>
+<td><code>Space</code></td>
+<td>отметить</td>
+</tr>
+<tr>
+<td><code>6</code> / <code>7</code> / <code>8</code></td>
+<td>переименовать / создать каталог / удалить</td>
+</tr>
+<tr>
+<td><code>SS/A</code></td>
+<td>выход</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>msdos_cl</code> — версия для Chic.</p>
+<h3 id="76-from_msd-и-to_msdos--копирование-с-ms-dos-и-на-ms-dos">7.6. <code>from_msd</code> и <code>to_msdos</code> — копирование с MS-DOS и на MS-DOS</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH</p>
+<p>Поддерживаются дискеты 360 и 720 Кб.</p>
+<ul>
+<li><strong><code>from_msd</code></strong> (клавиша <code>F</code>): окно «FROM MSDOS: A», затем каталог дискеты на панели: <code>A</code>/<code>Q</code>,
+<code>O</code>/<code>P</code> — страницы, <code>Space</code> — отметить, <code>Enter</code> — войти в каталог, <code>1</code> — копировать (ввести путь,
+<code>Enter</code>; <code>SS/A</code> — отказ).</li>
+<li><strong><code>to_msdos</code></strong> (клавиша <code>T</code>): отметьте файлы, нажмите <code>T</code>; окно с параметрами <code>OVERWRITE</code>,
+<code>ASK OVERWRITE</code>, <code>PATH</code> (каталог на дискете MS-DOS) и буквой дисковода. <code>Enter</code> — начать.</li>
+</ul>
+<h3 id="77-msd_form-formms--форматирование-дискет-ms-dos">7.7. <code>msd_form</code>, <code>formms</code> — форматирование дискет MS-DOS</h3>
+<p><strong>Есть в:</strong> 4.5 · CL — <code>msd_form</code>; B1 — <code>formms</code></p>
+<p><strong><code>msd_form</code></strong> форматирует дискеты MS-DOS 720 или 360 Кб и проверяет 720-килобайтные. Меню как у
+<code>format</code>: <strong>Drive</strong>, <strong>360/720 kB</strong>, <strong>Verify</strong>, <strong>Format</strong>, <strong>Configur</strong> (метка диска, 11 символов),
+<strong>Save</strong>, <strong>Exit</strong>. Перед форматированием — промежуточное меню <strong>Format / Check Y/N / Exit</strong>
+(для 360 Кб проверку отключайте). Если на дискете есть том iS-DOS, программа предупредит.
+<strong><code>formms</code></strong> (B1) — форматирование MS-DOS 720 Кб.</p>
+<h3 id="78-hobeta-dehobeta-b1-ch">7.8. <code>hobeta</code>, <code>dehobeta</code> (B1, CH)</h3>
+<p><strong>Есть в:</strong> B1 · CH</p>
+<p>Распаковка файлов в формате Hobeta (файлы TR-DOS с заголовком, распространённые в сетях) и снятие
+заголовка. Адрес запуска 24576.</p>
+<hr />
+<h2 id="8-текстовый-редактор-is-edit">8. Текстовый редактор iS-EDIT</h2>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — <code>editor</code>, <code>edit</code>, <code>ed0.ovr</code>, <code>ed1.ovr</code>, <code>ed2.ovr</code>, <code>ed3.ovr</code>, <code>ed4.ovr</code>, <code>ed5.ovr</code>; 3.2 — <code>ed.res</code>; 4.5 · CL · CH — <code>ed4+.ovr</code>; B1 · 4.5 · CL · CH — <code>ed6.ovr</code>, <code>ed7.ovr</code></p>
+<p>Редактор состоит из нескольких файлов в каталоге <code>EDIT</code>: <code>editor.com</code> — запуск, <code>edit.com</code>
+(<code>edit+.com</code>) — сам редактор, оверлеи <code>ed0</code>…<code>ed7</code> — дополнительные функции, <code>wet.com</code>/<code>dry.com</code> —
+преобразование текста в рабочий формат и обратно. В 3.2 — iS-EDIT 1.1 (1992), начиная с B1 —
+iS-EDIT 4.2 и более поздние оверлеи (поиск — v2.12, калькулятор — «iS-EDIT'99» в CL).</p>
+<h3 id="81-запуск">8.1. Запуск</h3>
+<p><strong>Клавиша:</strong> <code>4</code> на текстовом файле. Меню <code>editor</code>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Пункт</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EDIT file</strong></td>
+<td>редактировать файл под курсором</td>
+</tr>
+<tr>
+<td><strong>CREATE NEW FILE</strong></td>
+<td>создать файл (спросит имя; если такой есть — «Overwrite &lt;Y/N&gt;?»)</td>
+</tr>
+<tr>
+<td><strong>BACK FILE Y/N</strong></td>
+<td>Y — сохранить оригинал как <code>.bak</code> и редактировать копию</td>
+</tr>
+<tr>
+<td><strong>CANCEL</strong></td>
+<td>выход (<code>SS/A</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Редактируемые типы перечислены в <code>EDIT/ed_ext.txt</code> (рекомендуемые: <code>txt</code>, <code>dpr</code>, <code>bat</code>, <code>hlp</code>, <code>shw</code>,
+<code>doc</code>, <code>as</code>, <code>scr</code>). <code>SS/Space</code> в меню <code>editor</code> — цвета.</p>
+<h3 id="82-основные-клавиши">8.2. Основные клавиши</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Клавиши</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CS/5</code>…<code>CS/8</code></td>
+<td>курсор</td>
+</tr>
+<tr>
+<td><code>CS/0</code> / <code>SS/W</code></td>
+<td>забой / удалить символ справа</td>
+</tr>
+<tr>
+<td><code>SS/E</code></td>
+<td>сдвиг строки вправо</td>
+</tr>
+<tr>
+<td><code>SS/A</code> / <code>SS/Q</code></td>
+<td>страница вниз / вверх</td>
+</tr>
+<tr>
+<td><code>CS/4</code> / <code>CS/9</code></td>
+<td>начало / конец строки</td>
+</tr>
+<tr>
+<td><code>CS/Enter</code></td>
+<td>табуляция</td>
+</tr>
+<tr>
+<td><code>CS/1</code> / <code>CS/2</code> / <code>CS/3</code></td>
+<td>РУС/LAT / прописные-строчные / вставка-замена</td>
+</tr>
+<tr>
+<td><code>Ext/5</code> / <code>Ext/8</code></td>
+<td>слово влево / вправо (драйвер <code>tt_ext</code>)</td>
+</tr>
+<tr>
+<td><code>Ext/9</code></td>
+<td>псевдографика</td>
+</tr>
+</tbody>
+</table></div>
+<p>Верхняя строка: страница, строка, колонка, признак автосохранения (<code>*</code> или <code>+</code>), режимы
+(рус/lat/grf, ins/ovr, FIX) и имя файла.</p>
+<h3 id="83-префиксы">8.3. Префиксы</h3>
+<p><strong><code>SS/Space</code></strong> — меню функций в нижней строке; нажмите букву:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Клавиша</th>
+<th>Функция</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>D</code> / <code>U</code></td>
+<td>удалить строку / вставить удалённую (перестановка и размножение строк)</td>
+</tr>
+<tr>
+<td><code>E</code> или <code>M</code></td>
+<td><strong>меню выхода</strong>: Dry exit — сохранить и «высушить» в обычный текст; Wet exit — быстро сохранить рабочий <code>.wet</code>; Leave — выйти без записи</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>сохранить <code>.wet</code></td>
+</tr>
+<tr>
+<td><code>T</code> / <code>B</code></td>
+<td>в начало / в конец файла (<code>SS/T</code> — быстро в начало)</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td>поиск и замена (8.4)</td>
+</tr>
+<tr>
+<td><code>P</code></td>
+<td>параметры и цвета (<code>ed2</code>)</td>
+</tr>
+<tr>
+<td><code>L</code></td>
+<td>вставить перевод страницы</td>
+</tr>
+<tr>
+<td><code>W</code> / <code>0</code></td>
+<td>удалить до конца / до начала строки</td>
+</tr>
+<tr>
+<td><code>1</code> / <code>2</code> / <code>9</code></td>
+<td>41/62 символа / нумерация строк / псевдографика</td>
+</tr>
+<tr>
+<td><code>SS/F</code></td>
+<td>форматирование абзацев (<code>ed3</code>)</td>
+</tr>
+<tr>
+<td><code>C</code></td>
+<td>калькулятор (<code>ed5</code>)</td>
+</tr>
+<tr>
+<td><code>Z</code> / <code>X</code></td>
+<td>перейти на строку / ввести символ по коду (<code>ed6</code>)</td>
+</tr>
+<tr>
+<td><code>G</code></td>
+<td>рисование рамок (<code>ed7</code>)</td>
+</tr>
+<tr>
+<td><code>CS/V</code></td>
+<td>сортировка строк отмеченного блока</td>
+</tr>
+</tbody>
+</table></div>
+<p>Повторное <code>Space</code> фиксирует префикс («FIX») для серии команд.</p>
+<p><strong><code>SS/Enter</code></strong> — блочные операции (<code>ed0</code>): <code>M</code> — начать/закончить отметку (<code>SS/M</code> — отметить и
+вернуться к тексту, чтобы растянуть отметку поиском), <code>C</code> — копировать, <code>V</code> — переместить,
+<code>D</code> — удалить (блок сохраняется в <code>T:EDIT\edit_aux.wet</code>), <code>U</code> — вставить, <code>CS/D</code> — удалить без
+сохранения (дважды).</p>
+<p><strong><code>CS/SS</code></strong> (Extend) — макрос (<code>ed4</code>): следующая клавиша ищется в начале строки <code>EDIT/ed_mac.txt</code>,
+остаток строки «нажимается» за вас (до 32 символов; <code>#XX</code> — код управляющей клавиши, <code>#Rnn</code> — повтор).
+Цепочку макросов прерывает <code>Space</code>.</p>
+<h3 id="84-поиск-и-замена-ed1">8.4. Поиск и замена (<code>ed1</code>)</h3>
+<p><code>SS/Space</code>, затем <code>F</code>. Сначала вводится образец (<code>CS/6</code> — перейти к замене, <code>CS/7</code> — к образцу,
+<code>SS/Enter</code> — взять образец из текста, <code>Enter</code> — готово). Меню FIND:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Клавиша</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>M</code> / <code>CS/M</code></td>
+<td>ввести образец / ввести заново</td>
+</tr>
+<tr>
+<td><code>S</code></td>
+<td>ввести замену</td>
+</tr>
+<tr>
+<td><code>N</code> / <code>P</code></td>
+<td>следующее / предыдущее вхождение</td>
+</tr>
+<tr>
+<td><code>CS/N</code> / <code>CS/P</code></td>
+<td>заменить и искать дальше / назад</td>
+</tr>
+<tr>
+<td><code>SS/N</code> / <code>SS/P</code></td>
+<td>заменить всё до конца / до начала файла</td>
+</tr>
+<tr>
+<td><code>CS/S</code></td>
+<td>заменить найденное</td>
+</tr>
+<tr>
+<td><code>R</code></td>
+<td>вернуться к месту начала поиска</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="85-форматирование-ed3-и-параметры-ed2">8.5. Форматирование (<code>ed3</code>) и параметры (<code>ed2</code>)</h3>
+<p><code>SS/Space</code>, <code>SS/F</code>: <code>L</code>/<code>C</code>/<code>R</code> — выровнять строку влево / по центру / вправо, <code>J</code> — по ширине,
+<code>S</code> — убрать двойные пробелы, <code>F</code> — склеить со следующей, <code>1</code> — форматировать до пустой строки,
+<code>2</code> — до конца файла, <code>U</code> — отменить шаг. Границы — параметры <code>LEFT</code>/<code>RIGHT</code> в <code>ed2</code>
+(<code>SS/Space</code>, <code>P</code>): там же звуковой и световой сигнал у края, шаг прокрутки, режим TXT/DOC,
+табуляции, цвета; <code>S</code> — сохранить в <code>edit.com</code>.</p>
+<h3 id="86-калькулятор-ed5-переход-и-символы-ed6-рамки-ed7">8.6. Калькулятор (<code>ed5</code>), переход и символы (<code>ed6</code>), рамки (<code>ed7</code>)</h3>
+<ul>
+<li><strong>Калькулятор:</strong> ввести число, <code>+</code>/<code>K</code> — сложить, <code>-</code>/<code>J</code> — вычесть, <code>*</code>/<code>M</code> — умножить,
+<code>:</code>/<code>/</code>/<code>D</code> — разделить, <code>H</code> — HEX/DEC, <code>2</code>/<code>8</code> — двоичная/восьмеричная; <code>Space</code>/<code>E</code> — выйти и
+вставить результат в текст, <code>SS/A</code> — выйти без вставки.</li>
+<li><strong>Переход на строку:</strong> <code>SS/Space</code>, <code>Z</code>, номер, <code>Enter</code>; <code>CS/9</code>/<code>SS/Enter</code> — начало/конец блока.</li>
+<li><strong>Символ по коду:</strong> <code>SS/Space</code>, <code>X</code>; <code>O</code>/<code>P</code> — код меньше/больше, цифры — ввести код, <code>Enter</code>.</li>
+<li><strong>Рамки:</strong> <code>SS/Space</code>, <code>G</code>; <code>1</code> — одинарная линия, <code>2</code> — двойная, <code>0</code> — стирать, <code>9</code> — просто
+двигаться; выход <code>Space</code>.</li>
+</ul>
+<h3 id="87-служебные-программы-редактора">8.7. Служебные программы редактора</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — <code>dry</code>, <code>wet</code>, <code>cut</code>; 3.2 · B1 · 4.5 · CL — <code>ed_copy</code>; 3.2 · B1 · 4.5 — <code>tab</code>; B1 · 4.5 · CL — <code>segm80.res</code></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wet</code> / <code>dry</code></td>
+<td>«замочить» текст в рабочий формат <code>.wet</code> / «высушить» обратно в текст; <code>dry</code> ставит дату и увеличивает номер версии файла</td>
+</tr>
+<tr>
+<td><code>cut [/o] [/длина] [файл]</code></td>
+<td>разрезать строки длиннее 253 символов (длина 15–255); <code>/o</code> — файл под курсором. Помогает «высушить» испорченный <code>.wet</code></td>
+</tr>
+<tr>
+<td><code>ed_copy</code></td>
+<td>копирование <code>.bak</code>-файлов</td>
+</tr>
+<tr>
+<td><code>tab</code></td>
+<td>служебная программа перекодировщика <code>coder</code></td>
+</tr>
+<tr>
+<td><code>segm80.res</code></td>
+<td>предупреждает окном «80 Segments», когда файл в редакторе становится слишком сегментированным (предел системы — 85 сегментов): сохраните его и скопируйте <code>filecopy</code>. Установка <code>set segm80.res</code>, затем <code>@segm80</code></td>
+</tr>
+<tr>
+<td><code>edittune</code> (3.2)</td>
+<td>настройка параметров и цветов редактора; на диске есть только справка <code>EDIT/HELP/edittune.hlp</code>, позже эту роль взял оверлей <code>ed2</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="88-krypton--шифрование-текстов-45">8.8. KRYPTON — шифрование текстов (4.5)</h3>
+<p><strong>Есть в:</strong> 4.5</p>
+<p><code>krypton.res</code> позволяет редактировать, просматривать и печатать зашифрованные тексты (поддерживают
+редактор, <code>tv</code> и программы печати). Установите и запустите с ключом 0–65535:
+<code>set krypton.res</code>, <code>@krypton /12345</code>. Пока он работает, нешифрованные тексты недоступны; выход —
+выгрузить резидент (<code>eliminat</code>). Зашифровать файл: установить ещё <code>cypher.res</code> и <code>univ.res</code>, затем
+<code>@univ cypher /z</code>. Расшифровать — печать в файл.</p>
+<hr />
+<h2 id="9-перекодировщики-текстов">9. Перекодировщики текстов</h2>
+<p>Большинство перекодировщиков есть в двух вариантах: <strong><code>.com</code></strong> работает с файлом под курсором,
+<strong><code>.res</code></strong> получает файлы от резидентов <code>univ</code> или <code>scan</code> (раздел 11.2). Результат — файл с тем же
+именем и расширением <code>.txt</code> (для ассемблера — <code>.asm</code>). Варианты с <code>+</code> (с 1995 г.) пишут результат на
+другую панель.</p>
+<h3 id="91-tran-junc-inv--перекодировка-по-таблице">9.1. <code>tran</code>, <code>junc</code>, <code>inv</code> — перекодировка по таблице</h3>
+<p><strong>Есть в:</strong> 3.2 · 4.5 · CL · CH — <code>tran.res</code>; 3.2 · B1 · 4.5 · CL · CH — <code>junc</code>; 4.5 · CL · CH — <code>inv</code></p>
+<ul>
+<li><strong><code>tran.res</code></strong> перекодирует открытый файл по 256-байтной таблице. Файлы подаёт <code>univ</code>/<code>scan</code>:
+<code>@univ tran S:DOC\*.txt</code>.</li>
+<li><strong><code>junc таблица файл</code></strong> вставляет таблицу в перекодировщик или драйвер; с ключом <code>/m</code> — в
+установленный в памяти драйвер, не трогая файл на диске:
+<code>junc sym.tab ty42.typ</code>, <code>junc /m sym.tab ty64.typ</code>. Так же меняются раскладки клавиатуры
+(раздел 15.2) и шрифты экрана.</li>
+<li><strong><code>inv</code></strong> строит обратную таблицу: из <code>BULG_ALT.cod</code> — <code>ALT_BULG.cod</code> (в имени нужен символ <code>_</code>).</li>
+</ul>
+<p>Готовые таблицы (4.5, CH): <code>bulg_alt</code>, <code>koi8_alt</code>, <code>main_alt</code>, <code>tasw_alt</code>, <code>tlw2ms</code>, <code>voca_alt</code> (<code>.cod</code>).</p>
+<h3 id="92-перекодировщики-форматов">9.2. Перекодировщики форматов</h3>
+<p><strong>Есть в:</strong> 4.5 · CH — <code>convert</code>, <code>bas_is</code>, <code>cc_is</code>, <code>is_cc</code>, <code>pas_is</code>, <code>is_pas</code>, <code>tasw</code>, <code>tasword</code>; 4.5 · CL · CH — <code>gens_is</code>, <code>is_gens</code>, <code>ibm_is</code>, <code>is_ibm</code>; CL — <code>cv</code>; 3.2 · B1 · 4.5 · CL — <code>coder</code>; 3.2 · B1 · 4.5 · CH — <code>from_tlw</code></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Из чего → во что</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>convert</code></td>
+<td>по таблице (как <code>tran</code>), но с выходным файлом; нулевые коды выбрасываются — для текстов TLW2ms (TLW-13)</td>
+</tr>
+<tr>
+<td><code>gens_is</code> / <code>is_gens</code></td>
+<td>ассемблер GENS (номера строк, табуляции) ↔ iS-DOS; <code>/t</code> — табуляции в пробелы</td>
+</tr>
+<tr>
+<td><code>ibm_is</code> / <code>is_ibm</code></td>
+<td>Multi-Edit IBM PC (CR+LF, табуляции) ↔ iS-DOS; <code>/t</code> — табуляции в пробелы</td>
+</tr>
+<tr>
+<td><code>bas_is</code></td>
+<td>программа ZX BASIC-48 (<code>.bas</code>) → текст</td>
+</tr>
+<tr>
+<td><code>cc_is</code> / <code>is_cc</code></td>
+<td>HiSoft C ↔ iS-DOS</td>
+</tr>
+<tr>
+<td><code>pas_is</code> / <code>is_pas</code></td>
+<td>Pascal ↔ iS-DOS</td>
+</tr>
+<tr>
+<td><code>tasw</code>, <code>tasword</code></td>
+<td>Tasword (64 символа в строке, без CR) → iS-DOS; длина файла должна быть кратна 64</td>
+</tr>
+<tr>
+<td><code>coder</code></td>
+<td>старый перекодировщик IBM ↔ iS-DOS (в CH не описан)</td>
+</tr>
+<tr>
+<td><code>cv</code> (CL)</td>
+<td>перекодировщик CV</td>
+</tr>
+<tr>
+<td><code>from_tlw</code></td>
+<td>из формата TLW</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="93-saw--разрезка-больших-текстов">9.3. <code>saw</code> — разрезка больших текстов</h3>
+<p><strong>Есть в:</strong> 4.5 · CL · CH — каталог <code>RES/TRANS</code>, <code>UTIL</code></p>
+<p>Режет текстовый файл под курсором на части заданного размера в блоках (1–255, по умолчанию 255)
+по концам строк; части пишутся в каталог другой панели.</p>
+<p><strong>Пример:</strong> <code>saw /100</code>.</p>
+<hr />
+<h2 id="10-упаковщики-и-архиваторы">10. Упаковщики и архиваторы</h2>
+<h3 id="101-cdpacker-nmipack-spacker-и-exepac-32-b1">10.1. <code>cdpacker</code>, <code>nmipack</code>, <code>spacker</code> и <code>exepac</code> (3.2, B1)</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 — <code>cdpacker</code>, <code>nmipack</code>, <code>spacker</code>; 3.2 · B1 · 4.5 · CL · CH — <code>exepac</code></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Что упаковывает</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cdpacker</code></td>
+<td>кодовые файлы <code>.cod</code> (позволяет запускать программы больше доступной памяти)</td>
+<td><code>.pac</code> в <code>T:PAC</code></td>
+</tr>
+<tr>
+<td><code>nmipack</code></td>
+<td>снимки памяти <code>.nmi</code> (кнопка MAGIC в TR-DOS)</td>
+<td><code>.pac</code> + экран в <code>T:SCR</code> + <code>.bat</code> для запуска в <code>T:BAT</code></td>
+</tr>
+<tr>
+<td><code>spacker</code></td>
+<td>экраны <code>.scr</code> (по отметке)</td>
+<td>сжатый <code>.scr</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Исходный файл удаляется. Запуск: <code>spacker T:КАТАЛОГ\файл.scr</code> или через меню и <code>extent.txt</code>
+(<code>cod:S:СЕРВИС\cdpacker</code>).</p>
+<p><strong><code>exepac</code></strong> распаковывает и запускает <code>.pac</code> (<code>pac:Q:SHELL\exepac</code> в <code>extent.txt</code>). Если имя файла
+начинается с <code>$</code>, программа запускается в режиме прерываний IM 2, иначе IM 1. Упакованные экраны
+показывает <code>exescr</code> (раздел 17.1).</p>
+<h3 id="102-ispack-и-unispack--архивы-ipc-cl">10.2. <code>ispack</code> и <code>unispack</code> — архивы <code>.ipc</code> (CL)</h3>
+<p><strong>Есть в:</strong> CL</p>
+<p><strong><code>ispack</code></strong> (iS-DOS Packer 1.13, библиотека Hrust 2.03) упаковывает отмеченные файлы (в порядке
+отметки) или файл под курсором в архив <code>.ipc</code> на другой панели.
+Формат: <code>ispack [/d] [путь\]архив</code> (имя по умолчанию <code>pack.ipc</code> или имя файла); <code>/d</code> — дата архива
+от первого файла.</p>
+<p><strong><code>unispack</code></strong> (1.27) распаковывает: <code>unispack [ключ] [архив] [куда]</code>; без путей — архив под курсором
+на другую панель. Меню выбора файлов: <code>Q</code>/<code>A</code> — перемещение, <code>Space</code> — отметить, <code>K</code> — отметить все,
+<code>J</code> — снять все, <code>I</code> — инвертировать, <code>Enter</code> — распаковать, <code>SS/A</code> — выход. Совпадение имён —
+«Over / Skip / Add / Quit». Ключи: <code>/d</code> — удалить архив после распаковки, <code>/n</code> — без окон (для <code>.bat</code>,
+распаковываются все файлы).</p>
+<h3 id="103-isunzjr--zip-для-is-dos-b1-cl-ch">10.3. <code>isunzjr</code> — ZIP для iS-DOS (B1, CL, CH)</h3>
+<p><strong>Есть в:</strong> B1 · CL · CH — каталог <code>SHELL</code>, <code>UPGRADE/FIDOSOFT</code></p>
+<p>Распаковщик архивов PKZIP (Michael Kondratyev, 1997, версия 1.2). Нужен компьютер от 128 Кб: программа
+использует страницы памяти 3, 4 и 6 — если там RAM-диск, его содержимое испортится. Адрес запуска 24576.</p>
+<h3 id="104-uuencode-uudc-join-b1-ch">10.4. <code>uuencode</code>, <code>uudc</code>, <code>join</code> (B1, CH)</h3>
+<p><strong>Есть в:</strong> B1 · CH</p>
+<ul>
+<li><strong><code>uuencode</code></strong> (iS-UUE 1.00) кодирует файл под курсором в текст UUE для передачи по сети; результат —
+<code>имя.uue</code> на другой панели (большие файлы — частями). Ключи: <code>/Sn</code> — строк в части (10–999, по
+умолчанию 100), <code>/T</code> — дата файла, <code>/M</code> — концы строк MS-DOS, <code>/U</code> — Unix. Имя файла должно быть
+латинским в стандарте MS-DOS.</li>
+<li><strong><code>uudc</code></strong> — декодирование UUE, <strong><code>join</code></strong> — склейка частей файла.</li>
+</ul>
+<hr />
+<h2 id="11-резидентные-программы">11. Резидентные программы</h2>
+<p>Резидент (<code>.res</code>) устанавливается в память программой <code>set</code> и потом запускается командой
+<code>@имя [параметры]</code> из монитора, меню или <code>.bat</code>. Многие резиденты обрабатывают группы файлов —
+файлы им подают <code>univ</code> или <code>scan</code>.</p>
+<h3 id="111-set-и-svres--установка-и-сохранение-резидентов-и-драйверов">11.1. <code>set</code> и <code>svres</code> — установка и сохранение резидентов и драйверов</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH</p>
+<p><strong><code>set</code></strong> устанавливает уровни системы, драйверы (<code>.blk</code>, <code>.key</code>, <code>.typ</code>, <code>.lpr</code>) и резиденты (<code>.res</code>).
+<code>Enter</code> на таком файле тоже вызывает <code>set</code> (по <code>extent.txt</code>).</p>
+<p><strong>Формат:</strong> <code>set файл.тип [имя] [/ключ]</code> (порядок параметров любой).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ключ</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>—</td>
+<td>установить, если ещё не установлен</td>
+</tr>
+<tr>
+<td><code>/r</code></td>
+<td>переустановить</td>
+</tr>
+<tr>
+<td><code>/e</code></td>
+<td>удалить из памяти</td>
+</tr>
+<tr>
+<td><code>/l&lt;номер&gt;</code></td>
+<td>удалить последний уровень системы (осторожно)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Примеры:</strong></p>
+<pre><code>set ty64.typ                  ; драйвер экрана 64 символа с именем ty64
+set S:RES\univ.res un /r      ; переустановить univ под именем un
+set un.res /e                 ; удалить резидент un
+</code></pre>
+<p>Файл <code>.sys</code> подключается как очередной уровень системы.</p>
+<p><strong><code>svres имя.тип</code></strong> сохраняет установленный резидент или драйвер на диск со всеми его данными, например
+<code>svres mon.res</code> — монитор вместе с запомненными командами.</p>
+<h3 id="112-univ-и-scan--подача-файлов-резидентам">11.2. <code>univ</code> и <code>scan</code> — подача файлов резидентам</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH</p>
+<p>Обслуживают резиденты <code>calc</code>, <code>ch</code>, <code>ren</code>, <code>del</code>, <code>coder</code>, <code>tran</code>, <code>dump</code>, <code>contig</code> и перекодировщики <code>.res</code>.
+Установите оба резидента (<code>set univ.res</code>, <code>set calc.res</code>), затем:</p>
+<p><code>@univ &lt;задача&gt; [ключи univ] [шаблон] [параметры задачи]</code></p>
+<ul>
+<li><strong><code>univ</code></strong> — файлы текущего каталога по шаблону; <code>/z</code> — отмеченные (или файл под курсором),
+<code>/x</code> — каталоги, <code>/y</code> — удалённые файлы;</li>
+<li><strong><code>scan</code></strong> — то же по каталогу <strong>и всем подкаталогам</strong> (из корня — по всему диску), без отметки;
+прервать — <code>SS/A</code>.</li>
+</ul>
+<p><strong>Примеры:</strong></p>
+<pre><code>@univ calc /z                    ; контрольные суммы отмеченных файлов
+@scan calc T:HELP\*.*            ; ... всех файлов в HELP и ниже
+@univ ren T:HELP\*.dpr *.hlp /p  ; сменить расширение и защитить
+@scan del T:HELP\*.dpr           ; удалить .dpr во всём дереве
+@scan coder *.wet /d             ; «высушить» все забытые .wet
+</code></pre>
+<h3 id="113-calc-ch--контрольные-суммы">11.3. <code>calc</code>, <code>ch</code> — контрольные суммы</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — <code>calc.res</code>; 3.2 · B1 · 4.5 — <code>ch.res</code>; 4.5 · CL · CH — <code>ch</code>; 4.5 · CL — <code>check</code></p>
+<ul>
+<li><strong><code>calc.res</code></strong> считает контрольную сумму открытого файла и записывает её в описатель (её же
+использует редактор). Ставьте его под именем <code>calc</code>. <code>calc.com имя</code> — то же для одного файла без
+резидентов.</li>
+<li><strong><code>ch.res</code></strong> проверяет суммы; <strong><code>ch+2.com</code></strong> (CL, CH) заменяет его: сам обходит каталог с
+подкаталогами и при несовпадении («WRONG SUM») или отсутствии суммы («ZERO SUM») спрашивает
+<code>C</code> — посчитать, <code>D</code> — удалить, <code>S</code> — пропустить, <code>Q</code> — остановиться (с <code>CS</code> — для всех файлов).</li>
+<li><strong><code>check /1</code></strong> / <strong><code>check /0</code></strong> включает / выключает проверку суммы при каждом запуске <code>.com</code>;
+<code>check</code> — показать режим. Требует ядро от 28.12.94.</li>
+</ul>
+<h3 id="114-ren-del-contig--групповые-операции">11.4. <code>ren</code>, <code>del</code>, <code>contig</code> — групповые операции</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — <code>ren.res</code>; 3.2 · B1 · 4.5 · CL — <code>del.res</code>; 4.5 · CL — <code>contig.res</code></p>
+<p><strong><code>ren</code></strong> переименовывает и меняет атрибуты группы: <code>@univ ren [ключи] [шаблон-новое имя]</code>. Ключи:
+<code>/P</code>/<code>/U</code> — защитить / снять защиту, <code>/H</code>/<code>/V</code> — скрыть / показать, <code>/R</code>/<code>/N</code> — разрешить / запретить
+чтение, <code>/W</code>/<code>/F</code> — разрешить / запретить запись.</p>
+<pre><code>@scan ren /x T:*. /p/H           ; скрыть и защитить все каталоги диска
+@univ ren foto*.* *.*            ; убрать «foto» из начала имён
+</code></pre>
+<p><strong><code>del</code></strong> удаляет поданные файлы: <code>@univ del /z</code> (отмеченные), <code>@univ del /x T:*.</code> (каталоги корня).</p>
+<p><strong><code>contig</code></strong> делает односегментные файлы непрерывными: <code>@scan contig *.*</code>.</p>
+<h3 id="115-индикаторы-и-помощники">11.5. Индикаторы и помощники</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL — <code>date.res</code>, <code>indi.res</code>; 3.2 — <code>date+.res</code>; 4.5 — <code>rw_indi.res</code>; 4.5 · CL — <code>err_hlp.res</code>, <code>err_hlp</code></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Резидент</th>
+<th>Что делает</th>
+<th>Запуск</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>date+3.res</code></td>
+<td>дата и длина файла под курсором в строке над панелью</td>
+<td><code>@date+3</code></td>
+</tr>
+<tr>
+<td><code>indi.res</code></td>
+<td>режимы строкового редактора (РУС/LAT, INS/OVR) в 3-й строке экрана</td>
+<td><code>@indi</code></td>
+</tr>
+<tr>
+<td><code>rw_indi.res</code></td>
+<td>шкала чтения/записи блоков файла в нижней строке (для <code>tv</code> и редактора)</td>
+<td><code>@rw_indi</code></td>
+</tr>
+<tr>
+<td><code>err_hlp.res</code></td>
+<td>комментарий по-русски к окнам «Error No:»; запускается программой <code>err_hlp.com</code> из того же каталога</td>
+<td><code>err_hlp</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="116-monres-gmenres-mkdirres--стандартный-набор">11.6. <code>mon.res</code>, <code>gmen.res</code>, <code>mkdir.res</code> — стандартный набор</h3>
+<p><strong>Есть в:</strong> B1 · 4.5 · CL · CH — <code>gmen.res</code>, <code>mkdir.res</code>; 3.2 · B1 · 4.5 · CL · CH — <code>mon.res</code></p>
+<p>Стандартный набор резидентов (<code>RES/standart.bat</code>): <code>gmen</code> (клавиша <code>9</code>), <code>mkdir</code> (клавиша <code>7</code>),
+<code>mon</code> (командная строка, <code>m</code>), <code>calc</code>, <code>date+3</code>. Именно этот набор установлен в снимке ядра диска 4.5.</p>
+<h3 id="117-часы-хранитель-экрана-анимация">11.7. Часы, хранитель экрана, анимация</h3>
+<p><strong>Есть в:</strong> B1 · 4.5 — <code>clock.res</code>; 4.5 — <code>clockset</code>, <code>star.res</code>; B1 — <code>clock</code>, <code>starnew.res</code>; 3.2 · CL — <code>vir.res</code></p>
+<ul>
+<li><strong><code>clock.res</code></strong> — программные часы на экране (останавливаются при обращении к дисководу);
+<code>clockset</code>/<code>clock.com</code> — установка времени и будильника (разделитель — <code>:</code>).</li>
+<li><strong><code>star.res</code></strong> — хранитель экрана «звёздное небо»: <code>@star /5</code> — гасить экран через 5 минут
+бездействия (1–21 мин). Использует дополнительную страницу памяти (нужно больше 48 Кб); фоновые
+задачи запускайте до него. <code>starnew.res</code> (B1) — новая версия.</li>
+<li><strong><code>vir.res</code></strong> — анимация на экране по таймеру.</li>
+</ul>
+<h3 id="118-bas--бейсик-48-в-is-dos">11.8. <code>bas</code> — Бейсик-48 в iS-DOS</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 — каталог <code>RES</code>, <code>RES/BASIC</code></p>
+<p>Позволяет работать в Бейсике-48 с файлами iS-DOS. <code>set bas.res</code>, затем <code>@bas</code> — появится «IsDOS BASIC».
+Дополнительные команды:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.</code></td>
+<td>открыть панель iS-DOS (<code>SS/A</code> — назад в Бейсик)</td>
+</tr>
+<tr>
+<td><code>.s&quot;файл.bas&quot; LINE n</code></td>
+<td>сохранить программу с автозапуском</td>
+</tr>
+<tr>
+<td><code>.s&quot;файл.cod&quot; адрес,длина</code> / <code>.s&quot;файл.scn&quot;</code></td>
+<td>сохранить блок памяти / экран</td>
+</tr>
+<tr>
+<td><code>.l&quot;файл.bas&quot;</code> / <code>.m&quot;файл.bas&quot;</code></td>
+<td>загрузить и запустить / подгрузить</td>
+</tr>
+<tr>
+<td><code>.d&quot;файл&quot;</code></td>
+<td>удалить файл</td>
+</tr>
+<tr>
+<td><code>.p&quot;путь&quot;</code></td>
+<td>сменить каталог</td>
+</tr>
+<tr>
+<td><code>.x n1,n2</code></td>
+<td>удалить строки программы</td>
+</tr>
+<tr>
+<td><code>.r&quot;команда&quot;</code></td>
+<td>выполнить команду iS-DOS</td>
+</tr>
+<tr>
+<td><code>.e</code></td>
+<td>выход в iS-DOS</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="12-настройка-и-сведения-о-системе">12. Настройка и сведения о системе</h2>
+<h3 id="121-show-и-sysinfo--конфигурация-системы">12.1. <code>show</code> и <code>sysinfo</code> — конфигурация системы</h3>
+<p><strong>Есть в:</strong> 4.5 · CL · CH — <code>show</code>; 3.2 · B1 — <code>sysinfo</code></p>
+<p>Меню слева (<code>A</code>/<code>Q</code>): <strong>SYSTEM</strong> — адрес и размер кэша, <code>USR-top</code>, <strong>дата версии ядра</strong> (<code>DATE</code>), номер
+старшего уровня и адреса уровней, область каналов (адрес, размер, занято, свободно, число каналов);
+<strong>RES</strong>, <strong>KEY</strong>, <strong>TYP</strong>, <strong>BLK</strong> — списки установленных резидентов и драйверов (канал, имя, адрес,
+размер); <strong>SUM</strong> — сводка. В CL и CH <code>show</code> ещё пишет, Classic это или Chic, и тип машины
+(Profi, KAY, ZS). В 3.2 и B1 программа называется <code>sysinfo</code>.</p>
+<p><strong>Клавиша:</strong> <code>S</code>.</p>
+<h3 id="122-date--дата-и-время">12.2. <code>date</code> — дата и время</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>UTIL</code>, <code>UTIL/УТИЛЬ</code></p>
+<p>Окно с датой и днём недели: <code>P</code>/<code>O</code> — день вперёд/назад, цифры — ввести дату (<code>1-Jan-93</code> или
+<code>12.4.93</code>), <code>T</code> — время (<code>O</code>/<code>P</code> — поле, <code>Q</code>/<code>A</code> — больше/меньше), <code>Enter</code> — сохранить (дата пишется и
+на диск: с ней загрузится система), <code>SS/A</code>/<code>Space</code> — выйти без сохранения, <code>SS/Space</code> — цвета.</p>
+<p><strong>Клавиша:</strong> <code>d</code>. Вызывается из <code>autoexec.bat</code> при загрузке.</p>
+<h3 id="123-unicolor--универсальная-настройка-цветов">12.3. <code>unicolor</code> — универсальная настройка цветов</h3>
+<p><strong>Есть в:</strong> 3.2 · 4.5 · CL · CH — каталог <code>UTIL</code>, <code>UTIL/УТИЛЬ</code></p>
+<p>Настраивает цвета почти всех программ системы (у которых есть маркер UniColor). Встаньте на
+программу и вызовите <code>unicolor</code> (клавиша <code>u</code>): слева — имя файла, в середине — список цветов
+(<code>Color 0</code>, <code>Color 1</code>…), справа — INK, PAPER, BRIGHT, FLASH (<code>Enter</code>/<code>P</code> — следующее значение).
+Подсказки к цветам берутся из справки программы. Командный режим — перенести цвета из одного файла в
+другой: <code>unicolor откуда куда</code>.</p>
+<h3 id="124-atomiz-rezimo-sheltune--цвета-оболочки">12.4. <code>atomiz</code>, <code>rezimo</code>, <code>sheltune</code> — цвета оболочки</h3>
+<p><strong>Есть в:</strong> 4.5 · CL · CH — <code>atomiz</code>, <code>rezimo</code>; 3.2 · B1 — <code>sheltune</code></p>
+<ul>
+<li><strong><code>atomiz+4 [файл.ink]</code></strong> раскрашивает оболочку цветами из файла (или из самого себя);</li>
+<li><strong><code>rezimo+4 [файл.ink]</code></strong> — наоборот, сохраняет текущие цвета оболочки в файл (по умолчанию <code>shell.ink</code>);</li>
+<li><strong><code>sheltune</code></strong> (3.2, B1) — прежний настройщик: цвета левой и правой панели, меню устройств (окно,
+заголовок, курсор, отметка), <code>SAVE</code> в файл.</li>
+</ul>
+<p><code>atomiz</code> и <code>rezimo</code> правят внутренние таблицы оболочки, поэтому проверяют дату версии ядра и
+отказываются работать с чужим ядром («Система старше … !», «Система новее … !»).</p>
+<h3 id="125-клавиатура-ktest-ktest_2-tst_kbd">12.5. Клавиатура: <code>ktest</code>, <code>ktest_2</code>, <code>tst_kbd</code></h3>
+<p><strong>Есть в:</strong> B1 · 4.5 · CL — <code>ktest</code>; CL · CH — <code>ktest_2</code>; 3.2 — <code>tst_kbd</code></p>
+<p><code>ktest</code> показывает шестнадцатеричный и десятичный код и символ нажатой клавиши (в том числе
+<code>SS/Space</code>, <code>SS/A</code>), выход — <code>SS/A</code>. <code>ktest_2</code> — проверка портов механической клавиатуры.</p>
+<h3 id="126-atm-turbo-2-ch-palitra-set_cl">12.6. ATM Turbo 2+ (CH): <code>palitra</code>, <code>set_cl</code></h3>
+<p><strong>Есть в:</strong> CH</p>
+<ul>
+<li><strong><code>palitra</code></strong> меняет палитру 16 цветов. Без ключей — меню; ключи: <code>/n</code> — стандартные цвета,
+<code>/pччсс…</code> — задать палитру (по две цифры 0–7 на цвет), <code>/r</code> — записать в резидент возврата по RESET,
+<code>/i</code> — меню (последним).</li>
+<li><strong><code>set_cl</code></strong> — установка часов ATM Turbo 2+ (микросхема i8031).</li>
+</ul>
+<hr />
+<h2 id="13-ядро-загрузка-и-сохранение-системы">13. Ядро, загрузка и сохранение системы</h2>
+<p>Система загружается из файла <code>is_dos.sys</code> — <strong>снимка памяти</strong> с ядром и всеми установленными
+драйверами и резидентами. Поэтому «настроить систему» значит: установить нужное (<code>set</code>),
+сохранить снимок (<code>sv</code>) и подключить его к диску (<code>con</code>).</p>
+<h3 id="131-sv-con-boot--сделать-диск-загрузочным">13.1. <code>sv</code>, <code>con</code>, <code>boot</code> — сделать диск загрузочным</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — <code>sv</code>, <code>con</code>; 3.2 · B1 · 4.5 · CL — <code>boot</code></p>
+<ol>
+<li><strong><code>sv</code></strong> сохраняет текущую систему со всеми драйверами и резидентами в файл <code>is_dos.sys</code>
+текущего каталога.</li>
+<li><strong><code>con путь\is_dos.sys</code></strong> прописывает этот файл в блок 0 устройства (файл должен уже лежать на этом
+устройстве): <code>con T:СЕРВИС\is_dos.sys</code>.</li>
+<li><strong><code>boot</code></strong> записывает на диск загрузчик <code>boot.sys</code>.</li>
+</ol>
+<p>Диск должен быть создан с местом под загрузчик (<code>format</code>/<code>create</code>, Boot: Classic или Chic).
+Командный файл для этого приведён в разделе 4.2.</p>
+<h3 id="132-isrld--быстрая-перезагрузка-другой-конфигурации">13.2. <code>isrld</code> — быстрая перезагрузка другой конфигурации</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 — каталог <code>SERVICE</code></p>
+<p>Загружает другой файл системы без подключения его к диску:
+<code>isrld файл_dos.sys [команда]</code>. Команда выполнится после загрузки; без неё — <code>autoexec.bat</code>.</p>
+<pre><code>isrld full_dos.sys exebat base.bat   ; загрузить и выполнить base.bat
+isrld full_dos.sys show              ; загрузить и показать конфигурацию
+</code></pre>
+<h3 id="133-прочее">13.3. Прочее</h3>
+<p><strong>Есть в:</strong> 4.5 — <code>shell</code>; CH — <code>quit</code>, <code>resident</code>, <code>cr_boot</code>, <code>t_boot</code>; CL — <code>standby</code>; B1 — <code>exit</code></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shell</code></td>
+<td>переинициализировать оболочку и сбросить цепочку командных файлов (после аварийного выхода из глубоко вложенного <code>.bat</code>)</td>
+</tr>
+<tr>
+<td><code>quit</code> (CH)</td>
+<td>выход в Бейсик-48/128 с возвратом в систему по RESET (клавиша <code>0</code>)</td>
+</tr>
+<tr>
+<td><code>resident</code> (CH)</td>
+<td>сохранить систему в верхних страницах памяти ATM Turbo 2+ для возврата по RESET (клавиша <code>r</code>)</td>
+</tr>
+<tr>
+<td><code>cr_boot</code> (CH)</td>
+<td>создать загрузчик раздела винчестера в виде файла <code>bootsys*.com</code> (переключение между Classic, Chic, TASiS)</td>
+</tr>
+<tr>
+<td><code>t_boot</code> (CH)</td>
+<td>записать загрузчик Chic на дискету</td>
+</tr>
+<tr>
+<td><code>standby</code> (CL)</td>
+<td>остановить винчестер</td>
+</tr>
+<tr>
+<td><code>exit</code> (B1)</td>
+<td>выход из системы с вопросом «EXIT ?»</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Загрузочная дискета Chic</strong> (<code>BOOT/FLOPPY/floppy.hlp</code>): на дискете с загрузчиком Classic в отдельном
+каталоге — <code>sv.com</code>, <code>con.com</code>, <code>boot_t.sys</code>, <code>t_boot.com</code>, <code>is_dos.rom</code>. Установите драйверы,
+выполните <code>sv</code>, затем <code>con is_dos.sys</code> и <code>t_boot</code>. Дискета — в дисководе A:.</p>
+<hr />
+<h2 id="14-винчестер">14. Винчестер</h2>
+<h3 id="141-загрузка-с-lba-винчестера-45-cl-ch">14.1. Загрузка с LBA-винчестера (4.5, CL, CH)</h3>
+<p><strong>Есть в:</strong> 4.5 · CL · CH — <code>bootuni.sys</code>, <code>set_boot</code>, <code>turbocon</code>; 4.5 · CL — <code>lba_scan</code>, <code>lba_tune</code>; 4.5 — <code>ch_tune</code>, <code>change</code>; CH — <code>testuniv</code></p>
+<p>Порядок (<code>BOOT/HDD/hard.hlp</code>): в одном каталоге — <code>sv.com</code>, <code>turbocon.com</code>, <code>boot.sys</code> (переименованный
+<code>bootuni.sys</code>), <code>set_boot.com</code>, <code>is_dos.rom</code>, <code>is_dos.sys</code>. Текущий диск должен быть системным и быстрым.</p>
+<ol>
+<li>установить драйверы, сохранить систему <code>sv</code>;</li>
+<li><strong><code>turbocon</code></strong> — записать в блок 0 IDE-устройства расположение <code>is_dos.sys</code>, <code>is_dos.rom</code>,
+<code>boot.sys</code> (защищает <code>boot.sys</code> от перемещения — сделайте копию заранее, потом он не копируется);</li>
+<li><strong><code>set_boot</code></strong> — записать загрузчик в начало винчестера (красный бордюр — ошибка чтения,
+зелёный — ошибка записи).</li>
+</ol>
+<p>Загрузчик сам определяет систему по <code>is_dos.rom</code>: адрес загрузки #FFFF — Chic/TASiS, иначе Classic
+(для Classic достаточно 2-байтовой заглушки).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lba_scan</code></td>
+<td>найти устройства iS-DOS на винчестере (по признаку <code>DSK</code>), записать в драйвер или в таблицу треков; <code>SS/A</code> — прервать</td>
+</tr>
+<tr>
+<td><code>lba_tune [/ключи] [драйвер.blk]</code></td>
+<td>настроить драйвер LBA-винчестера: <code>/C:99</code> — устройство C с 99-го мегабайта, <code>/m имя</code> — драйвер в памяти, <code>/p</code> — без обращения к портам</td>
+</tr>
+<tr>
+<td><code>ch_tune</code></td>
+<td>править таблицу треков: <code>d</code> — освободить, <code>x</code> — очистить, <code>m</code> — сдвинуть, <code>s</code> — записать</td>
+</tr>
+<tr>
+<td><code>change [/X]</code></td>
+<td>подставить вместо текущего (или X) устройство из таблицы <code>lba_scan</code> (до 125 устройств)</td>
+</tr>
+<tr>
+<td><code>testuniv</code> (CH)</td>
+<td>проверка загрузки с винчестера вне системы</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="142-винчестер-atm-turbo-2-ch">14.2. Винчестер ATM Turbo 2+ (CH)</h3>
+<p><strong>Есть в:</strong> CH</p>
+<p><code>hdd_tune</code> вводит в драйвер <code>HDD_mART.blk</code> число головок, секторов и начала разделов для 8 дисков;
+<code>hdh_tune</code> — то же для <code>chic_HDD.blk</code>.</p>
+<h3 id="143-smuc-ide-для-scorpion-45">14.3. SMUC IDE для Scorpion (4.5)</h3>
+<p><strong>Есть в:</strong> 4.5</p>
+<p>Два комплекта (1998 г.): драйверы <code>Rhdd_.blk</code> (SMUC IDE v1.0 beta) и <code>Zhdd_.blk</code> (v1.3 alpha) с
+программами <code>*conn</code> — подключить систему к разделу, <code>*save</code> — сохранить систему на винчестер,
+<code>*serv</code> — обслуживание разделов.</p>
+<hr />
+<h2 id="15-драйверы">15. Драйверы</h2>
+<h3 id="151-как-установить-драйвер">15.1. Как установить драйвер</h3>
+<p><code>Enter</code> на файле драйвера или <code>set файл</code>. Удалить — <code>set имя /e</code> или <code>eliminat</code>. Сделать драйвер
+постоянным — установить и сохранить систему (<code>sv</code>, <code>con</code>, раздел 13). Список установленных — <code>show</code>.</p>
+<h3 id="152-клавиатура-key">15.2. Клавиатура (<code>.key</code>)</h3>
+<p><strong>Есть в:</strong> B1 · CL — <code>ttyin.key</code>; 3.2 · B1 — <code>ttyin48.key</code>; CL — <code>tt.key</code>, <code>tt_ext.key</code>, <code>tt_x+inv.key</code>; 4.5 · CL — <code>tt_x.key</code>; CH — <code>ext_mart.key</code>; B1 — <code>ttyin_mh.key</code>, <code>ttyi48mg.key</code>, <code>tt_dl.key</code>, <code>tt_ukr.key</code></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Драйвер</th>
+<th>Особенности</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ttyin</code></td>
+<td>стандартный, встроен в <code>is_dos.sys</code>; режимы LAT/РУС/GRF, <code>CS</code> — регистр</td>
+</tr>
+<tr>
+<td><code>ttyin48</code>, <code>ttyi48mg</code>, <code>ttyin_mh</code>, <code>tt_dl</code>, <code>tt_ukr</code> (B1)</td>
+<td>варианты для 48K, украинская раскладка и др.</td>
+</tr>
+<tr>
+<td><code>tt</code>, <code>tt+</code></td>
+<td>укороченный; <code>tt+</code> (1995) — русские цифры без шифта и русские буквы с <code>SS</code></td>
+</tr>
+<tr>
+<td><code>tt_ext</code></td>
+<td>третий «шифт» Extend (<code>CS</code>+<code>SS</code>) — дополнительные клавиши для редактора</td>
+</tr>
+<tr>
+<td><code>tt_x+</code></td>
+<td><code>tt+</code> и <code>tt_ext</code> вместе (4.11.95), 38 клавиш с Extend</td>
+</tr>
+<tr>
+<td><code>ext_mart</code> (CH)</td>
+<td>AT-клавиатура ATM: русские буквы на местах (даже «ё»); <code>Ctrl+стрелки</code> — PgUp/PgDn/Home/End, <code>Ctrl+1</code> — РУС/LAT, <code>Ctrl+2</code> — регистр, <code>Ctrl+Enter</code> — макрос, <code>Esc</code> — отказ</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Раскладки</strong> меняются таблицами без переустановки драйвера: <code>junc /m x+_йцуке.tab tt_x+.key</code>. В 4.5
+есть таблицы <code>x+_ibm</code>, <code>x+_kay</code>, <code>x+_йцуке</code>, <code>x+_цукен</code>, <code>x+_яверт</code> и меню <code>RES/KEY/menu.mnu</code>;
+командные файлы раскладок заодно копируют подходящий <code>extkey.txt</code>. Коды клавиш показывает <code>ktest</code>.</p>
+<h3 id="153-экран-typ">15.3. Экран (<code>.typ</code>)</h3>
+<p><strong>Есть в:</strong> 4.5 — <code>t42.typ</code>; 3.2 · B1 · 4.5 — <code>ty64.typ</code>; B1 · 4.5 — <code>typ42_f.typ</code>; B1 — <code>ty42_1.typ</code>, <code>typ42_2.typ</code>, <code>ty42lat.typ</code>, <code>ty42rus.typ</code>, <code>ty42lit.typ</code>, <code>ty64lat.typ</code>, <code>ty64rus.typ</code>, <code>ty64lit.typ</code>, <code>new.typ</code>; CL — <code>mtyp64.typ</code>; CH — <code>ty64chic.typ</code>, <code>t42_rom.typ</code></p>
+<ul>
+<li><strong><code>t42</code></strong> — стандартный, 42 символа в строке (установлен по умолчанию);</li>
+<li><strong><code>ty64</code></strong> — 64 символа: нужен для режима 62 символа в <code>tv</code> и редакторе (<code>set Q:RES\TYP\ty64.typ</code>);</li>
+<li><strong><code>typ42_f</code></strong> — 42 символа с видимыми управляющими кодами (как на IBM PC), для отладки печати;</li>
+<li>варианты шрифтов B1 (<code>ty42rus</code>, <code>ty42lat</code>, <code>ty64rus</code>…); <strong><code>ty64chic</code></strong>, <strong><code>t42_rom</code></strong> (CH) — шрифты
+из <code>is_dos.rom</code>.</li>
+</ul>
+<p>Шрифт меняется таблицей: <code>junc /m sym.tab ty64.typ</code>. Вернуться к стандартному — <code>t42.bat</code>.</p>
+<h3 id="154-блочные-устройства-blk">15.4. Блочные устройства (<code>.blk</code>)</h3>
+<p><strong>RAM-диски.</strong> После установки драйвера создайте на нём том программой <code>create</code> (раздел 6.2).</p>
+<p><strong>Есть в:</strong> B1 — <code>ed16.blk</code>, <code>ed_scorp.blk</code>, <code>ed_atm.blk</code>, <code>ed_t2.blk</code>, <code>unirdisk.blk</code>; 4.5 — <code>ed128-.blk</code>, <code>ed_128.blk</code>, <code>edsco.blk</code>, <code>edsco-.blk</code>, <code>edsco-b.blk</code>, <code>edkay-b.blk</code>, <code>ed_profi.blk</code>, <code>edprof-.blk</code>, <code>edprof-b.blk</code>; 4.5 · CL — <code>ed128-b.blk</code>; CL — <code>ed128ram.blk</code>, <code>atm2.blk</code>, <code>tur2_384.blk</code>; 3.2 · B1 — <code>ed_ips80.blk</code>, <code>pr384ips.blk</code>; CH — <code>ch_ram.blk</code></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Компьютер</th>
+<th>Драйвер</th>
+<th>Размер тома</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spectrum 128 (5 страниц по 16 Кб)</td>
+<td><code>ed_128</code>, <code>ed128-</code> (короткий: нельзя <code>sv</code> на RAM-диск), <code>ed128-b</code>, <code>ed128ram</code></td>
+<td>до 320 блоков</td>
+</tr>
+<tr>
+<td>Spectrum с ОЗУ «под ПЗУ»</td>
+<td><code>ed16</code></td>
+<td>до 64 блоков</td>
+</tr>
+<tr>
+<td>Scorpion ZS-256</td>
+<td><code>edsco*</code>, <code>ed_scorp</code></td>
+<td>до 512 блоков</td>
+</tr>
+<tr>
+<td>KAY</td>
+<td><code>edkay-b</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Profi 256/512/1024</td>
+<td><code>ed_profi</code>, <code>edprof*</code>, <code>pr384ips</code></td>
+<td></td>
+</tr>
+<tr>
+<td>ATM, ATM Turbo 2</td>
+<td><code>ed_atm</code>, <code>ed_t2</code>, <code>atm2</code>, <code>tur2_384</code></td>
+<td></td>
+</tr>
+<tr>
+<td>любой (настраиваемый порт)</td>
+<td><code>unirdisk</code> (B1): 16–512 Кб, порт и страницы задаются таблицей в начале драйвера</td>
+<td>64–2048 блоков</td>
+</tr>
+</tbody>
+</table></div>
+<p>Готовые меню RAM-дисков — <code>SERVICE/BLK/menu.mnu</code> (4.5): Spectrum 128 (80 Кб), Scorpion 256,
+Profi 512 и 1024.</p>
+<p><strong>Дисководы и винчестеры.</strong></p>
+<p><strong>Есть в:</strong> CH — <code>flp_mart.blk</code>, <code>flp_m.blk</code>, <code>flp_old.blk</code>, <code>chic_hdd.blk</code>; B1 — <code>idenext0.blk</code>; 4.5 · CL — <code>lba_m.blk</code>, <code>lba_s.blk</code>; CL — <code>lba_mc.blk</code>, <code>lba_sc.blk</code></p>
+<ul>
+<li><code>sys_driv</code> — стандартный драйвер дисководов (встроен в ядро Classic); настройка — <code>blk_tune</code>;</li>
+<li><code>flp_mart</code> (CH) — дисковод через ВГ93 напрямую, без TR-DOS;</li>
+<li><code>tr-dos*.blk</code> — диск TR-DOS только для чтения (раздел 7.3);</li>
+<li><code>lba_m</code>/<code>lba_s</code> (Nemo-IDE), <code>lba_mc</code>/<code>lba_sc</code> (ATM) — LBA-винчестер, ведущий/ведомый;
+<code>chic_hdd</code> (CH) — винчестер ATM Turbo 2+; <code>idenext0</code> (B1) — IDE ZX-Next;</li>
+<li>драйверы <code>ide+3</code>…<code>ide+5</code> для контроллера Nemo описаны в <code>SERVICE/HELP/ide+3.hlp</code> (CL); самих
+файлов на дисках нет.</li>
+</ul>
+<h3 id="155-принтер-lpr">15.5. Принтер (<code>.lpr</code>)</h3>
+<p>Драйвер принтера выбирается по интерфейсу (как принтер подключён: ИР23/ATM, Scorpion, Profi, KAY,
+Pentagon, AY-8910 и ещё 17 вариантов на диске 3.2) и по кодировке — первой букве имени:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Префикс</th>
+<th>Кодировка</th>
+<th>Принтеры</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>e</code></td>
+<td>альтернативная ГОСТ без перекодировки</td>
+<td>EPSON, СМ 6337, СМ 6313</td>
+</tr>
+<tr>
+<td><code>s</code></td>
+<td>то же без псевдографики</td>
+<td>МС 6312</td>
+</tr>
+<tr>
+<td><code>K8</code> / <code>k8</code></td>
+<td>КОИ-8 / без псевдографики</td>
+<td>МС 6304, МС 6313, Robotron D100</td>
+</tr>
+<tr>
+<td><code>K7</code> / <code>k7</code></td>
+<td>КОИ-7, РУС/LAT по Esc &quot;R&quot; / по #0E-#0F</td>
+<td>Robotron, D-180</td>
+</tr>
+<tr>
+<td><code>M</code> / <code>m</code> / <code>m+</code></td>
+<td>основная ГОСТ / без псевдографики / F0–FF без перекодировки</td>
+<td>МС 6337, ПЗСУ1</td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td>D-100M MERA Blonie</td>
+<td>D-100M</td>
+</tr>
+</tbody>
+</table></div>
+<p>Например, <code>e_ir23.lpr</code> — EPSON через ИР23. Меню выбора — <code>PRINT/DRIVE/menu.mnu</code> (4.5). Особые драйверы:
+<code>window+.lpr</code> — «печать» в окно на экране, <code>dump.lpr</code> — в файл. Полный список — в
+<a href="IS-DOS-TOOLS.html#lpr">IS-DOS-TOOLS.md</a>.</p>
+<hr />
+<h2 id="16-печать">16. Печать</h2>
+<h3 id="161-print--печать-текстов-is-dos-printer">16.1. <code>print</code> — печать текстов (iS-DOS PRINTER)</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5</p>
+<p>Нужны четыре файла в одном каталоге: <code>print.com</code>, <code>prt_menu.com</code>, <code>prt.com</code>, <code>print.txt</code>, и
+установленный драйвер принтера. Путь к <code>print</code> прописан в <code>SHELL/extprint.txt</code>. В 3.2/B1 —
+версия 1.0 (1992), в 4.5 — 6.2 (1996).</p>
+<p><strong>Запуск:</strong> клавиша печати на текстовом файле (в 4.5 — <code>h</code>) или <code>Q:PRINT\print файл</code>
+(любой ключ после имени — выйти потом прямо в оболочку).</p>
+<p>Главное меню: <code>1</code> — <strong>FORMAT</strong> (строк на странице, символов в строке, колонки, поля, нумерация
+страниц и строк, пропуск страниц, первая страница), <code>2</code> — <strong>CHOOSE FONT</strong> (EPSON: курсив, плотность,
+качество…), <code>3</code> — <strong>SET UP</strong> (фильтрация управляющих кодов, пустые строки, перевод страницы,
+перекодировка, табуляции), <strong>TO: printer/file</strong>, <code>S</code> — сохранить настройки в <code>print</code>/<code>prt</code>,
+<code>CS/S</code> — в <code>PRINT\print.prm</code>. Во время печати <code>CS/Space</code> — меню паузы (Cancel / Go on).</p>
+<h3 id="162-другие-программы-печати">16.2. Другие программы печати</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 — <code>printune</code>, <code>lp_init</code>, <code>lpset</code>; 4.5 — <code>prn</code>; 3.2 · B1 · 4.5 — <code>inilp</code></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>printune</code> (3.2, B1)</td>
+<td>цвета программ печати (позже — <code>unicolor</code>)</td>
+</tr>
+<tr>
+<td><code>prn</code> (4.5)</td>
+<td>отправить файл на принтер байт в байт (файлы <code>.prn</code>); <code>Break</code> — ошибка 151</td>
+</tr>
+<tr>
+<td><code>inilp [файл]</code></td>
+<td>послать на принтер коды из первой строки файла (по умолчанию <code>inilp.txt</code>): числа через пробел, <code>#</code> или <code>h</code> — шестнадцатеричные, <code>%</code>/<code>b</code> — двоичные</td>
+</tr>
+<tr>
+<td><code>lp_init</code>, <code>lpset</code> (3.2, B1)</td>
+<td>инициализация и параметры принтера</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="163-печать-графики-45-b1">16.3. Печать графики (4.5, B1)</h3>
+<p><strong>Есть в:</strong> 4.5 — <code>$grafprn</code>, <code>ps</code>, <code>lptb</code>; B1 — <code>s_f_tran</code></p>
+<ul>
+<li><strong><code>$Grafprn</code></strong> (Luxury print 2.01) печатает экраны <code>.scr</code>: с градацией цветов или без, любой
+прямоугольный фрагмент, увеличение 1–100 по каждой оси, 4×7 режимов плотности, размещение на листе
+в миллиметрах или визуально. Запускается через <code>ps.com</code> (клавиша печати на <code>.scr</code>); таблица принтера —
+<code>lpdrv.tab</code> (готовые — в <code>PRINT/PL</code>); <code>lptb</code> — параметры окна рисунка на листе.</li>
+<li><strong><code>s_f_tran</code></strong> (B1) превращает экран <code>.scr</code> в шрифт <code>.fnt</code> и текстовый фрагмент <code>.txt</code>: картинку
+можно вставить в текст и напечатать резидентом графических шрифтов.</li>
+</ul>
+<hr />
+<h2 id="17-графика-и-звук">17. Графика и звук</h2>
+<h3 id="171-exescr--показ-экранов">17.1. <code>exescr</code> — показ экранов</h3>
+<p><strong>Есть в:</strong> 3.2 · B1 · 4.5 · CL · CH — каталог <code>SHELL</code>, <code>SHELL/GRAFICA</code></p>
+<p>Показывает экран <code>.scr</code>, в том числе упакованный <code>spacker</code>. Обычно прописан в <code>extview.txt</code>
+(<code>scr:Q:SHELL\exescr /w</code>, клавиша <code>3</code>) и в <code>extent.txt</code>. С ключом <code>/w</code> ждёт клавишу; без него
+несколько строк в <code>.bat</code> дают слайд-шоу (командный файл может вызывать сам себя до 70 раз).</p>
+<p><strong>Пример</strong> <code>show.bat</code>:</p>
+<pre><code>Q:SHELL\exescr pic1.scr
+Q:SHELL\exescr pic2.scr
+show.bat
+</code></pre>
+<h3 id="172-графика-atm-ch">17.2. Графика ATM (CH)</h3>
+<p><strong>Есть в:</strong> CH — <code>bmp</code>, <code>bmpconv</code>, <code>bmpconv0</code>, <code>bmsview</code>, <code>scr_bmp</code>, <code>crscr2</code>; B1 — <code>pcx+view</code></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Программа</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bmp</code></td>
+<td>просмотр BMP до 320×200, 16 цветов (в Chic палитру ставит <code>palitra</code>; в Classic не работает)</td>
+</tr>
+<tr>
+<td><code>bmpconv</code>, <code>bmpconv0</code></td>
+<td>преобразование BMP</td>
+</tr>
+<tr>
+<td><code>bmsview</code></td>
+<td>просмотр <code>.bms</code></td>
+</tr>
+<tr>
+<td><code>scr_bmp</code></td>
+<td>SCR → BMP с палитрой Paint (клавиша <code>G</code>)</td>
+</tr>
+<tr>
+<td><code>crscr2</code></td>
+<td>сохранить экран Spectrum в файл</td>
+</tr>
+<tr>
+<td><code>pcx+view</code> (B1)</td>
+<td>просмотр PCX для ZX-Next</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="173-музыка-и-звук">17.3. Музыка и звук</h3>
+<p><strong>Есть в:</strong> CH — <code>ay_play</code>, <code>cdplayer</code>; B1 — <code>sdrecord</code>, <code>is-mdemo</code></p>
+<ul>
+<li><strong><code>ay_play</code></strong> (CH) — проигрыватель музыки для AY: Sound Tracker, Pro Tracker 2/3, Pro Sound Creator
+и др. (формат определяется по содержимому). <code>ay_play [/w] [путь]</code>: путь к файлу — один файл;
+к каталогу или диску (<code>ay_play C:</code>) — все мелодии с подкаталогами; отмеченные файлы — в порядке
+отметки. <code>/w</code> — без окна, любая клавиша останавливает. Клавиша <code>a</code>.</li>
+<li><strong><code>cdplayer</code></strong> (CH) — проигрыватель аудио-CD для ATM Turbo 2+ (привод — Slave). Подсказки на экране.</li>
+<li><strong><code>sdrecord</code></strong> (B1, Sound Recorder 1.02) — запись и воспроизведение звука через магнитофонный порт:
+RECORD, PLAY, REAL; параметры WAIT (скорость), PORT, LENGTH; SAVE/LOAD.</li>
+<li><strong><code>is-mdemo</code></strong> (B1) — музыкальная демонстрация iS-DOS для 128K.</li>
+</ul>
+<hr />
+<h2 id="18-связь-калькуляторы-отладчики">18. Связь, калькуляторы, отладчики</h2>
+<h3 id="181-модем-и-терминалы-b1">18.1. Модем и терминалы (B1)</h3>
+<p><strong>Есть в:</strong> B1</p>
+<p><strong><code>modem_v</code></strong> (IsDOS Terminal 1.1) — связь по модему с передачей файлов; варианты <code>modem</code> (Hayes),
+<code>modem_sc</code> (Hayes на Scorpion), <code>modem_vc</code> (Vicomm). Строка инициализации — <code>init.txt</code>. Меню:
+<code>Q</code>/<code>A</code> — выбор, <code>Enter</code> или буква пункта — выполнить, <code>SS/A</code> — выход. <code>terminal</code>, <code>term1_2c</code> —
+терминалы с XModem из пакета FIDOSOFT (<code>term1_2c</code> — исправленная версия для 19200 бод).</p>
+<h3 id="182-калькуляторы">18.2. Калькуляторы</h3>
+<p><strong>Есть в:</strong> 4.5 · CL · CH — <code>calc</code>; 3.2 · B1 · CL — <code>calculat</code></p>
+<ul>
+<li><strong><code>calc+</code></strong> (4.5) — MegaProduct Calculator 2.02.</li>
+<li><strong><code>calculat</code></strong> — калькулятор iS-DOS (1993): ввод числа (<code>23</code>, <code>-12.374</code>, <code>0.0597e-77</code>), <code>+</code>/<code>K</code>,
+<code>-</code>/<code>J</code>, <code>*</code>/<code>B</code>, <code>:</code>/<code>/</code>/<code>Z</code> — действия, <code>O</code>/<code>P</code> — обмен чисел, <code>I</code> — ввод, <code>SS/A</code> — выход.</li>
+</ul>
+<h3 id="183-fdm--монитор-отладчик-ch">18.3. <code>fdm</code> — монитор-отладчик (CH)</h3>
+<p><strong>Есть в:</strong> CH — каталог <code>SERVICE</code></p>
+<p><code>A</code> — абсолютный адрес в памяти, <code>S</code> — стартовый адрес, <code>D</code> — смещение от начала файла, <code>F</code> — поиск
+байтов, <code>f</code> — поиск текста, <code>h</code> — HEX/DEC, <code>b</code> — регистр мнемоник. Клавиша <code>#</code>.</p>
+<p>Для правки файлов и блоков диска — <code>demon</code> (раздел 6.8).</p>
+<hr />
+<p><em>Руководство составлено по справочным файлам и меню пяти дисков iS-DOS; номера разделов
+«docs/…» относятся к документации проектов в соседних каталогах.</em></p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

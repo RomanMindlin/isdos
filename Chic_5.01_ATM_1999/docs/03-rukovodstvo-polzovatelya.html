@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Руководство пользователя — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Chic 5.01 для ATM</a> / 3. Руководство пользователя</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Chic 5.01 для ATM · 1999</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы</a></li><li><a class="cur" href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «chic_501.fdi»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#31-%D1%87%D1%82%D0%BE-%D0%BF%D1%80%D0%BE%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%B8%D1%82-%D0%BF%D1%80%D0%B8-%D1%81%D1%82%D0%B0%D1%80%D1%82%D0%B5">3.1. Что происходит при старте</a></li><li class="l2"><a href="#32-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0">3.2. Устройства</a></li><li class="l2"><a href="#33-%D0%B3%D0%BE%D1%80%D1%8F%D1%87%D0%B8%D0%B5-%D0%BA%D0%BB%D0%B0%D0%B2%D0%B8%D1%88%D0%B8-%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D0%B8">3.3. Горячие клавиши оболочки</a></li><li class="l2"><a href="#34-%D1%80%D0%B5%D0%B0%D0%BA%D1%86%D0%B8%D1%8F-%D0%BD%D0%B0-%D1%80%D0%B0%D1%81%D1%88%D0%B8%D1%80%D0%B5%D0%BD%D0%B8%D1%8F-extenttxt">3.4. Реакция на расширения: extent.txt</a></li><li class="l3"><a href="#%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B8-%D0%BD%D0%B0-%D0%BE%D1%82%D1%81%D1%83%D1%82%D1%81%D1%82%D0%B2%D1%83%D1%8E%D1%89%D0%B8%D0%B5-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B">Ссылки на отсутствующие программы</a></li><li class="l2"><a href="#35-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B8-%D0%B8-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D1%8B">3.5. Каталоги и программы</a></li><li class="l2"><a href="#36-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D0%BD%D1%8B%D0%B5-%D1%84%D0%B0%D0%B9%D0%BB%D1%8B-%D0%B8-%D0%BC%D0%B5%D0%BD%D1%8E">3.6. Командные файлы и меню</a></li><li class="l2"><a href="#37-%D0%BE%D1%81%D0%BE%D0%B1%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8-chic-%D0%B4%D0%BB%D1%8F-%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F">3.7. Особенности Chic для пользователя</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="3-руководство-пользователя">3. Руководство пользователя</h1>
+<p>Раздел составлен по текстовым и справочным файлам диска <strong>[Ф]</strong> и проверен по их наличию на диске <strong>[Д]</strong>.
+Работа с оболочкой, окнами и командной строкой у Chic такая же, как у классической iS-DOS
+(<a href="../../Classic_3.2_1993/docs/03-rukovodstvo-polzovatelya.html">../../Classic_3.2_1993/docs/03-rukovodstvo-polzovatelya.md</a>).</p>
+<h2 id="31-что-происходит-при-старте">3.1. Что происходит при старте</h2>
+<ol>
+<li>
+<p>Загрузчик и ядро (раздел 2.2); выполняется <code>Q:autoexec.bat</code>:</p>
+<pre><code>cls
+Q:SHELL\GRAFICA\exescr Q:MY_DOCS\PICTURES\zx_sp$.scr
+date
+;cache /45
+Q:SHELL\menu.com Q:start.mnu
+</code></pre>
+</li>
+<li>
+<p>Показывается заставка, запрашивается дата, затем стартовое меню <code>start.mnu</code>: «Start menu / OS iS-DOS
+Chic v5.01 / Distributive v1.00». Пункты «Запуск OS TASiS ver. 5.40» и «Запуск iS-DOS Classic ver. 5.00»
+есть, но их команды закомментированы (<code>;CC:\BOOT\bootsysC.com</code>, <code>;CC:\BOOT\bootsysE.com</code>) — они
+рассчитаны на систему с винчестером; пункт «ВЫХОД В SHELL» ведёт в оболочку. <code>&lt;F1&gt;</code> в оболочке — помощь.</p>
+</li>
+</ol>
+<h2 id="32-устройства">3.2. Устройства</h2>
+<p>Буквы A:–H: — блочные устройства; на этом снимке A: и B: обслуживает драйвер дисковода <code>FLP_mART</code>,
+C:–H: в списке имён устройств закреплены за <code>chic_HDD</code> (драйвер в снимок не загружен) <strong>[Д]</strong>. Логические
+устройства T: (текущее), Q: (системное — откуда берутся <code>SHELL</code>, <code>UTIL</code>, <code>RES</code>) и S: при загрузке
+указывают на дисковод загрузки; в оболочке их переназначают клавишей <code>9</code> <strong>[Ф hot_key.txt, install.txt]</strong>.</p>
+<h2 id="33-горячие-клавиши-оболочки">3.3. Горячие клавиши оболочки</h2>
+<p>По <code>HELP/hot_key.txt</code> <strong>[Ф]</strong> (действия задаются в <code>SHELL/extkey.txt</code>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Клавиша</th>
+<th>Действие</th>
+<th>Клавиша</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1 / <code>!</code></td>
+<td>интерактивный справочник</td>
+<td><code>1</code></td>
+<td>быстрая помощь (help.com)</td>
+</tr>
+<tr>
+<td>F2 / <code>@</code></td>
+<td>выбор системы</td>
+<td><code>2</code></td>
+<td>меню</td>
+</tr>
+<tr>
+<td>F3 / <code>#</code></td>
+<td>файловый монитор</td>
+<td><code>3</code></td>
+<td>просмотр (tv.com)</td>
+</tr>
+<tr>
+<td>F4 / <code>$</code></td>
+<td>дополнительные разделы винчестера</td>
+<td><code>4</code></td>
+<td>редактор</td>
+</tr>
+<tr>
+<td>F5 / <code>%</code></td>
+<td>копирование с переносом</td>
+<td><code>5</code></td>
+<td>копирование</td>
+</tr>
+<tr>
+<td>F6 / <code>^</code></td>
+<td>переименование (альтернативное)</td>
+<td><code>6</code></td>
+<td>переименование</td>
+</tr>
+<tr>
+<td>F7 / <code>&amp;</code></td>
+<td>создание каталога (альтернативное)</td>
+<td><code>7</code></td>
+<td>создание каталога</td>
+</tr>
+<tr>
+<td>F12 / <code>{</code></td>
+<td>поиск файлов</td>
+<td><code>8</code></td>
+<td>удаление</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td><code>9</code></td>
+<td>назначение Q/S/T и других устройств</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td><code>0</code></td>
+<td>выход из системы</td>
+</tr>
+</tbody>
+</table></div>
+<p>Буквенные клавиши (выборка): <code>a</code> — AY-музыка, <code>b</code> — bas_is, <code>c</code> — часы, <code>d</code> — дата, <code>D</code> — demon,
+<code>F</code>/<code>T</code> — копирование с/на MS-DOS, <code>f</code>/<code>t</code> — с/на TR-DOS, <code>G</code> — SCR → BMP, <code>g</code> — дерево каталогов,
+<code>H</code> — распаковка Hobeta, <code>I</code>/<code>i</code> — создать/записать образ диска, <code>L</code> — карта диска, <code>l</code> — свободное место,
+<code>M</code> — межсекторный «микроскоп», <code>n</code> — move, <code>q</code> — qu.com, <code>S</code> — сведения о системе, <code>s</code> — сортировка,
+<code>u</code> — UniColor, <code>v</code> — dev.com, <code>w</code> — разрезание файлов, <code>Z</code> — восстановление каталогов, <code>z</code> — доктор
+ARZT+. <code>X</code>/<code>x</code> (сохранение TRD-образа) помечены «reserved», их строки в <code>extkey.txt</code> закомментированы.</p>
+<h2 id="34-реакция-на-расширения-extenttxt">3.4. Реакция на расширения: extent.txt</h2>
+<p><code>extent.txt</code> в корне определяет программу для Enter на файле; без него система не запускает ничего,
+кроме резидентов <strong>[Ф install.txt]</strong>. Основные строки <strong>[Д]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Расширения</th>
+<th>Программа</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bat</code></td>
+<td><code>Q:SHELL\exebat</code></td>
+</tr>
+<tr>
+<td><code>txt bbs let doc wet bak hlp diz inf</code></td>
+<td><code>Q:SHELL\tv</code></td>
+</tr>
+<tr>
+<td><code>typ key blk res lpr sys</code></td>
+<td><code>Q:RES\set</code> (установка драйвера/резидента)</td>
+</tr>
+<tr>
+<td><code>pt2 pt3 stp psc mus ayp</code></td>
+<td><code>Q:MY_PROGS\AY_PLAY\ay_play</code></td>
+</tr>
+<tr>
+<td><code>scr</code> / <code>bmp</code> / <code>bms</code></td>
+<td><code>exescr</code>, <code>bmp</code>, <code>bmsview</code> (<code>SHELL\GRAFICA</code>)</td>
+</tr>
+<tr>
+<td><code>mnu</code></td>
+<td><code>Q:SHELL\menu</code></td>
+</tr>
+<tr>
+<td><code>zip</code></td>
+<td><code>Q:SHELL\isunzjr</code></td>
+</tr>
+<tr>
+<td><code>exe</code></td>
+<td><code>Q:SHELL\exenew</code></td>
+</tr>
+<tr>
+<td><code>ink</code></td>
+<td><code>Q:UTIL\unicolor</code></td>
+</tr>
+<tr>
+<td><code>uue</code></td>
+<td><code>Q:MY_PROGS\FIDOSOFT\uudc</code></td>
+</tr>
+<tr>
+<td><code>trd tr0 img im0</code></td>
+<td>меню <code>notadapt.mnu</code> («не адаптировано»)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Остальные файлы настройки: <code>SHELL\extkey.txt</code> (клавиши), <code>SHELL\extview.txt</code> (просмотр),
+<code>SHELL\extprint.txt</code> (печать), <code>EDIT\ed_ext.txt</code> (редактирование) <strong>[Ф install.txt]</strong>.</p>
+<h3 id="ссылки-на-отсутствующие-программы">Ссылки на отсутствующие программы</h3>
+<p><code>make check</code> (<code>tools/check_refs.py</code>) находит в файлах настройки 44 ссылки, не разрешающиеся на этом
+диске <strong>[Д]</strong>; содержательные из них:</p>
+<ul>
+<li><code>extent.txt</code>: ассемблер <code>Q:MY_PROGS\AS\as</code>, <code>link</code>, <code>rst</code> (каталога <code>MY_PROGS\AS</code> нет); <code>Q:GO\sgf</code>,
+<code>Q:GO\sgf_9</code>; <code>Q:SHELL\magic</code> (для <code>.nmi</code>); <code>Q:SHOW\exeshow</code> (для <code>.shw</code>);</li>
+<li><code>SHELL\extprint.txt</code>: всё через <code>Q:PRINT\print</code>, <code>Q:PRINT\prn</code>, <code>Q:PRINT\PL\ps</code> — каталога <code>PRINT</code> нет;</li>
+<li><code>SHELL\extkey.txt</code>: <code>Q:UTIL\treetas</code>, закомментированные <code>Q:MY_PROGS\VTRDOS\savtrd</code>;</li>
+<li><code>SHELL\MNU\format.bat</code>: <code>Q:SERVICE\is_dos.sys</code>, <code>Q:SERVICE\boot.com</code> — пережиток классической раскладки
+(ядро Chic лежит в <code>BOOT\FLOPPY</code>, <code>boot.com</code> поставляется с Classic <strong>[Ф install.txt]</strong>);</li>
+<li><code>RES\BLK\HDDPAGES\hddpage1.bat</code>: <code>chix_HDD.blk</code> — на диске <code>chi2/3/4_HDD.blk</code> и <code>chic_HDD.blk</code>.</li>
+</ul>
+<p>Остальные — закомментированные строки (<code>;…</code>) и ложные срабатывания на тексте меню.</p>
+<h2 id="35-каталоги-и-программы">3.5. Каталоги и программы</h2>
+<p>Полный список с описаниями — <a href="08-katalog-diska.html">раздел 8</a>. Состав по каталогам:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Каталог</th>
+<th>Что там</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SHELL</code></td>
+<td>утилиты оболочки: copy/copy25/filecopy (копировщики), delete, rename, move, mkdir, menu, tv (просмотр), exebat, help, coca, palitra, resident, quit, nmi, cache…; <code>MNU</code> — меню оболочки; <code>GRAFICA</code> — BMP/SCR</td>
+</tr>
+<tr>
+<td><code>UTIL</code></td>
+<td>дисковые утилиты: date, dev, diskname, find, fdir, tree*, sv, unicolor, arzt+…; <code>DSKUTILS</code> — обмен с MS-DOS и TR-DOS (from_msd, to_msdos, from_trd, to_trdos, msdos_cl)</td>
+</tr>
+<tr>
+<td><code>SERVICE</code></td>
+<td>create (разметка устройства), bad, demon, fdm, image/sv_image, new_cats, ktest_2, atomiz+4/rezimo+4 (цвета оболочки)</td>
+</tr>
+<tr>
+<td><code>EDIT</code></td>
+<td>редакторы: edit+ с оверлеями ed*.ovr, editor, cut, dry, wet</td>
+</tr>
+<tr>
+<td><code>BOOT</code></td>
+<td>установка системы: <code>FLOPPY</code> (sv, con, t_boot, boot_t.sys, is_dos.rom, is_dos.sys), <code>HDD</code> (sv, turbocon, set_boot, boot.sys/bootuni.sys, is_dos.rom), cr_boot, testuniv</td>
+</tr>
+<tr>
+<td><code>RES</code></td>
+<td>драйверы и резиденты: <code>BLK</code> (FLP_mART, FLP_m, FLP_old, CH_RAM, chic_HDD, tr-dos*, hdd_tune), клавиатура <code>EXT_mART.key</code>, экран <code>t42_rom.typ</code>/<code>ty64chic.typ</code>, резиденты, <code>PRINT</code> (*.lpr), <code>TRANS</code> (перекодировщики)</td>
+</tr>
+<tr>
+<td><code>HELP</code></td>
+<td><code>chic.txt</code>, <code>install.txt</code>, <code>adapt.txt</code>, <code>nedopc.txt</code>, <code>error.txt</code>, <code>hot_key.txt</code>…</td>
+</tr>
+<tr>
+<td><code>MY_PROGS</code></td>
+<td>cdplayer, <code>AY_PLAY</code> (ay_play + плееры *.plr), <code>FIDOSOFT</code> (hobeta, uuencode, join…)</td>
+</tr>
+<tr>
+<td><code>MY_DOCS</code></td>
+<td>примеры: картинки BMP/SCR, музыка PT2/PT3/STP/PSC, текст <code>cd-info.txt</code></td>
+</tr>
+<tr>
+<td><code>MY_GAMES</code></td>
+<td>der_Wald, обучалка</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="36-командные-файлы-и-меню">3.6. Командные файлы и меню</h2>
+<p>Командные файлы <code>.bat</code> выполняет <code>exebat</code>: строка — команда (путь к программе и параметры); строки с <code>;</code>
+в начале в файлах диска служат комментариями <strong>[Д]</strong>. Резидент <code>RES/bat.res</code> выполняет те же команды и
+добавляет внутренние <code>*L+</code>, <code>*L-</code> (эхо команд), <code>*E</code> (выход из вложенного файла) <strong>[Ф RES/HELP/bat.hlp]</strong>. Меню <code>.mnu</code> показывает <code>menu.com</code>: первая строка — параметры окна,
+далее строки с буквой-типом (<code>a</code> — текст, <code>A</code> — пункт, <code>H</code> — подсказка, <code>C</code> — команда, <code>T</code> — вложенное
+меню) <strong>[Д по start.mnu, version.mnu]</strong>.</p>
+<p>Наборы драйверов переключаются командными файлами в <code>RES</code> и <code>RES\BLK</code>: <code>standart.bat</code>, <code>kbd_drv1.bat</code>,
+<code>tty_drv1..3.bat</code>, <code>ramblk_a/b/c/h.bat</code> (RAM-диск на A:/B:/C:/H:), <code>hddblk_1..3.bat</code>, <code>tr-dos.bat</code>,
+<code>HDDPAGES\hddpage1..4.bat</code> (переключение групп разделов винчестера) <strong>[Д]</strong>.</p>
+<h2 id="37-особенности-chic-для-пользователя">3.7. Особенности Chic для пользователя</h2>
+<ul>
+<li>Копировщики и программы, работающие со страницами (#7FFD), должны быть адаптированы (бит 4 = 0);
+<code>isunzjr</code>, форматтеры и доктора TR-DOS без доработки не работают <strong>[Ф chic.txt, adapt.txt]</strong>.</li>
+<li>Esc (#1B) — отказ в адаптированных утилитах <strong>[Ф adapt.txt]</strong>.</li>
+<li>Сохранение настроенной системы: установить драйверы, перейти в каталог системы, запустить <code>sv.com</code>
+(создаёт <code>is_dos.sys</code>), присоединить <code>con is_dos.sys</code>, для дискеты — <code>t_boot.com</code> (раздел 10).</li>
+</ul>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

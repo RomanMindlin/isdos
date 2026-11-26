@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. Инструменты: извлечение, дизассемблирование, сборка — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Classic 4.5</a> / 9. Инструменты: извлечение, дизассемблирование, сборка</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Classic 4.5 · 1996</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы iS-DOS CLASSIC 4.5</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя iS-DOS CLASSIC 4.5</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста iS-DOS</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a href="07-kody-oshibok.html">7. Коды ошибок iS-DOS</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «ISDCL45»</a></li><li><a class="cur" href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке iS-DOS CLASSIC 4.5</a></li><li><a href="11-otlichiya-ot-isdbase1.html">11. Отличия от диска ISDBASE1</a></li><li><a href="12-proishozhdenie-obraza.html">12. Происхождение образа: ISDCL45.FDI и IS-DOS v4_5 Base.fdi</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#91-%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B5%D0%B3%D0%BE-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0">9.1. Структура рабочего каталога</a></li><li class="l2"><a href="#92-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B">9.2. Команды</a></li><li class="l2"><a href="#93-%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B">9.3. Инструменты</a></li><li class="l2"><a href="#94-%D0%BA%D0%B0%D0%BA-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D0%B5%D1%82-%D0%B4%D0%B8%D0%B7%D0%B0%D1%81%D1%81%D0%B5%D0%BC%D0%B1%D0%BB%D0%B5%D1%80">9.4. Как работает дизассемблер</a></li><li class="l2"><a href="#95-%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B4%D0%B8%D0%B7%D0%B0%D1%81%D1%81%D0%B5%D0%BC%D0%B1%D0%BB%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F">9.5. Уточнение дизассемблирования</a></li><li class="l2"><a href="#96-%D0%BF%D0%BE%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D0%B5-%D0%BA%D0%BE%D0%B4%D0%B0">9.6. Покрытие кода</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../../Chic_5.01_ATM_1999/index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="9-инструменты-извлечение-дизассемблирование-сборка">9. Инструменты: извлечение, дизассемблирование, сборка</h1>
+<p>Все инструменты — в каталоге <code>tools/</code> (Python 3, без внешних зависимостей). Для сборки нужен
+кросс-ассемблер <strong>sjasmplus</strong> (проверено на версии 1.22.0).</p>
+<p>Инструменты взяты из соседнего проекта <code>../Classic_4.5_Base_1996/tools</code>: ядро и программы на этом диске те же
+(раздел 12), поэтому подходят и уточнения дизассемблирования (<code>hints.py</code>). Изменения для этого диска:</p>
+<ul>
+<li>пути и подписи (<code>ISDCL45.FDI</code>, каталог <code>ISDCL45/</code>) в <code>Makefile</code>, <code>build_verify.sh</code>, <code>gen_sources.py</code>,
+<code>gen_docs.py</code>, <code>extract_strings.py</code>;</li>
+<li><code>hints.py</code>: метка <code>cf_BOOTWD</code> (<code>g_cnfg</code>−8) в ядре, <code>bt_BOOTWD</code> и комментарий об автостарте в <code>boot.sys</code>,
+разметка <code>SERVICE/boot.com</code> (образ загрузчика #618B, константа #0398, остатки чужого кода), комментарии в
+<code>SERVICE/con.com</code> и <code>UTIL/date.com</code> — по описанию рестартов и проверке кодом;</li>
+<li><code>gen_docs.py</code>: описания <code>UTIL/ADS.bas</code>, <code>date.com</code>, <code>boot.com</code>; адрес ядра #A500 в описании <code>is_dos.sys</code>;</li>
+<li>новый <code>compare_disks.py</code> — пофайловое сравнение двух извлечённых дисков (раздел 12).</li>
+</ul>
+<p>В проекте <code>IS-DOS v4_5 Base</code> инструменты, в свою очередь, были доработаны по сравнению с проектом ISDBASE1
+(<code>../Classic_4.0_1995/tools</code>):</p>
+<ul>
+<li><code>isdos_extract.py</code> — корневой каталог ищется по полю +20 блока 0. Поддерживаются непрерывные
+каталоги (атрибут бит 6): на этом диске корень и 27 подкаталогов непрерывные, а в ISDBASE1 все каталоги
+сегментированные. На образе ISDBASE1 результат извлечения не изменился (проверено сравнением);</li>
+<li><code>isdis.py</code> — сигнатура <code>#FFFF</code> внутри областей, объявленных данными, не считается началом таблицы
+перемещения (ложная таблица в WIND.SYS по адресу #DDAF);</li>
+<li><code>hints.py</code> — переписан под это ядро (#A500, векторы на #52 байта ниже, 8 модулей, каналы, загрузчик,
+<code>is_dos.rom</code>);</li>
+<li><code>gen_sources.py</code> — добавлен тип <code>.rom</code>; <code>gen_docs.py</code> — адреса ядра, описания файлов из справки <code>.hlp</code>.</li>
+</ul>
+<h2 id="91-структура-рабочего-каталога">9.1. Структура рабочего каталога</h2>
+<pre><code>ISDCL45.FDI             исходный образ дискеты (не изменяется)
+Classic.ver.4.5.Russian.rar  архив, в котором образ получен (внутри — тот же ISDCL45.FDI)
+ISDCL45/files/          извлечённые файлы с сохранением дерева каталогов (507 файлов, 39 каталогов)
+ISDCL45/catalog.txt     каталог: атрибуты, адрес, длина, блок, дата, удалённые записи
+ISDCL45/manifest.json   то же в машиночитаемом виде (включая сегменты)
+src/                    исходные тексты (sjasmplus) для 238 файлов с кодом
+src/coverage.txt        для каждого файла: размер и объём распознанного кода
+build/                  результат сборки (make verify)
+docs/                   эта документация
+strings.txt             строки из всех двоичных файлов (байты кода пропущены)
+tools/                  инструменты
+Makefile
+</code></pre>
+<h2 id="92-команды">9.2. Команды</h2>
+<pre><code>make extract     извлечь файлы из образа
+make sources     перегенерировать src/ (перезаписывает ручные правки в src/!)
+make verify      собрать все src/**/*.asm и побайтно сравнить с ISDCL45/files/
+make selftest    проверить, что каждая команда Z80 из дизассемблера собирается обратно
+make version     дата версии ядра, Classic/Chic (tools/kernel_version.py ISDCL45/files)
+make strings     обновить strings.txt
+make docs        обновить разделы 5 и 8 документации
+python3 -I tools/pagemap.py src/X.asm ISDCL45/files/X ORG   карта покрытия кода одного файла
+python3 -I tools/compare_disks.py A B [имяA имяB]   сравнение двух извлечённых дисков (каталоги с manifest.json)
+</code></pre>
+<p>Текущий результат: <strong>238 из 238 файлов собираются побайтно идентично</strong>; <code>make selftest</code> — 867 форм
+команд совпадают с sjasmplus, 1437 неоднозначных последовательностей отклонены (остаются <code>DB</code>).</p>
+<p>Отдельный файл собирается так: <code>sjasmplus файл.asm</code>. Каждый исходник содержит <code>OUTPUT</code> и <code>ORG</code>
+и создаёт двоичный файл с тем же именем.</p>
+<h2 id="93-инструменты">9.3. Инструменты</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Файл</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fdi.py</code></td>
+<td>разбор контейнера FDI</td>
+</tr>
+<tr>
+<td><code>isdos_extract.py</code></td>
+<td>файловая система iS-DOS: обход каталогов, сегменты, проверка битовой карты, извлечение</td>
+</tr>
+<tr>
+<td><code>z80dis.py</code></td>
+<td>декодер Z80; отклоняет последовательности, которые нельзя однозначно собрать обратно</td>
+</tr>
+<tr>
+<td><code>isdis.py</code></td>
+<td>трассирующий дизассемблер: поиск кода, метки, строки, таблицы, вывод в синтаксисе sjasmplus</td>
+</tr>
+<tr>
+<td><code>gen_sources.py</code></td>
+<td>генерация исходников для всех файлов с кодом; точки входа по типам файлов</td>
+</tr>
+<tr>
+<td><code>hints.py</code></td>
+<td>ручные уточнения по файлам: адрес, точки входа, области данных, имена, комментарии, блоки DISP</td>
+</tr>
+<tr>
+<td><code>isdos_calls.py</code></td>
+<td>имена системных функций для комментариев к <code>RST #10</code></td>
+</tr>
+<tr>
+<td><code>isdos_calls_ru.py</code></td>
+<td>русский справочник функций (для документации)</td>
+</tr>
+<tr>
+<td><code>build_verify.sh</code></td>
+<td>сборка и побайтное сравнение</td>
+</tr>
+<tr>
+<td><code>selftest_z80dis.py</code></td>
+<td>проверка декодера на всех кодах команд</td>
+</tr>
+<tr>
+<td><code>gen_docs.py</code></td>
+<td>генерация разделов 5 и 8 документации</td>
+</tr>
+<tr>
+<td><code>extract_strings.py</code></td>
+<td>строки из двоичных файлов в <code>strings.txt</code> (байты, распознанные как код, пропускаются)</td>
+</tr>
+<tr>
+<td><code>pagemap.py</code></td>
+<td>карта покрытия кода</td>
+</tr>
+<tr>
+<td><code>compare_disks.py</code></td>
+<td>сравнение двух дисков: совпадающие, изменённые, перенесённые файлы, файлы только на одном диске; пути сравниваются с учётом регистра (имена iS-DOS его различают)</td>
+</tr>
+<tr>
+<td><code>kernel_version.py</code></td>
+<td>дата версии ядра (слово «вектор оболочки − 9»), Classic/Chic, машина Chic по описанию в <code>is_dos.rom</code> (раздел 4.16); <code>make version</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="94-как-работает-дизассемблер">9.4. Как работает дизассемблер</h2>
+<ol>
+<li><strong>Точки входа</strong> зависят от типа файла: <code>.com</code> и <code>.ovr</code> — адрес загрузки; <code>.res</code> — смещение 4;
+драйверы <code>.blk</code>, <code>.key</code>, <code>.typ</code>, <code>.lpr</code> — векторы по смещениям +2/+4/+6. Для ядра добавлены
+обработчики всех системных функций из таблиц диспетчера.</li>
+<li><strong>Трассировка:</strong> код прослеживается по переходам и вызовам. <code>RST #00/#08/#28</code>, <code>JP (HL)</code>, <code>RET</code>,
+<code>DI : HALT</code> завершают ветвь.</li>
+<li><strong>Таблицы перемещения</strong> (<code>#FFFF</code> + адреса) перемещаемых модулей дают точные адреса команд
+с абсолютными операндами. Сами таблицы выводятся символически (<code>DW LAB3C+1</code>), поэтому
+при изменении кода они остаются правильными.</li>
+<li><strong>Эвристики:</strong> цели CALL/JP, на которые есть не меньше двух ссылок; таблицы JP; командные таблицы
+<code>analys</code> (байт кода + адрес, конец <code>#FF</code>); указатели в данных. Каждый кандидат проверяется
+полной пробной трассировкой всех ветвей. Отклоняются NOP в начале или подряд, избыточные повторы,
+переходы в середину команд, переходы за пределы программы, необычные порты, <code>RST #00/#38</code>.
+Так шрифты и таблицы клавиатуры не принимаются за код.</li>
+<li><strong>Данные:</strong> ASCII-строки выводятся как <code>'...'</code>; русский текст (CP866) — байтами с расшифровкой
+в комментарии; строки с концом по биту 7 — как <code>'x'+#80</code>; слова — <code>DW</code> с метками.</li>
+<li><strong>Комментарии:</strong> у каждой строки есть адрес и байты; у <code>RST #10</code> — номер и имя функции.
+Значение C отслеживается через <code>LD C</code>, <code>LD BC</code>, <code>INC C</code>, <code>DEC C</code>; знак <code>?</code> означает,
+что значение предположительно сохранилось после предыдущего вызова.</li>
+<li><strong>Блоки, выполняемые по другому адресу</strong>, выводятся внутри <code>DISP адрес … ENT</code>
+(тело <code>boot.sys</code> на #61A8, программа запуска ядра на #6311).</li>
+<li>Байтовые последовательности без однозначной кодировки (лишние префиксы, дубликаты ED,
+недокументированные DDCB, длинная форма <code>LD (nn),HL</code>) остаются в <code>DB</code>. Поэтому сборка всегда
+побайтно совпадает с оригиналом.</li>
+</ol>
+<h2 id="95-уточнение-дизассемблирования">9.5. Уточнение дизассемблирования</h2>
+<p>Если код найден не полностью или данные приняты за код, добавьте запись в <code>tools/hints.py</code>:</p>
+<pre><code class="language-python">'UTIL/example.com': dict(
+    entries=[0x5E10, 0x5F00],           # дополнительные точки входа
+    data=[(0x6000, 0x6100)],            # принудительно данные
+    words=[(0x6100, 0x6120)],           # таблица слов (DW)
+    names={0x5E10: 'print_menu'},       # имена меток
+    comments={0x5E10: 'вывод меню'},    # комментарии
+    org=0x5DC0,                         # адрес загрузки, если в каталоге неверный
+),
+</code></pre>
+<p>затем выполните <code>make sources &amp;&amp; make verify</code>.</p>
+<h2 id="96-покрытие-кода">9.6. Покрытие кода</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Тип</th>
+<th style="text-align:right">Файлов</th>
+<th style="text-align:right">Байт</th>
+<th style="text-align:right">Код</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.com</td>
+<td style="text-align:right">139</td>
+<td style="text-align:right">162 222</td>
+<td style="text-align:right">69 %</td>
+</tr>
+<tr>
+<td>.res</td>
+<td style="text-align:right">33</td>
+<td style="text-align:right">14 941</td>
+<td style="text-align:right">64 %</td>
+</tr>
+<tr>
+<td>.ovr</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">13 023</td>
+<td style="text-align:right">66 %</td>
+</tr>
+<tr>
+<td>.blk</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">7 533</td>
+<td style="text-align:right">56 %</td>
+</tr>
+<tr>
+<td>.lpr</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">7 376</td>
+<td style="text-align:right">60 %</td>
+</tr>
+<tr>
+<td>.typ</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">5 475</td>
+<td style="text-align:right">8 % (в основном шрифты)</td>
+</tr>
+<tr>
+<td>.key</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1 065</td>
+<td style="text-align:right">74 %</td>
+</tr>
+<tr>
+<td>boot.sys</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1 024</td>
+<td style="text-align:right">88 %</td>
+</tr>
+<tr>
+<td>device.sys</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">768</td>
+<td style="text-align:right">16 % (дескриптор и битовая карта — данные)</td>
+</tr>
+<tr>
+<td>HDD_DRV/KAY/bootuni.sys</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">756</td>
+<td style="text-align:right">24 %</td>
+</tr>
+<tr>
+<td>SERVICE/is_dos.sys</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">23 296</td>
+<td style="text-align:right">68 %</td>
+</tr>
+<tr>
+<td>HDD_DRV/KAY/is_dos.rom</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">16 384</td>
+<td style="text-align:right">57 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Проценты округлены до целого. <code>SERVICE/boot.com</code> — 4 %: из 2442 байт код занимает только #6018–#609F
+(136 байт); дальше константа #0398, остаток чужой программы (#60A2–#618A),
+образ загрузчика (#618B–#658A) и нули.</p>
+<p>Остальное — данные: тексты, таблицы, буферы, шрифты, остатки памяти в снимке ядра. Не дизассемблируются
+тексты, справки, меню, командные файлы, таблицы <code>.tab</code> и <code>.cod</code>, экраны <code>.scn</code>, <code>bas.bas</code>, <code>tlw_13.tlw</code>.</p>
+<p>Ядро: большие области данных — остаток кэша и свободная часть области каналов (#A5D9–#AA50), шрифт
+драйвера <code>t42</code> (около #B4D7–#BBDD), хвост <code>sys_driv</code> (#C121–#C46E, остатки памяти), данные оболочки
+(#C5CA–#C9D4: строки, состояние панелей, сообщения), мелкий шрифт оболочки (#D565–#D60F), таблицы
+DOS.SYS (#F80A–#F94D).</p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>

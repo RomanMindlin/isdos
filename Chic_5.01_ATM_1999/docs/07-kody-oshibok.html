@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Коды ошибок — iS-DOS: исследование дисков</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><a class="home" href="../../index.html">iS-DOS: исследование дисков</a><span class="crumbs"><a href="../index.html">iS-DOS Chic 5.01 для ATM</a> / 7. Коды ошибок</span></header>
+<div class="wrap">
+<nav class="side"><h2>iS-DOS Chic 5.01 для ATM · 1999</h2><ul><li><a href="../index.html">Обзор проекта</a></li><li><a href="index.html">Документация: оглавление</a></li><li><a href="01-format-diska.html">1. Формат диска и файловая система</a></li><li><a href="02-struktura-os.html">2. Структура операционной системы</a></li><li><a href="03-rukovodstvo-polzovatelya.html">3. Руководство пользователя</a></li><li><a href="04-rukovodstvo-programmista.html">4. Руководство программиста</a></li><li><a href="05-sistemnye-vyzovy.html">5. Справочник системных функций (RST #10)</a></li><li><a href="06-sistemnye-struktury.html">6. Системные векторы и структуры данных</a></li><li><a class="cur" href="07-kody-oshibok.html">7. Коды ошибок</a></li><li><a href="08-katalog-diska.html">8. Каталог диска «chic_501.fdi»</a></li><li><a href="09-instrumenty.html">9. Инструменты: извлечение, дизассемблирование, сборка</a></li><li><a href="10-ustanovka.html">10. Руководство по установке</a></li></ul><h2>На странице</h2><ul class="toc"><li class="l2"><a href="#71-%D1%81%D0%BF%D0%B8%D1%81%D0%BE%D0%BA-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2-%D0%BF%D0%BE-helperrortxt">7.1. Список кодов (по HELP/error.txt)</a></li><li class="l2"><a href="#72-%D0%BA%D0%BE%D0%B4%D1%8B-%D0%BD%D0%B0%D0%B9%D0%B4%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5-%D0%B2-%D0%BA%D0%BE%D0%B4%D0%B5-%D0%BD%D0%BE-%D0%BD%D0%B5-%D0%BE%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5-%D0%B2-%D1%81%D0%BF%D0%B8%D1%81%D0%BA%D0%B5">7.2. Коды, найденные в коде, но не описанные в списке</a></li><li class="l2"><a href="#73-%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D1%8F">7.3. Сообщения</a></li><li class="l2"><a href="#74-%D0%BA%D0%BE%D0%B4%D1%8B-%D0%B2%D1%8B%D1%85%D0%BE%D0%B4%D0%B0-%D0%B2-%D0%BE%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%BA%D1%83">7.4. Коды выхода в оболочку</a></li></ul><h2>Общие справочники</h2><ul><li><a href="../../IS-DOS-USER-GUIDE.html">Руководство пользователя: утилиты iS-DOS</a></li><li><a href="../../IS-DOS-TOOLS.html">Утилиты и инструменты по дистрибутивам</a></li></ul><h2>Диски</h2><ul><li><a href="../../Classic_3.2_1993/index.html">iS-DOS Classic 3.2 <span style="opacity:.6">1993</span></a></li><li><a href="../../Classic_4.0_1995/index.html">iS-DOS Classic 4.0 <span style="opacity:.6">1995</span></a></li><li><a href="../../Classic_4.5_Base_1996/index.html">iS-DOS Classic 4.5 Base <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_4.5_1996/index.html">iS-DOS Classic 4.5 <span style="opacity:.6">1996</span></a></li><li><a href="../../Classic_2000_2000/index.html">iS-DOS Classic, рабочий диск <span style="opacity:.6">2000</span></a></li><li><a href="../../Chic_5.0_1999/index.html">iS-DOS Chic 5.0 <span style="opacity:.6">1999</span></a></li><li><a href="../index.html">iS-DOS Chic 5.01 для ATM <span style="opacity:.6">1999</span></a></li><li><a href="../../TASiS_5.40_2007/index.html">OS TASiS 5.40 <span style="opacity:.6">2007</span></a></li></ul></nav>
+<main>
+<h1 id="7-коды-ошибок">7. Коды ошибок</h1>
+<p>Признак ошибки функции — CY = 1, код — в A. Список кодов на этом диске есть в файле <code>HELP/error.txt</code>
+(«Приложение 19. Коды ошибок» — фрагмент руководства) <strong>[Ф]</strong>; ниже он приведён полностью, с отметками,
+где код встречается в коде этого диска <strong>[Д]</strong>.</p>
+<h2 id="71-список-кодов-по-helperrortxt">7.1. Список кодов (по HELP/error.txt)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align:right">Код</th>
+<th>Значение</th>
+<th>Где</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td>нецифровой символ</td>
+<td><code>ad</code> (#7D)</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td>переполнение числа или буфера</td>
+<td><code>ad</code>, <code>da</code> (#7C)</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>нет диска</td>
+<td>драйвер дисковода; загрузчик <code>boot.sys</code> (таймаут ВГ93, #6255, #64F4) <strong>[Д]</strong></td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>ошибка на диске (сектор не читается/не пишется)</td>
+<td>драйвер; <code>boot.sys</code> #64BB <strong>[Д]</strong></td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td>не iS-DOS-диск</td>
+<td><code>binit</code> (#0F); <code>boot.sys</code>: нет <code>DSK</code> в блоке 0 +13 <strong>[Д]</strong></td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td>несоответствие диска и дисковода</td>
+<td><code>binit</code>; <code>boot.sys</code>: тип диска против дисковода <strong>[Д]</strong>; <code>cr_boot.com</code>: устройство не на винчестере <strong>[Д, Ф cr_boot.hlp]</strong></td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td>не TR-DOS-диск</td>
+<td><code>tr-dos.blk</code></td>
+</tr>
+<tr>
+<td style="text-align:right">20</td>
+<td>BREAK — операция прервана</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">22</td>
+<td>неверная таблица</td>
+<td><code>junc.com</code></td>
+</tr>
+<tr>
+<td style="text-align:right">23</td>
+<td>некорректный ключ</td>
+<td><code>junc.com</code></td>
+</tr>
+<tr>
+<td style="text-align:right">28</td>
+<td>драйвер принтера не установлен</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">31</td>
+<td>запрещённое имя файла</td>
+<td><code>fncor</code> (#50)</td>
+</tr>
+<tr>
+<td style="text-align:right">36</td>
+<td>синтаксическая ошибка</td>
+<td><code>set.com</code></td>
+</tr>
+<tr>
+<td style="text-align:right">37</td>
+<td>нет резидентной задачи</td>
+<td><code>exebat</code>, <code>run</code>, <code>fndev</code>, <code>opres</code>, <code>exeres</code></td>
+</tr>
+<tr>
+<td style="text-align:right">39</td>
+<td>фоновая задача отсутствует при попытке удалить её</td>
+<td><code>ltm2</code> (#1E)</td>
+</tr>
+<tr>
+<td style="text-align:right">50</td>
+<td>неверное имя текстового файла для cnfg.com</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">61</td>
+<td>указанный блок не найден</td>
+<td>кэш</td>
+</tr>
+<tr>
+<td style="text-align:right">62</td>
+<td>число модифицированных блоков не совпадает с <code>QNMOD</code></td>
+<td><code>flush</code>, <code>modo</code></td>
+</tr>
+<tr>
+<td style="text-align:right">63</td>
+<td>сектор защищён</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">64</td>
+<td>кэш защищён</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">65</td>
+<td>нет места в кэше</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">66</td>
+<td>чтение запрещено</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">67</td>
+<td>запись запрещена</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">72</td>
+<td>длина строки больше 253</td>
+<td><code>edit.com</code></td>
+</tr>
+<tr>
+<td style="text-align:right">79</td>
+<td>неверное имя устройства в командах L_S, L_Q, L_T</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">80</td>
+<td>номер файла слишком велик</td>
+<td><code>opnum</code>, <code>putf</code>, <code>gname</code></td>
+</tr>
+<tr>
+<td style="text-align:right">81</td>
+<td>файл не найден</td>
+<td><code>find</code> (#34), <code>fopen</code> (#25)</td>
+</tr>
+<tr>
+<td style="text-align:right">82</td>
+<td>файл уже существует</td>
+<td><code>crfil</code> (#23)</td>
+</tr>
+<tr>
+<td style="text-align:right">83</td>
+<td>это каталог (при удалении)</td>
+<td><code>erfil</code>, <code>erf_</code></td>
+</tr>
+<tr>
+<td style="text-align:right">84</td>
+<td>каталог полон (127 файлов)</td>
+<td><code>crfil</code>, <code>erf_</code> (#3B)</td>
+</tr>
+<tr>
+<td style="text-align:right">85</td>
+<td>плохой блок описателя сегментов</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">86</td>
+<td>нет каталога</td>
+<td><code>fopen</code>, <code>openl</code> (#21)</td>
+</tr>
+<tr>
+<td style="text-align:right">87</td>
+<td>нет устройства</td>
+<td><code>open</code> (#20)</td>
+</tr>
+<tr>
+<td style="text-align:right">88</td>
+<td>файл уже удалён</td>
+<td><code>erfil</code> (#24), <code>erf_</code></td>
+</tr>
+<tr>
+<td style="text-align:right">89</td>
+<td>файл защищён от удаления</td>
+<td><code>erfil</code>, <code>erf_</code></td>
+</tr>
+<tr>
+<td style="text-align:right">92</td>
+<td>нет непрерывного места нужного размера</td>
+<td><code>distr</code> (#38), <code>crfil</code>, <code>fadd</code>, <code>eadd</code></td>
+</tr>
+<tr>
+<td style="text-align:right">93</td>
+<td>освобождение блоков за концом диска</td>
+<td><code>free</code> (#3F), <code>erfil</code>, <code>erf_</code></td>
+</tr>
+<tr>
+<td style="text-align:right">94</td>
+<td>переполнение блока описателя сегментов (85 сегментов)</td>
+<td><code>fadd</code>, <code>fcut</code>, <code>eadd</code></td>
+</tr>
+<tr>
+<td style="text-align:right">98</td>
+<td>нет такой функции</td>
+<td><code>panel</code> (#6A)</td>
+</tr>
+<tr>
+<td style="text-align:right">99</td>
+<td>номер блока в заголовке не совпадает при модификации</td>
+<td>кэш</td>
+</tr>
+<tr>
+<td style="text-align:right">100</td>
+<td>конец файла по длине в байтах</td>
+<td><code>rpart</code>, <code>wpart</code></td>
+</tr>
+<tr>
+<td style="text-align:right">101</td>
+<td>конец файла в блоках</td>
+<td><code>qrvbl</code>, <code>rifle</code>, <code>wifle</code>, <code>rvblk</code>, <code>wvblk</code></td>
+</tr>
+<tr>
+<td style="text-align:right">102</td>
+<td>файл непрерывен</td>
+<td><code>fadd</code>, <code>fcut</code>, <code>eadd</code></td>
+</tr>
+<tr>
+<td style="text-align:right">103</td>
+<td>добавить/удалить нулевую длину</td>
+<td><code>fadd</code>, <code>fcut</code>, <code>eadd</code>, <code>ecut</code></td>
+</tr>
+<tr>
+<td style="text-align:right">104</td>
+<td>удаляемый фрагмент длиннее файла</td>
+<td><code>fcut</code>, <code>ecut</code></td>
+</tr>
+<tr>
+<td style="text-align:right">105</td>
+<td>дальнейшее увеличение непрерывного каталога затруднительно</td>
+<td><code>crfil</code>, <code>erf_</code></td>
+</tr>
+<tr>
+<td style="text-align:right">106</td>
+<td>файл не открыт</td>
+<td><code>qrvbl</code>, <code>rpart</code>, <code>wpart</code>, <code>rifle</code>…</td>
+</tr>
+<tr>
+<td style="text-align:right">107</td>
+<td>Bit Map размера 0 (ошибка открытия устройства)</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">108</td>
+<td>файл в начале устройства (блок &lt; 3)</td>
+<td><code>qrvbl</code>, <code>wpart</code>, <code>rifle</code>…</td>
+</tr>
+<tr>
+<td style="text-align:right">121</td>
+<td>нет устройства</td>
+<td><code>swkey</code>, <code>swtyp</code>, <code>swblk</code>, <code>ldnew</code></td>
+</tr>
+<tr>
+<td style="text-align:right">122</td>
+<td>нет драйвера для устройства</td>
+<td>те же</td>
+</tr>
+<tr>
+<td style="text-align:right">124</td>
+<td>неверная структура области каналов</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">125</td>
+<td>нет канала</td>
+<td><code>stchn</code> (#16), <code>delchn</code> (#17)</td>
+</tr>
+<tr>
+<td style="text-align:right">126</td>
+<td>канал уже есть</td>
+<td><code>crchn</code> (#18)</td>
+</tr>
+<tr>
+<td style="text-align:right">127</td>
+<td>ошибочная длина</td>
+<td><code>crchn</code></td>
+</tr>
+<tr>
+<td style="text-align:right">128</td>
+<td>нет места для канала</td>
+<td><code>crchn</code>, <code>newchn</code> (#19)</td>
+</tr>
+<tr>
+<td style="text-align:right">129</td>
+<td>нет свободного номера</td>
+<td><code>newchn</code></td>
+</tr>
+<tr>
+<td style="text-align:right">130</td>
+<td>не хватает памяти</td>
+<td><code>set.com</code>, <code>exebat</code>, <code>run</code>; <code>creat</code></td>
+</tr>
+<tr>
+<td style="text-align:right">131</td>
+<td>нет драйвера</td>
+<td><code>set.com</code></td>
+</tr>
+<tr>
+<td style="text-align:right">132</td>
+<td>попытка установить 9-й драйвер</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">133</td>
+<td>попытка установить 9-е устройство данного типа</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">135</td>
+<td>неправильная установка уровня</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">138</td>
+<td>ошибка в рекурсивной цепочке (неверный номер канала)</td>
+<td><code>rcdel</code> (#4D)</td>
+</tr>
+<tr>
+<td style="text-align:right">139</td>
+<td>слишком длинная командная строка</td>
+<td><code>pcom</code> (#49)</td>
+</tr>
+<tr>
+<td style="text-align:right">140</td>
+<td>нет имени в массиве</td>
+<td><code>prstr</code> (#68)</td>
+</tr>
+<tr>
+<td style="text-align:right">141</td>
+<td>нет строки в тексте</td>
+<td><code>prstr</code></td>
+</tr>
+<tr>
+<td style="text-align:right">142</td>
+<td>ошибка в структуре рабочей области</td>
+<td><code>prstr</code></td>
+</tr>
+<tr>
+<td style="text-align:right">150</td>
+<td>печать прервана</td>
+<td><code>*.lpr</code></td>
+</tr>
+<tr>
+<td style="text-align:right">151</td>
+<td>принтер не готов</td>
+<td><code>*.lpr</code></td>
+</tr>
+<tr>
+<td style="text-align:right">160</td>
+<td>удаление из файла 0 блоков</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">161</td>
+<td>добавление к файлу 0 блоков</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">162</td>
+<td>занять на устройстве 0 блоков</td>
+<td><code>distr</code></td>
+</tr>
+<tr>
+<td style="text-align:right">163</td>
+<td>освободить на устройстве 0 блоков</td>
+<td><code>free</code></td>
+</tr>
+<tr>
+<td style="text-align:right">164</td>
+<td>открепить блок с номером меньше 6</td>
+<td><code>free</code>, <code>erfil</code></td>
+</tr>
+<tr>
+<td style="text-align:right">170</td>
+<td>чтение/запись 0 байт</td>
+<td><code>rpart</code>, <code>wpart</code>; ОЗУ-обработчик <code>rpart</code> #FD3D (<code>LD A,#AA</code>) <strong>[Д]</strong></td>
+</tr>
+<tr>
+<td style="text-align:right">171</td>
+<td>чтение файла запрещено</td>
+<td><code>qrvbl</code>, <code>rpart</code>, <code>wpart</code></td>
+</tr>
+<tr>
+<td style="text-align:right">172</td>
+<td>запись в файл запрещена</td>
+<td><code>wpart</code> (#2A)</td>
+</tr>
+<tr>
+<td style="text-align:right">222</td>
+<td>незагрузочный диск</td>
+<td>загрузочный код блока 0 (+#70: <code>LD A,#DE</code>) <strong>[Д]</strong></td>
+</tr>
+<tr>
+<td style="text-align:right">223</td>
+<td>неверный уровень вложенности каталога при печати панели</td>
+<td><code>panel</code></td>
+</tr>
+<tr>
+<td style="text-align:right">226</td>
+<td>неизвестная версия TR-DOS</td>
+<td>код старта ядра #63E6 (<code>LD A,#E2</code>) <strong>[Д]</strong></td>
+</tr>
+<tr>
+<td style="text-align:right">250</td>
+<td>неверная контрольная сумма com-файла</td>
+<td><code>run</code>, <code>exebat</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="72-коды-найденные-в-коде-но-не-описанные-в-списке">7.2. Коды, найденные в коде, но не описанные в списке</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align:right">Код</th>
+<th>Где</th>
+<th>Смысл по коду</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">8</td>
+<td><code>boot.sys</code> #64A4: бит 6 состояния ВГ93</td>
+<td>защита записи (<strong>вывод</strong> по биту состояния)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="73-сообщения">7.3. Сообщения</h2>
+<p>Тексты сообщений драйвера дисковода в ПЗУ-части (#10BF): «No Disk !», «Read Only!», «..BREAK..»,
+«Disk Error!» <strong>[Д]</strong>; окна ошибок в ОЗУ-части (#F6E5–#F78E): «INSERT DEVICE: A», «Error No: 0»,
+«No Disk ! Retry &lt;R&gt; Abort &lt;A&gt; Track: … Sector:», «Retry Abort Ignore ?», «Insert Disk Please..» <strong>[Д]</strong>.
+Другого текстового списка сообщений в обеих частях ядра не найдено (<code>strings.txt</code>) <strong>[Д]</strong>; окно ошибки
+выводит номер («Error No:»).</p>
+<h2 id="74-коды-выхода-в-оболочку">7.4. Коды выхода в оболочку</h2>
+<p>Программа, завершающаяся с CY = 0, передаёт в A команду оболочке; на диске встречается #F4
+(<code>t_boot.com</code>, <code>cr_boot.com</code>) <strong>[Д]</strong>. Значения #F0–#FB описаны в документации соседних проектов
+(<a href="../../Classic_3.2_1993/docs/07-kody-oshibok.html">../../Classic_3.2_1993/docs/07-kody-oshibok.md</a>).</p>
+
+<footer>Создано из Markdown-документов проекта (<code>make_site.py</code>).</footer>
+</main>
+</div>
+</body>
+</html>
